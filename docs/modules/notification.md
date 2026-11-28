@@ -95,3 +95,34 @@ Sans clés, rien n'est envoyé et le bouton n'apparaît pas.
   parrainage, feedback, fin d'essai et d'abonnement, paiement validé.
 - `DAILY_RITUALS` : rappel du matin « Vos rituels du jour » (tâche planifiée), téléphone uniquement, préférence « rituels ».
 - Service worker : événements `push` et `notificationclick` (`public/sw.js`).
+
+## Les e-mails : réglages de l'administrateur (28/11/2026)
+
+Admin › Réglages › Les e-mails (`/admin/emails`, `EmailPreviewAdminController`) : tous les e-mails, quand ils partent,
+combien sont partis (7 et 30 jours), et pour chacun :
+
+- **le couper** (`EmailSetting::enabled`), sauf les e-mails « toujours envoyés » (`EmailRules` : `locked`) : codes,
+  mot de passe, paiements, e-mails demandés par le membre, annonces ;
+- **réécrire l'objet et le texte** (`editable`), dans l'éditeur « comme dans Word » (`ks-rich-text.js`, Markdown simple)
+  avec des champs `{prénom}`, `{lien}`, `{code}`… (`EmailRules` : `fields`, `required`). Brouillon, essai, publication,
+  retour au texte d'origine. Le texte réécrit passe dans `notification/email/custom.html.twig` (même en-tête, bouton,
+  lien de désabonnement). Pas pour les e-mails construits à la volée (séance, défi, demande d'un proche…) ;
+- **régler ses délais** (`params`) : jours de l'accueil (J1, J3, J7, J9), rituels oubliés, échéances, proche inactif,
+  fin d'essai et d'abonnement, intervalle des « Saviez-vous que… ». Lus par `EmailSettings::param()` dans
+  `OnboardingSequence`, `ReminderService`, `TipSender`.
+
+Réglage commun : au plus N e-mails automatiques par jour et par membre (`EmailSetting` `_reglages`, `automatic` dans
+`EmailRules`). L'heure d'envoi reste celle de la tâche planifiée (hPanel).
+
+**Comment c'est branché** : `EmailControlSubscriber` (évènement `MessageEvent` du mailer, avant la mise en page) reconnaît
+l'e-mail par l'en-tête `X-KS-Email` (posé par `NotificationMailer` via `EmailRules::keyForNotification`, et par
+`PlanMailer`) ou par son gabarit (`EmailRules::keyForTemplate`), puis : coupé → rejeté ; limite atteinte → rejeté ;
+texte réécrit → appliqué ; trace dans `email_send` (gardée 90 jours). Les essais de l'administration portent `X-KS-Essai`
+et passent sans contrôle. **Un nouvel e-mail** : l'ajouter à `EmailCatalog` *et* à `EmailRules` (le test
+`EmailControlTest` vérifie que les deux listes sont identiques).
+
+**E-mails automatiques** (`EmailAutomation`, `AutomationSender`, lancé par `app:reminders:send`) : un déclencheur
+(inscription, jours sans visite, passage en PRO, fin d'essai sans abonnement, parcours terminé) + N jours, un public
+(tous, gratuit, essai, PRO), un texte. Jamais rétroactif (seulement les déclencheurs survenus depuis l'activation), une
+fois par personne (clé `auto-<id>-…`), 300 au plus par tournée, jamais aux administrateurs ni à qui a coupé « Les
+annonces de l'équipe » (type `AUTOMATED`, même préférence et même lien de désabonnement que les annonces).

@@ -2066,3 +2066,30 @@ feedback nourricier, notifications push, tableau de rétention.
   Test : `SousPressionCourseTest`.
 - En production, après déploiement : `php bin/console app:academie:import content/academie/sous-pression.yaml --textes`
   (à lancer par le fondateur).
+
+## 28/11/2026 — Les e-mails : couper, réécrire, régler, créer (Admin › Réglages › Les e-mails)
+
+Demande du fondateur : « avoir le contrôle sur tous les e-mails : conditions d'envoi, texte ; créer de nouveaux,
+modifier les existants ». Recommandations acceptées (« toutes les étapes ») :
+
+1. Tableau des envois : chaque e-mail, quand il part (délais en vigueur), état, envois sur 7 et 30 jours (comptés à
+   partir de la mise en ligne). Interrupteur, sauf pour les e-mails indispensables (codes, mot de passe, paiements,
+   e-mails demandés par le membre, annonces).
+2. Objet et texte réécrits dans l'éditeur sans symboles, avec champs ({prénom}, {lien}, {code}…), champs indispensables
+   vérifiés, brouillon, essai, publication, retour au texte d'origine. Texte d'origine proposé automatiquement (gabarit
+   traduit en texte simple).
+3. Délais réglables (accueil J1/J3/J7/J9, rituels, échéances, proche inactif, fin d'essai et d'abonnement, intervalle des
+   « Saviez-vous que… ») et limite d'e-mails automatiques par jour et par membre. L'heure d'envoi n'est pas réglable ici :
+   c'est la tâche planifiée de hPanel (7 h UTC).
+4. E-mails automatiques créés par l'administrateur : déclencheur dans une liste fermée, public, texte, aperçu du nombre
+   de personnes concernées, essai, activation. Jamais rétroactif, une fois par personne.
+
+Ajouts au catalogue (ils partaient sans figurer dans l'aperçu) : revue du mois, proche à encourager, suivi d'une action
+de test, paiement à vérifier (administrateurs), parrainage, demandes entre membres, nouvelles du Partenaire de
+Redevabilité, Sanctuaire du Couple, retours des proches, plan envoyé par e-mail. Menu : « Aperçu des e-mails » devient
+« Les e-mails ». Détails techniques : `docs/modules/notification.md`. Migration `Version20261128093227` (tables
+`email_setting`, `email_send`, `email_automation`). Tests : `EmailControlTest`, `EmailPreviewTest`.
+
+Pièges : un nouvel e-mail doit être ajouté à `EmailCatalog` **et** `EmailRules` ; l'éditeur échappe les accolades
+(`\{prénom\}`), compris à l'envoi ; un e-mail rejeté garde sa notification dans l'application (et sa clé anti-doublon).
+Reste : la revue de couple utilise le type « revue du mois » (la couper coupe aussi ce message, déjà noté).

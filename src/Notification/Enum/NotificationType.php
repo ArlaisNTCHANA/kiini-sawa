@@ -44,6 +44,9 @@ enum NotificationType: string
     // Annonce écrite par l'administrateur à tous les membres ou à un groupe (Admin › Écrire aux membres), désactivable
     case ANNOUNCEMENT = 'ANNOUNCEMENT';
 
+    /** E-mail automatique créé par l'administrateur (Admin › Réglages › Les e-mails) */
+    case AUTOMATED = 'AUTOMATED';
+
     /** Icône Lucide affichée dans le centre de notifications. */
     public function icon(): string
     {
@@ -67,6 +70,7 @@ enum NotificationType: string
             self::BIRTHDAY => 'cake',
             self::TIP => 'lightbulb',
             self::ANNOUNCEMENT => 'megaphone',
+            self::AUTOMATED => 'mail',
         };
     }
 

@@ -29,6 +29,8 @@ class SendRemindersCommand extends Command
         private readonly \App\Notification\Service\BirthdayGreeter $birthdays,
         private readonly \App\Notification\Service\TipSender $tips,
         private readonly \App\Notification\Service\Notifier $notifier,
+        private readonly ?\App\Notification\Service\AutomationSender $automations = null,
+        private readonly ?\Doctrine\DBAL\Connection $db = null,
     )
     {
         parent::__construct();
@@ -67,11 +69,18 @@ class SendRemindersCommand extends Command
         $sent['feedback (relances)'] = $feedback['relance'];
         // Anniversaire : une nouvelle année de vie, invitation à relire son Plan de Vie (une fois par an)
         $sent['anniversaires'] = $this->birthdays->sendAll($date);
+        // E-mails automatiques créés dans Admin › Réglages › Les e-mails (28/11/2026)
+        $sent['e-mails automatiques'] = array_sum($this->automations?->sendAll($date) ?? []);
         // « Saviez-vous que… » : en dernier, pour laisser passer les e-mails importants du jour
         $sent['saviez-vous'] = $this->tips->sendAll($date);
         // Ménage quotidien : les identifiants de synchronisation du mode rapide de plus de 60 jours ne servent plus
         $this->syncOperations->purgeOlderThan($date->modify('-60 days'));
         $this->mobileTokens->purgeExpired($date->modify('-60 days'));
+        // Traces d'envoi des e-mails (compteurs de l'administration) : 90 jours suffisent
+        try {
+            $this->db?->executeStatement('DELETE FROM email_send WHERE sent_at < ?', [$date->modify('-90 days')->format('Y-m-d H:i:s')]);
+        } catch (\Throwable) {
+        }
         // Trace de la dernière exécution, vérifiée par app:launch:check (tâche planifiée bien en place ?)
         $this->cacheApp->save($this->cacheApp->getItem('reminders_last_run')->set(time()));
         $io->table(['Rappel', 'Envoyés'], array_map(fn ($k, $v) => [$k, $v], array_keys($sent), $sent));

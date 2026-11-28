@@ -1,0 +1,106 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ a.id ? a.name : 'Nouvel e-mail automatique' }} · Les e-mails{% endblock %}
+{% block page_title %}{{ a.id ? a.name : 'Nouvel e-mail automatique' }}{% endblock %}
+{% block page_lead %}{{ a.id ? a.when ~ ' · ' ~ audiences[a.audience] : 'Choisissez quand il part et à qui, écrivez-le, envoyez-vous un essai, puis activez-le.' }}{% endblock %}
+
+{% block content %}
+{% set token = csrf_token('admin_emails') %}
+<div class="ks-stack">
+    <p><a href="{{ path('admin_emails') }}" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="arrow-left"></i> Tous les e-mails</a></p>
+
+    {% if a.id %}
+        <section class="ks-card {{ a.enabled ? '' : 'ks-card--accent' }}">
+            <h2 class="ks-card__title"><i data-lucide="power"></i> {{ a.enabled ? 'Activé' : 'En pause' }}</h2>
+            <p>Aujourd'hui, il partirait vers <strong>{{ preview.today }} membre{{ preview.today > 1 ? 's' }}</strong>. Sur les 30 derniers jours, il aurait concerné {{ preview.month }} membre{{ preview.month > 1 ? 's' }}.
+               {% if a.enabled %}Activé le {{ a.activatedAt|date('d/m/Y') }} · envoyés : {{ sent.week }} ces 7 jours, {{ sent.month }} ces 30 jours.{% endif %}</p>
+            <p class="ks-help">Il part avec la tournée du matin, une seule fois par personne{{ a.trigger == 'INACTIVE' ? ' et par absence' }}, seulement pour ce qui arrive après son activation : rien n'est envoyé au passé. Jamais aux administrateurs, ni à qui a coupé « Les annonces de l'équipe ».</p>
+            <div class="ks-toolbar">
+                <form method="post" action="{{ path('admin_emails_auto_test', {id: a.id}) }}">
+                    <input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <button type="submit" class="ks-btn ks-btn--secondary"><i data-lucide="mail-check"></i> M'envoyer un essai</button>
+                </form>
+                <form method="post" action="{{ path('admin_emails_auto_toggle', {id: a.id}) }}"
+                      onsubmit="return confirm('{{ a.enabled ? 'Mettre cet e-mail en pause ?' : 'Activer cet e-mail ? Il partira à partir de demain matin pour les membres concernés.' }}');">
+                    <input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <input type="hidden" name="enabled" value="{{ a.enabled ? '0' : '1' }}">
+                    {% if a.enabled %}
+                        <button type="submit" class="ks-btn ks-btn--secondary"><i data-lucide="pause"></i> Mettre en pause</button>
+                    {% else %}
+                        <button type="submit" class="ks-btn ks-btn--primary"><i data-lucide="play"></i> Activer</button>
+                    {% endif %}
+                </form>
+            </div>
+        </section>
+    {% endif %}
+
+    {% if errors is not empty %}
+        <div class="ks-alert ks-alert--danger" role="alert"><ul style="margin: 0;">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+    {% endif %}
+
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="pen-line"></i> L'e-mail</h2>
+        <form method="post" action="{{ a.id ? path('admin_emails_auto', {id: a.id}) : path('admin_emails_auto_new') }}">
+            <input type="hidden" name="_csrf_token" value="{{ token }}">
+            <div class="ks-field">
+                <label class="ks-label" for="au-name">Nom <span class="ks-muted">(pour vous seulement)</span></label>
+                <input id="au-name" name="name" class="ks-input" maxlength="120" value="{{ a.name }}" required placeholder="Ex. : Relance après 30 jours d'absence">
+            </div>
+            <div class="au-grid">
+                <div class="ks-field">
+                    <label class="ks-label" for="au-trigger">Quand</label>
+                    <select id="au-trigger" name="trigger" class="ks-input">
+                        {% for k, t in triggers %}<option value="{{ k }}" {{ a.trigger == k ? 'selected' }}>{{ t.label }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="ks-field">
+                    <label class="ks-label" for="au-days">Nombre de jours</label>
+                    <input id="au-days" type="number" name="days" min="0" max="365" value="{{ a.days }}" class="ks-input">
+                </div>
+                <div class="ks-field">
+                    <label class="ks-label" for="au-audience">À qui</label>
+                    <select id="au-audience" name="audience" class="ks-input">
+                        {% for k, l in audiences %}<option value="{{ k }}" {{ a.audience == k ? 'selected' }}>{{ l }}</option>{% endfor %}
+                    </select>
+                </div>
+            </div>
+            {% include 'notification/admin/_email_editor.html.twig' with {subject: a.subject, body: a.body, button: a.button, fields: fields, required: [], hasButton: true} %}
+            <div class="ks-field">
+                <label class="ks-label" for="au-path">Page ouverte par le bouton</label>
+                <input id="au-path" name="buttonPath" class="ks-input" maxlength="255" value="{{ a.buttonPath }}" placeholder="/dashboard" list="au-pages">
+                <datalist id="au-pages">
+                    <option value="/dashboard">Accueil</option><option value="/academie">L'Académie</option><option value="/plan-de-vie">Plan de Vie</option>
+                    <option value="/mes-plans">Mes plans</option><option value="/mes-plans/rituels">Rituels</option><option value="/journal">Journal</option>
+                    <option value="/bilan/revue-hebdomadaire">Revue de la semaine</option><option value="/mes-tests">Mes tests</option><option value="/abonnement">Abonnement</option>
+                </datalist>
+                <p class="ks-help">Une page du site, qui commence par « / ». Le champ {lien} mène aussi à cette page.</p>
+            </div>
+            <div class="ks-toolbar">
+                <button type="submit" class="ks-btn ks-btn--primary"><i data-lucide="save"></i> {{ a.id ? 'Enregistrer' : 'Créer (en pause)' }}</button>
+            </div>
+        </form>
+    </section>
+
+    {% if html %}
+        <section class="ks-card">
+            <h2 class="ks-card__title"><i data-lucide="eye"></i> Aperçu{{ a.id ? '' : ' (après création)' }}</h2>
+            <dl class="em-meta"><dt>Objet</dt><dd><strong>{{ subject }}</strong></dd></dl>
+            <iframe class="em-frame" title="Aperçu de l'e-mail" srcdoc="{{ html|e('html_attr') }}" sandbox></iframe>
+        </section>
+    {% endif %}
+
+    {% if a.id %}
+        <form method="post" action="{{ path('admin_emails_auto_delete', {id: a.id}) }}" onsubmit="return confirm('Supprimer cet e-mail automatique ? Il ne partira plus.');">
+            <input type="hidden" name="_csrf_token" value="{{ token }}">
+            <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="trash-2"></i> Supprimer cet e-mail automatique</button>
+        </form>
+    {% endif %}
+</div>
+<style>
+    .au-grid { display: grid; gap: 0 1rem; }
+    @media (min-width: 800px) { .au-grid { grid-template-columns: 2fr 1fr 2fr; } }
+    .em-meta { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; font-size: .9rem; margin: .2rem 0 .8rem; }
+    .em-meta dd { margin: 0; }
+    .em-frame { width: 100%; height: 640px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-alt); }
+</style>
+{% endblock %}

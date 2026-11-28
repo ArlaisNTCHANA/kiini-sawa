@@ -9,7 +9,7 @@ use App\Tests\Support\FixedCsrfTokenManager;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
- * Admin › Réglages › Aperçu des e-mails (27/11/2026) : chaque e-mail du catalogue s'affiche avec son vrai gabarit,
+ * Admin › Réglages › Les e-mails (27/11/2026) : chaque e-mail du catalogue s'affiche avec son vrai gabarit,
  * chaque gabarit d'e-mail de l'application figure au catalogue, et l'essai ne part que vers l'administrateur.
  */
 class EmailPreviewTest extends WebTestCase
@@ -44,8 +44,8 @@ class EmailPreviewTest extends WebTestCase
         $missing = [];
         foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS)) as $file) {
             $path = substr($file->getPathname(), \strlen($root));
-            if (!str_contains($path, '/email/') || str_contains(basename($path), '_')) {
-                continue; // gabarits partiels (_layout, _base…) : inclus par les autres
+            if (!str_contains($path, '/email/') || str_contains(basename($path), '_') || 'notification/email/custom.html.twig' === $path) {
+                continue; // gabarits partiels (_layout, _base…) et gabarit des textes réécrits : inclus ou utilisés par les autres
             }
             if (!\in_array($path, $used, true)) {
                 $missing[] = $path;

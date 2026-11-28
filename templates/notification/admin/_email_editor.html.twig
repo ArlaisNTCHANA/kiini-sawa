@@ -1,0 +1,79 @@
+{# Éditeur d'e-mail « comme dans Word » (objet, texte, bouton) avec champs à insérer : {prénom}, {lien}…
+   Variables : subject, body, button, fields (libellés), required (libellés indispensables), hasButton #}
+<div class="em-editor" data-em-editor>
+    <div class="ks-field">
+        <label class="ks-label" for="em-subject">Objet</label>
+        <input id="em-subject" name="subject" class="ks-input" maxlength="255" value="{{ subject }}" required data-em-target>
+    </div>
+    <div class="ks-field">
+        <span class="ks-label" id="em-body-label">Texte</span>
+        <div class="em-toolbar" role="toolbar" aria-label="Mise en forme">
+            <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-em-format="bold" aria-label="Gras"><i data-lucide="bold"></i></button>
+            <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-em-format="italic" aria-label="Italique"><i data-lucide="italic"></i></button>
+            <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-em-format="insertUnorderedList" aria-label="Liste à puces"><i data-lucide="list"></i></button>
+            <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-em-format="link" aria-label="Lien"><i data-lucide="link"></i></button>
+        </div>
+        <div class="ks-input ks-rich em-rich" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="em-body-label" data-placeholder="Le texte de l'e-mail…" data-em-target></div>
+        <textarea name="body" hidden data-em-body>{{ body }}</textarea>
+    </div>
+    <div class="em-fields">
+        <span class="ks-small">Insérer :</span>
+        {% for f in fields %}
+            <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" data-em-field="{{ f }}">{{ f }}{% if f in required %} *{% endif %}</button>
+        {% endfor %}
+    </div>
+    <p class="ks-help">Chaque champ est remplacé à l'envoi par la valeur propre au membre (son prénom, son lien…). Cliquez d'abord dans l'objet ou dans le texte, à l'endroit voulu.{% if required is not empty %} Les champs marqués * sont indispensables.{% endif %}</p>
+    {% if hasButton %}
+        <div class="ks-field">
+            <label class="ks-label" for="em-button">Texte du bouton <span class="ks-muted">(vide : pas de bouton)</span></label>
+            <input id="em-button" name="button" class="ks-input" maxlength="80" value="{{ button }}">
+        </div>
+    {% endif %}
+</div>
+<script src="{{ asset('js/ks-rich-text.js') }}"></script>
+<script>
+(() => {
+    const root = document.querySelector('[data-em-editor]');
+    if (!root || !window.KsRich) return;
+    const rich = root.querySelector('.em-rich');
+    const store = root.querySelector('[data-em-body]');
+    const subject = root.querySelector('#em-subject');
+    window.KsRich.mount(rich, store.value, 'doc', (md) => { store.value = md; });
+    let last = rich;
+    root.querySelectorAll('[data-em-target]').forEach((el) => el.addEventListener('focus', () => { last = el; }));
+    root.querySelectorAll('[data-em-format]').forEach((b) => {
+        b.addEventListener('mousedown', (e) => e.preventDefault());
+        b.addEventListener('click', () => window.KsRich.format(rich, b.dataset.emFormat));
+    });
+    root.querySelectorAll('[data-em-field]').forEach((b) => {
+        b.addEventListener('mousedown', (e) => e.preventDefault());
+        b.addEventListener('click', () => {
+            const text = '{' + b.dataset.emField + '}';
+            if (last === subject) {
+                const s = subject.selectionStart ?? subject.value.length, e = subject.selectionEnd ?? s;
+                subject.value = subject.value.slice(0, s) + text + subject.value.slice(e);
+                subject.focus(); subject.setSelectionRange(s + text.length, s + text.length);
+            } else {
+                if (!rich.contains(document.getSelection().anchorNode)) rich.focus();
+                document.execCommand('insertText', false, text);
+                rich.dispatchEvent(new Event('input'));
+            }
+        });
+    });
+})();
+</script>
+<style>
+    .em-editor .ks-field { margin-bottom: .8rem; }
+    .em-toolbar { display: flex; gap: .25rem; margin: .25rem 0 .35rem; }
+    .em-rich { min-height: 14rem; }
+    .em-fields { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+    .ks-rich { line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
+    .ks-rich:focus { outline: 2px solid var(--primary-light); }
+    .ks-rich:empty::before { content: attr(data-placeholder); color: var(--fg-muted); }
+    .ks-rich p { margin: 0 0 .6rem; }
+    .ks-rich ul, .ks-rich ol { margin: .2rem 0 .6rem; padding-left: 1.4rem; }
+    .ks-rich ul { list-style: disc; }
+    .ks-rich ol { list-style: decimal; }
+    .ks-rich a { color: var(--primary); text-decoration: underline; }
+    .ks-rich strong, .ks-rich b { font-weight: 700; }
+</style>

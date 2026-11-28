@@ -45,6 +45,7 @@ final class TipSender
         private readonly Notifier $notifier,
         private readonly Entitlements $entitlements,
         private readonly SiteTexts $texts,
+        private readonly ?EmailSettings $emailSettings = null,
     ) {
     }
 
@@ -160,7 +161,7 @@ final class TipSender
     private function isQuiet(User $user, \DateTimeImmutable $today): bool
     {
         $rules = [
-            [[NotificationType::TIP], self::INTERVAL_DAYS],
+            [[NotificationType::TIP], $this->emailSettings?->param('tip', 'intervalle') ?? self::INTERVAL_DAYS], // réglable dans Admin › Réglages › Les e-mails
             [[NotificationType::BIRTHDAY, NotificationType::MONTHLY_REVIEW_REMINDER], 7],
             [[NotificationType::ONBOARDING, NotificationType::WEEKLY_REVIEW_REMINDER, NotificationType::TRIAL_ENDING, NotificationType::SUBSCRIPTION_ENDING], 2],
         ];

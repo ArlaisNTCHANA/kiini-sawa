@@ -28,7 +28,7 @@ final class NotificationMailer
     }
 
     /** @param array<string, mixed> $context */
-    public function send(User $user, NotificationType $type, string $title, string $message, ?string $actionUrl, ?string $template = null, array $context = []): void
+    public function send(User $user, NotificationType $type, string $title, string $message, ?string $actionUrl, ?string $template = null, array $context = [], ?string $emailKey = null): void
     {
         $unsubscribe = $this->signer->sign($this->urls->generate('app_notification_unsubscribe', ['user' => $user->getId(), 'type' => $type->value], UrlGeneratorInterface::ABSOLUTE_URL));
         // Lien de l'action en adresse absolue (les notifications stockent des chemins relatifs)
@@ -46,6 +46,11 @@ final class NotificationMailer
                 ->context(['name' => $user->getDisplayName(), 'title' => $title, 'message' => $message, 'actionUrl' => $action, 'unsubscribeUrl' => $unsubscribe,
                     // Message de paiement : on ne se désabonne pas d'un reçu (relecture des e-mails, 27/11/2026)
                     'transactional' => \in_array($type, [NotificationType::PAYMENT_VALIDATED, NotificationType::PAYMENT_REJECTED], true)] + $context);
+            // Reconnu par Admin › Réglages › Les e-mails (coupé, réécrit, compté : EmailControlSubscriber)
+            $emailKey ??= EmailRules::keyForNotification($type, $template, null);
+            if (null !== $emailKey) {
+                $email->getHeaders()->addTextHeader('X-KS-Email', $emailKey);
+            }
             if (!\in_array($type, [NotificationType::PAYMENT_VALIDATED, NotificationType::PAYMENT_REJECTED], true)) {
                 $email->getHeaders()->addTextHeader('List-Unsubscribe', '<'.$unsubscribe.'>');
             }

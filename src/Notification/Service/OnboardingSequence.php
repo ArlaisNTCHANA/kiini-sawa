@@ -25,6 +25,7 @@ final class OnboardingSequence
         private readonly Notifier $notifier,
         private readonly EntityManagerInterface $em,
         private readonly Entitlements $entitlements,
+        private readonly ?EmailSettings $emailSettings = null,
     ) {
     }
 
@@ -47,7 +48,20 @@ final class OnboardingSequence
             $this->sendStep($user, 0);
         }
 
-        return \in_array($day, self::DAYS, true) && $this->sendStep($user, $day);
+        // Jour de chaque étape : réglable dans Admin › Réglages › Les e-mails (28/11/2026) ; l'étape garde son nom (J1, J3…)
+        foreach ([1 => 'j1', 3 => 'j3r', 7 => 'j7', 9 => 'j9'] as $step => $key) {
+            if ($day === $this->dayOf($key, $step)) {
+                return $this->sendStep($user, $step);
+            }
+        }
+
+        return false;
+    }
+
+    /** Jour d'envoi d'une étape (réglé, ou d'origine). */
+    public function dayOf(string $key, int $default): int
+    {
+        return $this->emailSettings?->param($key, 'jour') ?? $default;
     }
 
     public function sendStep(User $user, int $day): bool

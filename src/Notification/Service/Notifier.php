@@ -75,7 +75,7 @@ final class Notifier
             $inApp = $prefs->isEnableInApp();
             $byEmail = \in_array($type, self::REMINDERS, true) ? $prefs->isEnableEmailDigest() : $prefs->isEnableEmailInstant();
             // Accueil, défis, leçon de l'Académie, « Saviez-vous que… » (rythme choisi par le membre) : un e-mail, sans encombrer le centre de notifications
-            if (\in_array($type, [NotificationType::ONBOARDING, NotificationType::CHALLENGE_DAY, NotificationType::ACADEMY_LESSON, NotificationType::TIP], true)) {
+            if (\in_array($type, [NotificationType::ONBOARDING, NotificationType::CHALLENGE_DAY, NotificationType::ACADEMY_LESSON, NotificationType::TIP, NotificationType::AUTOMATED], true)) {
                 $inApp = false;
                 $byEmail = true;
             }
@@ -113,7 +113,7 @@ final class Notifier
         $this->em->flush();
 
         if ($byEmail) {
-            $this->mailer->send($user, $type, $title, $message, $actionUrl, $email['template'] ?? null, $email['context'] ?? []);
+            $this->mailer->send($user, $type, $title, $message, $actionUrl, $email['template'] ?? null, $email['context'] ?? [], EmailRules::keyForNotification($type, $email['template'] ?? null, $key));
         }
         if ($byPush) {
             $this->push->send($user, $title, $title === $message ? '' : $message, $actionUrl, $type->value.($key ? '-'.$key : ''));
@@ -165,7 +165,7 @@ final class Notifier
             NotificationType::DAILY_RITUALS => $p->isNotifyHabitReminder(),
             NotificationType::BIRTHDAY => $p->isNotifyBirthday(),
             NotificationType::TIP => $p->isNotifyTips(),
-            NotificationType::ANNOUNCEMENT => $p->isNotifyAnnouncements(),
+            NotificationType::ANNOUNCEMENT, NotificationType::AUTOMATED => $p->isNotifyAnnouncements(),
             default => true,
         };
     }

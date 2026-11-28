@@ -28,6 +28,7 @@ final class ReminderService
         private readonly WeeklyReviewRepository $weeklyReviews,
         private readonly OnboardingSequence $onboarding,
         private readonly \App\Defis\Service\ChallengeService $challenges,
+        private readonly ?EmailSettings $emailSettings = null,
     ) {
     }
 
@@ -125,7 +126,8 @@ final class ReminderService
         if ([] === $daily) {
             return false;
         }
-        $since = $today->modify('-3 days')->setTime(0, 0);
+        $days = $this->delay('habits', 'jours', 3);
+        $since = $today->modify('-'.$days.' days')->setTime(0, 0);
         foreach ($daily as $habit) {
             if ($habit->getCreatedAt() > $since) {
                 return false; // rituel tout récent : pas encore de relance
@@ -139,13 +141,14 @@ final class ReminderService
 
         return $this->notifier->notify($user, NotificationType::HABIT_REMINDER,
             'Vos rituels vous attendent',
-            'Aucun rituel coché depuis 3 jours. Pas de culpabilité : reprenez simplement par le plus petit pas aujourd\'hui.',
+            'Aucun rituel coché depuis '.$days.' jours. Pas de culpabilité : reprenez simplement par le plus petit pas aujourd\'hui.',
             '/mes-plans/rituels', 'semaine '.$today->format('o-\WW'));
     }
 
     public function deadlines(User $user, \DateTimeImmutable $today): int
     {
-        $target = $today->modify('+7 days')->format('Y-m-d');
+        $days = $this->delay('deadline', 'jours', 7);
+        $target = $today->modify('+'.$days.' days')->format('Y-m-d');
         $items = [];
         foreach ($user->getPlanDeVie()?->getLifeGoals() ?? [] as $g) {
             if ($g->getDeadline()?->format('Y-m-d') === $target && $g->getProgress() < 100) {
@@ -166,8 +169,8 @@ final class ReminderService
         $sent = 0;
         foreach ($items as [$key, $title, $url]) {
             $sent += (int) $this->notifier->notify($user, NotificationType::GOAL_DEADLINE,
-                'Échéance dans 7 jours : '.$title,
-                'Votre objectif « '.$title.' » arrive à échéance le '.$today->modify('+7 days')->format('d/m/Y').'. Où en êtes-vous ? Ajustez la date ou planifiez le dernier pas.',
+                'Échéance dans '.$days.' jour'.($days > 1 ? 's' : '').' : '.$title,
+                'Votre objectif « '.$title.' » arrive à échéance le '.$today->modify('+'.$days.' days')->format('d/m/Y').'. Où en êtes-vous ? Ajustez la date ou planifiez le dernier pas.',
                 $url, $key.' '.$target);
         }
 
@@ -184,12 +187,13 @@ final class ReminderService
             }
             $partner = $c->getRequester() === $user ? $c->getReceiver() : $c->getRequester();
             $last = $partner?->getLastActiveAt();
-            if (!$partner || null === $last || $last > $today->modify('-7 days')) {
+            $days = $this->delay('partner_inactive', 'jours', 7);
+            if (!$partner || null === $last || $last > $today->modify('-'.$days.' days')) {
                 continue;
             }
             $sent += (int) $this->notifier->notify($user, NotificationType::PARTNER_INACTIVE,
                 $partner->getDisplayName().' a besoin d\'un encouragement',
-                $partner->getDisplayName().' ne s\'est pas connecté(e) depuis une semaine. Un petit message peut tout changer : c\'est le rôle d\'un Partenaire de Redevabilité.',
+                $partner->getDisplayName().' ne s\'est pas connecté(e) depuis '.(7 === $days ? 'une semaine' : $days.' jours').'. Un petit message peut tout changer : c\'est le rôle d\'un Partenaire de Redevabilité.',
                 '/social', 'partenaire '.$partner->getId().' '.$today->format('o-\WW'));
         }
 
@@ -212,15 +216,16 @@ final class ReminderService
             return false;
         }
         $daysLeft = (int) $today->setTime(0, 0)->diff(\DateTimeImmutable::createFromInterface($end)->setTime(0, 0))->format('%r%a');
-        if ($daysLeft !== ($isTrial ? 3 : 7)) {
+        $before = $isTrial ? $this->delay('trial', 'jours', 3) : $this->delay('ending', 'jours', 7);
+        if ($daysLeft !== $before) {
             return false;
         }
 
         return $isTrial
-            ? $this->notifier->notify($user, NotificationType::TRIAL_ENDING, 'Votre essai PRO se termine dans 3 jours',
+            ? $this->notifier->notify($user, NotificationType::TRIAL_ENDING, 'Votre essai PRO se termine dans '.$before.' jour'.($before > 1 ? 's' : ''),
                 'Le '.$end->format('d/m/Y').', vos plans de Croissance, Développement personnel, Hygiène de vie, Intendance et Transmission passeront en lecture limitée. Gardez tout en choisissant une formule PRO, à partir de quelques centimes par jour. Rien ne vous sera prélevé automatiquement : sans choix de votre part, vous gardez simplement l\'accès gratuit.',
                 '/abonnement', 'essai '.$end->format('Y-m-d'))
-            : $this->notifier->notify($user, NotificationType::SUBSCRIPTION_ENDING, 'Votre abonnement PRO se termine dans 7 jours',
+            : $this->notifier->notify($user, NotificationType::SUBSCRIPTION_ENDING, 'Votre abonnement PRO se termine dans '.$before.' jour'.($before > 1 ? 's' : ''),
                 'Votre accès PRO se termine le '.$end->format('d/m/Y').'. Pour continuer sans interruption, renouvelez dès maintenant depuis votre espace abonnement (virement, Mobile Money ou espèces) : les jours restants sont conservés.',
                 '/abonnement', 'fin '.$end->format('Y-m-d'));
     }
@@ -254,6 +259,12 @@ final class ReminderService
         }
 
         return $sent;
+    }
+
+    /** Délai réglé dans Admin › Réglages › Les e-mails (28/11/2026), ou valeur d'origine. */
+    private function delay(string $key, string $name, int $default): int
+    {
+        return $this->emailSettings?->param($key, $name) ?? $default;
     }
 
     private function monthName(\DateTimeImmutable $date): string

@@ -7,7 +7,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * Tous les e-mails que KIINI SAWA envoie, avec des données d'exemple, pour l'aperçu de l'administration
- * (Admin › Réglages › Aperçu des e-mails, 27/11/2026). Les gabarits sont les vrais ; seules les données sont fictives
+ * (Admin › Réglages › Les e-mails, 27/11/2026). Les gabarits sont les vrais ; seules les données sont fictives
  * (« Esther », « Samuel »…). Ajouter un e-mail à l'application : l'ajouter ici aussi (EmailPreviewTest rend chacun).
  */
 final class EmailCatalog
@@ -66,10 +66,16 @@ final class EmailCatalog
 
             'weekly' => ['group' => 'rappels', 'label' => 'Revue de la semaine', 'when' => 'Le jour choisi par le membre, s\'il n\'a pas fait sa revue.']
                 + $notice('C\'est le moment de votre revue de la semaine', 'Quinze minutes pour regarder vos victoires, évaluer vos plans et choisir vos 3 priorités de la semaine prochaine.', '/bilan/revue-hebdomadaire'),
+            'monthly' => ['group' => 'rappels', 'label' => 'Revue du mois', 'when' => 'Du 1er au 3 du mois, si la revue du mois précédent n\'est pas faite.']
+                + $notice('Votre revue du mois est prête', 'Faites le point sur novembre 2026 : ce qui a progressé, ce qui bloque, et la décision qui fera la différence le mois prochain.', '/bilan/revue-mensuelle'),
             'habits' => ['group' => 'rappels', 'label' => 'Rituels oubliés', 'when' => 'Après 3 jours sans rituel coché.']
                 + $notice('Vos rituels vous attendent', 'Aucun rituel coché depuis 3 jours. Pas de culpabilité : reprenez simplement par le plus petit pas aujourd\'hui.', '/mes-plans/rituels'),
             'deadline' => ['group' => 'rappels', 'label' => 'Échéance dans 7 jours', 'when' => 'Sept jours avant la date d\'un objectif.']
                 + $notice('Échéance dans 7 jours : Animer un groupe de jeunes', 'Votre objectif « Animer un groupe de jeunes » arrive à échéance bientôt. Où en êtes-vous ? Ajustez la date ou planifiez le dernier pas.', '/plan-de-vie'),
+            'partner_inactive' => ['group' => 'rappels', 'label' => 'Un proche à encourager', 'when' => 'Quand un Partenaire de Redevabilité n\'est pas venu depuis 7 jours (au plus une fois par semaine).']
+                + $notice('Samuel a besoin d\'un encouragement', 'Samuel ne s\'est pas connecté(e) depuis une semaine. Un petit message peut tout changer : c\'est le rôle d\'un Partenaire de Redevabilité.', '/social'),
+            'test_followup' => ['group' => 'rappels', 'label' => 'Suivi d\'une action de test', 'when' => '30 jours après avoir choisi une action dans un rapport de test.']
+                + $notice('Il y a un mois, vous avez choisi une action', '« Prendre 10 minutes de silence chaque matin » (test DISC). Où en êtes-vous ? Prenez cinq minutes pour faire le point, puis repassez le test pour mesurer le chemin parcouru.', '/mes-tests/'),
             'tip' => ['group' => 'rappels', 'label' => '« Saviez-vous que… »', 'when' => 'Au plus toutes les deux semaines : une fonction pas encore utilisée.',
                 'subject' => 'Saviez-vous que vous pouvez faire le point chaque semaine ?', 'template' => 'notification/email/tip.html.twig',
                 'context' => ['title' => 'Saviez-vous que vous pouvez faire le point chaque semaine ?', 'paragraphs' => ['La revue de la semaine prend une quinzaine de minutes : vous regardez vos victoires, vous évaluez vos plans et vous choisissez vos trois priorités pour la semaine suivante.', 'C\'est elle qui relie votre vision à votre agenda.'],
@@ -94,6 +100,10 @@ final class EmailCatalog
             'rejected' => ['group' => 'paiement', 'label' => 'Paiement non retrouvé', 'when' => 'Quand vous refusez un paiement dans Admin › Paiements.']
                 + $notice('Nous n\'avons pas retrouvé votre paiement', 'Votre déclaration de paiement n\'a pas pu être validée. Motif : aucun virement reçu avec cette référence. Vous pouvez la refaire depuis votre espace abonnement ou nous répondre.', '/abonnement', true),
 
+            'admin_payment' => ['group' => 'paiement', 'label' => 'Paiement à vérifier (pour vous)', 'when' => 'Quand un membre ou une organisation déclare un paiement : reçu par les administrateurs.']
+                + $notice('Paiement à vérifier', 'Esther Mbarga a déclaré un paiement de 79,99 € (virement, référence KS-4821).', '/admin/paiements', true),
+            'referral' => ['group' => 'paiement', 'label' => 'Parrainage récompensé', 'when' => 'Quand une personne invitée par un membre prend un abonnement.']
+                + $notice('Merci : un mois PRO vous est offert', 'Une personne que vous avez invitée a rejoint KIINI SAWA PRO. Un mois PRO est ajouté à votre abonnement.', '/abonnement', true),
             'partner_invite' => ['group' => 'proches', 'label' => 'Invitation d\'un Partenaire de Redevabilité', 'when' => 'Quand un membre choisit quelqu\'un comme Partenaire de Redevabilité (reçu par ce proche).',
                 'subject' => 'Esther vous demande d\'être son Partenaire de Redevabilité', 'template' => 'social/accountability/email/invitation.html.twig',
                 'context' => ['owner' => 'Esther', 'c' => $commitment, 'url' => $site.'/redevabilite']],
@@ -110,6 +120,14 @@ final class EmailCatalog
                 'subject' => 'Esther vous invite à rejoindre Église de l\'Espérance sur KIINI SAWA', 'template' => 'organisation/email/invitation.html.twig',
                 'context' => ['inviter' => 'Esther', 'org' => ['name' => 'Église de l\'Espérance', 'isLicenseValid' => true], 'message' => 'Rejoins-nous, on avance ensemble cette année !', 'url' => $site.'/organisation']],
 
+            'social' => ['group' => 'proches', 'label' => 'Demandes et partages entre membres', 'when' => 'Demande de partage reçue ou acceptée, nouveau membre d\'une organisation, invitation à un défi.']
+                + $notice('Nouvelle demande de partage', 'Samuel souhaite partager son chemin avec vous dans KIINI SAWA.', '/social'),
+            'accountability' => ['group' => 'proches', 'label' => 'Nouvelles de votre Partenaire de Redevabilité', 'when' => 'Quand votre Partenaire de Redevabilité accepte, répond ou met fin à son rôle.']
+                + $notice('Samuel a accepté d\'être votre Partenaire de Redevabilité', 'Il vous accompagnera pour « Lire la Bible chaque matin ».', '/redevabilite'),
+            'couple_activity' => ['group' => 'proches', 'label' => 'Sanctuaire du Couple', 'when' => 'Quand votre conjoint ajoute ou met à jour quelque chose dans votre espace de couple.']
+                + $notice('Samuel a mis à jour votre vision de couple', 'Allez la découvrir dans votre Sanctuaire du Couple.', '/couple'),
+            'feedback' => ['group' => 'proches', 'label' => 'Retours de vos proches', 'when' => 'Quand un proche répond à votre demande de retour, de suggestion ou de commentaire.']
+                + $notice('Un proche a répondu à votre demande', 'Samuel a répondu à votre demande de retour. Ses réponses vous attendent.', '/feedback'),
             'challenge_welcome' => ['group' => 'autres', 'label' => 'Inscription à un défi', 'when' => 'Quand un membre rejoint un défi collectif.',
                 'subject' => 'Vous relevez le défi « 21 jours de discipline »', 'template' => 'defis/email/welcome.html.twig',
                 'context' => ['challenge' => ['title' => '21 jours de discipline', 'durationDays' => 21, 'startDate' => new \DateTimeImmutable()], 'phase' => 'running', 'day' => 1, 'threshold' => 17] + $common],
@@ -122,6 +140,8 @@ final class EmailCatalog
             'announcement' => ['group' => 'autres', 'label' => 'Annonce de l\'équipe', 'when' => 'Quand vous écrivez aux membres (Admin › Écrire aux membres).',
                 'subject' => 'Nouveau parcours : « Sous pression »', 'template' => 'notification/email/announcement.html.twig',
                 'context' => ['title' => 'Nouveau parcours : « Sous pression »', 'message' => "Bonjour à tous,\n\nUn nouveau parcours vous attend dans l'Académie : huit séances pour reconnaître les cinq voix qui nous poussent sous pression, et apprendre à dire non.", 'actionLabel' => 'Découvrir le parcours', 'actionUrl' => $site.'/academie'] + $common],
+            'plan_copy' => ['group' => 'autres', 'label' => 'Un plan envoyé par e-mail', 'when' => 'Quand un membre s\'envoie son plan par e-mail (« Recevoir par e-mail »).', 'nopreview' => true]
+                + $notice('Votre Plan de Vie — KIINI SAWA', 'Cet e-mail contient le plan du membre, mis en page : pas d\'aperçu avec des données d\'exemple.', '/plan-de-vie', true),
         ];
     }
 }

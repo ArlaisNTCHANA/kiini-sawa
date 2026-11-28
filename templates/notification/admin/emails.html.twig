@@ -1,48 +1,137 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Aperçu des e-mails{% endblock %}
-{% block page_title %}Aperçu des e-mails{% endblock %}
-{% block page_lead %}Chaque e-mail que KIINI SAWA envoie, tel qu'un membre le reçoit, avec des données d'exemple. Rien ne part vers un membre depuis cette page.{% endblock %}
+{% block title %}{{ email.label }} · Les e-mails{% endblock %}
+{% block page_title %}{{ email.label }}{% endblock %}
+{% block page_lead %}{{ groups[email.group] }} · {{ whenNow }}{% endblock %}
 
 {% block content %}
+{% set token = csrf_token('admin_emails') %}
+<p><a href="{{ path('admin_emails') }}" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="arrow-left"></i> Tous les e-mails</a></p>
 <div class="em-layout">
     <nav class="ks-card em-list" aria-label="Les e-mails">
         {% for g, glabel in groups %}
             <p class="em-group">{{ glabel }}</p>
             <ul>
                 {% for k, e in all|filter(e => e.group == g) %}
-                    <li><a href="{{ path('admin_emails', {key: k}) }}" {{ k == key ? 'aria-current="page" class="is-current"' }}>{{ e.label }}</a></li>
+                    <li><a href="{{ path('admin_emails_show', {key: k}) }}" {{ k == key ? 'aria-current="page" class="is-current"' }}>{{ e.label }}</a></li>
                 {% endfor %}
             </ul>
         {% endfor %}
     </nav>
-    <section class="ks-card em-view">
-        <p class="ks-eyebrow" style="margin: 0;">{{ groups[email.group] }}</p>
-        <h2 class="ks-card__title" style="margin-top: .2rem;">{{ email.label }}</h2>
-        <dl class="em-meta">
-            <dt>Envoyé</dt><dd>{{ email.when }}</dd>
-            <dt>Objet</dt><dd><strong>{{ email.subject }}</strong></dd>
-            <dt>De</dt><dd>KIINI SAWA &lt;noreply@kiinisawa.com&gt; · les réponses arrivent sur contact@kiinisawa.com</dd>
-        </dl>
-        <form method="post" action="{{ path('admin_emails_test', {key: key}) }}" style="margin: .6rem 0 1rem;">
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_emails') }}">
-            <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm"><i data-lucide="mail-check"></i> M'envoyer cet e-mail</button>
-        </form>
-        <iframe class="em-frame" title="Aperçu : {{ email.label }}" srcdoc="{{ html|e('html_attr') }}" sandbox></iframe>
-    </section>
+
+    <div class="ks-stack">
+        {# Envoyé ou non #}
+        <section class="ks-card">
+            <h2 class="ks-card__title"><i data-lucide="power"></i> Envoi</h2>
+            {% if rules.locked is defined %}
+                <p style="margin: 0;"><span class="ks-badge ks-badge--muted">toujours envoyé</span> {{ rules.locked }}</p>
+            {% else %}
+                <form method="post" action="{{ path('admin_emails_toggle', {key: key}) }}" class="em-inline"
+                      {% if enabled %}onsubmit="return confirm('Couper « {{ email.label|e('js') }} » ? Plus personne ne le recevra jusqu\'à ce que vous le réactiviez.');"{% endif %}>
+                    <input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <input type="hidden" name="enabled" value="{{ enabled ? '0' : '1' }}">
+                    {% if enabled %}
+                        <span class="ks-badge ks-badge--success">activé</span>
+                        <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm"><i data-lucide="pause"></i> Couper cet e-mail</button>
+                    {% else %}
+                        <span class="ks-badge ks-badge--danger">coupé</span> <span>Personne ne le reçoit.</span>
+                        <button type="submit" class="ks-btn ks-btn--primary ks-btn--sm"><i data-lucide="play"></i> Le réactiver</button>
+                    {% endif %}
+                </form>
+            {% endif %}
+            <p class="ks-help" style="margin-bottom: 0;">Envoyés : {{ stats.week }} ces 7 derniers jours, {{ stats.month }} ces 30 derniers jours{{ since ? ' (comptés depuis le ' ~ since ~ ')' }}.</p>
+        </section>
+
+        {# Délais #}
+        {% if params is not empty %}
+            <section class="ks-card">
+                <h2 class="ks-card__title"><i data-lucide="calendar-clock"></i> Quand il part</h2>
+                <form method="post" action="{{ path('admin_emails_params', {key: key}) }}" class="em-inline">
+                    <input type="hidden" name="_csrf_token" value="{{ token }}">
+                    {% for name, p in params %}
+                        <label for="em-p-{{ name }}">{{ p.label }}</label>
+                        <input id="em-p-{{ name }}" type="number" name="{{ name }}" value="{{ p.value }}" min="{{ p.min }}" max="{{ p.max }}" class="ks-input" style="width: 6rem;">
+                        <span class="ks-small">(d'origine : {{ p.default }})</span>
+                    {% endfor %}
+                    <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">Enregistrer</button>
+                </form>
+            </section>
+        {% elseif rules.sameAs is defined %}
+            <section class="ks-card"><p style="margin: 0;">Il part le même jour que « {{ all[rules.sameAs].label }} » : <a href="{{ path('admin_emails_show', {key: rules.sameAs}) }}">régler ce jour</a>.</p></section>
+        {% endif %}
+
+        {# Texte #}
+        <section class="ks-card">
+            <h2 class="ks-card__title"><i data-lucide="pen-line"></i> Le texte</h2>
+            {% if editor %}
+                <p style="margin-top: 0;">
+                    {% if setting and setting.rewritten %}<span class="ks-badge ks-badge--gold">texte modifié en ligne</span>{% else %}<span class="ks-badge ks-badge--muted">texte d'origine</span>{% endif %}
+                    {% if setting and setting.hasDraft %}<span class="ks-badge ks-badge--warning">brouillon non publié</span>{% endif %}
+                </p>
+                <form method="post" action="{{ path('admin_emails_text', {key: key}) }}">
+                    <input type="hidden" name="_csrf_token" value="{{ token }}">
+                    {% include 'notification/admin/_email_editor.html.twig' with editor %}
+                    <div class="ks-toolbar">
+                        <button type="submit" name="action" value="brouillon" class="ks-btn ks-btn--secondary"><i data-lucide="save"></i> Enregistrer le brouillon</button>
+                        <button type="submit" name="action" value="publier" class="ks-btn ks-btn--primary" onclick="return confirm('Mettre ce texte en ligne ? Les prochains e-mails partiront avec lui.');"><i data-lucide="send"></i> Publier</button>
+                    </div>
+                </form>
+                {% if setting and (setting.rewritten or setting.hasDraft) %}
+                    <form method="post" action="{{ path('admin_emails_revert', {key: key}) }}" style="margin-top: .6rem;" onsubmit="return confirm('Revenir au texte d\'origine ? Votre texte et votre brouillon seront effacés.');">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="undo-2"></i> Revenir au texte d'origine</button>
+                    </form>
+                {% endif %}
+            {% elseif key == 'tip' %}
+                <p style="margin: 0;">Chaque message « Saviez-vous que… » a son propre texte : modifiez-les dans <a href="{{ path('admin_site_texts') }}">Textes du site</a>, et choisissez ceux qui partent dans <a href="{{ path('admin_config') }}">Réglages de l'application</a>.</p>
+            {% elseif key == 'announcement' %}
+                <p style="margin: 0;">Vous écrivez chaque annonce vous-même dans <a href="{{ path('admin_announcements') }}">Écrire aux membres</a>.</p>
+            {% else %}
+                <p style="margin: 0;">Son contenu est construit à chaque envoi (séance, défi, demande d'un proche, plan du membre…) : il ne se réécrit pas ici. Demandez à l'IA ou au développeur pour changer sa forme.</p>
+            {% endif %}
+        </section>
+
+        {# Aperçu #}
+        <section class="ks-card em-view">
+            <h2 class="ks-card__title"><i data-lucide="eye"></i> Aperçu</h2>
+            {% if setting and setting.hasDraft %}
+                <nav class="em-tabs" aria-label="Version">
+                    <a href="{{ path('admin_emails_show', {key: key}) }}" {{ version == 'en_ligne' ? 'aria-current="page" class="is-current"' }}>En ligne</a>
+                    <a href="{{ path('admin_emails_show', {key: key, version: 'brouillon'}) }}" {{ version == 'brouillon' ? 'aria-current="page" class="is-current"' }}>Brouillon</a>
+                </nav>
+            {% endif %}
+            <dl class="em-meta">
+                <dt>Objet</dt><dd><strong>{{ subject }}</strong></dd>
+                <dt>De</dt><dd>KIINI SAWA &lt;noreply@kiinisawa.com&gt; · les réponses arrivent sur contact@kiinisawa.com</dd>
+            </dl>
+            <form method="post" action="{{ path('admin_emails_test', {key: key}) }}" style="margin: .6rem 0 1rem;">
+                <input type="hidden" name="_csrf_token" value="{{ token }}">
+                <input type="hidden" name="version" value="{{ version }}">
+                <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm"><i data-lucide="mail-check"></i> M'envoyer {{ version == 'brouillon' ? 'le brouillon' : 'cet e-mail' }}</button>
+            </form>
+            {% if email.nopreview|default(false) %}<p class="ks-help">{{ email.context.message }}</p>{% endif %}
+            <iframe class="em-frame" title="Aperçu : {{ email.label }}" srcdoc="{{ html|e('html_attr') }}" sandbox></iframe>
+            <p class="ks-help">Données d'exemple (Esther, Samuel…). Rien ne part vers un membre depuis cette page.</p>
+        </section>
+    </div>
 </div>
 <style>
     .em-layout { display: grid; gap: 1rem; align-items: start; }
-    @media (min-width: 1000px) { .em-layout { grid-template-columns: 280px 1fr; } }
+    @media (min-width: 1100px) { .em-layout { grid-template-columns: 260px 1fr; } }
     .em-list { padding: .9rem 1rem; }
+    @media (max-width: 1099px) { .em-list { display: none; } }
     .em-list ul { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; gap: .1rem; }
     .em-list a { display: block; padding: .35rem .55rem; border-radius: 8px; color: var(--fg); text-decoration: none; font-size: .9rem; }
     .em-list a:hover { background: var(--bg-alt); }
     .em-list a.is-current { background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; }
     .em-group { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-muted); margin: .6rem 0 .3rem; }
+    .em-inline { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
     .em-meta { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; font-size: .9rem; margin: .6rem 0 0; }
     .em-meta dt { color: var(--fg-muted); }
     .em-meta dd { margin: 0; }
+    .em-tabs { display: flex; gap: .3rem; margin-bottom: .4rem; }
+    .em-tabs a { padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--border); text-decoration: none; color: var(--fg); font-size: .88rem; }
+    .em-tabs a.is-current { background: var(--primary-soft); border-color: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
     .em-frame { width: 100%; height: 720px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-alt); }
 </style>
 {% endblock %}

@@ -30,11 +30,13 @@ final class PlanMailer
         try {
             $data = 'VIE' === $planKey ? $this->data->getLifePlanData($user) : $this->data->getStrategiesData($user);
             $data['variant'] = 'EMAIL';
-            $this->mailer->send((new Email())
+            $email = (new Email())
                 ->from(Address::create($this->from))
                 ->to($user->getEmail())
                 ->subject('Votre '.PlanCatalog::label($planKey).' — KIINI SAWA')
-                ->html($this->twig->render(PlanCatalog::PLANS[$planKey]['template'], $data)));
+                ->html($this->twig->render(PlanCatalog::PLANS[$planKey]['template'], $data));
+            $email->getHeaders()->addTextHeader('X-KS-Email', 'plan_copy'); // compté dans Admin › Réglages › Les e-mails
+            $this->mailer->send($email);
 
             return true;
         } catch (\Throwable $e) {
