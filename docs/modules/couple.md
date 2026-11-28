@@ -7,7 +7,8 @@
 Un espace commun pour deux conjoints : vision et verset du couple, valeurs communes, projets communs
 (Être / Faire / Avoir / Donner, échéance, avancement), thèmes de croissance (communication, vie spirituelle,
 finances, intimité, parentalité, familles, temps, projets, santé, service), rituels de couple,
-revue de couple mensuelle et rapport croisé des deux profils de personnalité.
+revue de couple mensuelle et rapport croisé des deux profils de personnalité. Depuis le 28/11/2026, les projets
+communs font partie de **« Nos rêves à deux »** avec les voyages et les expériences à vivre ensemble.
 
 ## Règles
 
@@ -17,9 +18,10 @@ revue de couple mensuelle et rapport croisé des deux profils de personnalité.
 - **Temps de retraite** (`CoupleRetreat`) : proposé par un conjoint, effectif seulement après confirmation de l'autre ; dates choisies par le couple, date de fin obligatoire (se termine d'elle-même), pas de limite de durée ni de fréquence ; l'un ou l'autre peut l'arrêter. Pendant ces dates, plusieurs jours de défi et étapes de méditation le même jour. Historique visible (jours de défi vécus pendant chaque retraite). La flamme compte toujours un jour par date. Spécification : [RFC-001](../roadmap/RFC-001-sanctuaire-couple-360.md).
 - **Confidentialité** : les espaces personnels (plans, journal) restent privés. Le rapport croisé n'utilise les résultats de tests que si chacun l'accepte (modifiable dans les réglages).
 - **Fermeture** : supprime l'espace commun, jamais les espaces personnels. La suppression du compte d'un conjoint ferme aussi l'espace.
+- **Nos rêves à deux** (section `#reves` de `/couple`, 28/11/2026, demande du fondateur) : trois parties. 1) **Nos projets communs** (PROJECT, inchangés : catégorie Être/Faire/Avoir/Donner, échéance, avancement). 2) **Voyages** (TRIP) et **À vivre ensemble** (EXPERIENCE) : titre, destination ou lieu, période en clair (« été 2027 »), budget estimé en clair (EUR ou FCFA), pourquoi ; état **On en rêve → C'est prévu → Vécu** (colonne `category` : DREAM/PLANNED/LIVED, `CoupleItem::DREAM_STATUSES`) ; « ajouté par » affiché. 3) **Ce que nous avons vécu** : les rêves vécus, avec la date (posée à aujourd'hui au passage à « Vécu », modifiable) et **le souvenir** du couple (texte libre) ; « Pas encore vécu » les remet en « C'est prévu ». Le conjoint reçoit une notification (type `COUPLE_SANCTUARY`, e-mail « Sanctuaire du Couple ») quand l'autre ajoute un voyage ou un rêve, et quand il le marque vécu. Pistes écartées de la première version : photo du souvenir, lien avec le Plan d'Intendance (épargne), rappel dans la revue du mois.
 - Un conjoint sans compte ouvre le lien, s'inscrit, et revient automatiquement sur l'invitation (`PendingInvitation::COUPLE_KEY`).
 
 ## Dans le code
 
 - `CoupleService` : création, `join()`, `canUse()`, éléments communs, revue, `crossReport()` (Big Five, type, style, ennéagramme, avec des pistes quand les conjoints diffèrent).
-- Entités : `Couple`, `CoupleItem` (VALUE, PROJECT, THEME, RITUAL), `CoupleReview` (une par mois).
+- Entités : `Couple`, `CoupleItem` (VALUE, PROJECT, THEME, RITUAL, INTENTION, TRIP, EXPERIENCE ; champs des rêves : `place`, `period`, `budget`, `memory`, `livedAt`), `CoupleService::dreams()` (prévu d'abord, puis rêves, puis vécus du plus récent), `CoupleReview` (une par mois).

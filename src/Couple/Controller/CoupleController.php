@@ -63,6 +63,8 @@ class CoupleController extends AbstractController
             'month' => $month,
             'sharesTests' => $couple->sharesTests($user),
             'sanctuary' => $sanctuary->homeData($couple, $user),
+            'dreams' => $this->couples->dreams($couple),
+            'dreamStatuses' => CoupleItem::DREAM_STATUSES,
         ]);
     }
 
@@ -159,7 +161,7 @@ class CoupleController extends AbstractController
             $this->addFlash('error', $e->getMessage());
         }
 
-        return $this->redirectToRoute('app_couple', ['_fragment' => strtolower($kind)]);
+        return $this->redirectToRoute('app_couple', ['_fragment' => $this->fragment($kind)]);
     }
 
     #[Route('/couple/elements/{id}', name: 'app_couple_item_update', requirements: ['id' => '\d+'], methods: ['POST'])]
@@ -169,14 +171,21 @@ class CoupleController extends AbstractController
         if ($item->getCouple() !== $couple) {
             throw $this->createNotFoundException();
         }
+        $fragment = $item->isDream() ? 'reve-'.$item->getId() : $this->fragment($item->getKind());
         if ('delete' === $request->request->getString('action')) {
+            $fragment = $this->fragment($item->getKind());
             $this->em->remove($item);
             $this->em->flush();
         } else {
-            $this->couples->updateItem($item, $request->request->all());
+            $this->couples->updateItem($item, $request->request->all(), $this->user());
         }
 
-        return $this->redirectToRoute('app_couple', ['_fragment' => strtolower($item->getKind())]);
+        return $this->redirectToRoute('app_couple', ['_fragment' => $fragment]);
+    }
+
+    private function fragment(string $kind): string
+    {
+        return \in_array($kind, CoupleItem::DREAM_KINDS, true) ? 'reves' : strtolower($kind);
     }
 
     #[Route('/couple/revue', name: 'app_couple_review', methods: ['POST'])]

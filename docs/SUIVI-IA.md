@@ -9,6 +9,19 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 28/11/2026 — Couple : « Nos rêves à deux »
+
+- **Pas encore déployé** (attend l'accord du fondateur). Migration `Version20261128211203` (5 colonnes ajoutées à
+  `couple_item`, aucune donnée touchée).
+
+Demande du fondateur : « capturer les projets communs, les voyages à faire ensemble… ». La section « Nos projets
+communs » de `/couple` devient **« Nos rêves à deux »** (`#reves`) : les projets restent tels quels, s'y ajoutent les
+**voyages** (TRIP) et les **expériences à vivre** (EXPERIENCE) avec l'état On en rêve → C'est prévu → Vécu, puis
+**« Ce que nous avons vécu »** avec le souvenir écrit par le couple. Notification au conjoint à l'ajout et au passage à
+« Vécu ». Détail : `docs/modules/couple.md`. Test : `CoupleTest::testDreamsGoFromDreamToLivedWithAMemory`.
+- Pièges : la colonne `kind` fait 10 caractères (EXPERIENCE tient juste) ; après suppression, l'ancre de retour est
+  `#reves` (l'identifiant de l'élément n'existe plus). L'API mobile n'expose pas encore voyages et expériences.
+
 ## 28/11/2026 — Exports pour la comptabilité (administration)
 
 - **Déployé le 28/11/2026** (accord du fondateur) : pages contrôlées, aucune erreur au journal du serveur.

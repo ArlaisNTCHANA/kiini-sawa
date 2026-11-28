@@ -133,6 +133,54 @@ class CoupleTest extends WebTestCase
         $this->assertResponseStatusCodeSame(404);
     }
 
+    /** Nos rêves à deux (28/11/2026) : voyage ajouté par l'un, suivi et souvenir par l'autre. */
+    public function testDreamsGoFromDreamToLivedWithAMemory(): void
+    {
+        [$couple, $a, $b] = $this->activeCouple();
+        $this->client->loginUser($a);
+        $crawler = $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#reves', 'Nos rêves à deux');
+        $this->assertSelectorExists('#project'); // les projets restent en place
+        $token = $crawler->filter('form[action="/couple/vision"] input[name=_csrf_token]')->attr('value');
+
+        $this->client->request('POST', '/couple/elements', ['kind' => 'TRIP', 'title' => 'Voir Kribi ensemble', 'place' => 'Kribi, Cameroun',
+            'period' => 'été 2027', 'budget' => '900 000 FCFA', 'category' => 'LIVED', '_csrf_token' => $token]);
+        $this->assertResponseRedirects('/couple#reves');
+        $trip = $this->em()->getRepository(CoupleItem::class)->findOneBy(['couple' => $couple, 'kind' => 'TRIP']);
+        $this->assertSame('LIVED', $trip->getCategory(), 'la catégorie envoyée s\'applique');
+        $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['category' => 'DREAM', '_csrf_token' => $token]);
+        $this->client->request('POST', '/couple/elements', ['kind' => 'EXPERIENCE', 'title' => 'Un cours de danse', '_csrf_token' => $token]);
+
+        // Le conjoint est prévenu, voit tout et fait avancer le voyage
+        $notes = $this->em()->getRepository(\App\Notification\Entity\Notification::class)->findBy(['user' => $b]);
+        $this->assertContains('Un nouveau voyage à deux', array_map(fn ($n) => $n->getTitle(), $notes));
+        $this->client->loginUser($b);
+        $crawler = $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#reves', 'Voir Kribi ensemble');
+        $this->assertSelectorTextContains('#reves', 'Kribi, Cameroun · été 2027 · budget 900 000 FCFA');
+        $this->assertSelectorTextContains('#reves', 'Un cours de danse');
+        $tokenB = $crawler->filter('form[action="/couple/vision"] input[name=_csrf_token]')->attr('value');
+        $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['category' => 'PLANNED', '_csrf_token' => $tokenB]);
+        $this->assertResponseRedirects('/couple#reve-'.$trip->getId());
+        $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['category' => 'LIVED', '_csrf_token' => $tokenB]);
+        $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['memory' => "La plage au lever du soleil.\nMerci Seigneur.", '_csrf_token' => $tokenB]);
+        $this->em()->clear();
+        $trip = $this->em()->find(CoupleItem::class, $trip->getId());
+        $this->assertTrue($trip->isLived());
+        $this->assertNotNull($trip->getLivedAt());
+        $notesA = $this->em()->getRepository(\App\Notification\Entity\Notification::class)->findBy(['user' => $a]);
+        $this->assertContains('Un rêve vécu ensemble', array_map(fn ($n) => $n->getTitle(), $notesA));
+
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#vecu + .cp-memory', 'Voir Kribi ensemble');
+        $this->assertSelectorTextContains('.cp-memory', 'La plage au lever du soleil.');
+
+        // Un statut inconnu est ignoré
+        $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['category' => 'HAVE', '_csrf_token' => $tokenB]);
+        $this->em()->clear();
+        $this->assertSame('LIVED', $this->em()->find(CoupleItem::class, $trip->getId())->getCategory());
+    }
+
     public function testCrossReportRespectsConsent(): void
     {
         [$couple, $a, $b] = $this->activeCouple();

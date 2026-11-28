@@ -19,6 +19,24 @@
     .cp-x:hover { color: var(--danger); }
     .cp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; }
     .cp-theme { border: 1.5px solid var(--bg-alt); border-radius: var(--r-md); padding: .9rem; }
+    .cp-h3 { font-family: var(--font-serif); font-size: 1.08rem; margin: 1.6rem 0 .2rem; display: flex; align-items: center; gap: .45rem; padding-top: 1.2rem; border-top: 1px solid var(--bg-alt); }
+    .cp-h3:first-of-type { margin-top: .6rem; padding-top: 0; border-top: none; }
+    .cp-form { display: grid; grid-template-columns: 1fr; gap: .5rem; margin-top: .5rem; }
+    .cp-form > * { min-width: 0; }
+    @media (min-width: 640px) { .cp-form { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 639px) { .cp-form [style*="grid-column"] { grid-column: auto !important; } }
+    .cp-status { display: inline-block; font-size: .7rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; margin-right: .4rem; background: var(--bg-alt); color: var(--fg-muted); }
+    .cp-status--planned { background: var(--primary-soft); color: var(--primary-dark); }
+    .cp-steps { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+    .cp-step { font: inherit; font-size: .78rem; padding: .25rem .65rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: .25rem; }
+    .cp-step:hover { border-color: var(--primary-light); }
+    .cp-step.is-on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
+    .cp-step .ks-ico { width: 14px; height: 14px; }
+    .cp-edit { margin-top: .4rem; }
+    .cp-edit summary { cursor: pointer; font-size: .8rem; color: var(--primary); font-weight: 600; }
+    .cp-memory { border: 1.5px solid var(--couple-soft); border-radius: var(--r-md); padding: .9rem 1rem; margin-top: .6rem; }
+    .cp-memory__text { margin: .5rem 0 .2rem; font-family: var(--font-serif); line-height: 1.6; }
+    .cp-link { background: none; border: none; padding: 0; font: inherit; font-size: .78rem; color: var(--fg-muted); text-decoration: underline; cursor: pointer; }
 </style>
 {% set token = csrf_token('couple') %}
 
@@ -64,8 +82,11 @@
     </section>
 
     {# ── Projets ───────────────────────────── #}
-    <section class="cp-card" id="project">
-        <h2><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Nos projets communs</h2>
+    <section class="cp-card" id="reves">
+        <h2><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Nos rêves à deux</h2>
+        <p class="cp-sub">Ce que nous voulons bâtir, découvrir et vivre ensemble. Tout ce qui est ici est visible par vous deux, et seulement par vous deux.</p>
+
+        <h3 class="cp-h3" id="project"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Nos projets communs</h3>
         <p class="cp-sub">Ce que nous voulons être, faire, avoir et donner ensemble.</p>
         {% for p in couple.itemsOfKind('PROJECT') %}
             <div class="cp-item">
@@ -96,6 +117,91 @@
             <input name="details" class="cp-input" maxlength="1000" placeholder="Premier pas, détails (facultatif)" style="grid-column: 1 / -1;" aria-label="Détails">
             <div><button class="cp-btn" type="submit">Ajouter le projet</button></div>
         </form>
+
+        {# Voyages et expériences (28/11/2026) #}
+        <h3 class="cp-h3" id="a-vivre"><i data-lucide="plane" class="ks-ico" aria-hidden="true"></i> Nos voyages et ce que nous voulons vivre</h3>
+        <p class="cp-sub">Les voyages à faire, les expériences à vivre ensemble. Chacun avance à son rythme : on en rêve, c'est prévu, puis c'est vécu.</p>
+        {% for d in dreams.toLive %}
+            <div class="cp-item" id="reve-{{ d.id }}">
+                <div style="flex: 1; min-width: 0;">
+                    <span class="cp-pill"><i data-lucide="{{ d.kind == 'TRIP' ? 'plane' : 'heart-handshake' }}" class="ks-ico" aria-hidden="true"></i> {{ d.kind == 'TRIP' ? 'Voyage' : 'À vivre' }}</span><span class="cp-status cp-status--{{ d.category|lower }}">{{ dreamStatuses[d.category] ?? 'On en rêve' }}</span>
+                    <strong>{{ d.title }}</strong>
+                    {% set facts = [d.place, d.period, d.budget ? 'budget ' ~ d.budget : null]|filter(f => f) %}
+                    {% if facts is not empty %}<p class="cp-mini" style="margin-top: .2rem;">{{ facts|join(' · ') }}</p>{% endif %}
+                    {% if d.details %}<p class="cp-mini" style="margin-top: .2rem;">{{ d.details }}</p>{% endif %}
+                    {% if d.createdBy %}<p class="cp-mini" style="margin-top: .2rem;">Ajouté par {{ d.createdBy.displayName }}</p>{% endif %}
+                    <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}" class="cp-steps" aria-label="Où en est « {{ d.title }} » ?">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        {% for k, l in dreamStatuses %}
+                            <button type="submit" name="category" value="{{ k }}" class="cp-step{{ d.category == k ? ' is-on' }}" {{ d.category == k ? 'aria-pressed="true"' : 'aria-pressed="false"' }}>{% if k == 'LIVED' %}<i data-lucide="check" class="ks-ico" aria-hidden="true"></i> {% endif %}{{ l }}</button>
+                        {% endfor %}
+                    </form>
+                    <details class="cp-edit">
+                        <summary>Modifier</summary>
+                        <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}" class="cp-form">
+                            <input type="hidden" name="_csrf_token" value="{{ token }}">
+                            <input name="title" class="cp-input" required maxlength="255" value="{{ d.title }}" style="grid-column: 1 / -1;" aria-label="Titre">
+                            <input name="place" class="cp-input" maxlength="255" value="{{ d.place }}" placeholder="{{ d.kind == 'TRIP' ? 'Destination' : 'Lieu (facultatif)' }}" aria-label="{{ d.kind == 'TRIP' ? 'Destination' : 'Lieu' }}">
+                            <input name="period" class="cp-input" maxlength="80" value="{{ d.period }}" placeholder="Quand ? (ex. : été 2027)" aria-label="Période">
+                            <input name="budget" class="cp-input" maxlength="80" value="{{ d.budget }}" placeholder="Budget estimé (facultatif)" aria-label="Budget estimé">
+                            <input name="details" class="cp-input" maxlength="1000" value="{{ d.details }}" placeholder="Pourquoi ce rêve, premier pas…" style="grid-column: 1 / -1;" aria-label="Détails">
+                            <div><button class="cp-btn sec" type="submit">Enregistrer</button></div>
+                        </form>
+                    </details>
+                </div>
+                <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}" onsubmit="return confirm('Retirer « {{ d.title|e('js') }} » de vos rêves ?')">
+                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <button class="cp-x" type="submit" aria-label="Retirer {{ d.title }}">×</button>
+                </form>
+            </div>
+        {% else %}
+            <p class="cp-mini">Rien pour l'instant. Idées : revoir l'endroit de notre rencontre, une retraite à deux, visiter la famille au pays, un voyage pour nos 10 ans.</p>
+        {% endfor %}
+        <form method="post" action="{{ path('app_couple_item_add') }}" class="cp-form" style="margin-top: 1rem;">
+            <input type="hidden" name="_csrf_token" value="{{ token }}">
+            <select name="kind" class="cp-input" aria-label="Sorte de rêve">
+                <option value="TRIP">Un voyage</option>
+                <option value="EXPERIENCE">Une expérience à vivre</option>
+            </select>
+            <input name="title" class="cp-input" required maxlength="255" placeholder="Ex. : Voir les chutes de la Lobé ensemble" style="grid-column: span 2;" aria-label="Titre du rêve">
+            <input name="place" class="cp-input" maxlength="255" placeholder="Destination ou lieu" aria-label="Destination ou lieu">
+            <input name="period" class="cp-input" maxlength="80" placeholder="Quand ? (ex. : été 2027)" aria-label="Période">
+            <input name="budget" class="cp-input" maxlength="80" placeholder="Budget estimé" aria-label="Budget estimé">
+            <input name="details" class="cp-input" maxlength="1000" placeholder="Pourquoi ce rêve (facultatif)" style="grid-column: 1 / -1;" aria-label="Pourquoi ce rêve">
+            <div><button class="cp-btn" type="submit">Ajouter à nos rêves</button></div>
+        </form>
+
+        {# Souvenirs #}
+        <h3 class="cp-h3" id="vecu"><i data-lucide="book-heart" class="ks-ico" aria-hidden="true"></i> Ce que nous avons vécu</h3>
+        {% for d in dreams.lived %}
+            <article class="cp-memory" id="reve-{{ d.id }}">
+                <div style="display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start;">
+                    <div>
+                        <strong>{{ d.title }}</strong>
+                        <p class="cp-mini">{{ [d.place, d.livedAt ? 'vécu en ' ~ d.livedAt|format_date(pattern: 'MMMM y', locale: 'fr') : null]|filter(f => f)|join(' · ') }}</p>
+                    </div>
+                    <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button type="submit" name="category" value="PLANNED" class="cp-link">Pas encore vécu</button>
+                    </form>
+                </div>
+                {% if d.memory %}<p class="cp-memory__text">{{ d.memory|nl2br }}</p>{% endif %}
+                <details class="cp-edit" {{ d.memory ? '' : 'open' }}>
+                    <summary>{{ d.memory ? 'Modifier notre souvenir' : 'Écrire notre souvenir' }}</summary>
+                    <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <textarea name="memory" class="cp-input" rows="3" maxlength="5000" style="width: 100%;" placeholder="Ce que nous en gardons, ce qui nous a fait rire, ce pour quoi nous rendons grâce…" aria-label="Notre souvenir de « {{ d.title }} »">{{ d.memory }}</textarea>
+                        <div style="display: flex; gap: .5rem; align-items: center; margin-top: .4rem; flex-wrap: wrap;">
+                            <label class="cp-mini" for="lv-{{ d.id }}">Vécu le</label>
+                            <input id="lv-{{ d.id }}" type="date" name="livedAt" class="cp-input" style="padding: .3rem .5rem;" value="{{ d.livedAt ? d.livedAt|date('Y-m-d') }}">
+                            <button class="cp-btn sec" type="submit" style="padding: .35rem .7rem;">Enregistrer</button>
+                        </div>
+                    </form>
+                </details>
+            </article>
+        {% else %}
+            <p class="cp-mini">Quand un rêve est vécu, il s'inscrit ici avec votre souvenir : le petit livre de bord de votre couple.</p>
+        {% endfor %}
     </section>
 
     {# ── Thèmes de croissance ───────────────── #}

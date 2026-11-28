@@ -114,20 +114,56 @@ final class CoupleService
             throw new \InvalidArgumentException('Donnez un titre.');
         }
         $item = new CoupleItem($couple, $kind, mb_substr($title, 0, 255), $by);
+        if ($item->isDream()) {
+            $item->setCategory('DREAM');
+        }
         $this->apply($item, $data);
         $this->em->persist($item);
         $this->em->flush();
+        if ($item->isDream()) {
+            $this->notifyDream($item, $by, 'TRIP' === $kind ? 'Un nouveau voyage à deux' : 'Un nouveau rêve à deux',
+                $by->getDisplayName().' a ajouté « '.$item->getTitle().' » à vos rêves à deux.', 'reve '.$item->getId());
+        }
 
         return $item;
     }
 
-    public function updateItem(CoupleItem $item, array $data): void
+    public function updateItem(CoupleItem $item, array $data, ?User $by = null): void
     {
         if (isset($data['title']) && '' !== trim((string) $data['title'])) {
             $item->setTitle(mb_substr(trim($data['title']), 0, 255));
         }
+        $wasLived = $item->isLived();
         $this->apply($item, $data);
         $this->em->flush();
+        if (null !== $by && !$wasLived && $item->isLived()) {
+            $this->notifyDream($item, $by, 'Un rêve vécu ensemble',
+                $by->getDisplayName().' a marqué « '.$item->getTitle().' » comme vécu. Écrivez-y votre souvenir.', 'reve-vecu '.$item->getId());
+        }
+    }
+
+    /**
+     * Nos rêves à deux, rangés : ce qui est prévu d'abord (par période saisie), puis les rêves, puis ce qui est vécu
+     * (le plus récent en premier).
+     *
+     * @return array{toLive: CoupleItem[], lived: CoupleItem[]}
+     */
+    public function dreams(Couple $couple): array
+    {
+        $all = array_values(array_filter($couple->getItems()->toArray(), fn (CoupleItem $i) => $i->isDream()));
+        $lived = array_values(array_filter($all, fn (CoupleItem $i) => $i->isLived()));
+        $toLive = array_values(array_filter($all, fn (CoupleItem $i) => !$i->isLived()));
+        usort($toLive, fn (CoupleItem $a, CoupleItem $b) => [('PLANNED' === $a->getCategory() ? 0 : 1), $a->getCreatedAt()] <=> [('PLANNED' === $b->getCategory() ? 0 : 1), $b->getCreatedAt()]);
+        usort($lived, fn (CoupleItem $a, CoupleItem $b) => ($b->getLivedAt() ?? $b->getCreatedAt()) <=> ($a->getLivedAt() ?? $a->getCreatedAt()));
+
+        return ['toLive' => $toLive, 'lived' => $lived];
+    }
+
+    private function notifyDream(CoupleItem $item, User $by, string $title, string $message, string $dedupeKey): void
+    {
+        if ($partner = $item->getCouple()->partnerOf($by)) {
+            $this->notifier->notify($partner, NotificationType::COUPLE_SANCTUARY, $title, $message, '/couple#reves', $dedupeKey);
+        }
     }
 
     private function apply(CoupleItem $item, array $data): void
@@ -140,10 +176,27 @@ final class CoupleService
             'PROJECT' => self::PROJECT_CATEGORIES,
             'THEME' => self::THEMES,
             'RITUAL' => self::RITUAL_FREQUENCIES,
+            'TRIP', 'EXPERIENCE' => CoupleItem::DREAM_STATUSES,
             default => [],
         };
         if (null !== $category && isset($allowed[$category])) {
             $item->setCategory($category);
+        }
+        if ($item->isDream()) {
+            foreach (['place' => 255, 'period' => 80, 'budget' => 80] as $field => $max) {
+                if (\array_key_exists($field, $data)) {
+                    $item->{'set'.ucfirst($field)}(mb_substr(trim((string) $data[$field]), 0, $max) ?: null);
+                }
+            }
+            if (\array_key_exists('memory', $data)) {
+                $item->setMemory(mb_substr(trim((string) $data['memory']), 0, 5000) ?: null);
+            }
+            if (\array_key_exists('livedAt', $data)) {
+                $item->setLivedAt(\DateTimeImmutable::createFromFormat('!Y-m-d', (string) $data['livedAt']) ?: null);
+            }
+            if ($item->isLived() && null === $item->getLivedAt()) {
+                $item->setLivedAt(new \DateTimeImmutable('today'));
+            }
         }
         if (\array_key_exists('deadline', $data)) {
             $item->setDeadline(\DateTimeImmutable::createFromFormat('!Y-m-d', (string) $data['deadline']) ?: null);
