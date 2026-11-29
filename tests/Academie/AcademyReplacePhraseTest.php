@@ -106,4 +106,46 @@ class AcademyReplacePhraseTest extends KernelTestCase
     {
         $this->assertSame(1, $this->runPhrase(['parcours' => 'inconnu-'.uniqid(), 'ancien' => 'a', 'nouveau' => 'b'])->getStatusCode());
     }
+
+    /**
+     * Relecture du 29/11/2026 : deux parcours retouchés dans le studio refusent --textes. La liste de corrections
+     * ramène leurs leçons exactement au texte relu du fichier, sans rien toucher d'autre.
+     */
+    public function testProofreadingListBringsStudioEditedCoursesToTheReviewedText(): void
+    {
+        self::bootKernel();
+        $file = __DIR__.'/../../content/academie/corrections/relecture-2026-11-29.yaml';
+        $pairs = Yaml::parseFile($file)['pairs'];
+        foreach (['de-la-productivite-a-la-fecondite', 'parcours-plan-de-transmission'] as $name) {
+            $data = Yaml::parseFile(__DIR__.'/../../content/academie/'.$name.'.yaml');
+            $reviewed = ImportCourseCommand::build($data);
+            // Le texte en ligne avant la relecture : les corrections à l'envers
+            $old = $data;
+            array_walk_recursive($old, function (&$v) use ($pairs) {
+                if (\is_string($v)) {
+                    foreach ($pairs as [$before, $after]) {
+                        $v = str_replace($after, $before, $v);
+                    }
+                }
+            });
+            $slug = 'relecture-'.uniqid();
+            $old['slug'] = $slug;
+            $course = ImportCourseCommand::build($old)->publish();
+            $this->em()->persist($course);
+            $this->em()->flush();
+            $id = $course->getId();
+            $this->em()->clear();
+
+            $tester = $this->runPhrase(['parcours' => $slug, '--fichier' => $file, '--lecons' => true, '--enregistrer' => true]);
+            $this->assertSame(0, $tester->getStatusCode(), $tester->getDisplay());
+            $this->assertStringContainsString('changement(s) enregistré(s)', $tester->getDisplay());
+
+            $this->em()->clear();
+            $course = $this->em()->find(Course::class, $id);
+            $expected = array_map(fn ($l) => $l->getContentMarkdown(), iterator_to_array($reviewed->getLessons()));
+            $this->assertSame(array_values($expected), array_map(fn ($l) => $l->getContentMarkdown(), array_values(iterator_to_array($course->getLessons()))), $name);
+            $this->em()->remove($course);
+            $this->em()->flush();
+        }
+    }
 }

@@ -1,0 +1,25 @@
+# Relecture anti-IA validée par le fondateur le 29/11/2026, pour les parcours retouchés dans le studio
+# (« De la productivité à la fécondité », « Mon Plan de Transmission ») : la mise à jour complète (--textes) refuse
+# de les écraser. Ces remplacements ne changent que les phrases exactes ci-dessous ; une phrase déjà modifiée dans
+# le studio n'est simplement pas trouvée.
+# Aperçu : php bin/console app:academie:remplacer-phrase tous --fichier=content/academie/corrections/relecture-2026-11-29.yaml --lecons
+# Puis la même commande avec --enregistrer.
+pairs:
+  - ["| Faire le point sur votre manière de travailler aujourd'hui. | Changer de l'intérieur vers l'extérieur. |", "| Faire le point sur votre manière de travailler aujourd'hui. | Changer en profondeur, pas seulement en surface. |"]
+  - ["| Des principes clairs pour obtenir de meilleurs résultats. | Aller au-delà de la discipline militaire et des restrictions. |", "| Des principes clairs pour obtenir de meilleurs résultats. | Aller plus loin qu'une discipline de fer et des privations. |"]
+  - ["est souvent exactement celle qui nous épuise", "est souvent celle qui nous épuise"]
+  - ["Laissez-vous la liberté d'explorer une autre manière de voir.", "Laissez-vous la liberté d'essayer une autre manière de voir."]
+  - ["La productivité a été multipliée par cent.", "La productivité a été multipliée par près de cinquante."]
+  - ["la panne n'est pas une question de « si », mais de « quand ».", "la question n'est pas de savoir si la panne viendra, mais quand."]
+  - ["Le chapitre 11 décrit les quatre saisons", "Le chapitre 11 de *KIINI, Bâtis la vie pour laquelle tu as été créé*, le livre à l'origine de la méthode, décrit les quatre saisons"]
+  - ["## Ce que dit La Méthode", "## Ce que propose le livre KIINI"]
+  - ["> La Méthode, chapitre", "> Le livre KIINI, chapitre"]
+  - ["Les chapitres 6 et 7 de La Méthode", "Les chapitres 6 et 7 du livre KIINI"]
+  - ["La Méthode le dit à sa manière :", "Le livre KIINI le rappelle :"]
+  - ["on a contracté une dette, à un taux que le corps finira par réclamer.", "on a contracté une dette, et le corps finira par la réclamer, avec les intérêts."]
+  - ["ne faites rien pendant une heure. Écoutez la petite voix qui s'allume.", "ne faites rien pendant une heure."]
+  - ["quand on rapporte ce logiciel à la maison.", "quand on rapporte cette logique à la maison."]
+  - ["Et une forêt ne fait pas d'épuisement, alors que", "Et une forêt ne s'épuise pas, alors que"]
+  - ["qui surprend les autres. Votre zone de génie.", "qui surprend les autres."]
+  - ["c'est le chemin vers l'épuisement de sens.", "c'est le chemin vers la perte de sens."]
+  - ["le livre KIINI propose de changer de regard. Voici ce qu'il propose", "le livre KIINI invite à changer de regard. Voici ce qu'il propose"]
