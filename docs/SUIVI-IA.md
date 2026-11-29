@@ -24,7 +24,9 @@ validées une à une).
   « Sous pression » et « Choix et engagement » par --textes ; « De la productivité à la fécondité » et « Mon Plan de
   Transmission », retouchés dans le studio, par `app:academie:remplacer-phrase tous --fichier=content/academie/corrections/relecture-2026-11-29.yaml --lecons --enregistrer`
   (12 leçons). Méthode à réutiliser pour tout parcours retouché dans le studio.
-- **Reste à relire** : personnages et lectures, textes du site, pages légales, tests,
+- **Personnages et lectures** (29/11/2026) : relus, 5 corrections validées (déjà très propres). Une fiche modifiée
+  dans l'administration garde la version du fondateur.
+- **Reste à relire** : textes du site, pages légales, tests,
   Sanctuaire du Couple, e-mails.
 
 ## 28/11/2026 — Couple : « Nos rêves à deux »
