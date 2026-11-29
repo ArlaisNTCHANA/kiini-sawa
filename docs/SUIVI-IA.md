@@ -17,7 +17,11 @@ d'écriture IA (style seulement, jamais le sens). Méthode et leçons du fondate
 validées une à une).
 - **Livre** : 28 corrections validées dans `../livre-et-ressources/sources/livre/manuscrit.md` (copie d'avant :
   `manuscrit.avant-relecture-2026-11-29.md`), puis `app:livre:sync`. Déployé le 29/11/2026.
-- **Reste à relire** : parcours de l'Académie, personnages et lectures, textes du site, pages légales, tests,
+- **Académie** (29/11/2026) : les 8 parcours relus, corrections validées (« Sous pression », « Choix et engagement »,
+  « De la productivité à la fécondité » : « La Méthode » devient « le livre KIINI », « Mon Plan de Transmission » ;
+  les autres parcours de plan étaient propres). En ligne après `app:academie:import <fichier> --textes` sur le serveur
+  (lancé par le fondateur ; refusé sans dégât si une leçon a été modifiée dans le studio).
+- **Reste à relire** : personnages et lectures, textes du site, pages légales, tests,
   Sanctuaire du Couple, e-mails.
 
 ## 28/11/2026 — Couple : « Nos rêves à deux »
