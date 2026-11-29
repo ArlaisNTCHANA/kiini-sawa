@@ -26,6 +26,8 @@ validées une à une).
   (12 leçons). Méthode à réutiliser pour tout parcours retouché dans le studio.
 - **Personnages et lectures** (29/11/2026) : relus, 5 corrections validées (déjà très propres). Une fiche modifiée
   dans l'administration garde la version du fondateur.
+- **Textes du site** (29/11/2026) : textes modifiables (t()) et écrans relus, 6 corrections validées (vitrine,
+  feedback, bas de page des plans imprimés). Reste : « partenaire » seul dans 91 endroits des écrans.
 - **Reste à relire** : textes du site, pages légales, tests,
   Sanctuaire du Couple, e-mails.
 

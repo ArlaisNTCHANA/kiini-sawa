@@ -76,13 +76,15 @@ class NextStepTest extends WebTestCase
         $client = $this->client;
         $token = $client->request('GET', '/parcours')->filter('input[name="_csrf_token"]')->attr('value');
         $client->request('POST', '/parcours', ['_csrf_token' => $token, 'action' => 'start']);
-        $n = $this->next($user, date('Y-m-d').' 10:00');
+        // Un jour de semaine (le dimanche, l'accueil propose d'abord la revue de la semaine)
+        $day = (int) date('N') >= 6 ? date('Y-m-d', strtotime('next monday')) : date('Y-m-d');
+        $n = $this->next($user, $day.' 10:00');
         $this->assertSame('journey', $n['kind']);
         $this->assertSame('semaine-1', $n['fragment']);
 
         // Semaine 1 terminée : on passe au plan le moins avancé
         $client->request('POST', '/parcours', ['_csrf_token' => $token, 'action' => 'toggle', 'week' => '1']);
-        $n = $this->next($user, date('Y-m-d').' 10:00');
+        $n = $this->next($user, $day.' 10:00');
         $this->assertSame('plan', $n['kind']);
     }
 
