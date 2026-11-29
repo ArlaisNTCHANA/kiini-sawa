@@ -161,10 +161,49 @@ final class ReportBuilder
             'charts' => DiscCharts::all($scores),
             'gapReading' => DiscProfiles::gapReading($scores['gap'], $scores['clear'] ?? true),
             'inverted' => (int) round($scores['gap'] * 6 / 100),
+            'map' => self::discMap($code, $scores),
             'more' => $more, 'less' => $less,
             'profiles' => $p,
             'others' => $others,
         ]];
+    }
+
+    /**
+     * Les 16 profils DISC (encadré du rapport, 29/11/2026) : une ligne par dimension dominante, le profil pur puis les trois
+     * combinaisons ; le profil de la personne est marqué. Si la deuxième dimension est tout près du seuil (25 % du profil
+     * naturel), on signale le profil voisin.
+     *
+     * @return array{rows: list<list<array{code: string, name: string, mine: bool}>>, neighbor: ?array{code: string, name: string, share: int, above: bool}}
+     */
+    public static function discMap(string $code, array $scores): array
+    {
+        $profiles = Content::get('disc.profiles');
+        $rows = [];
+        foreach (DiscBank::LETTERS as $d) {
+            $row = [['code' => $d, 'name' => $profiles[$d]['name'], 'mine' => $d === $code]];
+            foreach (DiscBank::LETTERS as $x) {
+                if ($x !== $d) {
+                    $row[] = ['code' => $d.$x, 'name' => $profiles[$d.$x]['name'], 'mine' => $d.$x === $code];
+                }
+            }
+            $rows[] = $row;
+        }
+        $primary = $scores['primary'];
+        $secondary = $scores['secondary'] ?? null;
+        $natural = $scores['natural'];
+        $neighbor = null;
+        if ($secondary && $natural[$secondary] <= 26) {
+            $neighbor = ['code' => $primary, 'name' => $profiles[$primary]['name'], 'share' => $natural[$secondary], 'above' => true];
+        } elseif (!$secondary) {
+            $others = array_diff_key($natural, [$primary => true]);
+            arsort($others);
+            $second = (string) array_key_first($others);
+            if ($others[$second] >= 22) {
+                $neighbor = ['code' => $primary.$second, 'name' => $profiles[$primary.$second]['name'], 'share' => $others[$second], 'above' => false];
+            }
+        }
+
+        return ['rows' => $rows, 'neighbor' => $neighbor];
     }
 
     /** Rapport Big Five illustré : profil par dimension, radar, jauges, facettes. */

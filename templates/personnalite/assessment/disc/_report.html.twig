@@ -24,7 +24,7 @@
 {% include 'personnalite/assessment/report/_essentials.html.twig' with {
     pcLight: lights[disc.primary], pcDark: darks[disc.primary], headline: c.code ~ ' · ' ~ c.name, tagline: c.tagline ~ ' ' ~ c.portrait,
     chart: disc.charts.compass, chartAlt: 'Boussole DISC', strengths: c.strengths|slice(0, 3), watch: c.watch|slice(0, 2), action: c.actions|first,
-    toc: ['Comment lire ce rapport', 'Votre profil', 'Profil naturel et profil adapté', 'Forces et points de vigilance', 'Votre profil en situation', 'Sous pression', 'Vous et les autres', 'Figures bibliques', 'Pour grandir', 'En résumé', 'Bon usage de ce rapport'],
+    toc: ['Comment lire ce rapport', 'Les 16 profils DISC', 'Votre profil', 'Profil naturel et profil adapté', 'Forces et points de vigilance', 'Votre profil en situation', 'Sous pression', 'Vous et les autres', 'Figures bibliques', 'Pour grandir', 'En résumé', 'Bon usage de ce rapport'],
 } %}
 
 
@@ -58,6 +58,39 @@
         <h3 style="color: #92400E;">À garder en tête</h3>
         <p class="dr-small" style="color: #92400E; margin: 0;">Aucun profil n'est meilleur qu'un autre. Ce rapport décrit des tendances de comportement, pas votre valeur, vos compétences ni votre caractère moral. Il s'appuie uniquement sur vos réponses d'un jour donné : lisez-le comme un miroir à discuter, pas comme un verdict. Les conditions d'utilisation figurent à la fin du rapport.</p>
     </div>
+</div>
+
+{# ═══ 1 bis. Les 16 profils (29/11/2026) ═════════════════════════════ #}
+<div class="dr-page">
+    <div class="dr-kicker">Où vous situer</div>
+    <h2>Les 16 profils DISC</h2>
+    <p class="dr-lead">Il existe 16 profils : 4 où une dimension domine seule, et 12 qui associent une <strong>dimension dominante</strong> et une <strong>dimension secondaire</strong>. Les deux viennent de votre profil naturel.</p>
+    <table class="dr-table dr-map" style="margin-top: 6px;">
+        <tr><th>Dominante</th><th>Seule</th><th colspan="3">Avec une dimension secondaire</th></tr>
+        {% for row in disc.map.rows %}
+            {% set d = row[0].code %}
+            <tr>
+                <td><strong style="color: {{ disc.profiles[d].color }};">{{ d }}</strong> · {{ disc.profiles[d].name }}</td>
+                {% for cell in row %}
+                    <td{% if cell.mine %} style="background: {{ lights[d] }}; border: 2px solid {{ disc.profiles[d].color }};"{% endif %}>
+                        <span class="dr-small" style="color: {{ darks[d] }}; font-weight: bold;">{{ cell.code }}</span><br>
+                        <span{% if cell.mine %} style="font-weight: bold;"{% endif %}>{{ cell.name }}</span>{% if cell.mine %}<br><span class="dr-small" style="color: {{ darks[d] }}; font-weight: bold;">Votre profil</span>{% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </table>
+    <div class="dr-tile" style="margin-top: 10px;">
+        <h3>Comment votre profil est choisi</h3>
+        <p class="dr-small" style="margin: 0 0 6px;"><strong>La dimension dominante</strong> est la plus forte de votre profil naturel. <strong>La dimension secondaire</strong> est retenue quand elle atteint au moins la moyenne, 25 %. Dans le profil naturel, chaque dimension va de 0 à 33 % : une dimension à 25 % ou plus est une dimension que vous avez rarement écartée (au plus 6 fois sur 24). Si aucune autre dimension n'atteint 25 %, votre profil est un profil « seul ».</p>
+        <p class="dr-small" style="margin: 0;">L'ordre compte : DI (dominante D, secondaire I) et ID (dominante I, secondaire D) sont deux profils différents.</p>
+    </div>
+    {% if disc.map.neighbor %}
+        <div class="dr-tile" style="margin-top: 8px; background: #FFFBEB; border-color: #FDE68A;">
+            <h3 style="color: #92400E;">Un profil voisin à lire aussi</h3>
+            <p class="dr-small" style="color: #92400E; margin: 0;">{% if disc.map.neighbor.above %}Votre dimension secondaire est juste au-dessus de la moyenne ({{ disc.map.neighbor.share }} %) : le profil {{ disc.map.neighbor.code }}, « {{ disc.map.neighbor.name }} », vous ressemblera peut-être aussi.{% else %}Votre deuxième dimension est juste sous la moyenne ({{ disc.map.neighbor.share }} %) : le profil {{ disc.map.neighbor.code }}, « {{ disc.map.neighbor.name }} », vous ressemblera peut-être aussi.{% endif %}</p>
+        </div>
+    {% endif %}
 </div>
 
 {# ═══ 2. Le profil en un coup d'œil ═══════════════════════════════════ #}

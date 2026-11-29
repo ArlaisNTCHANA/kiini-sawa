@@ -23,7 +23,10 @@ Formule écrite le 17/11/2026 avec le questionnaire ; le modèle et les items ne
 - Passations anciennes recalculées à l'affichage depuis leurs réponses (`DiscBank::current`, clé `v` = 2), rien n'est
   réécrit en base. Rapport : échelles des graphiques expliquées, colonne « Dans votre contexte », boussole (naturel ×3),
   jauge 0-67. `InsightEngine` et `TestHistory` adaptés. Test : `DiscTest::testAdaptationCountsOnlyInvertedPairs`.
-- Inchangés : profil (dominante, secondaire, nom), textes. Reste : encadré « Les 16 profils DISC » dans le rapport.
+- Inchangés : profil (dominante, secondaire, nom), textes.
+- **Encadré « Les 16 profils DISC »** (déployé le 29/11/2026) : page après « Comment lire ce rapport » (écran et PDF),
+  grille 4 × 4 avec le profil du membre marqué, règle de la dimension secondaire (25 % du profil naturel, 0-33 %), profil
+  voisin signalé près du seuil (`ReportBuilder::discMap`, test `DiscTest::testSixteenProfilesMap`).
 
 ## 29/11/2026 — Relecture anti-IA : le livre KIINI
 

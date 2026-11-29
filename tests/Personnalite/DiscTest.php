@@ -104,7 +104,7 @@ class DiscTest extends WebTestCase
         $client->followRedirect();
         $this->assertResponseIsSuccessful();
         $html = $client->getResponse()->getContent();
-        foreach (['Profil naturel et profil adapté', 'Sous pression', 'Comment vous percevez les autres', 'Des figures bibliques', 'Pour grandir', 'En résumé', 'Bon usage de ce rapport', 'Pas de décision importante', 'Influent'] as $text) {
+        foreach (['Les 16 profils DISC', 'Comment votre profil est choisi', 'Profil naturel et profil adapté', 'Sous pression', 'Comment vous percevez les autres', 'Des figures bibliques', 'Pour grandir', 'En résumé', 'Bon usage de ce rapport', 'Pas de décision importante', 'Influent'] as $text) {
             $this->assertStringContainsString($text, $html);
         }
         $this->assertStringNotContainsString('DiSC', $html, 'Pas de marque déposée');
@@ -188,5 +188,22 @@ class DiscTest extends WebTestCase
         $old['gap'] = 66;
         $this->assertSame(0, DiscBank::current($old, array_fill_keys(array_map(fn ($b) => 'disc:'.$b, $blocks), 'DC'))['gap']);
         $this->assertSame(66, DiscBank::current(['v' => 1, 'gap' => 66], [])['gap']);
+    }
+
+    /** Encadré des 16 profils (29/11/2026) : la grille complète, le profil marqué et le profil voisin près du seuil. */
+    public function testSixteenProfilesMap(): void
+    {
+        $map = \App\Personnalite\Psychometrie\ReportBuilder::discMap('DI', ['primary' => 'D', 'secondary' => 'I', 'natural' => ['D' => 33, 'I' => 26, 'S' => 24, 'C' => 17]]);
+        $this->assertCount(4, $map['rows']);
+        $this->assertSame(16, array_sum(array_map('count', $map['rows'])));
+        $mine = array_values(array_filter(array_merge(...$map['rows']), fn ($c) => $c['mine']));
+        $this->assertSame([['code' => 'DI', 'name' => 'L\'entraîneur', 'mine' => true]], $mine);
+        // Secondaire juste au-dessus du seuil : le profil seul est voisin
+        $this->assertSame('D', $map['neighbor']['code']);
+        // Profil seul avec une deuxième dimension juste sous le seuil
+        $pure = \App\Personnalite\Psychometrie\ReportBuilder::discMap('S', ['primary' => 'S', 'secondary' => null, 'natural' => ['D' => 20, 'I' => 23, 'S' => 33, 'C' => 24]]);
+        $this->assertSame('SC', $pure['neighbor']['code']);
+        $this->assertFalse($pure['neighbor']['above']);
+        $this->assertNull(\App\Personnalite\Psychometrie\ReportBuilder::discMap('C', ['primary' => 'C', 'secondary' => null, 'natural' => ['D' => 20, 'I' => 17, 'S' => 21, 'C' => 33]])['neighbor'] ?? null);
     }
 }
