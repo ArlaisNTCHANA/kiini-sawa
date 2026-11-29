@@ -875,7 +875,7 @@
     "signals": [],
     "steps": [
      "Définissez une ligne rouge claire que vous refusez de franchir même sous forte pression.",
-     "Planifiez un échange vrai ce mois-ci avec un mentor ou un partenaire de redevabilité.",
+     "Planifiez un échange vrai ce mois-ci avec un mentor ou un Partenaire de Redevabilité.",
      "Prenez 5 minutes chaque vendredi pour relire une réaction dont vous êtes fier(ère) et une à ajuster."
     ],
     "stepsMode": "structuration",
@@ -1430,7 +1430,7 @@
     "signals": [],
     "steps": [
      "Définissez une ligne rouge claire que vous refusez de franchir même sous forte pression.",
-     "Planifiez un échange vrai ce mois-ci avec un mentor ou un partenaire de redevabilité.",
+     "Planifiez un échange vrai ce mois-ci avec un mentor ou un Partenaire de Redevabilité.",
      "Prenez 5 minutes chaque vendredi pour relire une réaction dont vous êtes fier(ère) et une à ajuster."
     ],
     "stepsMode": "structuration",
@@ -3191,7 +3191,7 @@
     3,
     1
    ],
-   "sha256": "1884e2026ff91ca6467cfa6dab3efc43f7ab9139ba11f8e952fc80a399a44a25"
+   "sha256": "6804d6a9be39a6ff3058197986ea2971b567f5de2b9d297c072ba8ac57cb08e6"
   },
   {
    "answers": [
@@ -3423,7 +3423,7 @@
     3,
     1
    ],
-   "sha256": "a52310e1a7f3fab596b80ff19729eb1e789c9b47810208d32f003b82cfbea999"
+   "sha256": "37f43f684c4a5830f8850490eb47ae6ddf045ef5acb3cfc168ddacdf88db5b52"
   },
   {
    "answers": [
@@ -11137,7 +11137,7 @@
     3,
     2
    ],
-   "sha256": "58314bc587135ebec550f92c8b7ee6a8758f5fa79e92844692b15939ea5208d2"
+   "sha256": "732e4ac6cd47485c9f80fee43253d9556c7a81abc32677cabbb43c33538e4e71"
   },
   {
    "answers": [
@@ -13544,7 +13544,7 @@
     1,
     1
    ],
-   "sha256": "cdf9a454c8a61531e679dc423179bbd3376831874b6d901e6c9b5f36fdf9bb08"
+   "sha256": "de6b5523a3ed96e09dc03368d23425a98a5b4b52f97e36ffc5f1144c5dcc1b9c"
   },
   {
    "answers": [
@@ -13863,7 +13863,7 @@
     5,
     2
    ],
-   "sha256": "f232dc57fa7896084d4beac1cc6af1a25912875f83d28970bfb28ee333f88a9c"
+   "sha256": "bfc62a2507fbc3db8582bbb42743461eec992c34dd387e64ea8982873c8d0444"
   },
   {
    "answers": [
@@ -23172,7 +23172,7 @@
     4,
     2
    ],
-   "sha256": "ed6d8aee55e8783fa7e66908b9d4df9b06a95361c2a99800aa8d37a7296bb647"
+   "sha256": "c40d024591e21e2324d5e864fdfee9acb9f4a5eb3652166d04b7aaee4a36cf55"
   },
   {
    "answers": [

@@ -40,7 +40,7 @@ class AbonnementController extends AbstractController
             'feature' => isset(Entitlements::FEATURES[$feature]) ? Entitlements::featureLabel($feature) : null,
             'limitReached' => match ($request->query->getString('limite')) {
                 'habits' => sprintf('Vous avez atteint %d rituels, le maximum de l\'offre gratuite.', $config->getMaxHabitsFree()),
-                'connections' => sprintf('Vous avez atteint %d partenaire(s), le maximum de l\'offre gratuite.', $config->getMaxConnectionsFree()),
+                'connections' => sprintf('Vous avez atteint %d Partenaire(s) de Redevabilité, le maximum de l\'offre gratuite.', $config->getMaxConnectionsFree()),
                 default => null,
             },
             'prices' => [

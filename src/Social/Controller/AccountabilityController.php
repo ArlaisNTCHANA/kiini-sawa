@@ -111,7 +111,7 @@ class AccountabilityController extends AbstractController
             $errors[] = 'Choisissez un objectif, un rituel, ou écrivez votre engagement.';
         }
         if ('' === trim((string) $partnerName) || (0 === (int) $data['connectionId'] && !filter_var($data['partnerEmail'], \FILTER_VALIDATE_EMAIL))) {
-            $errors[] = 'Choisissez un partenaire, ou indiquez son prénom et son adresse e-mail.';
+            $errors[] = 'Choisissez un Partenaire de Redevabilité, ou indiquez son prénom et son adresse e-mail.';
         }
         if ($errors) {
             foreach ($errors as $e) {

@@ -27,7 +27,7 @@ validées une à une).
 - **Personnages et lectures** (29/11/2026) : relus, 5 corrections validées (déjà très propres). Une fiche modifiée
   dans l'administration garde la version du fondateur.
 - **Textes du site** (29/11/2026) : textes modifiables (t()) et écrans relus, 6 corrections validées (vitrine,
-  feedback, bas de page des plans imprimés). Reste : « partenaire » seul dans 91 endroits des écrans.
+  feedback, bas de page des plans imprimés). « Partenaire » seul remplacé par « Partenaire de Redevabilité » (≈ 45 endroits visibles, Boussole JS comprise, fixture de parité régénérée) ; **les boutons gardent la version courte** (décision du fondateur).
 - **Reste à relire** : textes du site, pages légales, tests,
   Sanctuaire du Couple, e-mails.
 

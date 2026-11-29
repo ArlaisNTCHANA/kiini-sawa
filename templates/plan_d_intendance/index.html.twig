@@ -188,7 +188,7 @@
             </div>
             <div class="ks-field">
                 <label class="ks-label" for="with_whom">Avec qui (facultatif)</label>
-                <input class="ks-input" id="with_whom" name="with_whom" maxlength="120" value="{{ rhythm ? rhythm.withWhom }}" placeholder="Mon conjoint, mon mentor, un partenaire…">
+                <input class="ks-input" id="with_whom" name="with_whom" maxlength="120" value="{{ rhythm ? rhythm.withWhom }}" placeholder="Mon conjoint, mon mentor, un Partenaire de Redevabilité…">
             </div>
             {% if rhythm and rhythm.lastReviewAt %}
                 <p class="stw-hint">Dernier point le {{ rhythm.lastReviewAt|date('d/m/Y') }}{% if rhythm.nextReviewAt %} · prochain vers le {{ rhythm.nextReviewAt|date('d/m/Y') }}{% endif %}.</p>

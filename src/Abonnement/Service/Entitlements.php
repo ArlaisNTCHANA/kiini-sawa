@@ -38,7 +38,7 @@ final class Entitlements
         'journal' => ['isEnableJournalFree', 'Journal'],
         'habits' => ['isEnableHabitsFree', 'Rituels'],
         'planner' => ['isEnablePlannerFree', 'Agenda'],
-        'social' => ['isEnableSocialFree', 'Partenaires'],
+        'social' => ['isEnableSocialFree', 'Partenaires de Redevabilité'],
         'method' => ['isEnableMethodFree', 'Le livre en entier'],
     ];
 
@@ -221,7 +221,7 @@ final class Entitlements
 
     public static function featureLabel(string $feature): string
     {
-        return self::FEATURES[$feature][1] ?? ['connections' => 'Partenaires illimités', 'tests' => 'Tous les tests de personnalité', 'test_pdf' => 'Rapports PDF des tests'][$feature] ?? 'Cette fonction';
+        return self::FEATURES[$feature][1] ?? ['connections' => 'Partenaires de Redevabilité illimités', 'tests' => 'Tous les tests de personnalité', 'test_pdf' => 'Rapports PDF des tests'][$feature] ?? 'Cette fonction';
     }
 
     /** Ouvre l'essai PRO (une seule fois par compte). */

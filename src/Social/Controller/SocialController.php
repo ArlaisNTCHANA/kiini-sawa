@@ -232,7 +232,7 @@ class SocialController extends AbstractController
             $em->flush();
 
             $notifier->notify($connection->getRequester(), NotificationType::CONNECTION_ACCEPTED, 'Partenariat accepté',
-                sprintf('%s a accepté votre demande : vous êtes maintenant partenaires.', $user->getDisplayName()), '/social');
+                sprintf('%s a accepté votre demande : vous êtes maintenant Partenaires de Redevabilité.', $user->getDisplayName()), '/social');
             return new JsonResponse(['success' => true]);
         } elseif ($action === 'REJECT') {
             $em->remove($connection);
@@ -341,7 +341,7 @@ class SocialController extends AbstractController
 
         $partner = $em->getRepository(User::class)->find($id);
         if (!$partner) {
-            return new JsonResponse(['success' => false, 'error' => 'Partenaire introuvable.'], Response::HTTP_NOT_FOUND);
+            return new JsonResponse(['success' => false, 'error' => 'Partenaire de Redevabilité introuvable.'], Response::HTTP_NOT_FOUND);
         }
 
         $connRepo = $em->getRepository(Connection::class);

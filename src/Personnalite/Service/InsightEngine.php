@@ -64,7 +64,7 @@ final class InsightEngine
             'question' => 'Comment la personne perçoit-elle mon désaccord ?', 'step' => 'Commencer un désaccord par ce que vous appréciez chez la personne', 'plan' => 'CROISSANCE'],
         ['id' => 'ideas-and-order', 'kind' => 'tension', 'a' => ['O1', 'high'], 'b' => ['C2', 'low'], 'weight' => 38,
             'title' => 'Beaucoup d\'idées, des finitions fragiles',
-            'text' => 'Votre imagination produit plus de pistes que votre sens de l\'ordre n\'en peut finir. Ce n\'est pas un défaut de caractère mais une répartition d\'énergie : l\'élan est de votre côté, la structure peut venir d\'un cadre ou d\'un partenaire.',
+            'text' => 'Votre imagination produit plus de pistes que votre sens de l\'ordre n\'en peut finir. Ce n\'est pas un défaut de caractère mais une répartition d\'énergie : l\'élan est de votre côté, la structure peut venir d\'un cadre ou d\'un Partenaire de Redevabilité.',
             'question' => 'Quelle idée mérite d\'être terminée avant d\'en ouvrir une autre ?', 'step' => 'Choisir une idée, la terminer, puis seulement en lancer une autre', 'plan' => 'INTENDANCE'],
         ['id' => 'anger-and-edge', 'kind' => 'risk', 'a' => ['N2', 'high'], 'b' => ['A4', 'low'], 'weight' => 42,
             'title' => 'Une irritation qui se voit',

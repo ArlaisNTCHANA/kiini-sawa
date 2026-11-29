@@ -14,7 +14,7 @@
         back: {url: path('app_social'), label: 'Mes Partenaires de Redevabilité'},
         eyebrow: 'Partenaires de Redevabilité', icon: 'shield-check',
         title: 'Nouvel engagement de redevabilité',
-        lead: 'Choisissez sur quoi vous voulez être interpellé(e), et par qui. À l\'étape suivante, vous verrez exactement ce que votre partenaire recevra avant de valider.'
+        lead: 'Choisissez sur quoi vous voulez être interpellé(e), et par qui. À l\'étape suivante, vous verrez exactement ce que votre Partenaire de Redevabilité recevra avant de valider.'
     } %}
 
     <form method="post" action="{{ path('app_accountability_preview') }}" data-turbo="false" class="ks-card" style="display: grid; gap: 1.25rem;" x-data="{ target: '{{ data.target|default('')|e('js') }}', partner: '{{ data.connectionId|default(0) }}' }">
@@ -39,7 +39,7 @@
         </div>
 
         <div class="ks-field">
-            <label class="ks-label" for="why">2. Pourquoi c'est important pour vous ? <span style="font-weight: 400; color: var(--fg-muted);">(facultatif, transmis à votre partenaire)</span></label>
+            <label class="ks-label" for="why">2. Pourquoi c'est important pour vous ? <span style="font-weight: 400; color: var(--fg-muted);">(facultatif, transmis à votre Partenaire de Redevabilité)</span></label>
             <textarea class="ks-input" id="why" name="why" rows="2" maxlength="1000" placeholder="Ex. : Je veux honorer le corps que Dieu m'a confié et avoir de l'énergie pour ma famille.">{{ data.why|default('') }}</textarea>
         </div>
 
@@ -50,16 +50,16 @@
                 {% for p in partners %}<option value="{{ p.id }}" {{ data.connectionId|default(0) == p.id ? 'selected' }}>{{ p.name }}</option>{% endfor %}
             </select>
             <div x-show="partner === '0'" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .5rem; margin-top: .5rem;">
-                <input class="ks-input" name="partnerName" maxlength="120" value="{{ data.partnerName|default('') }}" placeholder="Son prénom" aria-label="Prénom du partenaire">
-                <input class="ks-input" type="email" name="partnerEmail" maxlength="180" value="{{ data.partnerEmail|default('') }}" placeholder="Son adresse e-mail" aria-label="E-mail du partenaire">
+                <input class="ks-input" name="partnerName" maxlength="120" value="{{ data.partnerName|default('') }}" placeholder="Son prénom" aria-label="Prénom du Partenaire de Redevabilité">
+                <input class="ks-input" type="email" name="partnerEmail" maxlength="180" value="{{ data.partnerEmail|default('') }}" placeholder="Son adresse e-mail" aria-label="E-mail du Partenaire de Redevabilité">
             </div>
             <p style="font-size: .82rem; color: var(--fg-muted); margin-top: .4rem;">Choisissez quelqu'un de confiance, qui vous veut du bien : un ami, un mentor, un responsable d'Église.</p>
         </div>
 
         <div class="ks-field">
             <input type="hidden" name="alertsForm" value="1">
-            <p class="ks-label">4. Quand prévenir votre partenaire, sans que vous ayez à le demander ?</p>
-            <p style="font-size: .84rem; color: var(--fg-muted); margin-bottom: .6rem;">Quand on décroche, on n'a souvent plus la force de demander de l'aide. Choisissez les signaux qui préviendront votre partenaire (vous recevrez une copie). Au plus une alerte tous les 7 jours.</p>
+            <p class="ks-label">4. Quand prévenir votre Partenaire de Redevabilité, sans que vous ayez à le demander ?</p>
+            <p style="font-size: .84rem; color: var(--fg-muted); margin-bottom: .6rem;">Quand on décroche, on n'a souvent plus la force de demander de l'aide. Choisissez les signaux qui préviendront votre Partenaire de Redevabilité (vous recevrez une copie). Au plus une alerte tous les 7 jours.</p>
             {% set hd = data.alertHabitDays is defined ? data.alertHabitDays : 3 %}
             {% set gd = data.alertGoalDays is defined ? data.alertGoalDays : 14 %}
             {% set id = data.alertInactiveDays is defined ? data.alertInactiveDays : 7 %}

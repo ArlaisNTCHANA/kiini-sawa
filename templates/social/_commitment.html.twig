@@ -1,6 +1,6 @@
 {# Un engagement de redevabilité, dans la fiche de son Partenaire de Redevabilité (point 6, 26/11/2026).
    Variables : c (AccountabilityCommitment), stats, nextAllowed, token (CSRF « accountability »). #}
-{% set statusLabels = {PENDING: 'En attente de l\'accord du partenaire', ACTIVE: 'Actif', PAUSED: 'En pause', DECLINED: 'Refusé par le partenaire', STOPPED: 'Arrêté'} %}
+{% set statusLabels = {PENDING: 'En attente de l\'accord du Partenaire de Redevabilité', ACTIVE: 'Actif', PAUSED: 'En pause', DECLINED: 'Refusé par le Partenaire de Redevabilité', STOPPED: 'Arrêté'} %}
 {% set s = stats[c.id] %}
 <section class="ac-card" id="engagement-{{ c.id }}">
     <div class="ac-top">
@@ -34,7 +34,7 @@
         {% else %}
             <form method="post" action="{{ path('app_accountability_nudge', {id: c.id}) }}" style="display: grid; gap: .5rem;" onsubmit="return confirm('{{ c.partnerName|e('js') }} va recevoir un e-mail, et vous une copie. Envoyer ?')">
                 <input type="hidden" name="_csrf_token" value="{{ token }}">
-                <textarea name="message" class="ks-input" rows="2" maxlength="1000" placeholder="Écrire à {{ c.partnerName }} : où vous en êtes, ce qui est difficile (facultatif)" aria-label="Un mot pour votre partenaire"></textarea>
+                <textarea name="message" class="ks-input" rows="2" maxlength="1000" placeholder="Écrire à {{ c.partnerName }} : où vous en êtes, ce qui est difficile (facultatif)" aria-label="Un mot pour votre Partenaire de Redevabilité"></textarea>
                 <div><button class="ks-btn ks-btn--primary ks-btn--sm" type="submit">J'ai besoin d'un coup de main</button></div>
             </form>
         {% endif %}

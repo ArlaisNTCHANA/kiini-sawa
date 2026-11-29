@@ -39,7 +39,7 @@ final class SelfAssessmentProfiles
             'mid' => ['Votre vie spirituelle est présente mais irrégulière ; un rythme simple vous aiderait.', ['Choisir un moment fixe de prière chaque jour', 'Rejoindre un petit groupe ou un partenaire de prière']],
             'high' => ['Votre vie spirituelle est vivante : laissez-la rayonner vers les autres.', ['Accompagner quelqu\'un dans sa foi', 'Approfondir un livre de la Bible']],
             'question' => 'Où ai-je rencontré Dieu cette semaine ?'],
-        'social' => ['label' => 'Amitiés et vie sociale', 'color' => '#D97706', 'light' => '#FEF3C7', 'dark' => '#78350F', 'plan' => 'Partenaires et Plan de Transmission', 'read' => 'Proverbes 17.17 ; Ecclésiaste 4.9–10',
+        'social' => ['label' => 'Amitiés et vie sociale', 'color' => '#D97706', 'light' => '#FEF3C7', 'dark' => '#78350F', 'plan' => 'Partenaires de Redevabilité et Plan de Transmission', 'read' => 'Proverbes 17.17 ; Ecclésiaste 4.9–10',
             'what' => 'Vos amitiés, votre réseau, votre engagement dans la communauté.',
             'low' => ['Vous vous sentez peut-être isolé. Une seule relation de confiance peut tout changer.', ['Reprendre contact avec un ami cette semaine', 'Rejoindre un groupe ou une activité régulière']],
             'mid' => ['Vous avez des relations, mais elles mériteraient peut-être plus de profondeur.', ['Proposer un moment à un ami proche', 'Inviter quelqu\'un chez vous']],

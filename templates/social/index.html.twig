@@ -212,7 +212,7 @@
                 
                 <div class="space-y-4">
                     <template x-if="suggestions.length === 0">
-                        <p class="ks-alert ks-alert--info">Aucune suggestion pour l'instant. Quand un partenaire vous proposera un objectif, il apparaîtra ici.</p>
+                        <p class="ks-alert ks-alert--info">Aucune suggestion pour l'instant. Quand un Partenaire de Redevabilité vous proposera un objectif, il apparaîtra ici.</p>
                     </template>
                     
                     <template x-for="s in suggestions" :key="s.id">
@@ -547,7 +547,7 @@
              </header>
 
              <div class="p-6 space-y-4">
-                 <p class="text-xs text-slate-500 leading-relaxed mb-2">Configurez précisément ce que vous acceptez de partager avec ce partenaire.</p>
+                 <p class="text-xs text-slate-500 leading-relaxed mb-2">Configurez précisément ce que vous acceptez de partager avec ce Partenaire de Redevabilité.</p>
                  
                  <div class="space-y-3">
                      <!-- Life Plan -->
@@ -736,7 +736,7 @@ function socialData() {
                 if (data.success) {
                     this.sharedData = data.sharedData;
                 } else {
-                    alert(data.error || 'Impossible de charger les données du partenaire.');
+                    alert(data.error || 'Impossible de charger les données du Partenaire de Redevabilité.');
                 }
             })
             .catch(() => {

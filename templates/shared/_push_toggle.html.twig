@@ -24,7 +24,7 @@
             <template x-if="supported && permission === 'denied'"><p class="p-hint">Les notifications sont bloquées pour KIINI SAWA. Autorisez-les dans les réglages du téléphone ou du navigateur, puis revenez ici.</p></template>
             <template x-if="supported && permission !== 'denied'">
                 <div>
-                    <p class="p-hint" style="margin-bottom: .6rem;" x-text="subscribed ? 'Activées sur cet appareil : rituels du matin, revue du dimanche, défis, partenaires.' : 'Recevez vos rappels même quand l\'application est fermée.'"></p>
+                    <p class="p-hint" style="margin-bottom: .6rem;" x-text="subscribed ? 'Activées sur cet appareil : rituels du matin, revue du dimanche, défis, Partenaires de Redevabilité.' : 'Recevez vos rappels même quand l\'application est fermée.'"></p>
                     <button type="button" class="ks-btn ks-btn--primary ks-btn--sm" x-show="!subscribed" @click="enable()" :disabled="busy">Activer sur ce téléphone</button>
                     <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" x-show="subscribed" @click="disable()" :disabled="busy">Désactiver sur cet appareil</button>
                 </div>

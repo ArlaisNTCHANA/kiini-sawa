@@ -41,7 +41,7 @@
     {# ── Informations ───────────────────────────────────────── #}
     <section class="p-card" id="informations">
         <h2><i data-lucide="user" style="width:20px;height:20px;"></i> Mes informations</h2>
-        <p class="p-sub">Seul votre prénom est visible par les partenaires que vous invitez.</p>
+        <p class="p-sub">Seul votre prénom est visible par les Partenaires de Redevabilité que vous invitez.</p>
         <form method="post" action="{{ path('app_profile_info') }}">
             <div class="p-grid">
                 <div class="p-field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" maxlength="100" value="{{ profile.firstName ?? '' }}" autocomplete="given-name"></div>
@@ -126,8 +126,8 @@
         <form method="post" action="{{ path('app_profile_notifications') }}">
             {% set toggles = [
                 ['enableInApp', prefs.enableInApp, 'Afficher les notifications dans l\'application', 'La cloche en haut de l\'écran'],
-                ['enableEmailDigest', prefs.enableEmailDigest, 'Recevoir les rappels par e-mail', 'Revues, rituels, échéances, partenaires'],
-                ['enableEmailInstant', prefs.enableEmailInstant, 'Recevoir par e-mail les demandes de partenaires', 'Dès qu\'elles arrivent'],
+                ['enableEmailDigest', prefs.enableEmailDigest, 'Recevoir les rappels par e-mail', 'Revues, rituels, échéances, Partenaires de Redevabilité'],
+                ['enableEmailInstant', prefs.enableEmailInstant, 'Recevoir par e-mail les demandes de Partenaires de Redevabilité', 'Dès qu\'elles arrivent'],
             ] %}
             {% for t in toggles %}
                 <label style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 0;border-top:1px solid var(--bg-alt);cursor:pointer;">
@@ -141,7 +141,7 @@
                 ['notifyMonthlyReview', prefs.notifyMonthlyReview, 'Ma revue du mois (début de mois)'],
                 ['notifyHabitReminder', prefs.notifyHabitReminder, 'Mes rituels, après 3 jours sans les cocher'],
                 ['notifyGoalDeadline', prefs.notifyGoalDeadline, 'Mes échéances, 7 jours avant'],
-                ['notifyPartnerInactive', prefs.notifyPartnerInactive, 'D\'encourager un partenaire inactif depuis une semaine'],
+                ['notifyPartnerInactive', prefs.notifyPartnerInactive, 'D\'encourager un Partenaire de Redevabilité inactif depuis une semaine'],
                 ['notifyConnection', prefs.notifyConnection, 'Les demandes de partenariat'],
                 ['notifyOnboarding', prefs.notifyOnboarding, 'Les conseils de démarrage (deux premières semaines)'],
                 ['notifyChallenge', prefs.notifyChallenge, 'L\'action du jour des défis auxquels je participe'],
@@ -182,7 +182,7 @@
 
     <section class="p-card p-danger-zone">
         <h2><i data-lucide="trash-2" style="width:20px;height:20px;"></i> Supprimer mon compte</h2>
-        <p class="p-sub">La suppression est immédiate et définitive : plans, journal, rituels, tests et échanges avec vos partenaires seront effacés. Pensez à télécharger vos données avant.</p>
+        <p class="p-sub">La suppression est immédiate et définitive : plans, journal, rituels, tests et échanges avec vos Partenaires de Redevabilité seront effacés. Pensez à télécharger vos données avant.</p>
         <button type="button" class="p-btn secondary" x-show="!deleteOpen" @click="deleteOpen = true">Je veux supprimer mon compte</button>
         <form method="post" action="{{ path('app_profile_delete') }}" x-show="deleteOpen" x-cloak>
             <div class="p-grid">

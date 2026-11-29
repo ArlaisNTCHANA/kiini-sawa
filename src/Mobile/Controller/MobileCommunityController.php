@@ -132,7 +132,7 @@ final class MobileCommunityController extends AbstractController
         $limit = $this->entitlements->limit($user, 'connections');
         if (null !== $limit && $activeCount >= $limit) {
             return $this->jsonError(
-                'Limite de partenaires atteinte pour votre formule actuelle.',
+                'Limite de Partenaires de Redevabilité atteinte pour votre formule actuelle.',
                 Response::HTTP_FORBIDDEN,
                 'PARTNER_LIMIT_REACHED'
             );

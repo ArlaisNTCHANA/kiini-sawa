@@ -15,9 +15,9 @@ class AddConnectionType extends AbstractType
     {
         $builder
             ->add('email', EmailType::class, [
-                'label' => 'Adresse e-mail du partenaire',
+                'label' => 'Adresse e-mail du Partenaire de Redevabilité',
                 'attr' => [
-                    'placeholder' => 'partenaire@exemple.com',
+                    'placeholder' => 'prenom@exemple.com',
                     'class' => 'w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-1 focus:ring-teal-600 focus:border-teal-600'
                 ],
                 'constraints' => [

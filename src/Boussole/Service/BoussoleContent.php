@@ -68,7 +68,7 @@ final class BoussoleContent
             ],
             'stepsMid' => [
                 'Définissez une ligne rouge claire que vous refusez de franchir même sous forte pression.',
-                'Planifiez un échange vrai ce mois-ci avec un mentor ou un partenaire de redevabilité.',
+                'Planifiez un échange vrai ce mois-ci avec un mentor ou un Partenaire de Redevabilité.',
                 'Prenez 5 minutes chaque vendredi pour relire une réaction dont vous êtes fier(ère) et une à ajuster.',
             ],
         ],

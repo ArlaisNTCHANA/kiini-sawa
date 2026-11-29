@@ -118,7 +118,7 @@ final class AccountabilityService
     public function create(User $owner, array $data): AccountabilityCommitment
     {
         if (true !== ($data['consent'] ?? false)) {
-            throw new \InvalidArgumentException('Merci de confirmer que vous avez compris ce qui sera envoyé à votre partenaire.');
+            throw new \InvalidArgumentException('Merci de confirmer que vous avez compris ce qui sera envoyé à votre Partenaire de Redevabilité.');
         }
         if (!$this->canCreate($owner)) {
             throw new \DomainException('L\'offre gratuite comprend un engagement de redevabilité. Passez à PRO pour en ouvrir d\'autres, ou arrêtez celui en cours.');
@@ -131,7 +131,7 @@ final class AccountabilityService
         if ($connectionId > 0) {
             $connection = $this->em->find(Connection::class, $connectionId);
             if (!$connection instanceof Connection || 'ACCEPTED' !== $connection->getStatus() || ($connection->getRequester() !== $owner && $connection->getReceiver() !== $owner)) {
-                throw new \InvalidArgumentException('Partenaire introuvable.');
+                throw new \InvalidArgumentException('Partenaire de Redevabilité introuvable.');
             }
             $partnerUser = $connection->getRequester() === $owner ? $connection->getReceiver() : $connection->getRequester();
             $name = $partnerUser->getDisplayName();
@@ -140,7 +140,7 @@ final class AccountabilityService
             $name = trim((string) ($data['partnerName'] ?? ''));
             $email = mb_strtolower(trim((string) ($data['partnerEmail'] ?? '')));
             if ('' === $name || !filter_var($email, \FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 180) {
-                throw new \InvalidArgumentException('Indiquez le prénom et une adresse e-mail valide de votre partenaire.');
+                throw new \InvalidArgumentException('Indiquez le prénom et une adresse e-mail valide de votre Partenaire de Redevabilité.');
             }
             $partnerUser = $this->em->getRepository(User::class)->findOneBy(['email' => $email]);
         }
@@ -213,7 +213,7 @@ final class AccountabilityService
         }
         $c->stop('PARTNER');
         $this->em->flush();
-        $this->notifier->notify($c->getOwner(), NotificationType::ACCOUNTABILITY, $c->getPartnerName().' a mis fin à son rôle de partenaire',
+        $this->notifier->notify($c->getOwner(), NotificationType::ACCOUNTABILITY, $c->getPartnerName().' a mis fin à son rôle de Partenaire de Redevabilité',
             'Pour « '.$c->getTargetLabel().' ». Merci pour ce chemin parcouru ensemble.', '/social/redevabilite', 'accountability-partner-stopped-'.$c->getId());
     }
 
@@ -252,11 +252,11 @@ final class AccountabilityService
             throw new \DomainException('Engagement introuvable.');
         }
         if (!$c->isActive()) {
-            throw new \DomainException($c->isPending() ? 'Votre partenaire n\'a pas encore accepté son rôle.' : 'Cet engagement n\'est pas actif.');
+            throw new \DomainException($c->isPending() ? 'Votre Partenaire de Redevabilité n\'a pas encore accepté son rôle.' : 'Cet engagement n\'est pas actif.');
         }
         $next = $this->nextNudgeAllowedAt($c);
         if (null !== $next) {
-            throw new \DomainException('Votre partenaire a déjà été interpellé récemment. Prochaine demande possible le '.$next->format('d/m/Y').'.');
+            throw new \DomainException('Votre Partenaire de Redevabilité a déjà été interpellé récemment. Prochaine demande possible le '.$next->format('d/m/Y').'.');
         }
 
         return $this->sendNudge($c, AccountabilityNudge::REASON_OWNER_REQUEST, $message, null);
