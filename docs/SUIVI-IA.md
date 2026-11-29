@@ -30,7 +30,9 @@ validées une à une).
   feedback, bas de page des plans imprimés). « Partenaire » seul remplacé par « Partenaire de Redevabilité » (≈ 45 endroits visibles, Boussole JS comprise, fixture de parité régénérée) ; **les boutons gardent la version courte** (décision du fondateur).
 - **E-mails, Sanctuaire du Couple, tests, pages légales** (29/11/2026) : 8 corrections validées (citations
   bibliques exactes, « Partenaire de Redevabilité », Plan d'Intendance ajouté à l'article 1 des CGU). Les textes des
-  tests (≈ 23 000 mots) n'ont eu qu'une recherche ciblée : une lecture complète reste possible.
+  tests ont ensuite été relus en entier (29/11/2026) : 15 corrections validées, dont des erreurs de psychologie
+  (« 21 jours » pour une habitude, DISC et Big Five présentés à tort comme mesurant des choses de nature différente,
+  don faible supposé présent) ; limite du DISC ajoutée au rapport. Pages de résultats vérifiées (saines).
 - **Relecture terminée** pour tout ce qui est publié. Anciennement à relire : textes du site, pages légales, tests,
   Sanctuaire du Couple, e-mails.
 

@@ -119,7 +119,7 @@ final class ReportBuilder
             $text = 'Votre Big Five rejoint en partie votre DISC : il fait ressortir « '.$styleName.' », un style voisin de votre profil « '.$discName.' ». Vos deux résultats se complètent plutôt qu\'ils ne se contredisent.';
         } else {
             $status = 'different';
-            $text = 'Votre Big Five fait ressortir « '.$styleName.' », alors que votre DISC place « '.$discName.' » en tête. Ce n\'est pas une contradiction : le DISC mesure ce que vous choisissez de dire de vous (naturel et adapté), le Big Five mesure vos traits à partir d\'affirmations. Notez ce qui diffère : c\'est souvent là que vous vous adaptez, ou que vous vous voyez autrement que vous ne vous comportez.';
+            $text = 'Votre Big Five fait ressortir « '.$styleName.' », alors que votre DISC place « '.$discName.' » en tête. Ce n\'est pas une contradiction : les deux reposent sur vos réponses, mais ne regardent pas la même chose. Le DISC décrit votre manière d\'agir et de vous adapter, le Big Five vos traits de fond. Notez ce qui diffère : c\'est souvent là que vous vous adaptez, ou que vous vous voyez autrement que vous ne vous comportez.';
         }
 
         return ['status' => $status, 'text' => $text, 'styleName' => $styleName, 'source' => Instruments::CATALOG[$ipip->getInstrument()]['name'], 'date' => $ipip->getTakenAt()];
@@ -181,7 +181,7 @@ final class ReportBuilder
             $axes[$d] = ['label' => $dom['label'], 'value' => $value];
             $rows = array_map(fn ($f) => ['label' => $f['label'], 'value' => $f['percentile'] ?? $f['score'], 'color' => $x['color'], 'strong' => 'mid' !== $f['level']], $dom['facets']);
             $out[$d] = $dom + ['x' => $x, 'level' => $dom['level'], 'lx' => $x[$dom['level']], 'value' => $value,
-                'extreme' => $value >= 80 ? 'Ce trait est très marqué chez vous : ses forces comme ses points de vigilance seront nettement visibles dans votre vie.' : ($value <= 20 ? 'Ce trait est très peu présent chez vous : c\'est une vraie singularité, qui a ses forces et ses points de vigilance.' : null),
+                'extreme' => $value >= 80 ? 'Ce trait est très marqué chez vous : ses forces comme ses points de vigilance sont souvent nettement visibles dans votre vie.' : ($value <= 20 ? 'Ce trait est très peu présent chez vous : c\'est une vraie singularité, qui a ses forces et ses points de vigilance.' : null),
                 'gauge' => ReportCharts::uri(ReportCharts::levelGauge($value, $x['color'])),
                 'facetChart' => $rows ? ReportCharts::uri(ReportCharts::hbars(array_values($rows), 200)) : null];
         }
@@ -231,7 +231,7 @@ final class ReportBuilder
         return match (true) {
             $score >= 80 => ['Très présent', 'Ce don est très présent dans vos réponses.'],
             $score >= 60 => ['Présent', 'Ce don est bien présent dans vos réponses.'],
-            default => ['En germe', 'Ce don est encore discret : il demande à être exercé pour se révéler.'],
+            default => ['En germe', 'Ce don ressort peu de vos réponses : ce n\'est peut-être pas le vôtre, ou il n\'a pas encore eu l\'occasion de s\'exercer.'],
         };
     }
 

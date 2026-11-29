@@ -68,7 +68,7 @@ final class DiscCombos
             'keywords' => ['Fidélité', 'Écoute', 'Paix'],
             'portrait' => 'Vous êtes une présence calme et rassurante. Vous écoutez vraiment, vous tenez vos engagements et vous préférez l\'harmonie aux éclats. On peut compter sur vous, aujourd\'hui comme dans dix ans. Votre patience apaise les tensions et donne de la stabilité à ceux qui vous entourent.',
             'strengths' => ['Écoute avec patience et sans juger', 'Reste fidèle dans la durée', 'Apaise les tensions', 'Travaille avec régularité, sans bruit'],
-            'watch' => ['Dit oui alors que vous pensez non', 'Résiste aux changements, même utiles', 'Garde pour vous ce qui vous blesse'],
+            'watch' => ['Dit oui en pensant non', 'Résiste aux changements, même utiles', 'Garde pour soi ce qui blesse'],
             'motivators' => ['Un climat de confiance', 'Le sentiment d\'être utile', 'Du temps pour s\'adapter'],
             'drains' => ['Les changements brutaux', 'Les conflits ouverts', 'Les urgences permanentes'],
             'environment' => 'Une équipe stable, des relations sincères, des repères clairs et un rythme soutenable.',

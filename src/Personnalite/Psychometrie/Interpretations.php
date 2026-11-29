@@ -24,7 +24,7 @@ final class Interpretations
             'what' => 'Votre énergie dans les relations et l\'action.',
             'high' => 'Les relations et l\'action vous donnent de l\'énergie. Vous entraînez naturellement les autres.',
             'mid' => 'Vous alternez avec aisance entre moments sociaux et temps pour vous.',
-            'low' => 'Vous puisez votre énergie dans le calme et les relations choisies. Votre réflexion gagne en profondeur ce qu\'elle perd en exposition.',
+            'low' => 'Vous puisez votre énergie dans le calme et les relations choisies. Vous réfléchissez en profondeur, souvent loin des regards.',
         ],
         'O' => [
             'what' => 'Votre ouverture aux idées, à l\'imaginaire, à la beauté et au changement.',
@@ -66,7 +66,7 @@ final class Interpretations
         'O4' => ['Vous aimez la nouveauté et le changement.', 'Vous appréciez les habitudes et les repères stables.'],
         'O5' => ['Les idées et les débats de fond vous stimulent.', 'Vous préférez le pratique aux idées abstraites.'],
         'A1' => ['Vous faites spontanément confiance.', 'Vous êtes prudent(e) avant d\'accorder votre confiance.'],
-        'A2' => ['Vous êtes droit(e) et sincère dans vos relations.', 'Vous pouvez être tenté(e) de jouer stratégique.'],
+        'A2' => ['Vous êtes droit(e) et sincère dans vos relations.', 'Vous savez être habile, parfois calculateur(trice), pour arriver à vos fins.'],
         'A3' => ['Vous aimez aider et prendre soin des autres.', 'Vous protégez votre temps et votre énergie.'],
         'A4' => ['Vous cherchez l\'accord et évitez l\'affrontement.', 'Vous n\'hésitez pas à affronter ou à riposter.'],
         'A5' => ['Vous êtes humble et discret(ète) sur vos réussites.', 'Vous avez confiance en votre valeur et le montrez.'],

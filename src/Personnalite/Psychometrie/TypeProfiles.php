@@ -166,7 +166,7 @@ final class TypeProfiles
             'stress' => 'Vous devenez provocateur, vous vous dispersez, vous négligez vos engagements.',
             'grow' => ['Écouter une objection sans y répondre tout de suite', 'Terminer un projet', 'Respecter une routine utile'],
             'figures' => [['Paul', 'Actes 17.17–23', 'Il discute chaque jour, part du terrain des autres, et invente des approches nouvelles.'], ['Élie', '1 Rois 18.21–27', 'Il remet en question, manie l\'ironie, et se tient seul devant tous.']],
-            'actions' => ['Mener un projet jusqu\'au bout ce mois-ci', 'Laisser quelqu\'un finir sans l\'interrompre', 'Choisir une routine et la tenir 21 jours'],
+            'actions' => ['Mener un projet jusqu\'au bout ce mois-ci', 'Laisser quelqu\'un finir sans l\'interrompre', 'Choisir une routine et la tenir un mois'],
         ],
         'ESTJ' => ['tagline' => 'De l\'ordre, et des résultats.', 'keywords' => ['Organisation', 'Décision', 'Responsabilité'],
             'portrait' => 'Vous êtes structuré, décidé et responsable. Vous aimez organiser, fixer des règles claires et faire avancer les choses. On vous fait confiance pour gérer, coordonner et tenir les délais.',

@@ -147,7 +147,7 @@ final class DiscProfiles
         ],
         'C' => [
             'D' => 'Votre nature aime analyser et vérifier, mais votre contexte vous demande de trancher vite, parfois sans toutes les informations. Fixez-vous un niveau de preuve suffisant pour décider sans vous épuiser.',
-            'I' => 'Votre nature est réservée et précise, mais votre contexte vous demande d\'être expressive, d\'animer et de convaincre. Préparez vos interventions : la préparation vous met à l\'aise.',
+            'I' => 'Votre nature est réservée et précise, mais votre contexte vous demande d\'être expressif, d\'animer et de convaincre. Préparez vos interventions : la préparation vous met à l\'aise.',
             'S' => 'Votre nature est rigoureuse et indépendante, et votre contexte vous demande disponibilité et patience envers les personnes. Cette adaptation vous fait grandir ; prévoyez des temps seuls pour travailler au calme.',
         ],
     ];

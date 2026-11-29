@@ -99,7 +99,7 @@ class PersonalityScoreService
 
         return [
             'result'   => json_encode($scores),
-            'insights' => 'Architecture des talents identifiée. Consultez votre profil pour les zones de génie.',
+            'insights' => 'Vos talents sont identifiés : consultez votre profil pour voir vos points forts.',
         ];
     }
 
@@ -213,7 +213,7 @@ class PersonalityScoreService
             ]),
             'insights' => sprintf('Vitalité globale : %.1f/10. %s',
                 $avg,
-                $avg < 4 ? 'Alerte critique — priorité immédiate.' :
+                $avg < 4 ? 'Un domaine demande votre attention en priorité.' :
                 ($avg < 7 ? 'Équilibre fragile à consolider.' : 'Fondations vitales solides.')
             ),
         ];

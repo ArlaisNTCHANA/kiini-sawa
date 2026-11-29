@@ -56,7 +56,7 @@ final class InsightEngine
             'question' => 'Qu\'est-ce qui serait « assez » pour que je me repose ?', 'step' => 'Fixer un critère de « suffisant » pour un projet en cours', 'plan' => 'HYGIENE'],
         ['id' => 'bold-and-careful', 'kind' => 'calling', 'a' => ['O4', 'high'], 'b' => ['C6', 'high'], 'weight' => 36,
             'title' => 'Une audace qui réfléchit',
-            'text' => 'Vous aimez la nouveauté et vous pesez vos décisions. Cette combinaison est rare : elle permet d\'innover sans tout casser. Les communautés ont besoin de personnes capables de proposer du nouveau et d\'en mesurer le coût.',
+            'text' => 'Vous aimez la nouveauté et vous pesez vos décisions. Cette combinaison permet d\'innover sans tout casser. Les communautés ont besoin de personnes capables de proposer du nouveau et d\'en mesurer le coût.',
             'question' => 'Quelle idée nouvelle ai-je déjà bien examinée et pourrais-je proposer ?', 'step' => 'Présenter une idée nouvelle, avec ses risques, à une personne de confiance', 'plan' => 'DEVELOPPEMENT'],
         ['id' => 'heart-and-edge', 'kind' => 'tension', 'a' => ['A6', 'high'], 'b' => ['A4', 'low'], 'weight' => 38,
             'title' => 'Un cœur tendre, une voix qui s\'affirme',
@@ -93,7 +93,7 @@ final class InsightEngine
             'text' => 'Vous donnez votre temps et vos ressources : on peut compter sur vous quand il faut passer des paroles aux actes. Veillez à ne pas vous épuiser à répondre à tous les besoins.',
             'question' => 'À quels besoins suis-je appelé à répondre, et lesquels ne sont pas pour moi ?', 'step' => 'Choisir une cause à soutenir et en laisser une autre', 'plan' => 'INTENDANCE'],
         ['id' => 'faith-prayer', 'codes' => ['FOI', 'INTERCESSION'], 'kind' => 'calling', 'weight' => 40, 'title' => 'Une foi qui prie',
-            'text' => 'Vous croyez que Dieu agit et vous le lui demandez : la foi et l\'intercession forment ensemble un appel à soutenir d\'autres personnes et des projets dans la durée de la prière.',
+            'text' => 'Vous croyez que Dieu agit et vous le lui demandez : la foi et l\'intercession forment ensemble un appel à soutenir dans la prière, et dans la durée, d\'autres personnes et des projets.',
             'question' => 'Qui ou quoi Dieu me demande-t-il de porter dans la prière ?', 'step' => 'Tenir un carnet de prière de trois personnes ou projets', 'plan' => 'VIE'],
         ['id' => 'wisdom-leads', 'codes' => ['PRESIDENCE', 'SAGESSE'], 'kind' => 'calling', 'weight' => 38, 'title' => 'Conduire avec sagesse',
             'text' => 'Vous savez organiser et décider, et vous le faites avec discernement : on vous confie des responsabilités parce que vous pesez avant d\'agir.',
@@ -364,7 +364,7 @@ final class InsightEngine
         $names = array_map(fn ($k) => $convergence['axes'][$k]['left'].' / '.$convergence['axes'][$k]['right'], $div);
 
         return $this->insight('divergent', 'tension', 'Une zone à observer : vos tests ne disent pas tout à fait la même chose',
-            'Sur '.(\count($names) > 1 ? 'les axes' : 'l\'axe').' « '.implode(' », « ', $names).' », vos tests divergent. Ce n\'est pas une erreur : une méthode mesure ce que vous dites, une autre vos traits, une autre vos préférences. '
+            'Sur '.(\count($names) > 1 ? 'les axes' : 'l\'axe').' « '.implode(' », « ', $names).' », vos tests divergent. Ce n\'est pas une erreur : chaque test regarde une facette différente de vous (votre manière d\'agir, vos traits de fond, vos motivations ou vos préférences). '
             .'C\'est souvent là que vous vous adaptez, ou que vous vous voyez autrement que les autres ne vous voient. Demander à trois proches leur regard éclaire ce point.',
             array_map(fn ($n) => [$n, 'Les tests divergent.'], $names), ['disc', 'bigfive', 'type'], 55,
             'Et eux, comment me voient-ils sur ce point ?', 'Demander le regard de trois proches sur ce point', 'VIE');
