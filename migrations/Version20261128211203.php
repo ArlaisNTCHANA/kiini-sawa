@@ -20,12 +20,12 @@ final class Version20261128211203 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE couple_item ADD place VARCHAR(255) DEFAULT NULL, ADD period VARCHAR(80) DEFAULT NULL, ADD budget VARCHAR(80) DEFAULT NULL, ADD memory LONGTEXT DEFAULT NULL, ADD lived_at DATE DEFAULT NULL');
+        $this->addSql('ALTER TABLE couple_item ADD place VARCHAR(255) DEFAULT NULL, ADD dream_period VARCHAR(80) DEFAULT NULL, ADD budget VARCHAR(80) DEFAULT NULL, ADD memory LONGTEXT DEFAULT NULL, ADD lived_at DATE DEFAULT NULL');
     }
 
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE couple_item DROP place, DROP period, DROP budget, DROP memory, DROP lived_at');
+        $this->addSql('ALTER TABLE couple_item DROP place, DROP dream_period, DROP budget, DROP memory, DROP lived_at');
     }
 }

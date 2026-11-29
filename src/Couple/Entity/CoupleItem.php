@@ -62,8 +62,8 @@ class CoupleItem
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $place = null;
 
-    /** Période envisagée en clair (« été 2027 », « pour nos 10 ans »). */
-    #[ORM\Column(length: 80, nullable: true)]
+    /** Période envisagée en clair (« été 2027 », « pour nos 10 ans »). PERIOD est un mot réservé de MariaDB. */
+    #[ORM\Column(name: 'dream_period', length: 80, nullable: true)]
     private ?string $period = null;
 
     /** Budget estimé en clair (« 1 500 € », « 900 000 FCFA »). */

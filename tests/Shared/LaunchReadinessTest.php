@@ -84,21 +84,24 @@ class LaunchReadinessTest extends WebTestCase
     /**
      * Compatibilité MariaDB (Hostinger) : aucun nom de table ou de colonne non protégé ne doit être un mot
      * réservé. « value » s'ajoute à la liste : MariaDB accepte « INSERT INTO t VALUE (…) », donc
-     * « INSERT INTO value (…) » échoue.
+     * « INSERT INTO value (…) » échoue. « period » aussi (29/11/2026) : « ALTER TABLE t ADD period … » échoue
+     * (PERIOD FOR des tables versionnées), même si une table créée d'un coup l'accepte ; transaction.period, créée
+     * ainsi en production, reste tolérée.
      */
     public function testNoReservedWordsInSchema(): void
     {
         self::bootKernel();
         $em = static::getContainer()->get('doctrine')->getManager();
         $keywords = new \Doctrine\DBAL\Platforms\Keywords\MariaDBKeywords();
-        $isReserved = fn (string $name) => !str_starts_with($name, '`') && ($keywords->isKeyword($name) || \in_array(strtolower($name), ['value', 'values'], true));
+        $isReserved = fn (string $name) => !str_starts_with($name, '`') && ($keywords->isKeyword($name) || \in_array(strtolower($name), ['value', 'values', 'period'], true));
         $problems = [];
         foreach ($em->getMetadataFactory()->getAllMetadata() as $meta) {
             if ($isReserved($meta->getTableName())) {
                 $problems[] = 'table '.$meta->getTableName();
             }
             foreach ($meta->getFieldNames() as $field) {
-                if (!($meta->getFieldMapping($field)->quoted ?? false) && $isReserved($meta->getColumnName($field))) {
+                if (!($meta->getFieldMapping($field)->quoted ?? false) && $isReserved($meta->getColumnName($field))
+                    && 'transaction.period' !== $meta->getTableName().'.'.$meta->getColumnName($field)) {
                     $problems[] = $meta->getTableName().'.'.$meta->getColumnName($field);
                 }
             }
