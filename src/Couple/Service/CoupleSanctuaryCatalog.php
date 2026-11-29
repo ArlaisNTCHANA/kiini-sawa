@@ -133,7 +133,7 @@ final class CoupleSanctuaryCatalog implements EditableTextProvider
                 ],
                 4 => [
                     'title' => 'Parler vrai avec douceur',
-                    'verse' => 'Éphésiens 4:15 — En professant la vérité dans l\'amour, nous croîtrons à tous égards.',
+                    'verse' => 'Éphésiens 4:15 — Professant la vérité dans la charité, nous croissions à tous égards en celui qui est le chef, Christ.',
                     'reflection' => 'La vérité sans amour blesse ; l\'amour sans vérité étouffe. La maturité du couple naît quand nous pouvons tout nous dire avec respect.',
                     'question' => 'Y a-t-il un sujet que nous évitons et que nous pourrions aborder calmement ensemble ?',
                 ],
@@ -154,7 +154,7 @@ final class CoupleSanctuaryCatalog implements EditableTextProvider
                 1 => [
                     'title' => 'Écouter pour comprendre, pas pour répondre',
                     'verse' => 'Jacques 1:19 — Que tout homme soit prompt à écouter, lent à parler.',
-                    'reflection' => 'Souvent, nous préparons notre réponse pendant que l\'autre parle encore. L\'écoute véritable est un cadeau rare qui apaise immédiatement les tensions.',
+                    'reflection' => 'Souvent, nous préparons notre réponse pendant que l\'autre parle encore. Écouter vraiment est un cadeau rare, qui apaise souvent les tensions.',
                     'question' => 'À quoi vois-tu que je t\'écoute vraiment ?',
                 ],
                 2 => [
@@ -172,7 +172,7 @@ final class CoupleSanctuaryCatalog implements EditableTextProvider
                 4 => [
                     'title' => 'Réparer vite, ne pas laisser la rancœur s\'installer',
                     'verse' => 'Éphésiens 4:26 — Que le soleil ne se couche pas sur votre colère.',
-                    'reflection' => 'La réconciliation rapide est un muscle. Plus nous choisissons l\'humilité tôt, moins les murs ont le temps de se construire.',
+                    'reflection' => 'Se réconcilier vite, cela s\'apprend. Plus tôt nous choisissons l\'humilité, moins les murs ont le temps de se construire.',
                     'question' => 'Quel geste ou quelle phrase t\'aide le plus à tourner la page après une tension ?',
                 ],
                 5 => [
@@ -203,7 +203,7 @@ final class CoupleSanctuaryCatalog implements EditableTextProvider
                 ],
                 3 => [
                     'title' => 'Épargner pour bâtir l\'avenir',
-                    'verse' => 'Proverbes 13:11 — Celui qui amasse peu à peu augmente son bien.',
+                    'verse' => 'Proverbes 13:11 — Celui qui amasse peu à peu l\'augmente.',
                     'reflection' => 'Chaque petite réserve construite avec discipline protège le foyer et prépare les grands projets.',
                     'question' => 'Quel projet concret voulons-nous financer en priorité cette année ?',
                 ],

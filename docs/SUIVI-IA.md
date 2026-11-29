@@ -28,7 +28,10 @@ validées une à une).
   dans l'administration garde la version du fondateur.
 - **Textes du site** (29/11/2026) : textes modifiables (t()) et écrans relus, 6 corrections validées (vitrine,
   feedback, bas de page des plans imprimés). « Partenaire » seul remplacé par « Partenaire de Redevabilité » (≈ 45 endroits visibles, Boussole JS comprise, fixture de parité régénérée) ; **les boutons gardent la version courte** (décision du fondateur).
-- **Reste à relire** : textes du site, pages légales, tests,
+- **E-mails, Sanctuaire du Couple, tests, pages légales** (29/11/2026) : 8 corrections validées (citations
+  bibliques exactes, « Partenaire de Redevabilité », Plan d'Intendance ajouté à l'article 1 des CGU). Les textes des
+  tests (≈ 23 000 mots) n'ont eu qu'une recherche ciblée : une lecture complète reste possible.
+- **Relecture terminée** pour tout ce qui est publié. Anciennement à relire : textes du site, pages légales, tests,
   Sanctuaire du Couple, e-mails.
 
 ## 28/11/2026 — Couple : « Nos rêves à deux »

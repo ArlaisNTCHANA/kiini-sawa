@@ -1,6 +1,6 @@
 ## 1. Objet
 
-Les présentes conditions encadrent l'utilisation de KIINI SAWA, un service en ligne qui aide chacun à clarifier sa raison d'être et à bâtir ses plans de vie, de croissance, de développement, de transmission et d'hygiène de vie, dans une approche d'inspiration chrétienne. En créant un compte, vous les acceptez.
+Les présentes conditions encadrent l'utilisation de KIINI SAWA, un service en ligne qui aide chacun à clarifier sa raison d'être et à bâtir ses plans de vie, de croissance, de développement personnel, d'hygiène de vie, d'intendance et de transmission, dans une approche d'inspiration chrétienne. En créant un compte, vous les acceptez.
 
 ## 2. Compte
 
@@ -16,7 +16,7 @@ Vous restez propriétaire de tout ce que vous saisissez. Vous nous accordez uniq
 
 ## 5. Partage avec d'autres utilisateurs
 
-Vous pouvez inviter un partenaire et lui ouvrir certaines données. Vous choisissez ce que vous partagez et pouvez retirer l'accès à tout moment. Vous vous engagez à respecter la confidentialité de ce qu'un autre utilisateur partage avec vous.
+Vous pouvez inviter un Partenaire de Redevabilité et lui ouvrir certaines données. Vous choisissez ce que vous partagez et pouvez retirer l'accès à tout moment. Vous vous engagez à respecter la confidentialité de ce qu'un autre utilisateur partage avec vous.
 
 ## 6. Comportements interdits
 

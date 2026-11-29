@@ -13,7 +13,7 @@ KIINI SAWA vous aide à formuler votre raison d'être, vos valeurs, vos plans et
 | Profil (nom, ville, profession…), facultatif | Personnaliser votre espace | Exécution du contrat |
 | Plans, objectifs, rituels, planner, journal, résultats de tests de personnalité | Fournir le service d'accompagnement | Exécution du contrat |
 | Réflexions pouvant révéler vos convictions religieuses ou spirituelles | Fournir le service, dont l'approche est d'inspiration chrétienne | Votre consentement explicite, donné à l'inscription (art. 9.2.a du RGPD), retirable à tout moment en supprimant votre compte |
-| Données partagées avec un partenaire que vous choisissez | Redevabilité et encouragement mutuel | Votre action volontaire de partage |
+| Données partagées avec un Partenaire de Redevabilité que vous choisissez | Redevabilité et encouragement mutuel | Votre action volontaire de partage |
 | Données de facturation (offre payante) | Encaisser l'abonnement, obligations comptables | Exécution du contrat, obligation légale |
 | Journaux techniques (adresse IP, date de connexion) | Sécurité, prévention des abus | Intérêt légitime |
 
