@@ -20,7 +20,10 @@ validées une à une).
 - **Académie** (29/11/2026) : les 8 parcours relus, corrections validées (« Sous pression », « Choix et engagement »,
   « De la productivité à la fécondité » : « La Méthode » devient « le livre KIINI », « Mon Plan de Transmission » ;
   les autres parcours de plan étaient propres). En ligne après `app:academie:import <fichier> --textes` sur le serveur
-  (lancé par le fondateur ; refusé sans dégât si une leçon a été modifiée dans le studio).
+  (lancé par le fondateur ; refusé sans dégât si une leçon a été modifiée dans le studio). **Tout est en ligne** :
+  « Sous pression » et « Choix et engagement » par --textes ; « De la productivité à la fécondité » et « Mon Plan de
+  Transmission », retouchés dans le studio, par `app:academie:remplacer-phrase tous --fichier=content/academie/corrections/relecture-2026-11-29.yaml --lecons --enregistrer`
+  (12 leçons). Méthode à réutiliser pour tout parcours retouché dans le studio.
 - **Reste à relire** : personnages et lectures, textes du site, pages légales, tests,
   Sanctuaire du Couple, e-mails.
 
