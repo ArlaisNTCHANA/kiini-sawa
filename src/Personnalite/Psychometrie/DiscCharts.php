@@ -15,7 +15,9 @@ final class DiscCharts
     public static function all(array $scores): array
     {
         return [
-            'compass' => self::uri(self::compass($scores['natural'], $scores['adapted'])),
+            // Le profil naturel va de 0 à 33 % (le profil adapté de 0 à 100 %) : ses écarts à la moyenne sont triplés pour
+            // placer les deux profils sur la même échelle
+            'compass' => self::uri(self::compass(array_map(fn ($v) => 25 + 3 * ($v - 25), $scores['natural']), $scores['adapted'])),
             'graphs' => self::uri(self::graphs($scores['natural'], $scores['adapted'])),
             'gauge' => self::uri(self::gauge($scores['gap'])),
             'badge' => self::uri(self::badge($scores['primary'].($scores['secondary'] ?? ''), Content::get('disc.dimensions')[$scores['primary']]['color'])),
@@ -76,18 +78,19 @@ final class DiscCharts
     public static function graphs(array $natural, array $adapted): string
     {
         $svg = "<svg xmlns='http://www.w3.org/2000/svg' width='640' height='270' viewBox='0 0 640 270'>";
-        foreach ([[0, 'Profil naturel', $natural, false], [330, 'Profil adapté', $adapted, true]] as [$ox, $title, $s, $outline]) {
+        // Chaque graphique a sa propre échelle : le profil naturel ne peut pas dépasser 33 %, le profil adapté va jusqu'à 100 %
+        foreach ([[0, 'Profil naturel', $natural, false, 34], [330, 'Profil adapté', $adapted, true, 60]] as [$ox, $title, $s, $outline, $top]) {
             $svg .= "<rect x='".($ox + 4)."' y='4' width='302' height='262' rx='14' fill='#F8FAFC' stroke='#E2E8F0'/>";
             $svg .= "<text x='".($ox + 24)."' y='34' ".self::FONT." font-size='15' font-weight='bold' fill='#0F172A'>$title</text>";
             $base = 228;
             $h = 160;
-            $mid = $base - $h * 25 / 60;
+            $mid = $base - $h * 25 / $top;
             $svg .= "<line x1='".($ox + 20)."' y1='$mid' x2='".($ox + 290)."' y2='$mid' stroke='#94A3B8' stroke-width='1' stroke-dasharray='4,4'/>";
             $svg .= "<text x='".($ox + 22)."' y='".($mid - 5)."' ".self::FONT." font-size='9' fill='#94A3B8'>moyenne</text>";
             $svg .= "<line x1='".($ox + 20)."' y1='$base' x2='".($ox + 290)."' y2='$base' stroke='#CBD5E1'/>";
             foreach (DiscBank::LETTERS as $i => $l) {
                 $color = Content::get('disc.dimensions')[$l]['color'];
-                $bh = max(3, $h * min(60, $s[$l]) / 60);
+                $bh = max(3, $h * min($top, $s[$l]) / $top);
                 $x = $ox + 34 + $i * 66;
                 $fill = $outline ? "fill='".self::LIGHT[$l]."' stroke='$color' stroke-width='2'" : "fill='$color'";
                 $svg .= sprintf("<rect x='%d' y='%.1f' width='40' height='%.1f' rx='5' %s/>", $x, $base - $bh, $bh, $fill);
@@ -99,16 +102,17 @@ final class DiscCharts
         return $svg.'</svg>';
     }
 
-    /** Jauge de l'écart d'adaptation (0 à 50 points). */
+    /** Jauge de l'écart d'adaptation (part des paires de dimensions inversées, 0 à 67 affiché). */
     public static function gauge(int $gap): string
     {
         $w = 560;
         $x0 = 20;
-        $pos = $x0 + $w * min(50, $gap) / 50;
+        $max = 67;
+        $pos = $x0 + $w * min($max, max(3, $gap)) / $max;
         $svg = "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='86' viewBox='0 0 600 86'>";
-        foreach ([[0, 12, '#22C55E', 'Aligné'], [12, 25, '#F59E0B', 'Ajusté'], [25, 50, '#EF4444', 'Sous tension']] as [$a, $b, $color, $label]) {
-            $xa = $x0 + $w * $a / 50;
-            $xb = $x0 + $w * $b / 50;
+        foreach ([[0, 17, '#22C55E', 'Aligné'], [17, 33, '#F59E0B', 'Ajusté'], [33, $max, '#EF4444', 'Sous tension']] as [$a, $b, $color, $label]) {
+            $xa = $x0 + $w * $a / $max;
+            $xb = $x0 + $w * $b / $max;
             $svg .= sprintf("<rect x='%.1f' y='30' width='%.1f' height='16' fill='%s' fill-opacity='0.85'/>", $xa, $xb - $xa, $color);
             $svg .= sprintf("<text x='%.1f' y='68' %s font-size='11' fill='#475569'>%s</text>", $xa + 6, self::FONT, $label);
         }

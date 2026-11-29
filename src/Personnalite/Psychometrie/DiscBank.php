@@ -16,6 +16,21 @@ final class DiscBank
 {
     public const LETTERS = ['D', 'I', 'S', 'C'];
 
+    /** Écart minimal (en nombre de choix sur 24) pour qu'un ordre entre deux dimensions compte. */
+    public const TOLERANCE = 1;
+
+    /** En dessous, les réponses sont trop dispersées pour lire un écart (au hasard : 0,13 environ ; profil net : 0,35 et plus). */
+    public const MIN_CLARITY = 0.2;
+
+    /**
+     * Scores à jour d'une passation : les passations antérieures au calcul du 29/11/2026 (sans « v ») sont recalculées à
+     * partir des réponses enregistrées. Rien n'est réécrit en base.
+     */
+    public static function current(array $scores, array $answers): array
+    {
+        return ($scores['v'] ?? 1) >= 2 || [] === $answers ? $scores : self::score($answers);
+    }
+
     /** Bloc => [D, I, S, C] */
     public const BLOCKS = [
         1 => ['Décidé', 'Enthousiaste', 'Patient', 'Précis'],
@@ -75,12 +90,7 @@ final class DiscBank
         $adapted = self::shares($most);
         $naturalCounts = array_map(fn ($l) => $n - $l, $least);
         $natural = self::shares($naturalCounts);
-        $shifts = [];
-        $gap = 0;
-        foreach (self::LETTERS as $l) {
-            $shifts[$l] = $adapted[$l] - $natural[$l];
-            $gap += abs($shifts[$l]);
-        }
+        [$gap, $shifts, $clear] = self::adaptation($most, $least, $n);
         // Ordre du profil naturel ; à égalité, la dimension la plus souvent choisie en « le plus » l'emporte
         $keys = self::LETTERS;
         usort($keys, fn ($x, $y) => [$naturalCounts[$y], $most[$y]] <=> [$naturalCounts[$x], $most[$x]]);
@@ -94,9 +104,60 @@ final class DiscBank
             // Deuxième dimension retenue si elle est nettement présente
             'secondary' => $order[$keys[1]] >= 25 ? $keys[1] : null,
             'adaptedPrimary' => array_key_first($adaptedOrder),
-            'gap' => (int) round($gap / 2),
+            'gap' => $gap,
             'shifts' => $shifts,
+            'clear' => $clear,
+            'v' => 2,
         ];
+    }
+
+    /**
+     * Écart entre profil naturel et profil adapté (calcul du 29/11/2026).
+     *
+     * Les deux profils ne sont pas sur la même échelle : l'adapté (« le plus ») va de 0 à 100 %, le naturel (« le moins »
+     * inversé) de 0 à 33 %. Les comparer point par point gonflait l'écart chez toute personne au profil net (une personne
+     * qui répond de façon parfaitement cohérente obtenait « écart marqué »). On compare donc l'ORDRE des dimensions :
+     * pour chacune des 6 paires (D-I, D-S…), on regarde si le profil adapté et le profil naturel les classent en sens
+     * inverse, chacun avec un écart d'au moins TOLERANCE choix. Égalités et petites différences ne comptent pas.
+     *
+     * - gap : part des paires inversées, de 0 à 100 (0, 17, 33, 50…) ;
+     * - shifts : pour chaque dimension, paires où elle passe devant (+1) ou derrière (-1) dans le profil adapté ;
+     * - clear : les réponses dessinent-elles des préférences nettes ? Sinon l'écart n'est pas lisible (réponses très
+     *   dispersées, ou passées trop vite).
+     *
+     * @param array<string, int> $most  nombre de « le plus » par dimension
+     * @param array<string, int> $least nombre de « le moins » par dimension
+     *
+     * @return array{0: int, 1: array<string, int>, 2: bool}
+     */
+    public static function adaptation(array $most, array $least, int $n): array
+    {
+        $shifts = array_fill_keys(self::LETTERS, 0);
+        $pairs = $inverted = 0;
+        foreach (self::LETTERS as $i => $x) {
+            foreach (\array_slice(self::LETTERS, $i + 1) as $y) {
+                ++$pairs;
+                $adapted = $most[$x] - $most[$y];      // > 0 : x devant y dans le profil adapté
+                $natural = $least[$y] - $least[$x];    // > 0 : x devant y dans le profil naturel
+                if ($adapted >= self::TOLERANCE && $natural <= -self::TOLERANCE) {
+                    ++$inverted;
+                    ++$shifts[$x];
+                    --$shifts[$y];
+                } elseif ($adapted <= -self::TOLERANCE && $natural >= self::TOLERANCE) {
+                    ++$inverted;
+                    ++$shifts[$y];
+                    --$shifts[$x];
+                }
+            }
+        }
+        // Netteté : distance de chaque profil à des réponses données au hasard (0 : aucune préférence)
+        $spread = fn (array $deviations) => sqrt(array_sum(array_map(fn ($d) => $d * $d, $deviations))) / max(1, $n);
+        $clarity = min(
+            $spread(array_map(fn ($c) => $c - $n / 4, $most)),
+            $spread(array_map(fn ($c) => $n / 4 - $c, $least)),
+        );
+
+        return [(int) round(100 * $inverted / $pairs), $shifts, $clarity >= self::MIN_CLARITY];
     }
 
     /** @param array<string, int> $counts @return array<string, int> parts entières dont la somme fait 100 */

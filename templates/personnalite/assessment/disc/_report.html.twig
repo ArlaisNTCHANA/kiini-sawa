@@ -93,20 +93,20 @@
 <div class="dr-page">
     <div class="dr-kicker">Ce que vous êtes, ce que vous montrez</div>
     <h2>Profil naturel et profil adapté</h2>
-    <p class="dr-lead">La ligne pointillée indique la moyenne (25 %). Une dimension au-dessus de la ligne est marquée chez vous ; en dessous, elle est plus discrète.</p>
+    <p class="dr-lead">La ligne pointillée indique la moyenne (25 %). Une dimension au-dessus de la ligne est marquée chez vous ; en dessous, elle est plus discrète. Les deux graphiques n'ont pas la même échelle : le profil naturel vient des mots que vous avez écartés et ne dépasse jamais 33 %, le profil adapté vient des mots choisis et peut aller jusqu'à 100 %. On ne compare donc pas leurs pourcentages, mais l'ordre de vos dimensions.</p>
     <img class="dr-img" src="{{ disc.charts.graphs }}" alt="Graphiques du profil naturel et du profil adapté">
     <table class="dr-table" style="margin-top: 10px;">
-        <tr><th>Dimension</th><th>Naturel</th><th>Adapté</th><th>Écart</th></tr>
+        <tr><th>Dimension</th><th>Naturel</th><th>Adapté</th><th>Dans votre contexte</th></tr>
         {% for l, prof in disc.profiles %}
             <tr><td><strong style="color: {{ prof.color }};">{{ l }}</strong> · {{ prof.name }}</td><td>{{ disc.natural[l] }} %</td><td>{{ disc.adapted[l] }} %</td>
-                <td>{% set sh = disc.shifts[l] %}{{ sh > 0 ? '+' ~ sh : sh }}</td></tr>
+                <td>{% set sh = disc.clear ?? true ? disc.shifts[l] : 0 %}{{ sh > 0 ? 'passe devant' : (sh < 0 ? 'en retrait' : 'comme votre nature') }}</td></tr>
         {% endfor %}
     </table>
-    <h3 style="margin-top: 18px;">Votre effort d'adaptation : {{ disc.gapReading[0]|lower }} ({{ disc.gap }} points)</h3>
+    <h3 style="margin-top: 18px;">Votre effort d'adaptation : {{ disc.gapReading[0]|lower }}{% if disc.clear ?? true %} ({{ disc.inverted }} paire{{ disc.inverted > 1 ? 's' }} de dimensions sur 6 en sens inverse){% endif %}</h3>
     <img class="dr-img" src="{{ disc.charts.gauge }}" alt="Jauge de l'écart entre profil naturel et profil adapté" style="max-width: 560px;">
     <p>{{ disc.gapReading[1] }}</p>
-    {% if disc.more|length %}<p>• Votre contexte vous demande de <strong>{{ disc.more|join(', ') }}</strong>.</p>{% endif %}
-    {% if disc.less|length %}<p>• Vous mettez en retrait une part de votre côté <strong>{{ disc.less|join(', ')|lower }}</strong>.</p>{% endif %}
+    {% if (disc.clear ?? true) and disc.more|length %}<p>• Votre contexte vous demande de <strong>{{ disc.more|join(', ') }}</strong>.</p>{% endif %}
+    {% if (disc.clear ?? true) and disc.less|length %}<p>• Vous mettez en retrait une part de votre côté <strong>{{ disc.less|join(', ')|lower }}</strong>.</p>{% endif %}
     {% if disc.adaptedPrimary != disc.primary %}<p>• Dans votre contexte actuel, on vous voit surtout <strong style="color: {{ disc.adaptedProfile.color }};">{{ disc.adaptedProfile.name }}</strong>. Votre entourage ne connaît peut-être pas votre nature <strong>{{ p.name|lower }}</strong> : dites-leur ce dont vous avez besoin.</p>{% endif %}
     {% if disc.adaptation %}
         <div class="dr-tile" style="margin-top: 10px; background: {{ lights[disc.adaptedPrimary] }}; border-color: {{ lights[disc.adaptedPrimary] }};">
@@ -332,7 +332,7 @@
         <table class="dr-grid"><tr>
             <td><div class="dr-tile" style="background: #fff; border-color: #fff;"><div class="dr-label">Vos atouts</div><ul>{% for s in c.strengths|slice(0, 3) %}<li>{{ s }}</li>{% endfor %}</ul></div></td>
             <td><div class="dr-tile" style="background: #fff; border-color: #fff;"><div class="dr-label">À surveiller</div><ul>{% for s in c.watch|slice(0, 2) %}<li>{{ s }}</li>{% endfor %}</ul></div></td>
-            <td><div class="dr-tile" style="background: #fff; border-color: #fff;"><div class="dr-label">Votre écart</div><p style="margin: 0;"><strong>{{ disc.gapReading[0] }}</strong> ({{ disc.gap }} points)</p></div></td>
+            <td><div class="dr-tile" style="background: #fff; border-color: #fff;"><div class="dr-label">Votre écart</div><p style="margin: 0;"><strong>{{ disc.gapReading[0] }}</strong>{% if disc.clear ?? true %} ({{ disc.inverted }}/6){% endif %}</p></div></td>
         </tr></table>
     </div>
     <h3 style="margin-top: 18px;">Et maintenant ?</h3>

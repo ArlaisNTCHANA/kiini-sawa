@@ -26,7 +26,7 @@ final class ReportBuilder
     public function build(Assessment $a): array
     {
         $def = Instruments::CATALOG[$a->getInstrument()];
-        $scores = $a->getScores();
+        $scores = 'disc' === $def['bank'] ? DiscBank::current($a->getScores(), $a->getAnswers()) : $a->getScores();
         $report = ['instrument' => $def, 'slug' => $a->getInstrument(), 'assessment' => $a, 'quality' => $a->getQuality(),
             'template' => self::TEMPLATES[$a->getInstrument()] ?? null];
 
@@ -136,12 +136,12 @@ final class ReportBuilder
         foreach (DiscBank::LETTERS as $l) {
             $others[$l] = ['profile' => $p[$l], 'perception' => Content::get('disc.perception')[$primary][$l], 'interaction' => Content::get('disc.interaction')[$primary][$l]];
         }
-        // Ce que le contexte demande en plus ou en moins (écart d'au moins 8 points)
+        // Ce que le contexte demande en plus ou en moins : dimensions qui passent devant ou derrière d'autres
         $more = $less = [];
         foreach ($scores['shifts'] as $l => $shift) {
-            if ($shift >= 8) {
+            if ($shift >= 1) {
                 $more[] = $p[$l]['more'];
-            } elseif ($shift <= -8) {
+            } elseif ($shift <= -1) {
                 $less[] = $p[$l]['name'];
             }
         }
@@ -159,7 +159,8 @@ final class ReportBuilder
             'familyFigures' => DiscCombos::familyFigures($primary, $code),
             'adaptedCode' => $scores['adaptedPrimary'],
             'charts' => DiscCharts::all($scores),
-            'gapReading' => DiscProfiles::gapReading($scores['gap']),
+            'gapReading' => DiscProfiles::gapReading($scores['gap'], $scores['clear'] ?? true),
+            'inverted' => (int) round($scores['gap'] * 6 / 100),
             'more' => $more, 'less' => $less,
             'profiles' => $p,
             'others' => $others,

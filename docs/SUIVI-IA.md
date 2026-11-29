@@ -9,6 +9,22 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 29/11/2026 — DISC : calcul de l'effort d'adaptation corrigé
+
+- **Déployé le 29/11/2026** (accord du fondateur).
+
+Constat : l'écart naturel / adapté comparait point par point deux profils d'échelles différentes (adapté : « le plus »,
+0-100 % ; naturel : « le moins » inversé, 0-33 %). Toute personne au profil net obtenait « Écart marqué… signal de
+fatigue » (simulation : 100 % des profils D nets sans aucune adaptation), et des réponses au hasard un écart faible.
+Formule écrite le 17/11/2026 avec le questionnaire ; le modèle et les items ne sont pas en cause.
+- `DiscBank::adaptation()` : part des 6 paires de dimensions classées en sens inverse par les deux profils (tolérance
+  1 choix, égalités ignorées) ; `shifts` = paires gagnées/perdues ; `clear` = netteté des réponses (sinon « Écart non
+  lisible »). Seuils `DiscProfiles::gapReading` : < 17 faible, < 33 modéré, sinon marqué.
+- Passations anciennes recalculées à l'affichage depuis leurs réponses (`DiscBank::current`, clé `v` = 2), rien n'est
+  réécrit en base. Rapport : échelles des graphiques expliquées, colonne « Dans votre contexte », boussole (naturel ×3),
+  jauge 0-67. `InsightEngine` et `TestHistory` adaptés. Test : `DiscTest::testAdaptationCountsOnlyInvertedPairs`.
+- Inchangés : profil (dominante, secondaire, nom), textes. Reste : encadré « Les 16 profils DISC » dans le rapport.
+
 ## 29/11/2026 — Relecture anti-IA : le livre KIINI
 
 Décision du fondateur : relire **tout ce qui est publié sur le site, livre compris**, pour retirer les traces

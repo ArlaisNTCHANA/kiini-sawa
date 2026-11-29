@@ -153,12 +153,12 @@ final class InsightEngine
     private function adaptationStrain(array $r, ?array $life, array $close = []): ?array
     {
         $disc = $r['disc']['disc'] ?? null;
-        if (!$disc || $disc['gap'] < 25) {
+        if (!$disc || $disc['gap'] < 33 || !($disc['clear'] ?? true)) {
             return null;
         }
-        $evidence = [['DISC', 'Écart de '.$disc['gap'].' points entre votre profil naturel ('.$disc['profile']['name'].') et votre profil adapté'.($disc['adaptedPrimary'] === $disc['primary'] ? ' (même dimension dominante, mais répartie autrement).' : ' ('.$disc['adaptedProfile']['name'].').')]];
+        $evidence = [['DISC', ($disc['inverted'] ?? (int) round($disc['gap'] * 6 / 100)).' paire(s) de dimensions sur 6 classées en sens inverse entre votre profil naturel ('.$disc['profile']['name'].') et votre profil adapté'.($disc['adaptedPrimary'] === $disc['primary'] ? ' (même dimension dominante, mais répartie autrement).' : ' ('.$disc['adaptedProfile']['name'].').')]];
         $sources = ['disc'];
-        $weight = 62 + min(14, (int) (($disc['gap'] - 25) / 3));
+        $weight = 62 + min(14, (int) (($disc['gap'] - 33) / 5));
         $text = 'Votre contexte vous demande de vivre assez loin de votre nature'.($disc['more'] ? ' : '.lcfirst(implode(', ', $disc['more'])) : '').'. '
             .'Cela peut durer longtemps sans se voir, mais cela consomme de l\'énergie.';
         $n = $r['bigfive']['bf']['domains']['N'] ?? null;

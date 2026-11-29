@@ -55,7 +55,11 @@ class DiscTest extends WebTestCase
         $this->assertSame(100, array_sum($s['natural']));
         $this->assertSame(100, array_sum($s['adapted']));
         $this->assertSame('D', $s['adaptedPrimary']);
-        $this->assertGreaterThan(25, $s['gap']);
+        // 29/11/2026 : réponses parfaitement cohérentes (D devant, C derrière, dans les deux colonnes) = aucune adaptation.
+        // L'ancien calcul comparait des échelles différentes (0-100 % et 0-33 %) et donnait 66 points, « écart marqué ».
+        $this->assertSame(0, $s['gap']);
+        $this->assertTrue($s['clear']);
+        $this->assertSame('Écart faible', \App\Personnalite\Psychometrie\DiscProfiles::gapReading($s['gap'], $s['clear'])[0]);
 
         // Mêmes choix pour le plus et pour le moins inversé : écart faible
         $mixed = [];
@@ -150,5 +154,39 @@ class DiscTest extends WebTestCase
         $this->assertContains('disc', Instruments::GROUPS['Personnalité']);
         $this->assertNotContains('style', array_merge(...array_values(Instruments::GROUPS)));
         $this->assertTrue(Instruments::exists('style'), 'Les anciens rapports restent lisibles');
+    }
+
+    /** Écart d'adaptation (29/11/2026) : seules les dimensions classées en sens inverse dans les deux profils comptent. */
+    public function testAdaptationCountsOnlyInvertedPairs(): void
+    {
+        $blocks = array_keys(DiscBank::BLOCKS);
+        // Le plus : D ; le moins : D aussi n'est pas possible, on choisit le moins I (I écarté) et le plus S une fois sur deux
+        // Nature S (S jamais écarté, D souvent écarté), contexte D (D souvent choisi) : D et S s'inversent
+        $answers = [];
+        foreach ($blocks as $i => $b) {
+            $answers['disc:'.$b] = 0 === $i % 3 ? 'SD' : (1 === $i % 3 ? 'DC' : 'DI');
+        }
+        $s = DiscBank::score($answers);
+        // Adapté : D (16) devant S (8) ; naturel : D écarté 8 fois, S jamais : S devant D -> paire inversée
+        $this->assertGreaterThan(0, $s['gap']);
+        $this->assertSame(1, $s['shifts']['D'] >= 1 ? 1 : 0);
+        $this->assertLessThan(0, $s['shifts']['S']);
+
+        // Réponses dispersées (chaque dimension autant choisie et écartée) : écart non lisible
+        $letters = DiscBank::LETTERS;
+        $flat = [];
+        foreach ($blocks as $i => $b) {
+            $flat['disc:'.$b] = $letters[$i % 4].$letters[($i + 1 + intdiv($i, 4)) % 4 === $i % 4 ? ($i + 2) % 4 : ($i + 1 + intdiv($i, 4)) % 4];
+        }
+        $f = DiscBank::score($flat);
+        $this->assertFalse($f['clear']);
+        $this->assertSame('Écart non lisible', \App\Personnalite\Psychometrie\DiscProfiles::gapReading($f['gap'], $f['clear'])[0]);
+
+        // Une passation enregistrée avec l'ancien calcul est recalculée à partir de ses réponses, sans rien réécrire
+        $old = ['gap' => 66, 'primary' => 'D'] + DiscBank::score(array_fill_keys(array_map(fn ($b) => 'disc:'.$b, $blocks), 'DC'));
+        unset($old['v']);
+        $old['gap'] = 66;
+        $this->assertSame(0, DiscBank::current($old, array_fill_keys(array_map(fn ($b) => 'disc:'.$b, $blocks), 'DC'))['gap']);
+        $this->assertSame(66, DiscBank::current(['v' => 1, 'gap' => 66], [])['gap']);
     }
 }

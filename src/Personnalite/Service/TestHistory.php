@@ -64,7 +64,7 @@ final class TestHistory
         }
         $list = array_reverse(array_filter($this->assessments->findForUser($user), fn (Assessment $a) => \in_array($a->getInstrument(), $def['instruments'], true)));
         foreach ($list as $a) {
-            $scores = $a->getScores();
+            $scores = 'disc' === $series ? DiscBank::current($a->getScores(), $a->getAnswers()) : $a->getScores();
             if ('type' === $series && empty($scores['type'])) {
                 continue;
             }
@@ -138,9 +138,9 @@ final class TestHistory
             ? sprintf('Votre nature reste %s : c\'est attendu, le profil naturel change peu.', mb_strtolower($dims[$last['primary']]['name']))
             : sprintf('Votre dimension naturelle dominante est passée de %s à %s : vérifiez si un contexte particulier a pu influencer vos réponses.', mb_strtolower($dims[$first['primary']]['name']), mb_strtolower($dims[$last['primary']]['name']));
         $reading[] = match (true) {
-            $d <= -6 => sprintf('Votre écart d\'adaptation a diminué (%d → %d points) : votre contexte vous demande moins d\'effort, ou vous y avez trouvé votre place.', $first['gap'], $last['gap']),
-            $d >= 6 => sprintf('Votre écart d\'adaptation a augmenté (%d → %d points) : votre contexte vous demande davantage. Veillez à votre énergie.', $first['gap'], $last['gap']),
-            default => sprintf('Votre écart d\'adaptation est stable (%d → %d points).', $first['gap'], $last['gap']),
+            $d <= -17 => sprintf('Votre écart d\'adaptation a diminué (%d → %d sur 100) : votre contexte vous demande moins d\'effort, ou vous y avez trouvé votre place.', $first['gap'], $last['gap']),
+            $d >= 17 => sprintf('Votre écart d\'adaptation a augmenté (%d → %d sur 100) : votre contexte vous demande davantage. Veillez à votre énergie.', $first['gap'], $last['gap']),
+            default => sprintf('Votre écart d\'adaptation est stable (%d → %d sur 100).', $first['gap'], $last['gap']),
         };
         if ($first['adaptedPrimary'] !== $last['adaptedPrimary']) {
             $reading[] = sprintf('En contexte, on vous voit désormais plutôt %s (auparavant %s).', mb_strtolower($dims[$last['adaptedPrimary']]['name']), mb_strtolower($dims[$first['adaptedPrimary']]['name']));

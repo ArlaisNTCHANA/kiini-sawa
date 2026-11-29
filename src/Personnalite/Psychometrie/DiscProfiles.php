@@ -153,11 +153,12 @@ final class DiscProfiles
     ];
 
     /** Lecture de l'écart entre profil naturel et adapté. */
-    public static function gapReading(int $gap): array
+    public static function gapReading(int $gap, bool $clear = true): array
     {
         return match (true) {
-            $gap < 12 => ['Écart faible', 'Votre façon d\'agir en contexte ressemble à votre nature : votre situation actuelle vous demande peu d\'effort d\'adaptation.'],
-            $gap < 25 => ['Écart modéré', 'Vous ajustez votre comportement à votre contexte : c\'est utile, à condition de vous ménager des temps où vous pouvez être vous-même.'],
+            !$clear => ['Écart non lisible', 'Vos réponses ne dessinent pas de préférences assez nettes pour comparer votre profil naturel et votre profil adapté. Si vous avez répondu vite ou en hésitant beaucoup, repassez le test au calme, en pensant à une situation précise.'],
+            $gap < 17 => ['Écart faible', 'Votre façon d\'agir en contexte ressemble à votre nature : votre situation actuelle vous demande peu d\'effort d\'adaptation.'],
+            $gap < 33 => ['Écart modéré', 'Vous ajustez votre comportement à votre contexte : c\'est utile, à condition de vous ménager des temps où vous pouvez être vous-même.'],
             default => ['Écart marqué', 'Vous vous adaptez fortement à votre contexte. Si cela dure, c\'est un signal de fatigue possible : vérifiez ce qui vous oblige à vous contraindre, et parlez-en.'],
         };
     }
