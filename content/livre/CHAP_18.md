@@ -18,7 +18,7 @@ Ce chapitre ouvre le **Plan d'Intendance**, consacré à ce que tu as déjà ent
 
 Un intendant, c'est quelqu'un qui gère le bien d'un autre. Il en a la charge, il en a l'usage, il en a même la responsabilité entière. Mais il sait qu'un jour, il en rendra compte. Paul le résume en une phrase : « ce qu'on demande des dispensateurs, c'est que chacun soit trouvé fidèle » (1 Corinthiens 4:2).
 
-Ce changement de regard transforme tout.
+Ce changement de regard change tout dans ta manière de gérer.
 
 | Le propriétaire se demande | L'intendant se demande |
 | --- | --- |

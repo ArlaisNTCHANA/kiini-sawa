@@ -37,7 +37,7 @@ Imagine une corde très longue. Elle traverse la pièce où tu te trouves, et co
 
 Pose-toi alors la question : pourquoi consacrer autant d'énergie aux premiers centimètres, et si peu à ce qui vient après ?
 
-Notre vie est brève. Mais sa portée peut être éternelle. Et la question qui déplace tout devient : **qu'est-ce qui aura encore de la valeur quand cette vie sera terminée ?**
+Notre vie est brève. Mais sa portée peut être éternelle. La question devient alors : **qu'est-ce qui aura encore de la valeur quand cette vie sera terminée ?**
 
 ### Quand le présent fait mal
 
@@ -45,7 +45,7 @@ La perspective de l'éternité ne nie pas la douleur. Elle lui refuse le dernier
 
 Paul écrit : « nos légères afflictions du moment présent produisent pour nous, au delà de toute mesure, un poids éternel de gloire, parce que nous regardons, non point aux choses visibles, mais à celles qui sont invisibles ; car les choses visibles sont passagères, et les invisibles sont éternelles » (2 Corinthiens 4:17-18).
 
-Paul ne parle pas depuis un bureau confortable. Il a été battu, emprisonné, naufragé. Il ne minimise pas la souffrance. Elle est présente, mais elle n'est pas éternelle. Elle est douloureuse, mais elle n'est pas souveraine. Elle peut marquer une saison sans définir ta destination.
+Paul ne parle pas depuis un bureau confortable. Il a été battu, emprisonné, naufragé. Il ne minimise pas la souffrance : elle est présente et douloureuse, mais elle n'est ni éternelle ni souveraine. Elle peut marquer une saison sans définir ta destination.
 
 > **Ce que tu traverses est réel. Mais ce n'est pas toute la réalité.**
 

@@ -8,7 +8,7 @@
 
 Avant d'écrire le moindre plan, il faut nommer une tension. Parce qu'un plan de vie honnête commence par la vérité, pas par le confort.
 
-Dans beaucoup de livres de développement personnel, on te promet ceci : clarifie ton but, fixe tes objectifs, exécute avec rigueur, et tu obtiendras le résultat. C'est séduisant. C'est aussi faux. Et pour un croyant, c'est dangereux.
+Dans beaucoup de livres de développement personnel, on te promet ceci : clarifie ton but, fixe tes objectifs, exécute avec rigueur, et tu obtiendras le résultat. C'est séduisant, mais c'est faux, et pour un croyant, c'est dangereux.
 
 ### Joseph n'avait pas de plan de carrière
 
@@ -42,7 +42,7 @@ Joseph n'est pas le seul. L'Écriture offre d'autres parcours qui éclairent cet
 
 **David : la vision claire, le calendrier caché.** David est oint roi par le prophète Samuel alors qu'il n'est qu'un adolescent qui garde les troupeaux (1 Samuel 16). L'appel est clair, confirmé publiquement. Et pourtant, de longues années s'écoulent avant qu'il monte sur le trône : des années de fuite, de grottes, de menaces de mort venant du roi en place. Avoir une vision claire ne signifie pas que le calendrier de son accomplissement t'appartient.
 
-**Néhémie : le plan rigoureux et la dépendance réelle.** Néhémie illustre l'autre versant : celui d'un homme qui planifie activement, avec une méthode remarquable, pour rebâtir les murailles de Jérusalem. Il prie, mais il prépare aussi sa demande au roi, anticipe le bois nécessaire, organise les équipes famille par famille, anticipe le sabotage de ses adversaires. Son histoire montre qu'un plan sérieux et une dépendance réelle à Dieu ne s'opposent pas : ils se tiennent ensemble. Nous y reviendrons souvent.
+**Néhémie : le plan rigoureux et la dépendance réelle.** Néhémie illustre l'autre versant : celui d'un homme qui planifie activement, avec une méthode remarquable, pour rebâtir les murailles de Jérusalem. Il prie, mais il prépare aussi sa demande au roi, prévoit le bois dont il aura besoin, organise les équipes famille par famille et se prépare aux attaques de ses adversaires. Son histoire montre qu'un plan sérieux et une dépendance réelle à Dieu ne s'opposent pas : ils se tiennent ensemble. Nous y reviendrons souvent.
 
 **Paul : la fidélité qui survit au plan.** Paul verra ses projets missionnaires interrompus à répétition : prisons, naufrages, voyages annulés ou retardés des années. Et c'est depuis une prison, sans savoir s'il en sortira vivant, qu'il écrit : « j'ai appris à être content de l'état où je me trouve » (Philippiens 4:11). Sa fidélité ne dépend pas de la réalisation de son plan. Elle le précède et lui survit.
 
@@ -55,7 +55,7 @@ Un plan de vie sérieux ressemble souvent à un mélange de Joseph et de Néhém
 | que tu ne choisis pas (la fosse, la prison, l'attente) | **Joseph** | Rester fidèle et excellent là où tu es, sans voir la suite |
 | où tu peux agir (une porte s'ouvre, une vision naît) | **Néhémie** | Traduire immédiatement la vision en plan rigoureux, et l'exécuter |
 
-Les deux sont également bibliques. Les deux sont également fidèles.
+Les deux attitudes sont bibliques, et aussi fidèles l'une que l'autre.
 
 ### Ce que ce livre te demande, en réalité
 
@@ -66,7 +66,7 @@ Il ne te demande pas de garantir un résultat. Il te demande de :
 3. agir avec excellence dans la saison où tu es, même si elle ressemble à la fosse, à la prison ou à l'attente ;
 4. rester ouvert à ce que la trajectoire finale t'appartienne moins que tu ne le penses.
 
-Si tu traverses une saison où rien ne semble « fonctionner », ce n'est pas forcément le signe que tu as mal exécuté ton plan. C'est peut-être, tout simplement, la saison de Joseph en prison : celle où l'on reste fidèle sans rien voir venir.
+Si tu traverses une saison où rien ne semble « fonctionner », ce n'est pas forcément le signe que tu as mal exécuté ton plan. C'est peut-être la saison de Joseph en prison : celle où l'on reste fidèle sans rien voir venir.
 
 ### Le Sanctuaire : ta relation au contrôle
 

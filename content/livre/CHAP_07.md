@@ -61,7 +61,7 @@ Une précision : ne cherche pas à t'étiqueter seul. Les dons spirituels se con
 
 Pour moi, ce sont **la gouvernance, la structuration et l'organisation**. Mettre de l'ordre, poser des règles claires, organiser une équipe ou un projet me semblait si naturel que je n'y voyais pas un talent. Ce sont les autres qui me l'ont fait remarquer.
 
-C'est exactement ce que nous avons vu avec Joseph et Néhémie : ce qui coule de source chez toi est souvent la trace de ta fonction.
+C'est ce que nous avons vu avec Joseph et Néhémie : ce qui coule de source chez toi est souvent la trace de ta fonction.
 
 ### Le Sanctuaire : l'inventaire de tes dons
 

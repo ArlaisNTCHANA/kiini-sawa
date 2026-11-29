@@ -45,7 +45,7 @@ Samson n'est pas un cas isolé. Chaque leader biblique porte une nature unique, 
 | **Samson** | Libérateur | Force surnaturelle | Le manque d'intentionnalité |
 | **Pierre** | Initiateur | Audace, élan | L'impulsivité |
 
-Ton Plan de Croissance s'attaque précisément à ce qui pourrait t'empêcher de vivre pleinement ce que ton Plan de Vie a révélé.
+Ton Plan de Croissance s'attaque à ce qui pourrait t'empêcher de vivre pleinement ce que ton Plan de Vie a révélé.
 
 ### On vieillit automatiquement, on ne grandit qu'intentionnellement
 
@@ -69,7 +69,7 @@ La croissance se décide. Et comme tout ce qui se décide, elle a besoin de **pr
 
 ### Les deux axes du Plan de Croissance
 
-Dans la méthode KIINI, le Plan de Croissance travaille deux axes, que nous allons explorer dans les deux prochains chapitres :
+Dans la méthode KIINI, le Plan de Croissance travaille deux axes, que nous verrons dans les deux prochains chapitres :
 
 1. **Caractère & Conviction** : le savoir-être. Qui deviens-tu quand personne ne regarde ? (chapitre 14)
 2. **Relation & Réseau** : le savoir-ensemble. Avec qui grandis-tu ? (chapitre 15)

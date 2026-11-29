@@ -16,7 +16,7 @@ Il était une heure du matin. Au milieu du marché plongé dans le noir, j'ai co
 
 On m'a donné beaucoup de conseils après cette aventure. Ils se résumaient en deux points : abandonner la sottise, et laisser partir la naïveté. J'ai abandonné la sottise de m'accrocher à un objet au péril de ma vie. Mais la naïveté, ce désir de croire que les gens peuvent changer, refusait de me quitter. Alors j'ai demandé à la sagesse de devenir ma conseillère. Et je continue de croire que ce monde peut changer.
 
-Jésus a dit à ses disciples : « Voici, je vous envoie comme des brebis au milieu des loups. Soyez donc prudents comme les serpents, et simples comme les colombes » (Matthieu 10:16). Ce soir-là, j'avais la simplicité de la colombe. Il me manquait la prudence du serpent. C'est exactement cela, le caractère : garder la bonté de son cœur, et y ajouter le discernement.
+Jésus a dit à ses disciples : « Voici, je vous envoie comme des brebis au milieu des loups. Soyez donc prudents comme les serpents, et simples comme les colombes » (Matthieu 10:16). Ce soir-là, j'avais la simplicité de la colombe. Il me manquait la prudence du serpent. C'est cela, le caractère : garder la bonté de son cœur, et y ajouter le discernement.
 
 ### Qui tu es quand personne ne regarde
 

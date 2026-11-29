@@ -4,9 +4,9 @@
 
 > « Que chacun examine ses propres œuvres, et alors il aura sujet de se glorifier pour lui seul, et non par rapport à autrui. » Galates 6:4
 
-Nous vivons à l'ère des vitrines. Les réseaux sociaux ont transformé nos vies en galeries d'exposition permanentes, où chacun présente soigneusement sa meilleure version : les vacances de rêve, la promotion, le couple épanoui, la maison parfaite, le ministère qui grandit. Et nous, spectateurs silencieux, absorbons ces images et commençons, presque malgré nous, à comparer.
+Nous vivons dans une ère où nos vies sont devenues des vitrines. Les réseaux sociaux ont transformé nos vies en galeries d'exposition permanentes, où chacun présente soigneusement sa meilleure version : les vacances de rêve, la promotion, le couple épanoui, la maison parfaite, le ministère qui grandit. Et nous, spectateurs silencieux, absorbons ces images et commençons, presque malgré nous, à comparer.
 
-La comparaison est peut-être l'un des poisons les plus discrets de notre époque. Elle ne frappe pas comme un coup brutal. Elle s'installe lentement, comme un doute qui grandit dans l'ombre. Un matin, tu regardes ta vie et tu ne vois plus ce que tu as accompli. Tu ne vois que ce que les autres semblent avoir de plus.
+La comparaison est peut-être l'un des poisons les plus discrets de notre époque. Elle ne frappe pas d'un coup : elle s'installe lentement, comme un doute qui grandit dans l'ombre. Un matin, tu regardes ta vie et tu ne vois plus ce que tu as accompli. Tu ne vois que ce que les autres semblent avoir de plus.
 
 Avant même de parler de ton but, il faut désarmer ce poison. Parce qu'on ne peut pas découvrir sa propre route en regardant sans cesse celle des autres.
 
@@ -26,11 +26,11 @@ La suite est tragique. La comparaison devient jalousie, la jalousie devient obse
 
 ### « Et celui-ci, Seigneur ? »
 
-Après sa résurrection, Jésus restaure Pierre et lui annonce ce que sera la fin de sa vie. La première réaction de Pierre ? Il se retourne, voit Jean, et demande : « Et celui-ci, Seigneur, que lui arrivera-t-il ? »
+Après sa résurrection, Jésus restaure Pierre et lui annonce ce que sera la fin de sa vie. Pierre se retourne aussitôt, voit Jean et demande : « Et celui-ci, Seigneur, que lui arrivera-t-il ? »
 
 La réponse de Jésus est d'une fermeté bouleversante : « Si je veux qu'il demeure jusqu'à ce que je vienne, que t'importe ? Toi, suis-moi. » (Jean 21:21-22).
 
-*Que t'importe ? Toi, suis-moi.* Le chemin de Jean n'est pas le tien. Ton appel n'est pas mesuré à sa règle. Dieu ne t'a pas créé pour être une copie, mais un original.
+*Que t'importe ? Toi, suis-moi.* Le chemin de Jean n'est pas le tien, et ton appel ne se mesure pas au sien. Dieu ne t'a pas créé pour être une copie, mais un original.
 
 ### Les symptômes de la comparaison
 
@@ -48,7 +48,7 @@ Elles montrent souvent que tu as perdu de vue ta propre boussole, et que tu as c
 
 La comparaison a une cousine : la dispersion. Tu vois quelqu'un réussir dans l'immobilier, tu veux te lancer dans l'immobilier. Un ami lance une chaîne vidéo, tu veux ta chaîne. Un prédicateur remplit des salles, tu veux sa scène. On appelle cela le **syndrome de l'objet brillant** : courir après chaque nouveauté qui scintille, sans jamais aller au bout d'aucune.
 
-Paul a une phrase saisissante sur ceux qui se comparent : « en se mesurant à leur mesure et en se comparant à eux-mêmes, ils manquent d'intelligence » (2 Corinthiens 10:12). La comparaison n'est pas seulement douloureuse. Elle rend aveugle.
+Paul a une phrase saisissante sur ceux qui se comparent : « en se mesurant à leur mesure et en se comparant à eux-mêmes, ils manquent d'intelligence » (2 Corinthiens 10:12). La comparaison fait souffrir ; pire, elle rend aveugle.
 
 ### Changer de référentiel
 
@@ -57,9 +57,9 @@ Arrêter de comparer ne veut pas dire devenir indifférent aux autres, ni refuse
 - passer de « où en suis-je par rapport aux autres ? » à « est-ce que je progresse par rapport à qui j'étais hier ? » ;
 - passer de « qu'est-ce qu'ils ont que je n'ai pas ? » à « qu'est-ce que Dieu a déposé en moi que je n'exploite pas encore ? ».
 
-Chacun a ses propres combats. La vie des autres n'est pas meilleure que la tienne ; elle est différente. Accepte qui tu es. Valorise ce que tu as. Investis dans ce que tu es appelé à devenir.
+Chacun a ses propres combats. La vie des autres n'est pas meilleure que la tienne ; elle est différente. Accepte qui tu es, valorise ce que tu as, et investis dans ce que tu es appelé à devenir.
 
-Et c'est exactement là que commence ce livre : pour arrêter de courir sur la piste des autres, tu as besoin de découvrir la tienne.
+C'est là que commence ce livre : pour arrêter de courir sur la piste des autres, tu as besoin de découvrir la tienne.
 
 ### Le Sanctuaire : prise de conscience
 

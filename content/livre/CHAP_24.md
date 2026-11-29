@@ -18,7 +18,7 @@ Ce livre ne veut pas mettre ce poids-là sur tes épaules. Si tu as rempli chaqu
 
 ### Job : la limite de l'explication
 
-Le livre de Job met en scène un homme intègre, qui n'a rien à se reprocher, et qui perd pourtant tout : ses biens, ses enfants, sa santé. Ses amis tentent d'expliquer sa souffrance en cherchant une faute cachée. C'est exactement le réflexe que ce chapitre veut désamorcer.
+Le livre de Job met en scène un homme intègre, qui n'a rien à se reprocher, et qui perd pourtant tout : ses biens, ses enfants, sa santé. Ses amis tentent d'expliquer sa souffrance en cherchant une faute cachée. C'est le réflexe que ce chapitre veut désamorcer.
 
 À la fin du livre, Dieu se révèle à Job. Mais il ne lui donne jamais le détail de ce qui s'est passé dans les coulisses. Et il reprend les amis de Job : « vous n'avez pas parlé de moi avec droiture comme l'a fait mon serviteur Job » (Job 42:7). Si même Job, modèle d'intégrité, n'obtient pas de justification à ce qu'il traverse, il serait présomptueux d'affirmer que chaque échec a toujours une cause identifiable et corrigible.
 

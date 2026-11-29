@@ -8,7 +8,7 @@ C'est ici que tout se joue. Tout ce que nous avons conçu jusqu'ici, ton but, ta
 
 ### La faillite de la volonté
 
-La volonté ressemble à la batterie d'un téléphone : elle se décharge au fil de la journée. Si tu comptes sur ta motivation pour prier, lire ou faire du sport après une journée épuisante, tu échoueras le plus souvent. Ce n'est pas un défaut de foi : la volonté humaine s'épuise, tout simplement.
+La volonté ressemble à la batterie d'un téléphone : elle se décharge au fil de la journée. Si tu comptes sur ta motivation pour prier, lire ou faire du sport après une journée épuisante, tu échoueras le plus souvent. Ce n'est pas un défaut de foi : la volonté humaine s'épuise.
 
 Le **système** est là pour prendre le relais quand la volonté fait défaut. Une habitude, c'est une décision que tu n'as plus besoin de reprendre chaque jour.
 

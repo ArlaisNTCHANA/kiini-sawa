@@ -2,11 +2,11 @@
 
 > « Je suis persuadé que celui qui a commencé en vous cette bonne œuvre la rendra parfaite pour le jour de Jésus-Christ. » Philippiens 1:6
 
-Tu es arrivé au terme de ce voyage. Et pourtant, quelque chose en toi sait que tout commence maintenant. Un plan de vie ne se lit pas : il se vit.
+Tu es arrivé à la fin de ce livre, mais pour toi, tout commence maintenant. Un plan de vie ne se lit pas : il se vit.
 
 Tu as désarmé la comparaison. Tu as accepté que le plan soit ta part et la providence celle de Dieu. Tu as cherché ton But de Dieu, non comme un projet lointain, mais comme une fonction qui s'exerce déjà. Tu as clarifié tes valeurs, nommé tes passions et tes dons, accueilli ta personnalité, écrit ta vision et tes objectifs. Tu as ouvert les cinq autres plans : ta croissance, ton développement, ton hygiène de vie, ton intendance, ta transmission. Et tu as relié le tout dans un système capable de tenir dans la durée.
 
-Tu as entre les mains les pièces d'un puzzle extraordinaire. Le vrai travail commence maintenant : l'assembler, jour après jour, avec patience, foi et persévérance.
+Tu as entre les mains toutes les pièces du puzzle. Le vrai travail commence maintenant : l'assembler, jour après jour, avec patience, foi et persévérance.
 
 ### Trois vérités pour la route
 

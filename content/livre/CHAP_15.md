@@ -20,7 +20,7 @@ Quand Jéthro voit Moïse juger seul le peuple du matin au soir, il ne le flatte
 
 ### Les cinq réseaux
 
-Dans la méthode KIINI, ton réseau est un écosystème qui te protège et te propulse, bien plus qu'une liste de contacts. Il comprend cinq réseaux, et chacun joue un rôle différent.
+Dans la méthode KIINI, ton réseau est bien plus qu'une liste de contacts : ce sont des personnes qui te protègent et te font avancer. Il comprend cinq réseaux, et chacun joue un rôle différent.
 
 | Réseau | Qui | Son rôle | Exemple biblique |
 | --- | --- | --- | --- |

@@ -38,7 +38,7 @@ Le consultant Simon Sinek a popularisé une idée que l'on appelle le Cercle d'o
 
 Ta vision, c'est ton pourquoi incarné dans une image de l'avenir. Elle répond à ces questions : quelle différence veux-je faire ? À quoi ressemblera ma vie quand j'aurai pleinement déployé ma fonction ? Qui sera transformé parce que j'aurai vécu ?
 
-### Les cinq qualités d'une vision puissante
+### Les cinq qualités d'une bonne vision
 
 | Qualité | Ce que cela veut dire |
 | --- | --- |

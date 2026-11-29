@@ -4,7 +4,7 @@
 
 > « Fais de l'Éternel tes délices, et il te donnera ce que ton cœur désire. » Psaume 37:4
 
-Une vie productive n'est pas forcément une vie vivante. On peut être productif dans une prison : produire, livrer, cocher des cases, sans jamais ressentir la joie profonde d'œuvrer pour ce qui nous passionne vraiment. Les passions et les intérêts sont le carburant qui transforme une existence correcte en une vie rayonnante.
+Une vie productive n'est pas forcément une vie vivante. On peut être productif dans une prison : produire, livrer, cocher des cases, sans jamais ressentir la joie de travailler pour ce qui nous passionne. Les passions et les intérêts sont le carburant qui transforme une existence correcte en une vie rayonnante.
 
 Beaucoup de croyants se méfient de leurs passions. On leur a appris que ce qui est agréable est suspect, et que la volonté de Dieu est forcément pénible. Pourtant, le psalmiste relie le désir du cœur et la joie trouvée en Dieu. Quand Dieu est au centre, nos désirs ne sont plus des ennemis : ils deviennent des indices.
 

@@ -22,7 +22,7 @@ Imagine un coureur qui s'entraîne pendant des années. Il devient rapide, endur
 
 C'est ce que j'appelle **le paradoxe du Faire sans l'Être** : beaucoup de mouvement, peu de progrès. Un cheval dans un manège bouge beaucoup, mais il n'arrive nulle part.
 
-Ces pensées ne trahissent aucune faiblesse. Elles signalent plutôt que tu es prêt pour autre chose : une vie délibérée, intentionnelle, ancrée dans ce pour quoi Dieu t'a créé.
+Ces pensées ne trahissent aucune faiblesse. Elles signalent plutôt que tu es prêt pour autre chose : une vie intentionnelle, ancrée dans ce pour quoi Dieu t'a créé.
 
 ### Pourquoi ce livre existe
 
@@ -42,7 +42,7 @@ Mais je veux être honnête avec toi dès la première page. Un plan de vie n'es
 
 ### Trois mots pour la route
 
-Avant d'entrer dans le vif du sujet, garde avec toi trois mots. Ils seront tes compagnons tout au long de ce voyage.
+Avant d'entrer dans le vif du sujet, garde avec toi trois mots. Ils t'accompagneront tout au long du livre.
 
 1. **Choix.** Fais le choix de vivre ta vie, et non celle de quelqu'un d'autre.
 2. **Constance.** Ne sois pas un spécialiste des commencements. Va jusqu'au bout.

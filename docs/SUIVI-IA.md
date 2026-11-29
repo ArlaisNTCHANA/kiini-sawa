@@ -9,6 +9,17 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 29/11/2026 — Relecture anti-IA : le livre KIINI
+
+Décision du fondateur : relire **tout ce qui est publié sur le site, livre compris**, pour retirer les traces
+d'écriture IA (style seulement, jamais le sens). Méthode et leçons du fondateur : compétence
+`.claude/skills/relecture-kiini/SKILL.md` (à suivre pour toute relecture ; corrections présentées **numérotées**,
+validées une à une).
+- **Livre** : 28 corrections validées dans `../livre-et-ressources/sources/livre/manuscrit.md` (copie d'avant :
+  `manuscrit.avant-relecture-2026-11-29.md`), puis `app:livre:sync`. Déployé le 29/11/2026.
+- **Reste à relire** : parcours de l'Académie, personnages et lectures, textes du site, pages légales, tests,
+  Sanctuaire du Couple, e-mails.
+
 ## 28/11/2026 — Couple : « Nos rêves à deux »
 
 - **Pas encore déployé** (attend l'accord du fondateur). Migration `Version20261128211203` (5 colonnes ajoutées à
