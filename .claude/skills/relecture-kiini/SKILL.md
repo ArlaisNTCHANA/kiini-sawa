@@ -77,6 +77,14 @@ chaque texte sonne écrit par un homme, chrétien, francophone, qui parle à que
   préférer le mot concret (« le bois dont il aura besoin », « les attaques de ses adversaires »). Et quand la phrase
   d'origine elle-même est obscure, la relecture doit la clarifier, pas seulement la retoucher.
 
+- **29/11/2026, Académie (« Sous pression », « Choix et engagement »)** : refusés « le cœur de l'affaire » (le
+  fondateur dit « le cœur du problème » : ne pas remplacer un mot courant et juste par un synonyme recherché),
+  « une force qui ne se repose pas » (une qualité ne se repose pas, une **personne** se repose : faire agir des
+  personnes, pas des abstractions), « ces deux forces » (nommer les choses au lieu d'y renvoyer par un mot vague),
+  « une pierre jetée dans un lac » sans explication (une image doit être expliquée en clair juste après). Il a
+  gardé l'original quand ma version n'apportait rien : **si l'original est clair, n'y touche pas, même s'il a un
+  air d'IA** (« vérité libératrice », « leçon précieuse » ont été gardés).
+
 ## Comment travailler
 
 1. **Lire le texte en entier** avant de toucher à quoi que ce soit.
