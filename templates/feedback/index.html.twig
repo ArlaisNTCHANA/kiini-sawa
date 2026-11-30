@@ -106,7 +106,7 @@
             {{ createForm }}
         </div>
     {% elseif open %}
-        <div class="ks-card fb-section"
+        <div class="ks-card fb-section" id="partager"
              x-data="{ tone: 'tu', messages: {{ messages|json_encode|e('html_attr') }}, msg: '', copied: '', canShare: !!navigator.share,
                        init() { this.msg = this.messages.tu },
                        setTone(t) { this.tone = t; this.msg = this.messages[t] },
@@ -153,7 +153,7 @@
     {% endif %}
 
     {% if request %}
-        {% include 'feedback/_summary.html.twig' %}
+        <div id="synthese">{% include 'feedback/_summary.html.twig' %}</div>
     {% endif %}
 
     {% if open %}
@@ -163,6 +163,7 @@
         </form>
     {% endif %}
 
+    {% set past = past|filter(p => p.count > 0) %}
     {% if past is not empty %}
         <div class="ks-card fb-section">
             <h2 class="ks-section-title" style="margin-top: 0;">{{ t('feedback.membre.passees', 'Mes demandes précédentes') }}</h2>

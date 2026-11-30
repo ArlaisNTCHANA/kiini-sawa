@@ -9,6 +9,24 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 30/11/2026 — Feedback : la page n'est plus vide en attendant 3 réponses
+
+Constat du fondateur : notification reçue, mais la page affichait « 0 réponse ». Les deux « 0 » venaient d'anciennes
+demandes vides ; la vraie réponse était sur la demande en cours, cachée par le seuil de 3 (anonymat).
+
+- `FeedbackService::summary()` renvoie aussi `named` (réponses signées, contenu complet) et `anonymous` (un nombre).
+- `templates/feedback/_summary.html.twig`, avant le seuil :
+  - points de progression « N réponses sur 3 » ;
+  - « Qui a répondu » : chaque réponse signée, dépliable ;
+  - « N réponse(s) anonyme(s) » sans contenu ni lien avec la personne ;
+  - bouton « Relancer mes proches » (`#partager`) ;
+  - « Les questions posées à vos proches ».
+- Après le seuil : la ligne « Ont signé leur réponse : … ».
+- `index.html.twig` : les anciennes demandes sans réponse sont masquées ; la notification pointe vers `#synthese`.
+- Règle tenue : une réponse anonyme ne montre ni son contenu ni le lien avec la personne avant 3 réponses.
+- Test : `FeedbackTest::testWhileWaitingSignedAnswersAreShownAndAnonymousOnesStayHidden`. Suite : 692 tests OK.
+- Proposé, non validé : « Votre propre regard » (la personne répond elle-même pour comparer).
+
 ## 30/11/2026 — Feedback nourricier : « Ce que {prénom} apporte »
 
 Demande du fondateur : recueillir dans le feedback de quoi aider la personne à formuler le But de Dieu pour sa vie.

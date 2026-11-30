@@ -291,7 +291,7 @@ final class FeedbackService
         $this->notifier->notify($request->getUser(), NotificationType::FEEDBACK_RECEIVED, $this->text('feedback.notif.reponse.titre'),
             $count >= self::MIN_FOR_DETAIL || $request->isForceRealName() ? $this->text('feedback.notif.reponse.detail')
                 : $this->text('feedback.notif.reponse.attente', ['nombre' => $count, 'seuil' => self::MIN_FOR_DETAIL]),
-            '/mes-tests/feedback');
+            '/mes-tests/feedback#synthese');
 
         return [];
     }
@@ -310,6 +310,7 @@ final class FeedbackService
         $strengths = $improvements = [];
         $purpose = ['spontane' => [], 'difference' => [], 'cherche' => []];
         $purposeTexts = [];
+        $respondents = [];
         foreach ($rows as $f) {
             foreach ((array) json_decode((string) $f->getQualities(), true) as $q) {
                 // Qualités ajoutées par les proches : même qualité écrite autrement regroupée
@@ -331,6 +332,15 @@ final class FeedbackService
             if ([] !== $texts) {
                 $purposeTexts[] = implode(' ', $texts);
             }
+            // Qui a répondu (30/11/2026) : le prénom et les réponses complètes de ceux qui ont signé (ils ont accepté d'être
+            // reconnus) ; une réponse anonyme n'est comptée que comme « anonyme » (ni contenu ni lien avant la synthèse)
+            $respondents[] = null === $from ? ['name' => null] : ['name' => $from, 'date' => $f->getCreatedAt(),
+                'relationship' => self::RELATIONSHIPS[$f->getRelationship()] ?? 'Autre',
+                'qualities' => array_map(fn ($q) => self::LEGACY_QUALITIES[$q] ?? $q, (array) json_decode((string) $f->getQualities(), true)),
+                'word' => \is_array($oneWord) ? ($oneWord['mot'] ?? '') : '', 'notWord' => \is_array($oneWord) ? ($oneWord['pas'] ?? '') : '',
+                'strengths' => (string) $f->getStrengths(), 'improvements' => (string) $f->getImprovements(),
+                'spontane' => \is_array($oneWord) ? ($oneWord['spontane'] ?? '') : '', 'difference' => \is_array($oneWord) ? ($oneWord['difference'] ?? '') : '',
+                'cherche' => \is_array($oneWord) ? ($oneWord['cherche'] ?? '') : ''];
             $rel = self::RELATIONSHIPS[$f->getRelationship()] ?? 'Autre';
             $relationships[$rel] = ($relationships[$rel] ?? 0) + 1;
             $from = $f->isAnonymous() ? null : $f->getRespondentName();
@@ -354,7 +364,9 @@ final class FeedbackService
             'strengths' => $detail ? $strengths : [], 'improvements' => $detail ? $improvements : [], 'relationships' => $relationships,
             'purpose' => $detail ? $purpose : ['spontane' => [], 'difference' => [], 'cherche' => []],
             'purposeCount' => \count($purposeTexts),
-            'purposeWords' => $detail ? self::recurringWords($purposeTexts, $request->getUser()?->getDisplayName()) : []];
+            'purposeWords' => $detail ? self::recurringWords($purposeTexts, $request->getUser()?->getDisplayName()) : [],
+            'named' => array_values(array_filter($respondents, fn ($r) => null !== $r['name'])),
+            'anonymous' => \count(array_filter($respondents, fn ($r) => null === $r['name']))];
     }
 
     /**

@@ -429,6 +429,36 @@ class FeedbackTest extends WebTestCase
         $this->assertSelectorTextNotContains('main', 'Je suis créé pour apaiser', 'aucune équation toute faite');
     }
 
+    /**
+     * En attendant la synthèse (30/11/2026) : progression, prénoms de ceux qui ont signé et leurs réponses complètes ; une
+     * réponse anonyme n'est que comptée. Les anciennes demandes sans réponse ne s'affichent plus.
+     */
+    public function testWhileWaitingSignedAnswersAreShownAndAnonymousOnesStayHidden(): void
+    {
+        $client = static::createClient();
+        $owner = $this->ownerNamed('Lydie');
+        $old = $this->service()->open($owner, false);
+        $this->service()->close($old); // ancienne demande, jamais de réponse
+        $request = $this->service()->open($owner, false);
+        $quality = FeedbackService::QUALITIES[0];
+        $this->assertSame([], $this->service()->submit($request, ['relationship' => 'ami', 'qualities' => [$quality], 'strengths' => 'Elle rassemble les gens', 'spontaneous' => 'Elle accueille chez elle', 'name' => 'Paul']));
+        $this->assertSame([], $this->service()->submit($request, ['relationship' => 'conjoint', 'qualities' => [$quality], 'strengths' => 'Secret du couple']));
+
+        $client->loginUser(static::getContainer()->get(UserRepository::class)->find($owner->getId()));
+        $client->request('GET', '/mes-tests/feedback');
+        $main = $client->getCrawler()->filter('main')->text();
+        $this->assertStringContainsString('2 réponses sur 3', $main);
+        $this->assertStringContainsString('Plus que 1 réponse pour découvrir la synthèse', $main);
+        $this->assertStringContainsString('Paul a répondu', $main);
+        $this->assertStringContainsString('Elle rassemble les gens', $main, 'réponse signée visible');
+        $this->assertStringContainsString('Elle accueille chez elle', $main);
+        $this->assertStringContainsString('1 réponse anonyme', $main);
+        $this->assertStringNotContainsString('Secret du couple', $main, 'réponse anonyme cachée avant la synthèse');
+        $this->assertStringNotContainsString('Le couple', $main, 'le lien d\'une réponse anonyme trahirait son auteur');
+        $this->assertStringContainsString('Les questions posées à vos proches', $main);
+        $this->assertStringNotContainsString('Mes demandes précédentes', $main, 'ancienne demande sans réponse masquée');
+    }
+
     private function service(): FeedbackService
     {
         return static::getContainer()->get(FeedbackService::class);
