@@ -9,6 +9,20 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 30/11/2026 — Feedback nourricier : « Ce que {prénom} apporte »
+
+Demande du fondateur : recueillir dans le feedback de quoi aider la personne à formuler le But de Dieu pour sa vie.
+- Étape 4 (le questionnaire passe à 5 étapes), facultative, réponses libres sans liste à cocher (pour ne pas orienter) :
+  « Qu'est-ce que {prénom} fait spontanément, même quand personne ne le lui demande ? » (la fonction), « Racontez un
+  moment où vous avez vu {prénom} faire une vraie différence. Qu'est-ce qui a changé ? » (l'impact, par un fait),
+  « Pour quoi vient-on chercher {prénom} ? » (livre KIINI, chapitre 4). Conseil d'anonymat si la personne ne donne pas
+  son prénom. Pas de question sur la « cible » : chaque proche ne voit qu'un cadre.
+- Enregistré dans le JSON `answers` de `CommunityFeedback` (clés `spontane`, `difference`, `cherche`), sans migration.
+- Synthèse (`_summary.html.twig`, dès 3 réponses) : mots employés par au moins deux proches
+  (`FeedbackService::recurringWords`, mots-outils et prénom ignorés), récits mélangés, exercice guidé vers l'Équation
+  du But et bouton vers l'assistant du Plan de Vie (étape 1). **Aucune équation toute faite** (décision du fondateur).
+- Test : `FeedbackTest::testWhatThePersonBringsHelpsToWriteThePurpose`.
+
 ## 29/11/2026 — Lecture hors ligne, lot 1
 
 Étude : `docs/ETUDE-hors-ligne.md` (décisions du fondateur : case décochée par défaut, livre complet réservé au PRO,

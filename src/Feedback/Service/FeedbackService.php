@@ -18,6 +18,20 @@ use Doctrine\ORM\EntityManagerInterface;
 final class FeedbackService
 {
     public const MIN_FOR_DETAIL = 3;
+
+    /** Ce que la personne apporte : champ du formulaire => [clé enregistrée, longueur maximale] */
+    public const PURPOSE_QUESTIONS = ['spontaneous' => ['spontane', 600], 'difference' => ['difference', 1200], 'soughtFor' => ['cherche', 600]];
+
+    /** Mots-outils ignorés dans les mots qui reviennent. */
+    public const STOP_WORDS = ['avec', 'pour', 'dans', 'sans', 'mais', 'donc', 'alors', 'quand', 'comme', 'elle', 'elles', 'ils', 'lui', 'leur', 'leurs',
+        'nous', 'vous', 'cette', 'ces', 'cet', 'tout', 'tous', 'toute', 'toutes', 'très', 'plus', 'moins', 'aussi', 'même', 'bien', 'fait', 'faire',
+        'font', 'fais', 'être', 'avoir', 'sont', 'était', 'été', 'avait', 'peut', 'peuvent', 'chez', 'entre', 'vers', 'sur', 'sous', 'après',
+        'avant', 'pendant', 'depuis', 'encore', 'toujours', 'jamais', 'souvent', 'parfois', 'quelque', 'quelques', 'chose', 'choses', 'autres',
+        'autre', 'personne', 'personnes', 'gens', 'moment', 'quoi', 'dont', 'parce', 'ainsi', 'leurs', 'notre', 'votre', 'mon', 'ton', 'son',
+        'mes', 'tes', 'ses', 'nos', 'vos', 'celle', 'celui', 'ceux', 'ceci', 'cela', 'était', 'avons', 'avez', 'ont', 'suis', 'sommes', 'êtes',
+        'demande', 'demander', 'vient', 'viennent', 'venir', 'chercher', 'cherche', 'spontanément', 'vraiment', 'vraie', 'vrai', 'jour', 'fois',
+        'beaucoup', 'trop', 'peu', 'rien', 'chaque', 'aucun', 'aucune', 'doit', 'faut', 'quand', 'puis', 'ensuite', 'enfin'];
+
     public const MAX_RESPONSES = 50;
     public const MAX_QUALITIES = 5;
     /** Qualités ajoutées par la personne qui répond (en plus de la liste), comptées dans MAX_QUALITIES. */
@@ -213,7 +227,7 @@ final class FeedbackService
     }
 
     /**
-     * @param array{relationship?: string, qualities?: list<string>, otherQualities?: list<string>|string, word?: string, notWord?: string, strengths?: string, improvements?: string, name?: string} $data
+     * @param array{relationship?: string, qualities?: list<string>, otherQualities?: list<string>|string, word?: string, notWord?: string, strengths?: string, improvements?: string, name?: string, spontaneous?: string, difference?: string, soughtFor?: string} $data
      *
      * @return list<string> erreurs (vide = enregistré)
      */
@@ -243,6 +257,14 @@ final class FeedbackService
         $strengths = mb_substr(trim((string) ($data['strengths'] ?? '')), 0, 2000);
         $improvements = mb_substr(trim((string) ($data['improvements'] ?? '')), 0, 2000);
         $name = mb_substr(trim((string) ($data['name'] ?? '')), 0, 100);
+        // Ce que la personne apporte (30/11/2026), pour l'aider à discerner le But de Dieu pour sa vie : facultatif
+        $purpose = [];
+        foreach (self::PURPOSE_QUESTIONS as $field => [$key, $max]) {
+            $v = mb_substr(trim(strip_tags((string) ($data[$field] ?? ''))), 0, $max);
+            if ('' !== $v) {
+                $purpose[$key] = $v;
+            }
+        }
         $relationship = isset(self::RELATIONSHIPS[$data['relationship'] ?? '']) ? $data['relationship'] : 'autre';
 
         $errors = [];
@@ -259,7 +281,7 @@ final class FeedbackService
 
         $feedback = (new CommunityFeedback())->setUser($request->getUser())->setFeedbackRequest($request)
             ->setRelationship($relationship)->setQualities(json_encode([...$qualities, ...$own], \JSON_UNESCAPED_UNICODE))
-            ->setAnswers('' !== $word || '' !== $notWord ? json_encode(['mot' => $word, 'pas' => $notWord], \JSON_UNESCAPED_UNICODE) : null)
+            ->setAnswers('' !== $word || '' !== $notWord || [] !== $purpose ? json_encode(['mot' => $word, 'pas' => $notWord] + $purpose, \JSON_UNESCAPED_UNICODE) : null)
             ->setStrengths($strengths)->setImprovements('' !== $improvements ? $improvements : null)
             ->setIsAnonymous('' === $name)->setRespondentName('' !== $name ? $name : null);
         $this->em->persist($feedback);
@@ -286,6 +308,8 @@ final class FeedbackService
         $rows = $this->em->getRepository(CommunityFeedback::class)->findBy(['feedbackRequest' => $request], ['createdAt' => 'ASC']);
         $qualities = $relationships = $words = $notWords = [];
         $strengths = $improvements = [];
+        $purpose = ['spontane' => [], 'difference' => [], 'cherche' => []];
+        $purposeTexts = [];
         foreach ($rows as $f) {
             foreach ((array) json_decode((string) $f->getQualities(), true) as $q) {
                 // Qualités ajoutées par les proches : même qualité écrite autrement regroupée
@@ -295,6 +319,17 @@ final class FeedbackService
             if (\is_array($oneWord)) {
                 $words = self::countWord($words, $oneWord['mot'] ?? null);
                 $notWords = self::countWord($notWords, $oneWord['pas'] ?? null);
+            }
+            $from = $f->isAnonymous() ? null : $f->getRespondentName();
+            $texts = [];
+            foreach (array_keys($purpose) as $key) {
+                if (\is_array($oneWord) && \is_string($oneWord[$key] ?? null) && '' !== $oneWord[$key]) {
+                    $purpose[$key][] = ['text' => $oneWord[$key], 'from' => $from];
+                    $texts[] = $oneWord[$key];
+                }
+            }
+            if ([] !== $texts) {
+                $purposeTexts[] = implode(' ', $texts);
             }
             $rel = self::RELATIONSHIPS[$f->getRelationship()] ?? 'Autre';
             $relationships[$rel] = ($relationships[$rel] ?? 0) + 1;
@@ -308,11 +343,53 @@ final class FeedbackService
         // Ordre mélangé pour ne pas pouvoir relier une réponse à son auteur par l'heure d'arrivée
         shuffle($strengths);
         shuffle($improvements);
+        foreach ($purpose as &$list) {
+            shuffle($list);
+        }
+        unset($list);
         $detail = \count($rows) >= self::MIN_FOR_DETAIL || $request->isForceRealName();
 
         return ['count' => \count($rows), 'detail' => $detail, 'qualities' => $detail ? $qualities : [],
             'words' => $detail ? $words : [], 'notWords' => $detail ? $notWords : [],
-            'strengths' => $detail ? $strengths : [], 'improvements' => $detail ? $improvements : [], 'relationships' => $relationships];
+            'strengths' => $detail ? $strengths : [], 'improvements' => $detail ? $improvements : [], 'relationships' => $relationships,
+            'purpose' => $detail ? $purpose : ['spontane' => [], 'difference' => [], 'cherche' => []],
+            'purposeCount' => \count($purposeTexts),
+            'purposeWords' => $detail ? self::recurringWords($purposeTexts, $request->getUser()?->getDisplayName()) : []];
+    }
+
+    /**
+     * Mots qui reviennent dans les réponses « Ce que la personne apporte » d'au moins deux proches : une simple liste, sans
+     * interprétation (c'est à la personne de discerner). Mots courts et mots-outils ignorés, ainsi que son prénom.
+     *
+     * @param list<string> $texts une entrée par proche
+     *
+     * @return array<string, int> mot => nombre de proches qui l'emploient
+     */
+    public static function recurringWords(array $texts, ?string $firstName = null, int $limit = 12): array
+    {
+        $ignore = array_flip(array_map(self::fold(...), [...self::STOP_WORDS, ...preg_split('/\s+/u', (string) $firstName)]));
+        $counts = $forms = [];
+        foreach ($texts as $text) {
+            $seen = [];
+            foreach (preg_split('/[^\p{L}\'’-]+/u', mb_strtolower($text)) ?: [] as $raw) {
+                $w = trim(preg_replace("/^[a-z]['’]/u", '', $raw) ?? '', "-'’");
+                $key = self::fold($w);
+                if (mb_strlen($w) < 4 || isset($ignore[$key]) || isset($seen[$key])) {
+                    continue;
+                }
+                $seen[$key] = true;
+                $forms[$key] ??= $w;
+                $counts[$key] = ($counts[$key] ?? 0) + 1;
+            }
+        }
+        $counts = array_filter($counts, fn ($n) => $n >= 2);
+        arsort($counts);
+        $out = [];
+        foreach (\array_slice($counts, 0, $limit, true) as $key => $n) {
+            $out[$forms[$key]] = $n;
+        }
+
+        return $out;
     }
 
     /** Un mot ou une courte expression : sans balise ni retour à la ligne, majuscule initiale, WORD_LENGTH caractères au plus. */

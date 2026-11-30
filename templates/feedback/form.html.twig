@@ -56,6 +56,7 @@
             <li><strong>{{ t('feedback.public.etape1', 'Vous et {prenom}', 'text', {prenom: firstName}) }}</strong><span>{{ t('feedback.public.etape1_aide', 'Comment vous connaissez-vous ?') }}</span></li>
             <li><strong>{{ t('feedback.public.etape2', 'Ses qualités') }}</strong><span>{{ t('feedback.public.etape2_aide', 'De 1 à 5, dans une liste ou avec vos mots.') }}</span></li>
             <li><strong>{{ t('feedback.public.etape3', 'En quelques mots') }}</strong><span>{{ t('feedback.public.etape3_aide', 'Ce que {prenom} fait de mieux.', 'text', {prenom: firstName}) }}</span></li>
+            <li><strong>{{ t('feedback.public.etape_apporte', 'Ce que {prenom} apporte', 'text', {prenom: firstName}) }}</strong><span>{{ t('feedback.public.etape_apporte_aide', 'Trois questions facultatives, pour l\'aider à discerner sa raison d\'être.') }}</span></li>
             <li><strong>{{ t('feedback.public.etape4', 'Pour finir') }}</strong><span>{{ t('feedback.public.etape4_aide', 'Un point de croissance, si vous le souhaitez, puis l\'envoi.') }}</span></li>
         </ol>
         <div class="fb-assure">
@@ -70,14 +71,14 @@
 
     {# 5. Le questionnaire, en quatre étapes #}
     <form method="post" class="ks-card fb-form" id="questionnaire" novalidate
-          x-data="feedbackForm({ picked: {{ data.qualities|length }}, max: {{ maxQualities }}, maxOwn: {{ maxOwn }}, own: {{ data.otherQualities|json_encode|e('html_attr') }}, wordLength: {{ wordLength }}, relationship: {{ data.relationship|json_encode|e('html_attr') }}, strengths: {{ data.strengths != '' ? 'true' : 'false' }}, needName: {{ request.forceRealName ? 'true' : 'false' }}, start: {{ errors is empty ? 1 : 4 }} })"
+          x-data="feedbackForm({ picked: {{ data.qualities|length }}, max: {{ maxQualities }}, maxOwn: {{ maxOwn }}, own: {{ data.otherQualities|json_encode|e('html_attr') }}, wordLength: {{ wordLength }}, relationship: {{ data.relationship|json_encode|e('html_attr') }}, strengths: {{ data.strengths != '' ? 'true' : 'false' }}, needName: {{ request.forceRealName ? 'true' : 'false' }}, start: {{ errors is empty ? 1 : 5 }} })"
           @submit="if (!checkAll()) $event.preventDefault()">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('feedback_form') }}">
         <div style="position: absolute; left: -9999px;" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
 
         <div class="fb-progress" x-show="ready" x-cloak>
-            <div class="fb-progress__top"><span x-text="'{{ t('feedback.public.etape_sur', 'Étape')|e('js') }} ' + step + ' / 4'"></span><span class="fb-progress__name" x-text="names[step - 1]"></span></div>
-            <div class="fb-progress__bar" role="progressbar" aria-valuemin="1" aria-valuemax="4" :aria-valuenow="step" aria-label="{{ t('feedback.public.progression', 'Progression') }}"><span :style="'width:' + (step * 25) + '%'"></span></div>
+            <div class="fb-progress__top"><span x-text="'{{ t('feedback.public.etape_sur', 'Étape')|e('js') }} ' + step + ' / 5'"></span><span class="fb-progress__name" x-text="names[step - 1]"></span></div>
+            <div class="fb-progress__bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" :aria-valuenow="step" aria-label="{{ t('feedback.public.progression', 'Progression') }}"><span :style="'width:' + (step * 25) + '%'"></span></div>
         </div>
 
         {% for e in errors %}<p class="ks-alert ks-alert--danger" style="margin-bottom: .6rem;" role="alert">{{ e }}</p>{% endfor %}
@@ -137,9 +138,29 @@
             </div>
         </fieldset>
 
-        {# Étape 4 #}
+        {# Étape 4 (30/11/2026) : ce que la personne apporte, pour l'aider à discerner le But de Dieu pour sa vie (livre KIINI,
+           chapitre 4 : « ce que les autres voient en toi », « ce que tu fais sans effort », « le changement que tu provoques ») #}
         <fieldset class="fb-step" x-show="!ready || step === 4" data-step="4">
-            <legend class="fb-step__title"><span class="fb-step__num">4</span>{{ t('feedback.public.etape4_titre', 'Pour finir') }}</legend>
+            <legend class="fb-step__title"><span class="fb-step__num">4</span>{{ t('feedback.public.apporte_titre', 'Ce que {prenom} apporte', 'text', {prenom: firstName}) }}</legend>
+            <p class="fb-hint" style="margin-top: 0;">{{ t('feedback.public.apporte_intro', '{prenom} cherche à mieux discerner sa raison d\'être devant Dieu. Votre regard l\'aide. Les trois questions sont facultatives : répondez avec vos mots, à celles qui vous parlent.', 'text', {prenom: firstName}) }}</p>
+            <div class="ks-field fb-field">
+                <label class="ks-label" for="spontane">{{ t('feedback.public.spontane', 'Qu\'est-ce que {prenom} fait spontanément, même quand personne ne le lui demande ?', 'text', {prenom: firstName}) }}</label>
+                <textarea class="ks-input" id="spontane" name="spontaneous" rows="2" maxlength="600">{{ data.spontaneous }}</textarea>
+            </div>
+            <div class="ks-field fb-field">
+                <label class="ks-label" for="difference">{{ t('feedback.public.difference', 'Racontez un moment où vous avez vu {prenom} faire une vraie différence. Qu\'est-ce qui a changé ?', 'text', {prenom: firstName}) }}</label>
+                <textarea class="ks-input" id="difference" name="difference" rows="3" maxlength="1200">{{ data.difference }}</textarea>
+            </div>
+            <div class="ks-field fb-field">
+                <label class="ks-label" for="cherche">{{ t('feedback.public.cherche', 'Pour quoi vient-on chercher {prenom} ?', 'text', {prenom: firstName}) }}</label>
+                <textarea class="ks-input" id="cherche" name="soughtFor" rows="2" maxlength="600">{{ data.soughtFor }}</textarea>
+            </div>
+            {% if not request.forceRealName %}<p class="fb-note"><i data-lucide="eye-off" aria-hidden="true"></i>{{ t('feedback.public.apporte_anonymat', 'Si vous restez anonyme, évitez les détails qui vous feraient reconnaître (lieu, date, nom d\'une personne).') }}</p>{% endif %}
+        </fieldset>
+
+        {# Étape 5 #}
+        <fieldset class="fb-step" x-show="!ready || step === 5" data-step="5">
+            <legend class="fb-step__title"><span class="fb-step__num">5</span>{{ t('feedback.public.etape4_titre', 'Pour finir') }}</legend>
             <div class="ks-field fb-field">
                 <label class="ks-label" for="improvements">{{ t('feedback.public.grandir', 'Un point où {prenom} gagnerait à grandir (facultatif)', 'text', {prenom: firstName}) }}</label>
                 <textarea class="ks-input" id="improvements" name="improvements" rows="3" maxlength="2000" placeholder="{{ t('feedback.public.grandir_exemple', 'Avec bienveillance : ce qui pourrait l\'aider à aller plus loin.') }}">{{ data.improvements }}</textarea>
@@ -153,8 +174,8 @@
 
         <div class="fb-nav">
             <button type="button" class="ks-btn ks-btn--ghost" x-show="ready && step > 1" x-cloak @click="back()"><i data-lucide="arrow-left" aria-hidden="true"></i> {{ t('feedback.public.retour', 'Retour') }}</button>
-            <button type="button" class="ks-btn ks-btn--primary fb-nav__next" x-show="ready && step < 4" x-cloak @click="next()">{{ t('feedback.public.continuer', 'Continuer') }} <i data-lucide="arrow-right" aria-hidden="true"></i></button>
-            <button type="submit" class="ks-btn ks-btn--primary fb-nav__next" x-show="!ready || step === 4"><i data-lucide="send" aria-hidden="true"></i> {{ t('feedback.public.envoyer', 'Envoyer mon regard') }}</button>
+            <button type="button" class="ks-btn ks-btn--primary fb-nav__next" x-show="ready && step < 5" x-cloak @click="next()">{{ t('feedback.public.continuer', 'Continuer') }} <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+            <button type="submit" class="ks-btn ks-btn--primary fb-nav__next" x-show="!ready || step === 5"><i data-lucide="send" aria-hidden="true"></i> {{ t('feedback.public.envoyer', 'Envoyer mon regard') }}</button>
         </div>
     </form>
 
@@ -167,25 +188,25 @@
 </div>
 
 <script>
-    // Questionnaire en quatre étapes (Alpine). Sans JavaScript, tout le formulaire reste affiché et s'envoie normalement.
+    // Questionnaire en cinq étapes (Alpine). Sans JavaScript, tout le formulaire reste affiché et s'envoie normalement.
     function feedbackForm(o) {
         return {
             ready: false, step: o.start, hint: '', draft: '',
             picked: o.picked, max: o.max, maxOwn: o.maxOwn, own: o.own, relationship: o.relationship, strengths: o.strengths, needName: o.needName,
-            names: {{ [t('feedback.public.etape1', 'Vous et {prenom}', 'text', {prenom: firstName}), t('feedback.public.etape2', 'Ses qualités'), t('feedback.public.etape3', 'En quelques mots'), t('feedback.public.etape4', 'Pour finir')]|json_safe }},
+            names: {{ [t('feedback.public.etape1', 'Vous et {prenom}', 'text', {prenom: firstName}), t('feedback.public.etape2', 'Ses qualités'), t('feedback.public.etape3', 'En quelques mots'), t('feedback.public.etape_apporte', 'Ce que {prenom} apporte', 'text', {prenom: firstName}), t('feedback.public.etape4', 'Pour finir')]|json_safe }},
             init() { this.ready = true },
             get total() { return this.picked + this.own.length },
             check(s) {
                 if (s === 1 && !this.relationship) return {{ t('feedback.public.err_lien', 'Choisissez comment vous connaissez {prenom}.', 'text', {prenom: firstName})|json_safe }};
                 if (s === 2 && this.total === 0) return {{ t('feedback.public.err_qualite', 'Choisissez au moins une qualité.')|json_safe }};
                 if (s === 3 && !this.strengths) return {{ t('feedback.public.err_forces', 'Dites en quelques mots ce que {prenom} fait de mieux.', 'text', {prenom: firstName})|json_safe }};
-                if (s === 4 && this.needName && !this.$root.querySelector('#name').value.trim()) return {{ t('feedback.public.err_prenom', 'Indiquez votre prénom.')|json_safe }};
+                if (s === 5 && this.needName && !this.$root.querySelector('#name').value.trim()) return {{ t('feedback.public.err_prenom', 'Indiquez votre prénom.')|json_safe }};
                 return '';
             },
             go(s) { this.step = s; this.hint = ''; this.$nextTick(() => { this.$root.scrollIntoView({ behavior: 'smooth', block: 'start' }); const f = this.$root.querySelector('[data-step="' + s + '"] input:not([type=hidden]), [data-step="' + s + '"] textarea'); if (f) f.focus({ preventScroll: true }); }) },
             next() { this.hint = this.check(this.step); if (!this.hint) this.go(this.step + 1) },
             back() { this.go(this.step - 1) },
-            checkAll() { for (let s = 1; s <= 4; s++) { const h = this.check(s); if (h) { this.go(s); this.$nextTick(() => this.hint = h); return false; } } return true },
+            checkAll() { for (let s = 1; s <= 5; s++) { const h = this.check(s); if (h) { this.go(s); this.$nextTick(() => this.hint = h); return false; } } return true },
             add() { const q = this.draft.trim().replace(/\s+/g, ' ').slice(0, o.wordLength); if (!q) return;
                 const fold = v => v.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
                 const listed = [...this.$root.querySelectorAll('input[name=\'qualities[]\']')].find(c => fold(c.value) === fold(q));

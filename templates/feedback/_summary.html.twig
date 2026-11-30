@@ -34,6 +34,36 @@
                 <blockquote style="border-left: 3px solid var(--warning); padding: .4rem .9rem; margin: 0 0 .6rem; color: var(--fg-light);">« {{ s.text }} »{% if s.from %}<span style="display: block; font-size: .8rem; color: var(--fg-muted); margin-top: .2rem;">— {{ s.from }}</span>{% endif %}</blockquote>
             {% endfor %}
         {% endif %}
+        {# Ce que la personne apporte (30/11/2026) : la matière pour discerner le But de Dieu pour sa vie, sans formule toute faite #}
+        {% if summary.purposeCount|default(0) > 0 %}
+            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border);" id="ce-que-vous-apportez">
+                <h3 class="ks-section-title" style="margin-top: 0; font-size: 1.15rem;"><i data-lucide="compass" aria-hidden="true"></i> {{ t('feedback.membre.apporte_titre', 'Ce que vous apportez, vu par vos proches') }}</h3>
+                <p style="color: var(--fg-light); font-size: .92rem;">{{ t('feedback.membre.apporte_intro', 'Vos proches voient votre nature à l\'œuvre. C\'est à vous, devant Dieu, de mettre les mots justes : ce qui suit est une matière à discerner, pas une réponse.') }}</p>
+                {% if summary.purposeWords|length %}
+                    <p class="ks-eyebrow" style="margin: 1rem 0 .5rem;">{{ t('feedback.membre.apporte_mots', 'Les mots qui reviennent') }}</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: .4rem;">{% for w, n in summary.purposeWords %}<span class="ks-badge" style="padding: .3rem .75rem;">{{ w }} · {{ n }}</span>{% endfor %}</div>
+                    <p class="ks-help" style="margin-top: .4rem;">{{ t('feedback.membre.apporte_mots_aide', 'Une simple liste des mots employés par au moins deux proches, sans interprétation.') }}</p>
+                {% endif %}
+                {% for key, label in {spontane: t('feedback.membre.apporte_spontane', 'Ce que vous faites spontanément'), difference: t('feedback.membre.apporte_difference', 'Les moments où vous avez fait une différence'), cherche: t('feedback.membre.apporte_cherche', 'Pour quoi on vient vous chercher')} %}
+                    {% if summary.purpose[key]|length %}
+                        <p class="ks-eyebrow" style="margin: 1.1rem 0 .5rem;">{{ label }}</p>
+                        {% for s in summary.purpose[key] %}
+                            <blockquote style="border-left: 3px solid var(--gold); padding: .4rem .9rem; margin: 0 0 .6rem; color: var(--fg-light);">« {{ s.text }} »{% if s.from %}<span style="display: block; font-size: .8rem; color: var(--fg-muted); margin-top: .2rem;">{{ s.from }}</span>{% endif %}</blockquote>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+                <div class="ks-card ks-card--flat" style="margin-top: 1rem; background: var(--bg-alt);">
+                    <p style="font-weight: 700; margin: 0 0 .4rem;">{{ t('feedback.membre.apporte_exercice', 'Pour écrire votre Équation du But') }}</p>
+                    <p style="margin: 0 0 .5rem; font-style: italic;">{{ t('feedback.membre.apporte_formule', 'Je suis créé pour [verbe] afin d\'apporter [impact] chez [cible].') }}</p>
+                    <ol style="list-style: decimal; padding-left: 1.3rem; margin: 0 0 .8rem; color: var(--fg-light); line-height: 1.7;">
+                        <li>{{ t('feedback.membre.apporte_q1', 'Quel verbe revient dans ce que vos proches racontent ? Celui de ce que vous ne pouvez pas vous empêcher de faire.') }}</li>
+                        <li>{{ t('feedback.membre.apporte_q2', 'Qu\'est-ce qui change autour de vous, d\'après leurs récits ? C\'est l\'impact.') }}</li>
+                        <li>{{ t('feedback.membre.apporte_q3', 'Chez qui ? Chaque proche vous voit dans son propre cadre : c\'est à vous de discerner les personnes que vous servez naturellement.') }}</li>
+                    </ol>
+                    <a href="{{ path('app_plan_wizard', {step: 1, single: 1}) }}" class="ks-btn ks-btn--primary ks-btn--sm"><i data-lucide="pen-line" aria-hidden="true"></i> {{ t('feedback.membre.apporte_bouton', 'Écrire le But de Dieu pour ma vie') }}</a>
+                </div>
+            </div>
+        {% endif %}
         <p class="ks-alert ks-alert--info" style="margin-top: 1.25rem;">{{ t('feedback.membre.suite', 'Reportez ce qui vous touche dans votre Plan de Vie (« Dons et talents ») et choisissez un point de croissance pour votre Plan de Croissance. Remerciez celles et ceux qui ont pris le temps de répondre.') }}</p>
     {% endif %}
 </div>

@@ -311,11 +311,11 @@ class FeedbackTest extends WebTestCase
         $text = $crawler->filter('main')->text();
         foreach (['Noémie vous demande d\'être son témoin', 'KIINI SAWA est une application chrétienne', 'Pourquoi votre regard compte',
             'Votre regard est le troisième témoin', 'Comment ça se passe', 'Environ 3 minutes', 'Confidentiel', 'Boussole 360, gratuite et sans compte',
-            'Vous et Noémie', 'Ses qualités', 'En quelques mots', 'Pour finir'] as $expected) {
+            'Vous et Noémie', 'Ses qualités', 'En quelques mots', 'Ce que Noémie apporte', 'Pour finir'] as $expected) {
             $this->assertStringContainsString($expected, $text);
         }
         $this->assertCount(1, $crawler->filter('.fb-hero a.ks-btn--primary[href="#questionnaire"]'), 'une seule action dans l\'accueil : commencer');
-        $this->assertCount(4, $crawler->filter('#questionnaire fieldset[data-step]'), 'questionnaire en quatre étapes');
+        $this->assertCount(5, $crawler->filter('#questionnaire fieldset[data-step]'), 'questionnaire en cinq étapes (dont « Ce que … apporte », 30/11/2026)');
         $this->assertCount(1, $crawler->filter('#questionnaire [role="progressbar"]'), 'barre de progression');
         $this->assertCount(7, $crawler->filter('#questionnaire input[type="radio"][name="relationship"]'));
         $this->assertCount(1, $crawler->filter('[data-temoins-public] [data-temoins] [role="tab"][data-temoin="TEMOIGNAGE"][aria-selected="true"]'), 'le schéma s\'ouvre sur « votre regard »');
@@ -378,6 +378,55 @@ class FeedbackTest extends WebTestCase
             $this->assertStringNotContainsString('t\\\'aiment', $content, $file);
         }
         $this->assertStringContainsString('KIINI : Bâtis la vie pour laquelle tu as été créé', $form);
+    }
+
+    /**
+     * Ce que la personne apporte (30/11/2026) : trois questions facultatives, et dans la synthèse les mots qui reviennent,
+     * les récits mélangés et un exercice qui mène au But de Dieu pour sa vie, sans formule toute faite.
+     */
+    public function testWhatThePersonBringsHelpsToWriteThePurpose(): void
+    {
+        $client = static::createClient();
+        $owner = $this->ownerNamed('Ruth');
+        $request = $this->service()->open($owner, false);
+
+        $answers = [
+            ['Elle apaise les disputes dans la famille', 'Pendant un deuil, elle a ramené la paix entre les frères', 'Pour retrouver la paix et être écouté'],
+            ['Elle écoute et apaise sans juger', '', 'Quand on est perdu, pour être écouté'],
+            ['', '', ''],
+        ];
+        foreach ($answers as $i => [$spontaneous, $difference, $soughtFor]) {
+            $client->getCookieJar()->clear();
+            $crawler = $client->request('GET', '/avis/'.$request->getToken());
+            if (0 === $i) {
+                $this->assertSelectorTextContains('main', 'Ce que Ruth apporte');
+                $this->assertSelectorTextContains('main', 'Qu\'est-ce que Ruth fait spontanément, même quand personne ne le lui demande ?');
+                $this->assertSelectorTextContains('main', 'évitez les détails qui vous feraient reconnaître');
+                $this->assertStringNotContainsString('(e)', $crawler->filter('main')->text(), 'tournures neutres');
+            }
+            $form = $crawler->selectButton('Envoyer mon regard')->form();
+            $form['qualities'][0]->tick();
+            $client->submit($form, ['strengths' => 'Sa douceur', 'spontaneous' => $spontaneous, 'difference' => $difference, 'soughtFor' => $soughtFor]);
+            $this->assertResponseRedirects('/avis/'.$request->getToken().'/merci');
+        }
+
+        $summary = $this->service()->summary($request);
+        $this->assertSame(2, $summary['purposeCount'], 'le troisième proche n\'a répondu à aucune des trois questions');
+        $this->assertCount(2, $summary['purpose']['spontane']);
+        $this->assertCount(1, $summary['purpose']['difference']);
+        $this->assertArrayHasKey('apaise', $summary['purposeWords']);
+        $this->assertArrayHasKey('écouté', $summary['purposeWords'], '« écouté » et « écoute » regroupés');
+        $this->assertArrayNotHasKey('paix', $summary['purposeWords'], 'employé par un seul proche');
+        $this->assertArrayNotHasKey('Ruth', $summary['purposeWords']);
+        $this->assertArrayNotHasKey('pour', $summary['purposeWords'], 'mots-outils ignorés');
+
+        $client->loginUser(static::getContainer()->get(UserRepository::class)->find($owner->getId()));
+        $client->request('GET', '/mes-tests/feedback');
+        $this->assertSelectorTextContains('main', 'Ce que vous apportez, vu par vos proches');
+        $this->assertSelectorTextContains('main', 'Pendant un deuil, elle a ramené la paix entre les frères');
+        $this->assertSelectorTextContains('main', 'Pour écrire votre Équation du But');
+        $this->assertSelectorExists('a[href^="/plan-de-vie/assistant"], a[href*="wizard"], #ce-que-vous-apportez a.ks-btn');
+        $this->assertSelectorTextNotContains('main', 'Je suis créé pour apaiser', 'aucune équation toute faite');
     }
 
     private function service(): FeedbackService

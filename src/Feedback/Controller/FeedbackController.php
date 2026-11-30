@@ -152,7 +152,7 @@ class FeedbackController extends AbstractController
             return $this->render('feedback/closed.html.twig', ['firstName' => $owner->getDisplayName(), 'expired' => $feedbackRequest->isActive()], new Response(status: 410));
         }
         $errors = [];
-        $data = ['relationship' => '', 'qualities' => [], 'otherQualities' => [], 'word' => '', 'notWord' => '', 'strengths' => '', 'improvements' => '', 'name' => ''];
+        $data = ['relationship' => '', 'qualities' => [], 'otherQualities' => [], 'word' => '', 'notWord' => '', 'strengths' => '', 'improvements' => '', 'name' => '', 'spontaneous' => '', 'difference' => '', 'soughtFor' => ''];
 
         if ($request->isMethod('POST')) {
             $p = $request->request;
@@ -164,7 +164,8 @@ class FeedbackController extends AbstractController
             $data = ['relationship' => $p->getString('relationship'), 'qualities' => $p->all('qualities'),
                 'otherQualities' => array_values(array_filter(array_map(FeedbackService::cleanWord(...), array_filter($p->all('otherQualities'), 'is_string')), fn ($q) => '' !== $q)),
                 'word' => $p->getString('word'), 'notWord' => $p->getString('notWord'), 'strengths' => $p->getString('strengths'),
-                'improvements' => $p->getString('improvements'), 'name' => $p->getString('name')];
+                'improvements' => $p->getString('improvements'), 'name' => $p->getString('name'),
+                'spontaneous' => $p->getString('spontaneous'), 'difference' => $p->getString('difference'), 'soughtFor' => $p->getString('soughtFor')];
             if (!$this->isCsrfTokenValid('feedback_form', $p->getString('_csrf_token'))) {
                 $errors[] = 'La page a expiré, merci de réessayer.';
             } else {
