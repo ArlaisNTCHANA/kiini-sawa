@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+{# Lecture hors ligne (lot 1, docs/ETUDE-hors-ligne.md) : coquille identique pour tout le monde, sans donnée personnelle. Le
+   contenu vient de la copie gardée sur l'appareil (IndexedDB « ks-lecture »), préparée par /api/hors-ligne/copie quand la
+   personne a coché « Garder mes données sur cet appareil ». Voir src/HorsLigne. #}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Lecture hors ligne — KIINI SAWA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#2E6B53">
+    {% include 'shared/_pwa_head.html.twig' %}
+    <style>
+        :root { --primary: #2E6B53; --primary-dark: #1F4D3A; --gold: #C8962E; --bg: #F6F5F0; --card: #fff; --fg: #1e293b; --muted: #64748b; --border: #e2e8f0; --warn: #B45309; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif; line-height: 1.55; padding: env(safe-area-inset-top) 0 2rem; }
+        main { max-width: 860px; margin: 0 auto; padding: 1rem; }
+        h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; margin: 0; }
+        h1 { font-size: 1.6rem; color: var(--primary-dark); }
+        .banner { border-radius: 12px; padding: .7rem 1rem; margin: .8rem 0 1rem; font-size: .9rem; background: #FEF3C7; color: var(--warn); }
+        .banner.ok { background: #ECFDF3; color: #166534; }
+        .tabs { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .tabs[hidden] { display: none; }
+        .tabs button { font: inherit; font-weight: 700; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--fg); cursor: pointer; }
+        .tabs button[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .card { background: var(--card); border-radius: 16px; padding: 1rem 1.1rem; margin-bottom: .8rem; box-shadow: 0 6px 20px rgba(15, 23, 42, .05); }
+        .item { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: .75rem .2rem; border: 0; border-top: 1px solid var(--border); background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+        .item:first-child { border-top: 0; }
+        .item small { color: var(--muted); white-space: nowrap; }
+        .item[disabled] { cursor: default; color: var(--muted); }
+        .back { font: inherit; font-weight: 700; color: var(--primary); background: none; border: 0; padding: 0; margin-bottom: .8rem; cursor: pointer; }
+        .muted { color: var(--muted); font-size: .9rem; }
+        article { font-size: 1.05rem; }
+        article h2 { font-size: 1.4rem; margin: 1.2rem 0 .5rem; }
+        article h3 { font-size: 1.15rem; margin: 1rem 0 .4rem; }
+        article blockquote { margin: 1rem 0; padding: .4rem 1rem; border-left: 4px solid var(--gold); color: #334155; }
+        article table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+        article td, article th { border: 1px solid var(--border); padding: .4rem; vertical-align: top; }
+        article img { max-width: 100%; height: auto; }
+        iframe.doc { width: 100%; height: 80vh; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+        .day { font-weight: 800; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 1rem 0 .3rem; }
+        .task { padding: .4rem 0; border-top: 1px solid var(--border); }
+        .task.done { color: var(--muted); text-decoration: line-through; }
+        a.btn { display: inline-block; margin-top: .6rem; padding: .55rem 1rem; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Lecture hors ligne</h1>
+    <div id="banner" class="banner" role="status">Recherche de la copie gardée sur cet appareil…</div>
+    <nav class="tabs" role="tablist" aria-label="Que voulez-vous lire ?" id="tabs" hidden>
+        <button type="button" role="tab" data-tab="livre">Le livre KIINI</button>
+        <button type="button" role="tab" data-tab="plans">Mes plans</button>
+        <button type="button" role="tab" data-tab="tests">Mes tests</button>
+        <button type="button" role="tab" data-tab="agenda">Mon agenda</button>
+    </nav>
+    <section id="view"></section>
+    <p class="muted" style="margin-top: 1.5rem;">Pour cocher vos rituels ou écrire une note sans réseau : <a href="/rapide">Aujourd'hui en un geste</a>.</p>
+</main>
+<script>
+(function () {
+    var MAX_DAYS = {{ maxAgeDays }};
+    var view = document.getElementById('view');
+    var banner = document.getElementById('banner');
+    var tabs = document.getElementById('tabs');
+    var copy = null;
+
+    function el(tag, attrs, text) {
+        var e = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+        if (text !== undefined) e.textContent = text;
+        return e;
+    }
+    function frDate(iso, withTime) {
+        var d = new Date(iso);
+        var opts = { day: 'numeric', month: 'long' };
+        if (withTime) { opts.hour = '2-digit'; opts.minute = '2-digit'; }
+        return d.toLocaleDateString('fr-FR', opts) + (withTime ? '' : '');
+    }
+    function readCopy() {
+        return new Promise(function (ok) {
+            if (!window.indexedDB) return ok(null);
+            var r = indexedDB.open('ks-lecture', 1);
+            r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+            r.onerror = function () { ok(null); };
+            r.onsuccess = function () {
+                try {
+                    var g = r.result.transaction('kv').objectStore('kv').get('copy');
+                    g.onsuccess = function () { ok(g.result || null); };
+                    g.onerror = function () { ok(null); };
+                } catch (e) { ok(null); }
+            };
+        });
+    }
+    function wipe() { try { indexedDB.deleteDatabase('ks-lecture'); } catch (e) {} }
+
+    function empty(title, text) {
+        view.innerHTML = '';
+        var c = el('div', { 'class': 'card' });
+        c.appendChild(el('h2', {}, title));
+        c.appendChild(el('p', { 'class': 'muted' }, text));
+        if (navigator.onLine) { var a = el('a', { 'class': 'btn', href: '/installer#hors-ligne' }, 'Activer la lecture hors ligne'); c.appendChild(a); }
+        view.appendChild(c);
+    }
+
+    function list(items, onPick) {
+        var c = el('div', { 'class': 'card' });
+        items.forEach(function (it) {
+            var b = el('button', { type: 'button', 'class': 'item' });
+            b.appendChild(el('span', {}, it.title));
+            b.appendChild(el('small', {}, it.note || ''));
+            if (it.disabled) b.disabled = true; else b.addEventListener('click', function () { onPick(it); });
+            c.appendChild(b);
+        });
+        return c;
+    }
+    function backTo(tab) {
+        var b = el('button', { type: 'button', 'class': 'back' }, '← Retour');
+        b.addEventListener('click', function () { show(tab); });
+        return b;
+    }
+    function doc(html, title) {
+        var f = el('iframe', { 'class': 'doc', title: title, sandbox: '' });
+        f.srcdoc = html;
+        return f;
+    }
+
+    function show(tab) {
+        Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); });
+        view.innerHTML = '';
+        if (tab === 'livre') {
+            var chapters = copy.book || [];
+            if (!chapters.length) return view.appendChild(el('p', { 'class': 'muted' }, 'Le livre n\'a pas pu être préparé lors de la dernière mise à jour.'));
+            view.appendChild(list(chapters.map(function (c) {
+                return { title: c.title, note: c.locked ? 'Réservé à KIINI SAWA PRO' : (c.minutes ? c.minutes + ' min' : ''), disabled: c.locked, c: c };
+            }), function (it) {
+                view.innerHTML = '';
+                view.appendChild(backTo('livre'));
+                var a = el('article', { 'class': 'card' });
+                a.innerHTML = it.c.html;
+                a.insertBefore(el('h2', { style: 'margin-top: 0;' }, it.c.title), a.firstChild);
+                view.appendChild(a);
+                window.scrollTo(0, 0);
+            }));
+        } else if (tab === 'plans') {
+            var plans = copy.plans || [];
+            if (!plans.length) return view.appendChild(el('p', { 'class': 'muted' }, 'Aucun plan dans la copie.'));
+            view.appendChild(list(plans.map(function (p) { return { title: p.label, note: p.question, p: p }; }), function (it) {
+                view.innerHTML = '';
+                view.appendChild(backTo('plans'));
+                view.appendChild(doc(it.p.html, it.p.label));
+            }));
+        } else if (tab === 'tests') {
+            var tests = copy.tests || [];
+            if (!tests.length) return view.appendChild(el('p', { 'class': 'muted' }, 'Aucun rapport de test dans la copie.'));
+            view.appendChild(list(tests.map(function (t) { return { title: t.name, note: 'passé le ' + frDate(t.date), t: t }; }), function (it) {
+                view.innerHTML = '';
+                view.appendChild(backTo('tests'));
+                view.appendChild(doc(it.t.html, it.t.name));
+            }));
+        } else {
+            var tasks = copy.agenda || [];
+            var c = el('div', { 'class': 'card' });
+            if (!tasks.length) c.appendChild(el('p', { 'class': 'muted' }, 'Rien dans votre agenda pour les 30 prochains jours.'));
+            var last = null;
+            tasks.forEach(function (t) {
+                if (t.date !== last) { c.appendChild(el('div', { 'class': 'day' }, new Date(t.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))); last = t.date; }
+                var time = t.start ? t.start + (t.end ? ' – ' + t.end : '') : (t.allDay ? 'Toute la journée' : '');
+                c.appendChild(el('div', { 'class': 'task' + (t.done ? ' done' : '') }, (time ? time + ' · ' : '') + t.title));
+            });
+            view.appendChild(c);
+        }
+    }
+
+    function startTab() {
+        var p = location.pathname;
+        if (/^\/methode/.test(p)) return 'livre';
+        if (/^\/(mes-plans|plan-|plan_|plans)/.test(p)) return 'plans';
+        if (/^\/mes-tests/.test(p)) return 'tests';
+        if (/^\/(agenda|planner|organisateur)/.test(p)) return 'agenda';
+        return (location.hash || '').replace('#', '') || 'livre';
+    }
+
+    readCopy().then(function (c) {
+        if (!c) {
+            banner.className = 'banner';
+            banner.textContent = navigator.onLine ? 'Aucune copie sur cet appareil.' : 'Vous êtes hors ligne, et aucune copie n\'est gardée sur cet appareil.';
+            return empty('Rien à lire hors ligne pour l\'instant', 'Pour relire le livre, vos plans, vos tests et votre agenda sans réseau, cochez « Garder mes données sur cet appareil » sur la page Installer l\'application, pendant que vous êtes connecté.');
+        }
+        var age = (Date.now() - new Date(c.generatedAt).getTime()) / 86400000;
+        if (age > (c.maxAgeDays || MAX_DAYS)) {
+            wipe();
+            banner.textContent = 'La copie avait plus de ' + MAX_DAYS + ' jours : elle a été effacée de cet appareil.';
+            return empty('Copie effacée', 'Reconnectez-vous avec du réseau pour en préparer une nouvelle.');
+        }
+        copy = c;
+        banner.className = navigator.onLine ? 'banner ok' : 'banner';
+        banner.textContent = (navigator.onLine ? 'Copie gardée sur cet appareil' : 'Hors ligne') + ' : version du ' + frDate(c.generatedAt, true) + '. Les changements faits depuis ne sont pas visibles ici.';
+        tabs.hidden = false;
+        Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { show(b.dataset.tab); }); });
+        show(startTab());
+    });
+})();
+</script>
+</body>
+</html>

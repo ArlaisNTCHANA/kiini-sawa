@@ -23,7 +23,7 @@
     </style>
 </head>
 <body>
-    <p class="no-print"><a href="{{ path('app_plan_d_intendance') }}">← Retour au plan</a> · <a href="#" onclick="window.print(); return false;">Imprimer</a></p>
+    {% if variant|default('WEB') == 'WEB' %}<p class="no-print"><a href="{{ path('app_plan_d_intendance') }}">← Retour au plan</a> · <a href="#" onclick="window.print(); return false;">Imprimer</a></p>{% endif %}
     <div class="brand">KIINI SAWA • Plan d'Intendance</div>
     <h1>Ce que je gère</h1>
     <p class="formula">{{ name }} · « Fidèle dans le peu, tu seras établi sur beaucoup. »</p>

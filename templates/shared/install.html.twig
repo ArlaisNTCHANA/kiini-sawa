@@ -54,6 +54,23 @@
         </div>
     </div>
 
+    {% if app.user %}
+        {# Lecture hors ligne (docs/ETUDE-hors-ligne.md) : un accord par appareil, décoché par défaut #}
+        <div class="ks-card" id="hors-ligne" style="margin-top: 1rem;"
+             x-data="{ on: window.ksLecture ? window.ksLecture.enabled() : false, busy: false, msg: '', when: window.ksLecture && window.ksLecture.updatedAt() ? window.ksLecture.updatedAt().toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '' }">
+            <h2 class="ks-section-title" style="margin-top: 0;">Lire sans réseau sur cet appareil</h2>
+            <p style="color: var(--fg-light); font-size: .95rem;">Gardez sur cet appareil une copie du livre KIINI, de vos plans, de vos derniers rapports de tests et de votre agenda des 30 prochains jours. Vous pourrez les relire sans connexion, sur ordinateur (Chrome, Edge), tablette ou téléphone.</p>
+            <label style="display: flex; gap: .6rem; align-items: flex-start; margin: .8rem 0; cursor: pointer;">
+                <input type="checkbox" x-model="on" :disabled="busy" style="margin-top: .25rem; accent-color: var(--primary);"
+                       @change="busy = true; msg = ''; if (on) { window.ksLecture.enable().then(ok => { busy = false; msg = ok ? 'Copie prête sur cet appareil.' : 'La copie n\'a pas pu être préparée : réessayez avec du réseau.'; when = ok ? new Date().toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : when; }); } else { window.ksLecture.disable(); busy = false; when = ''; msg = 'La copie a été effacée de cet appareil.'; }">
+                <span><strong>Garder mes données sur cet appareil</strong><br><span style="color: var(--fg-muted); font-size: .85rem;">À ne pas cocher sur un ordinateur partagé. La copie est mise à jour quand vous avez du réseau, et effacée quand vous vous déconnectez ou après 30 jours sans connexion.</span></span>
+            </label>
+            <p x-show="busy" x-cloak style="color: var(--fg-muted); font-size: .9rem;">Préparation de la copie…</p>
+            <p x-show="msg" x-text="msg" x-cloak style="font-size: .9rem; color: var(--primary-dark);"></p>
+            <p x-show="on && when" x-cloak style="color: var(--fg-muted); font-size: .85rem;">Dernière mise à jour : <span x-text="when"></span>. <a href="{{ path('app_offline_reading') }}">Ouvrir la lecture hors ligne</a></p>
+        </div>
+    {% endif %}
+
     <p style="color: var(--fg-muted); font-size: .85rem; margin-top: 1.5rem;">Une application à télécharger depuis l'App Store et Google Play est en préparation. Vos données restent les mêmes : un seul compte pour le site, l'application installée et, demain, l'application des boutiques.</p>
     {% if not app.user %}
         <p style="margin-top: 1.25rem;"><a href="{{ path('app_register') }}" class="ks-btn ks-btn--primary">Créer mon compte gratuit</a></p>

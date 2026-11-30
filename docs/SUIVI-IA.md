@@ -9,6 +9,22 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 29/11/2026 — Lecture hors ligne, lot 1
+
+Étude : `docs/ETUDE-hors-ligne.md` (décisions du fondateur : case décochée par défaut, livre complet réservé au PRO,
+lot 1 = lecture). Module `src/HorsLigne` :
+- `/hors-ligne/lecture` : coquille publique sans donnée personnelle (livre, plans, tests, agenda) qui lit la copie
+  gardée dans IndexedDB `ks-lecture` ; `/api/hors-ligne/copie` : copie JSON de la personne connectée (no-store),
+  préparée par `OfflineCopy` (livre comme en ligne, vues imprimables des plans ouverts avec `variant` EMAIL, Intendance
+  par `StewardshipInventory`, dernier rapport de chaque test en version imprimable, agenda 30 jours).
+- Accord par appareil : case « Garder mes données sur cet appareil » sur `/installer#hors-ligne` (`window.ksLecture`
+  dans `shared/_pwa_head.html.twig`) ; mise à jour au plus une fois par heure avec réseau ; effacement à la
+  déconnexion (`ksLogoutCleanup` efface aussi l'accord), après 30 jours sans mise à jour, ou en décochant.
+- Service worker `ks-v5` : la coquille est gardée ; sans réseau, /methode, /mes-plans, /plan-…, /mes-tests, /agenda
+  ouvrent la lecture hors ligne (les écrans du quotidien restent sur le mode rapide).
+- Tests : `tests/HorsLigne/OfflineReadingTest.php`. Pas encore vérifié sur un vrai appareil coupé du réseau.
+- Lot 2 à faire : journal étendu, brouillon de revue de la semaine, Académie en cours.
+
 ## 29/11/2026 — DISC : calcul de l'effort d'adaptation corrigé
 
 - **Déployé le 29/11/2026** (accord du fondateur).

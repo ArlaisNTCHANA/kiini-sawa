@@ -231,7 +231,9 @@ class QuickDayTest extends WebTestCase
         $this->assertStringContainsString("body: JSON.stringify({ account: S.account, ops: S.queue })", $page, 'les saisies partent avec leur compte');
         $this->assertStringContainsString("S.auth = false; S.snap = null;", $page, 'session terminée : la copie des données disparaît');
         $head = (string) file_get_contents($root.'/templates/shared/_pwa_head.html.twig');
-        $this->assertStringContainsString("indexedDB.deleteDatabase('ks-rapide')", $head);
+        $this->assertStringContainsString("['ks-rapide', 'ks-lecture'].forEach", $head);
+        $this->assertStringContainsString('indexedDB.deleteDatabase(db)', $head);
+        $this->assertStringContainsString("localStorage.removeItem('ks-lecture-accord')", $head, 'l\'accord de lecture hors ligne ne passe pas à la personne suivante');
         $this->assertStringContainsString('pushManager.getSubscription()', $head);
         $this->assertStringContainsString('sub.unsubscribe()', $head);
         $this->assertStringContainsString("action: 'remove'", $head, 'l\'appareil est aussi retiré côté serveur');

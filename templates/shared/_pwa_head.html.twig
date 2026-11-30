@@ -13,7 +13,9 @@
     // désabonne des notifications (appareil partagé : le suivant ne doit rien recevoir ni voir).
     function ksLogoutCleanup() {
         var tasks = [];
-        try { if (window.indexedDB) { tasks.push(new Promise(function (ok) { var r = indexedDB.deleteDatabase('ks-rapide'); r.onsuccess = r.onerror = r.onblocked = function () { ok(); }; })); } } catch (x) {}
+        try { if (window.indexedDB) { ['ks-rapide', 'ks-lecture'].forEach(function (db) { tasks.push(new Promise(function (ok) { var r = indexedDB.deleteDatabase(db); r.onsuccess = r.onerror = r.onblocked = function () { ok(); }; })); }); } } catch (x) {}
+        // Lecture hors ligne : l'accord vaut pour la personne qui l'a donné, pas pour la suivante sur le même appareil
+        try { localStorage.removeItem('ks-lecture-accord'); localStorage.removeItem('ks-lecture-maj'); } catch (x) {}
         try {
             if ('serviceWorker' in navigator && 'PushManager' in window) {
                 tasks.push(navigator.serviceWorker.getRegistration().then(function (reg) {
@@ -40,6 +42,52 @@
         e.preventDefault();
         ksLogoutCleanup().then(function () { f.dataset.ksCleaned = '1'; f.submit(); });
     }, true);
+    // Lecture hors ligne (docs/ETUDE-hors-ligne.md) : seulement si la personne l'a accepté sur cet appareil. La copie est
+    // rafraîchie au plus une fois par heure quand le réseau est là, et effacée après 30 jours sans mise à jour.
+    window.ksLecture = (function () {
+        var KEY = 'ks-lecture-accord', MAJ = 'ks-lecture-maj', HOUR = 3600000, MAX = 30 * 86400000;
+        function get(k) { try { return localStorage.getItem(k); } catch (x) { return null; } }
+        function set(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (x) {} }
+        function db() {
+            return new Promise(function (ok, ko) {
+                if (!window.indexedDB) return ko();
+                var r = indexedDB.open('ks-lecture', 1);
+                r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+                r.onsuccess = function () { ok(r.result); };
+                r.onerror = function () { ko(); };
+            });
+        }
+        function wipe() { set(MAJ, null); try { indexedDB.deleteDatabase('ks-lecture'); } catch (x) {} }
+        function refresh(force) {
+            if (get(KEY) !== '1' || !navigator.onLine) return Promise.resolve(false);
+            var last = parseInt(get(MAJ) || '0', 10);
+            if (!force && Date.now() - last < HOUR) return Promise.resolve(false);
+            return fetch('/api/hors-ligne/copie', { credentials: 'same-origin', headers: { Accept: 'application/json' }, redirect: 'manual' })
+                .then(function (r) { return r.ok && /json/.test(r.headers.get('Content-Type') || '') ? r.json() : null; })
+                .then(function (copy) {
+                    if (!copy || !copy.v) return false;
+                    return db().then(function (d) {
+                        return new Promise(function (ok) {
+                            var tx = d.transaction('kv', 'readwrite');
+                            tx.objectStore('kv').put(copy, 'copy');
+                            tx.oncomplete = function () { set(MAJ, String(Date.now())); ok(true); };
+                            tx.onerror = function () { ok(false); };
+                        });
+                    });
+                }).catch(function () { return false; });
+        }
+        // Copie trop ancienne (aucune mise à jour depuis 30 jours) : effacée
+        var last = parseInt(get(MAJ) || '0', 10);
+        if (last && Date.now() - last > MAX) wipe();
+        window.addEventListener('load', function () { setTimeout(function () { refresh(false); }, 1500); });
+        return {
+            enabled: function () { return get(KEY) === '1'; },
+            enable: function () { set(KEY, '1'); return refresh(true); },
+            disable: function () { set(KEY, null); wipe(); },
+            refresh: refresh,
+            updatedAt: function () { var v = parseInt(get(MAJ) || '0', 10); return v ? new Date(v) : null; },
+        };
+    })();
     // Invitation d'installation (Android, Chrome, Edge) gardée pour le bouton « Installer l'application »
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.ksInstallPrompt = e; document.dispatchEvent(new Event('ks-install-ready')); });
 </script>

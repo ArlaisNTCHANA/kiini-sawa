@@ -4,12 +4,15 @@
  *   lit la copie gardée sur le téléphone) pour les écrans du quotidien, sinon la page « hors ligne ».
  * - Fichiers compilés (/assets/…, noms versionnés) et icônes : mis en cache pour un chargement rapide.
  */
-const VERSION = 'ks-v4'; // v4 : icônes au vert du livre (25/11/2026)
+const VERSION = 'ks-v5'; // v5 : lecture hors ligne (29/11/2026)
 const OFFLINE_URL = '/hors-ligne';
 // « Aujourd'hui en un geste » : la coquille (sans donnée personnelle) est gardée pour fonctionner sans réseau
 const QUICK_URL = '/rapide';
 const QUICK_FALLBACK = ['/dashboard', '/mes-plans/rituels', '/journal', '/bilan/du-jour', QUICK_URL];
-const PRECACHE = [OFFLINE_URL, QUICK_URL, '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
+// Lecture hors ligne : la coquille (sans donnée personnelle) lit la copie gardée sur l'appareil, si la personne l'a acceptée
+const READING_URL = '/hors-ligne/lecture';
+const READING_FALLBACK = /^\/(methode|mes-plans|plan-|plan_|mes-tests|agenda|planner|hors-ligne\/lecture)/;
+const PRECACHE = [OFFLINE_URL, QUICK_URL, READING_URL, '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -29,17 +32,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation : réseau d'abord ; sans réseau, le mode rapide pour les écrans du quotidien, sinon la page hors ligne
+  // Navigation : réseau d'abord ; sans réseau, le mode rapide pour les écrans du quotidien, la lecture hors ligne pour le livre,
+  // les plans, les tests et l'agenda, sinon la page hors ligne
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).then((response) => {
         // La coquille du mode rapide est rafraîchie à chaque visite (elle ne contient aucune donnée personnelle)
-        if (url.pathname === QUICK_URL && response.ok) {
+        if ((url.pathname === QUICK_URL || url.pathname === READING_URL) && response.ok) {
           const copy = response.clone();
-          caches.open(VERSION).then((cache) => cache.put(QUICK_URL, copy));
+          caches.open(VERSION).then((cache) => cache.put(url.pathname, copy));
         }
         return response;
-      }).catch(() => caches.match(QUICK_FALLBACK.includes(url.pathname) ? QUICK_URL : OFFLINE_URL).then((r) => r || caches.match(OFFLINE_URL)))
+      }).catch(() => caches.match(QUICK_FALLBACK.includes(url.pathname) ? QUICK_URL : (READING_FALLBACK.test(url.pathname) ? READING_URL : OFFLINE_URL))
+        .then((r) => r || caches.match(OFFLINE_URL)))
     );
     return;
   }
