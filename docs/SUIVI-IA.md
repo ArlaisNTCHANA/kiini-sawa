@@ -9,6 +9,31 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 30/11/2026 — Feedback : une réponse anonyme ne se déduit plus des réponses signées
+
+Question du fondateur : « 3 réponses, deux signées et une anonyme… je saurais, non ? ». Oui : la synthèse s'ouvrait à
+3 réponses. En retirant les réponses signées, on retrouvait les textes, le mot, les qualités et le lien de la personne
+anonyme.
+
+- Nouvelle règle (`FeedbackService::summary`) :
+  - les réponses signées comptent tout de suite ;
+  - les réponses anonymes n'entrent dans **aucune** donnée (qualités, mots, textes, « apporte », liens) tant qu'il n'y en a pas 3 (`MIN_FOR_DETAIL`). Elles entrent alors toutes ensemble ;
+  - la synthèse s'ouvre quand 3 réponses peuvent être montrées (`shown`) ;
+  - mode « prénom obligatoire » : tout compte (anciennes réponses anonymes comprises).
+- Nouvelles clés de `summary` :
+  - `shown` ;
+  - `anonymousShown` ;
+  - `anonymous` (le nombre total de réponses anonymes).
+- Page :
+  - les points de progression comptent `shown` ;
+  - « N réponse(s) anonyme(s) sur 3 » ;
+  - après ouverture, une ligne `[data-anonymes-attente]` si des réponses anonymes attendent.
+- Notification :
+  - nouveau texte `feedback.notif.reponse.anonyme` pour une réponse anonyme pas encore comptée ;
+  - la relance quotidienne se fonde sur `shown`.
+- Piège Twig : `false|default(true)` donne `true` (le filtre `default` remplace les valeurs vides). Utiliser `?? true`.
+- Test : `FeedbackTest::testAnAnonymousAnswerCannotBeDeducedFromTheSignedOnes`. Suite : 693 tests OK.
+
 ## 30/11/2026 — Feedback : questions obligatoires, liste complète des questions
 
 Décision du fondateur (« Oui, ta proposition ») : 5 réponses obligatoires au lieu de 3, pas tout.

@@ -8,11 +8,13 @@
     {% set anonymous = summary.anonymous|default(0) %}
     {% if not summary.detail %}
         {# En attendant la synthèse (30/11/2026) : où l'on en est, qui a répondu, les réponses signées, les questions posées #}
-        <div style="display: flex; align-items: center; gap: .8rem; margin: .6rem 0 .4rem;" aria-label="{{ summary.count }} réponse{{ summary.count > 1 ? 's' }} sur {{ min }}">
-            <span style="display: inline-flex; gap: .35rem;">{% for i in 1..min %}<span style="width: 14px; height: 14px; border-radius: 50%; display: inline-block; {{ i <= summary.count ? 'background: var(--primary);' : 'border: 2px solid var(--border-strong);' }}"></span>{% endfor %}</span>
-            <strong>{{ summary.count }} réponse{{ summary.count > 1 ? 's' }} sur {{ min }}</strong>
+        {% set shown = summary.shown|default(summary.count) %}
+        {% set anonymousShown = summary.anonymousShown|default(false) %}
+        <div style="display: flex; align-items: center; gap: .8rem; margin: .6rem 0 .4rem;" aria-label="{{ shown }} réponse{{ shown > 1 ? 's' }} sur {{ min }}">
+            <span style="display: inline-flex; gap: .35rem;">{% for i in 1..min %}<span style="width: 14px; height: 14px; border-radius: 50%; display: inline-block; {{ i <= shown ? 'background: var(--primary);' : 'border: 2px solid var(--border-strong);' }}"></span>{% endfor %}</span>
+            <strong>{{ shown }} réponse{{ shown > 1 ? 's' }} sur {{ min }}</strong>
         </div>
-        <p style="color: var(--fg-light); margin: 0 0 .8rem;">{% if summary.count == 0 %}{{ t('feedback.membre.attente_zero', 'Aucune réponse pour l\'instant. Envoyez votre lien à quelques proches.') }}{% else %}Plus que {{ min - summary.count }} réponse{{ min - summary.count > 1 ? 's' }} pour découvrir la synthèse. {{ t('feedback.membre.seuil', 'Ce seuil protège l\'anonymat des personnes qui répondent.') }}{% endif %}</p>
+        <p style="color: var(--fg-light); margin: 0 0 .8rem;">{% if summary.count == 0 %}{{ t('feedback.membre.attente_zero', 'Aucune réponse pour l\'instant. Envoyez votre lien à quelques proches.') }}{% else %}Plus que {{ min - shown }} réponse{{ min - shown > 1 ? 's' }} pour découvrir la synthèse. {{ t('feedback.membre.seuil_anonymes', 'Les réponses signées comptent tout de suite. Les réponses anonymes comptent à partir de {seuil} : ainsi, personne ne peut être reconnu.', 'text', {seuil: min}) }}{% endif %}</p>
         {% if summary.count > 0 %}
             <p class="ks-eyebrow" style="margin: .8rem 0 .4rem;">{{ t('feedback.membre.qui', 'Qui a répondu') }}</p>
             <ul style="list-style: none; padding: 0; margin: 0 0 .6rem;">
@@ -33,7 +35,7 @@
                     </li>
                 {% endfor %}
                 {% if anonymous > 0 %}
-                    <li style="border-top: 1px solid var(--border); padding: .5rem 0; color: var(--fg-light);">{{ anonymous }} réponse{{ anonymous > 1 ? 's' }} anonyme{{ anonymous > 1 ? 's' }} <span class="ks-small">· {{ t('feedback.membre.anonyme_aide', 'à découvrir dans la synthèse, mélangée{s} aux autres', 'text', {s: anonymous > 1 ? 's' : ''}) }}</span></li>
+                    <li style="border-top: 1px solid var(--border); padding: .5rem 0; color: var(--fg-light);">{{ anonymous }} réponse{{ anonymous > 1 ? 's' }} anonyme{{ anonymous > 1 ? 's' }} sur {{ min }} <span class="ks-small">· {{ t('feedback.membre.anonymes_attente', 'elles s\'afficheront ensemble, mélangées, quand {seuil} personnes auront répondu anonymement', 'text', {seuil: min}) }}</span></li>
                 {% endif %}
             </ul>
         {% endif %}
@@ -55,7 +57,9 @@
             </ol>
         </details>
     {% else %}
-        {% if named|length %}<p class="ks-small" style="margin: .2rem 0 .8rem;">Ont signé leur réponse : {{ named|map(r => r.name)|join(', ') }}{% if anonymous > 0 %} · {{ anonymous }} réponse{{ anonymous > 1 ? 's' }} anonyme{{ anonymous > 1 ? 's' }}{% endif %}.</p>{% endif %}
+        {% set anonymousShown = summary.anonymousShown ?? true %}
+        {% if named|length %}<p class="ks-small" style="margin: .2rem 0 .8rem;">Ont signé leur réponse : {{ named|map(r => r.name)|join(', ') }}{% if anonymous > 0 and anonymousShown %} · {{ anonymous }} réponse{{ anonymous > 1 ? 's' }} anonyme{{ anonymous > 1 ? 's' }}{% endif %}.</p>{% endif %}
+        {% if anonymous > 0 and not anonymousShown %}<p class="ks-small" style="margin: .2rem 0 .8rem;" data-anonymes-attente>{{ anonymous }} réponse{{ anonymous > 1 ? 's' }} anonyme{{ anonymous > 1 ? 's' }} en attente, non comptée{{ anonymous > 1 ? 's' }} ici : {{ t('feedback.membre.anonymes_attente_synthese', 'elles s\'afficheront ensemble quand il y en aura {seuil}, pour que personne ne puisse être reconnu.', 'text', {seuil: min}) }}</p>{% endif %}
         <p class="ks-eyebrow" style="margin: .5rem 0;">{{ t('feedback.membre.qualites', 'Les qualités les plus citées') }}</p>
         <div style="display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem;">
             {% for q, n in summary.qualities %}

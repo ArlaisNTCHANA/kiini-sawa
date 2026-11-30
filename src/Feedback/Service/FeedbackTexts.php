@@ -21,6 +21,7 @@ final class FeedbackTexts implements EditableTextProvider
             'feedback.message.email_sujet' => "Votre regard me serait précieux",
             'feedback.notif.reponse.titre' => 'Un nouveau regard sur vous',
             'feedback.notif.reponse.detail' => 'Quelqu\'un a répondu à votre demande de feedback. Découvrez ce que vos proches voient chez vous.',
+            'feedback.notif.reponse.anonyme' => 'Quelqu\'un a répondu anonymement à votre demande de feedback. Pour protéger l\'anonymat, les réponses anonymes s\'affichent ensemble quand il y en a {seuil} ({nombre} pour l\'instant).',
             'feedback.notif.reponse.attente' => 'Quelqu\'un a répondu à votre demande de feedback ({nombre} sur {seuil} avant de voir la synthèse).',
             'feedback.notif.fin.titre' => 'Votre lien de feedback est arrivé à son terme',
             'feedback.notif.fin.texte' => '{nombre} personne(s) vous ont répondu. Vous pouvez prolonger le lien d\'une semaine ou découvrir ce que vos proches voient chez vous.',

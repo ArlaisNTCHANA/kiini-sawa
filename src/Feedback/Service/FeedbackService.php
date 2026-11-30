@@ -208,7 +208,7 @@ final class FeedbackService
         $waiting = $repo->createQueryBuilder('r')->where('r.isActive = true')->andWhere('r.expiresAt > :now')->andWhere('r.createdAt <= :before')
             ->setParameter('now', $now)->setParameter('before', $now->modify('-'.self::NUDGE_AFTER_DAYS.' days'))->getQuery()->getResult();
         foreach ($waiting as $request) {
-            $count = $this->responseCount($request);
+            $count = $this->summary($request)['shown'];
             if ($count >= self::MIN_FOR_DETAIL) {
                 continue;
             }
@@ -290,10 +290,13 @@ final class FeedbackService
         $this->em->persist($feedback);
         $this->em->flush();
 
-        $count = $this->responseCount($request);
+        $summary = $this->summary($request);
         $this->notifier->notify($request->getUser(), NotificationType::FEEDBACK_RECEIVED, $this->text('feedback.notif.reponse.titre'),
-            $count >= self::MIN_FOR_DETAIL || $request->isForceRealName() ? $this->text('feedback.notif.reponse.detail')
-                : $this->text('feedback.notif.reponse.attente', ['nombre' => $count, 'seuil' => self::MIN_FOR_DETAIL]),
+            match (true) {
+                $feedback->isAnonymous() && !$summary['anonymousShown'] => $this->text('feedback.notif.reponse.anonyme', ['nombre' => $summary['anonymous'], 'seuil' => self::MIN_FOR_DETAIL]),
+                $summary['detail'] => $this->text('feedback.notif.reponse.detail'),
+                default => $this->text('feedback.notif.reponse.attente', ['nombre' => $summary['shown'], 'seuil' => self::MIN_FOR_DETAIL]),
+            },
             '/mes-tests/feedback#synthese');
 
         return [];
@@ -314,7 +317,16 @@ final class FeedbackService
         $purpose = ['spontane' => [], 'difference' => [], 'cherche' => []];
         $purposeTexts = [];
         $respondents = [];
+        // Anonymat (30/11/2026) : les réponses anonymes ne comptent dans la synthèse qu'à partir de MIN_FOR_DETAIL réponses
+        // anonymes. Sinon, en retirant les réponses signées (visibles en entier), on retrouverait celle de la personne anonyme.
+        $anonymousCount = \count(array_filter($rows, fn (CommunityFeedback $f) => $f->isAnonymous()));
+        $anonymousShown = $anonymousCount >= self::MIN_FOR_DETAIL || $request->isForceRealName();
+        $shown = 0;
         foreach ($rows as $f) {
+            if ($f->isAnonymous() && !$anonymousShown) {
+                continue;
+            }
+            ++$shown;
             foreach ((array) json_decode((string) $f->getQualities(), true) as $q) {
                 // Qualités ajoutées par les proches : même qualité écrite autrement regroupée
                 $qualities = self::countWord($qualities, self::LEGACY_QUALITIES[$q] ?? $q);
@@ -360,7 +372,7 @@ final class FeedbackService
             shuffle($list);
         }
         unset($list);
-        $detail = \count($rows) >= self::MIN_FOR_DETAIL || $request->isForceRealName();
+        $detail = $shown >= self::MIN_FOR_DETAIL || $request->isForceRealName();
 
         return ['count' => \count($rows), 'detail' => $detail, 'qualities' => $detail ? $qualities : [],
             'words' => $detail ? $words : [], 'notWords' => $detail ? $notWords : [],
@@ -369,7 +381,7 @@ final class FeedbackService
             'purposeCount' => \count($purposeTexts),
             'purposeWords' => $detail ? self::recurringWords($purposeTexts, $request->getUser()?->getDisplayName()) : [],
             'named' => array_values(array_filter($respondents, fn ($r) => null !== $r['name'])),
-            'anonymous' => \count(array_filter($respondents, fn ($r) => null === $r['name']))];
+            'anonymous' => $anonymousCount, 'anonymousShown' => $anonymousShown, 'shown' => $shown];
     }
 
     /**

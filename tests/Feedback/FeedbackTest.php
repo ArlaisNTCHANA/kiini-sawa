@@ -451,12 +451,12 @@ class FeedbackTest extends WebTestCase
         $client->loginUser(static::getContainer()->get(UserRepository::class)->find($owner->getId()));
         $client->request('GET', '/mes-tests/feedback');
         $main = $client->getCrawler()->filter('main')->text();
-        $this->assertStringContainsString('2 réponses sur 3', $main);
-        $this->assertStringContainsString('Plus que 1 réponse pour découvrir la synthèse', $main);
+        $this->assertStringContainsString('1 réponse sur 3', $main, 'la réponse anonyme ne compte pas encore');
+        $this->assertStringContainsString('Plus que 2 réponses pour découvrir la synthèse', $main);
         $this->assertStringContainsString('Paul a répondu', $main);
         $this->assertStringContainsString('Elle rassemble les gens', $main, 'réponse signée visible');
         $this->assertStringContainsString('Elle accueille chez elle', $main);
-        $this->assertStringContainsString('1 réponse anonyme', $main);
+        $this->assertStringContainsString('1 réponse anonyme sur 3', $main);
         $this->assertStringNotContainsString('Secret du couple', $main, 'réponse anonyme cachée avant la synthèse');
         $this->assertStringNotContainsString('Le couple', $main, 'le lien d\'une réponse anonyme trahirait son auteur');
         $this->assertStringContainsString('Les questions posées à vos proches', $main);
@@ -503,5 +503,48 @@ class FeedbackTest extends WebTestCase
         $client->loginUser(static::getContainer()->get(UserRepository::class)->findOneByEmail('admin@kiinisawa.com'));
         $client->request('GET', '/admin/avis');
         $this->assertSelectorTextContains('body', $message);
+    }
+
+    /**
+     * 2 réponses signées et 1 anonyme : en retirant les réponses signées, on retrouverait l'anonyme. Les réponses anonymes ne
+     * comptent donc qu'à partir de 3 réponses anonymes (30/11/2026).
+     */
+    public function testAnAnonymousAnswerCannotBeDeducedFromTheSignedOnes(): void
+    {
+        $client = static::createClient();
+        $owner = $this->ownerNamed('Esther');
+        $request = $this->service()->open($owner, false);
+        $answer = fn (string $word, string $strengths, string $relationship, string $name = '') => $this->service()->submit($request,
+            ['relationship' => $relationship, 'qualities' => ['Courage'], 'word' => $word, 'strengths' => $strengths, 'soughtFor' => 'Un conseil '.$word, 'name' => $name]);
+
+        $this->assertSame([], $answer('Fidèle', 'Signé par Paul', 'ami', 'Paul'));
+        $this->assertSame([], $answer('Patiente', 'Signé par Anne', 'famille', 'Anne'));
+        $this->assertSame([], $answer('Discrète', 'Écrit sans nom', 'collegue'));
+        $summary = $this->service()->summary($request);
+        $this->assertSame(3, $summary['count']);
+        $this->assertSame(2, $summary['shown']);
+        $this->assertFalse($summary['detail'], '3 réponses dont 1 anonyme : pas encore de synthèse');
+        $notif = $this->em()->getConnection()->fetchOne('SELECT message FROM notification WHERE user_id = :u ORDER BY id DESC LIMIT 1', ['u' => $owner->getId()]);
+        $this->assertStringContainsString('anonymement', (string) $notif);
+
+        $this->assertSame([], $answer('Généreuse', 'Signé par Marc', 'ami', 'Marc'));
+        $summary = $this->service()->summary($request);
+        $this->assertTrue($summary['detail'], '3 réponses signées : la synthèse s\'ouvre');
+        $this->assertNotContains('Écrit sans nom', array_column($summary['strengths'], 'text'), 'l\'anonyme reste à part');
+        $this->assertArrayNotHasKey('Discrète', $summary['words']);
+        $this->assertSame(3, $summary['qualities']['Courage']);
+        $this->assertArrayNotHasKey('Le travail', $summary['relationships'], 'le lien de l\'anonyme ne se déduit pas');
+
+        $client->loginUser(static::getContainer()->get(UserRepository::class)->find($owner->getId()));
+        $client->request('GET', '/mes-tests/feedback');
+        $this->assertSelectorTextContains('[data-anonymes-attente]', '1 réponse anonyme en attente');
+        $this->assertStringNotContainsString('Écrit sans nom', $client->getCrawler()->filter('main')->text());
+
+        $this->assertSame([], $answer('Calme', 'Deuxième anonyme', 'famille'));
+        $this->assertSame([], $answer('Joyeuse', 'Troisième anonyme', 'eglise'));
+        $summary = $this->service()->summary($request);
+        $this->assertTrue($summary['anonymousShown']);
+        $this->assertContains('Écrit sans nom', array_column($summary['strengths'], 'text'), '3 anonymes : elles s\'affichent ensemble');
+        $this->assertSame(6, $summary['qualities']['Courage']);
     }
 }
