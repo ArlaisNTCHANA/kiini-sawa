@@ -9,6 +9,29 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 30/11/2026 — Feedback : questions obligatoires, liste complète des questions
+
+Décision du fondateur (« Oui, ta proposition ») : 5 réponses obligatoires au lieu de 3, pas tout.
+- Obligatoires :
+  - le lien ;
+  - au moins une qualité ;
+  - **le mot** (nouveau) ;
+  - ce que la personne fait de mieux ;
+  - **au moins une des trois questions « Ce que {prénom} apporte »** (nouveau).
+- Restent facultatifs, pour ne pas faire abandonner ni forcer des réponses creuses, et pour garder l'anonymat :
+  - qualité ajoutée ;
+  - ce que la personne n'est pas ;
+  - point à faire grandir ;
+  - prénom.
+- Contrôle dans le navigateur (`check(3)` et `check(4)` de `form.html.twig`) et sur le serveur (`FeedbackService::submit`).
+- Textes changés, avec de nouvelles clés pour ne pas garder un ancien texte modifié dans l'admin :
+  - `feedback.public.un_mot_requis` ;
+  - `feedback.public.apporte_intro_une` ;
+  - `err_mot` ;
+  - `err_apporte`.
+- « Les questions posées à vos proches » (page du membre) : les 11 questions mot pour mot (clés `feedback.membre.q_*`), chacune avec « obligatoire », « facultatif » ou « au moins une des trois ». Avant : 6 lignes résumées.
+- Les anciennes réponses sans mot ni « apporte » restent valides et lues normalement.
+
 ## 30/11/2026 — Feedback : la page n'est plus vide en attendant 3 réponses
 
 Constat du fondateur : notification reçue, mais la page affichait « 0 réponse ». Les deux « 0 » venaient d'anciennes

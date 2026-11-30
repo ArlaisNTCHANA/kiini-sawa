@@ -69,7 +69,7 @@ final class MobileFeedbackTest extends WebTestCase
 
         // Une réponse d'un proche, puis fermeture : les résultats restent
         $service = static::getContainer()->get(FeedbackService::class);
-        $this->assertSame([], $service->submit($service->activeRequest($this->findUser($user->getEmail())), ['qualities' => ['Courage'], 'strengths' => 'Sa ténacité']));
+        $this->assertSame([], $service->submit($service->activeRequest($this->findUser($user->getEmail())), ['qualities' => ['Courage'], 'word' => 'Tenace', 'soughtFor' => 'Du courage', 'strengths' => 'Sa ténacité']));
         $closed = $this->api('POST', '/api/mobile/v1/feedback/fermer', [], $token);
         $this->assertFalse($closed['json']['request']['open']);
         $this->assertTrue($closed['json']['request']['closed']);

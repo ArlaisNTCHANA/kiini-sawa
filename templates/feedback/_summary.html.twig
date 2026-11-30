@@ -40,13 +40,18 @@
         {% if open|default(false) %}<p style="margin: .2rem 0 .8rem;"><a href="#partager" class="ks-btn ks-btn--secondary ks-btn--sm"><i data-lucide="send" aria-hidden="true"></i> {{ t('feedback.membre.relancer', 'Relancer mes proches') }}</a></p>{% endif %}
         <details style="margin-top: .4rem;">
             <summary style="cursor: pointer; color: var(--primary); font-weight: 600; font-size: .9rem;">{{ t('feedback.membre.questions_titre', 'Les questions posées à vos proches') }}</summary>
-            <ol style="list-style: decimal; padding-left: 1.3rem; margin: .5rem 0 0; color: var(--fg-light); line-height: 1.7; font-size: .93rem;">
-                <li>{{ t('feedback.membre.question_lien', 'Comment vous connaissent-ils (famille, couple, amitié, travail, Église…) ?') }}</li>
-                <li>{{ t('feedback.membre.question_qualites', 'Les qualités qu\'ils voient chez vous (jusqu\'à 5).') }}</li>
-                <li>{{ t('feedback.membre.question_mots', 'En un mot, ce que vous êtes, et ce que vous n\'êtes pas.') }}</li>
-                <li>{{ t('feedback.membre.question_mieux', 'Ce que vous faites de mieux.') }}</li>
-                <li>{{ t('feedback.membre.question_apporte', 'Ce que vous faites spontanément, un moment où vous avez fait une différence, et pour quoi on vient vous chercher (facultatif).') }}</li>
-                <li>{{ t('feedback.membre.question_grandir', 'Un point où vous pourriez grandir (facultatif).') }}</li>
+            <ol data-questions style="list-style: decimal; padding-left: 1.3rem; margin: .5rem 0 0; color: var(--fg-light); line-height: 1.7; font-size: .93rem;">
+                <li>{{ t('feedback.membre.q_lien', 'Vous connaissez {prenom} par… (famille, couple, amitié, travail, Église…)', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· obligatoire</span></li>
+                <li>{{ t('feedback.membre.q_qualites', 'Les qualités que vous voyez chez {prenom} (de 1 à 5)', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· obligatoire</span></li>
+                <li>{{ t('feedback.membre.q_autre_qualite', 'Une qualité manque ? Ajoutez-la avec vos mots', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· facultatif</span></li>
+                <li>{{ t('feedback.membre.q_un_mot', 'Si vous deviez décrire {prenom} en un mot, que diriez-vous ?', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· obligatoire</span></li>
+                <li>{{ t('feedback.membre.q_pas_mot', 'Et en un mot, ce que {prenom} n\'est pas ?', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· facultatif</span></li>
+                <li>{{ t('feedback.membre.q_mieux', 'Ce que {prenom} fait de mieux', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· obligatoire</span></li>
+                <li>{{ t('feedback.membre.q_spontane', 'Qu\'est-ce que {prenom} fait spontanément, même quand personne ne le lui demande ?', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· au moins une des trois</span></li>
+                <li>{{ t('feedback.membre.q_difference', 'Racontez un moment où vous avez vu {prenom} faire une vraie différence. Qu\'est-ce qui a changé ?', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· au moins une des trois</span></li>
+                <li>{{ t('feedback.membre.q_cherche', 'Pour quoi vient-on chercher {prenom} ?', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· au moins une des trois</span></li>
+                <li>{{ t('feedback.membre.q_grandir', 'Un point où {prenom} gagnerait à grandir', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· facultatif</span></li>
+                <li>{{ t('feedback.membre.q_prenom', 'Votre prénom (laissez vide pour rester anonyme)', 'text', {prenom: app.user ? app.user.displayName : 'vous'}) }} <span class="ks-small">· facultatif</span></li>
             </ol>
         </details>
     {% else %}

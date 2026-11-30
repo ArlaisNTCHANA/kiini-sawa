@@ -71,7 +71,7 @@
 
     {# 5. Le questionnaire, en quatre étapes #}
     <form method="post" class="ks-card fb-form" id="questionnaire" novalidate
-          x-data="feedbackForm({ picked: {{ data.qualities|length }}, max: {{ maxQualities }}, maxOwn: {{ maxOwn }}, own: {{ data.otherQualities|json_encode|e('html_attr') }}, wordLength: {{ wordLength }}, relationship: {{ data.relationship|json_encode|e('html_attr') }}, strengths: {{ data.strengths != '' ? 'true' : 'false' }}, needName: {{ request.forceRealName ? 'true' : 'false' }}, start: {{ errors is empty ? 1 : 5 }} })"
+          x-data="feedbackForm({ picked: {{ data.qualities|length }}, max: {{ maxQualities }}, maxOwn: {{ maxOwn }}, own: {{ data.otherQualities|json_encode|e('html_attr') }}, wordLength: {{ wordLength }}, relationship: {{ data.relationship|json_encode|e('html_attr') }}, strengths: {{ data.strengths != '' ? 'true' : 'false' }}, word: {{ data.word != '' ? 'true' : 'false' }}, purpose: { spontaneous: {{ data.spontaneous != '' ? 'true' : 'false' }}, difference: {{ data.difference != '' ? 'true' : 'false' }}, soughtFor: {{ data.soughtFor != '' ? 'true' : 'false' }} }, needName: {{ request.forceRealName ? 'true' : 'false' }}, start: {{ errors is empty ? 1 : 5 }} })"
           @submit="if (!checkAll()) $event.preventDefault()">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('feedback_form') }}">
         <div style="position: absolute; left: -9999px;" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
@@ -124,7 +124,7 @@
             <div class="fb-words">
                 <div class="ks-field fb-field">
                     <label class="ks-label" for="word">{{ t('feedback.public.un_mot', 'Si vous deviez décrire {prenom} en un mot, que diriez-vous ?', 'text', {prenom: firstName}) }}</label>
-                    <input class="ks-input" id="word" name="word" value="{{ data.word }}" maxlength="{{ wordLength }}" autocomplete="off" placeholder="{{ t('feedback.public.un_mot_aide', 'Un mot (facultatif)') }}">
+                    <input class="ks-input" id="word" name="word" value="{{ data.word }}" maxlength="{{ wordLength }}" autocomplete="off" required @input="word = $event.target.value.trim() !== ''" placeholder="{{ t('feedback.public.un_mot_requis', 'Un mot') }}">
                 </div>
                 <div class="ks-field fb-field">
                     <label class="ks-label" for="notWord">{{ t('feedback.public.pas_mot', 'Et en un mot, ce que {prenom} n\'est pas ?', 'text', {prenom: firstName}) }}</label>
@@ -142,18 +142,18 @@
            chapitre 4 : « ce que les autres voient en toi », « ce que tu fais sans effort », « le changement que tu provoques ») #}
         <fieldset class="fb-step" x-show="!ready || step === 4" data-step="4">
             <legend class="fb-step__title"><span class="fb-step__num">4</span>{{ t('feedback.public.apporte_titre', 'Ce que {prenom} apporte', 'text', {prenom: firstName}) }}</legend>
-            <p class="fb-hint" style="margin-top: 0;">{{ t('feedback.public.apporte_intro', '{prenom} cherche à mieux discerner sa raison d\'être devant Dieu. Votre regard l\'aide. Les trois questions sont facultatives : répondez avec vos mots, à celles qui vous parlent.', 'text', {prenom: firstName}) }}</p>
+            <p class="fb-hint" style="margin-top: 0;">{{ t('feedback.public.apporte_intro_une', '{prenom} cherche à mieux discerner sa raison d\'être devant Dieu. Votre regard l\'aide. Répondez au moins à une des trois questions, celle qui vous parle le plus, avec vos mots.', 'text', {prenom: firstName}) }}</p>
             <div class="ks-field fb-field">
                 <label class="ks-label" for="spontane">{{ t('feedback.public.spontane', 'Qu\'est-ce que {prenom} fait spontanément, même quand personne ne le lui demande ?', 'text', {prenom: firstName}) }}</label>
-                <textarea class="ks-input" id="spontane" name="spontaneous" rows="2" maxlength="600">{{ data.spontaneous }}</textarea>
+                <textarea class="ks-input" id="spontane" name="spontaneous" rows="2" maxlength="600" @input="purpose.spontaneous = $event.target.value.trim() !== ''">{{ data.spontaneous }}</textarea>
             </div>
             <div class="ks-field fb-field">
                 <label class="ks-label" for="difference">{{ t('feedback.public.difference', 'Racontez un moment où vous avez vu {prenom} faire une vraie différence. Qu\'est-ce qui a changé ?', 'text', {prenom: firstName}) }}</label>
-                <textarea class="ks-input" id="difference" name="difference" rows="3" maxlength="1200">{{ data.difference }}</textarea>
+                <textarea class="ks-input" id="difference" name="difference" rows="3" maxlength="1200" @input="purpose.difference = $event.target.value.trim() !== ''">{{ data.difference }}</textarea>
             </div>
             <div class="ks-field fb-field">
                 <label class="ks-label" for="cherche">{{ t('feedback.public.cherche', 'Pour quoi vient-on chercher {prenom} ?', 'text', {prenom: firstName}) }}</label>
-                <textarea class="ks-input" id="cherche" name="soughtFor" rows="2" maxlength="600">{{ data.soughtFor }}</textarea>
+                <textarea class="ks-input" id="cherche" name="soughtFor" rows="2" maxlength="600" @input="purpose.soughtFor = $event.target.value.trim() !== ''">{{ data.soughtFor }}</textarea>
             </div>
             {% if not request.forceRealName %}<p class="fb-note"><i data-lucide="eye-off" aria-hidden="true"></i>{{ t('feedback.public.apporte_anonymat', 'Si vous restez anonyme, évitez les détails qui vous feraient reconnaître (lieu, date, nom d\'une personne).') }}</p>{% endif %}
         </fieldset>
@@ -192,14 +192,16 @@
     function feedbackForm(o) {
         return {
             ready: false, step: o.start, hint: '', draft: '',
-            picked: o.picked, max: o.max, maxOwn: o.maxOwn, own: o.own, relationship: o.relationship, strengths: o.strengths, needName: o.needName,
+            picked: o.picked, max: o.max, maxOwn: o.maxOwn, own: o.own, relationship: o.relationship, strengths: o.strengths, word: o.word, purpose: o.purpose, needName: o.needName,
             names: {{ [t('feedback.public.etape1', 'Vous et {prenom}', 'text', {prenom: firstName}), t('feedback.public.etape2', 'Ses qualités'), t('feedback.public.etape3', 'En quelques mots'), t('feedback.public.etape_apporte', 'Ce que {prenom} apporte', 'text', {prenom: firstName}), t('feedback.public.etape4', 'Pour finir')]|json_safe }},
             init() { this.ready = true },
             get total() { return this.picked + this.own.length },
             check(s) {
                 if (s === 1 && !this.relationship) return {{ t('feedback.public.err_lien', 'Choisissez comment vous connaissez {prenom}.', 'text', {prenom: firstName})|json_safe }};
                 if (s === 2 && this.total === 0) return {{ t('feedback.public.err_qualite', 'Choisissez au moins une qualité.')|json_safe }};
+                if (s === 3 && !this.word) return {{ t('feedback.public.err_mot', 'Décrivez {prenom} en un mot.', 'text', {prenom: firstName})|json_safe }};
                 if (s === 3 && !this.strengths) return {{ t('feedback.public.err_forces', 'Dites en quelques mots ce que {prenom} fait de mieux.', 'text', {prenom: firstName})|json_safe }};
+                if (s === 4 && !Object.values(this.purpose).some(Boolean)) return {{ t('feedback.public.err_apporte', 'Répondez au moins à une des trois questions.')|json_safe }};
                 if (s === 5 && this.needName && !this.$root.querySelector('#name').value.trim()) return {{ t('feedback.public.err_prenom', 'Indiquez votre prénom.')|json_safe }};
                 return '';
             },

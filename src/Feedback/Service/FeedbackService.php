@@ -257,7 +257,8 @@ final class FeedbackService
         $strengths = mb_substr(trim((string) ($data['strengths'] ?? '')), 0, 2000);
         $improvements = mb_substr(trim((string) ($data['improvements'] ?? '')), 0, 2000);
         $name = mb_substr(trim((string) ($data['name'] ?? '')), 0, 100);
-        // Ce que la personne apporte (30/11/2026), pour l'aider à discerner le But de Dieu pour sa vie : facultatif
+        // Ce que la personne apporte (30/11/2026), pour l'aider à discerner le But de Dieu pour sa vie : au moins une des
+        // trois questions (décision du fondateur, 30/11/2026), chacun répond à celle qui lui parle
         $purpose = [];
         foreach (self::PURPOSE_QUESTIONS as $field => [$key, $max]) {
             $v = mb_substr(trim(strip_tags((string) ($data[$field] ?? ''))), 0, $max);
@@ -271,7 +272,9 @@ final class FeedbackService
         if ([] === $qualities && [] === $own) { $errors[] = 'Choisissez au moins une qualité.'; }
         if (\count($qualities) + \count($own) > self::MAX_QUALITIES) { $errors[] = 'Choisissez au plus '.self::MAX_QUALITIES.' qualités.'; }
         if (\count($own) > self::MAX_OWN_QUALITIES) { $errors[] = 'Ajoutez au plus '.self::MAX_OWN_QUALITIES.' qualités avec vos propres mots.'; }
+        if ('' === $word) { $errors[] = 'Décrivez cette personne en un mot.'; }
         if ('' === $strengths) { $errors[] = 'Dites ce que cette personne fait de mieux.'; }
+        if ([] === $purpose) { $errors[] = 'Répondez à au moins une des trois questions sur ce que cette personne apporte.'; }
         if (!$request->isOpen()) { $errors[] = 'Ce lien n\'accepte plus de réponses.'; }
         if ($request->isForceRealName() && '' === $name) { $errors[] = 'Indiquez votre prénom.'; }
         if ($this->responseCount($request) >= self::MAX_RESPONSES) { $errors[] = 'Cette demande a reçu le nombre maximal de réponses.'; }

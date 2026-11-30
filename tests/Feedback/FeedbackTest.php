@@ -48,7 +48,7 @@ class FeedbackTest extends WebTestCase
             foreach ($qualities as $q) {
                 $form['qualities'][array_search($q, FeedbackService::QUALITIES, true)]->tick();
             }
-            $client->submit($form, ['strengths' => 'Force numéro '.$i, 'improvements' => 2 === $i ? 'Oser dire non' : '']);
+            $client->submit($form, ['word' => 'Fidèle', 'soughtFor' => 'Un conseil', 'strengths' => 'Force numéro '.$i, 'improvements' => 2 === $i ? 'Oser dire non' : '']);
             // Redirection après l'envoi : sans elle, Turbo laissait le formulaire affiché (la personne croyait que rien n'était parti)
             $this->assertResponseRedirects('/avis/'.$request->getToken().'/merci');
             $client->followRedirect();
@@ -76,11 +76,15 @@ class FeedbackTest extends WebTestCase
         $this->assertNotEmpty($service->submit($request, ['qualities' => [], 'strengths' => '']));
         $this->assertNotEmpty($service->submit($request, ['qualities' => \array_slice(FeedbackService::QUALITIES, 0, 6), 'strengths' => 'x']), 'Au plus 5 qualités');
         $this->assertNotEmpty($service->submit($request, ['qualities' => ['Généreux'], 'strengths' => 'x']), 'les anciennes qualités ne sont plus acceptées');
+        // Obligatoires depuis le 30/11/2026 : le mot, et au moins une des trois questions « ce que la personne apporte »
+        $ok = ['qualities' => ['Courage'], 'strengths' => 'x', 'word' => 'Tenace', 'difference' => 'Un vrai soutien'];
+        $this->assertContains('Décrivez cette personne en un mot.', $service->submit($request, ['word' => ''] + $ok));
+        $this->assertContains('Répondez à au moins une des trois questions sur ce que cette personne apporte.', $service->submit($request, ['difference' => '  '] + $ok));
 
         $crawler = $client->request('GET', '/avis/'.$request->getToken());
         $form = $crawler->selectButton('Envoyer mon regard')->form();
         $form['qualities'][0]->tick();
-        $client->submit($form, ['strengths' => 'Très à l\'écoute']);
+        $client->submit($form, ['word' => 'Attentive', 'spontaneous' => 'Elle écoute', 'strengths' => 'Très à l\'écoute']);
         $client->request('GET', '/avis/'.$request->getToken());
         $this->assertResponseRedirects('/avis/'.$request->getToken().'/merci', null, 'une deuxième visite mène au remerciement');
 
@@ -107,7 +111,7 @@ class FeedbackTest extends WebTestCase
         $owner = $this->ownerNamed('Esther');
         $service = $this->service();
         $request = $service->open($owner, false);
-        $this->assertSame([], $service->submit($request, ['qualities' => ['Joie'], 'strengths' => 'Sa joie communicative']));
+        $this->assertSame([], $service->submit($request, ['qualities' => ['Joie'], 'word' => 'Joyeuse', 'soughtFor' => 'Pour rire', 'strengths' => 'Sa joie communicative']));
         $request->setExpiresAt(new \DateTimeImmutable('-1 hour'));
         $this->em()->flush();
 
@@ -272,13 +276,13 @@ class FeedbackTest extends WebTestCase
         $this->assertSelectorTextContains('main', 'KIINI SAWA, qu\'est-ce que c\'est');
         $form = $crawler->selectButton('Envoyer mon regard')->form();
         $form['otherQualities'][0]->setValue('  sens de l\'accueil ');
-        $client->submit($form, ['strengths' => 'Accueillir', 'word' => 'lumineuse', 'notWord' => 'rancunière']);
+        $client->submit($form, ['soughtFor' => 'Un conseil', 'strengths' => 'Accueillir', 'word' => 'lumineuse', 'notWord' => 'rancunière']);
         $this->assertResponseRedirects('/avis/'.$request->getToken().'/merci', null, 'une qualité ajoutée suffit');
         $service = $this->service(); // nouveau noyau après la requête : on relit la demande
         $request = $service->findByToken($request->getToken());
 
-        $this->assertSame([], $service->submit($request, ['qualities' => ['Patience'], 'otherQualities' => ['patience', 'SENS DE L\'ACCUEIL', 'Sens de l\'accueil'], 'strengths' => 'x', 'word' => 'Lumineuse.', 'notWord' => '']));
-        $this->assertSame([], $service->submit($request, ['qualities' => [], 'otherQualities' => ['écoute'], 'strengths' => 'x', 'word' => '<b>LUMINEUSE</b>']));
+        $this->assertSame([], $service->submit($request, ['qualities' => ['Patience'], 'otherQualities' => ['patience', 'SENS DE L\'ACCUEIL', 'Sens de l\'accueil'], 'strengths' => 'x', 'word' => 'Lumineuse.', 'notWord' => '', 'spontaneous' => 'x']));
+        $this->assertSame([], $service->submit($request, ['qualities' => [], 'otherQualities' => ['écoute'], 'strengths' => 'x', 'word' => '<b>LUMINEUSE</b>', 'spontaneous' => 'x']));
         $this->assertNotEmpty($service->submit($request, ['qualities' => [], 'otherQualities' => ['Un', 'Deux', 'Trois', 'Quatre'], 'strengths' => 'x']), 'au plus 3 qualités ajoutées');
 
         $summary = $service->summary($request);
@@ -338,7 +342,7 @@ class FeedbackTest extends WebTestCase
         $form = $crawler->selectButton('Envoyer mon regard')->form();
         $form['relationship']->select('eglise');
         $form['qualities'][0]->tick();
-        $client->submit($form, ['strengths' => 'Sa fidélité']);
+        $client->submit($form, ['word' => 'Fidèle', 'difference' => 'Un vrai soutien', 'strengths' => 'Sa fidélité']);
         $this->assertResponseRedirects('/avis/'.$request->getToken().'/merci');
         $crawler = $client->followRedirect();
         $this->assertSelectorTextContains('main', 'Merci pour votre regard');
@@ -393,7 +397,7 @@ class FeedbackTest extends WebTestCase
         $answers = [
             ['Elle apaise les disputes dans la famille', 'Pendant un deuil, elle a ramené la paix entre les frères', 'Pour retrouver la paix et être écouté'],
             ['Elle écoute et apaise sans juger', '', 'Quand on est perdu, pour être écouté'],
-            ['', '', ''],
+            ['', '', 'Un conseil'],
         ];
         foreach ($answers as $i => [$spontaneous, $difference, $soughtFor]) {
             $client->getCookieJar()->clear();
@@ -406,12 +410,12 @@ class FeedbackTest extends WebTestCase
             }
             $form = $crawler->selectButton('Envoyer mon regard')->form();
             $form['qualities'][0]->tick();
-            $client->submit($form, ['strengths' => 'Sa douceur', 'spontaneous' => $spontaneous, 'difference' => $difference, 'soughtFor' => $soughtFor]);
+            $client->submit($form, ['word' => 'Douce', 'strengths' => 'Sa douceur', 'spontaneous' => $spontaneous, 'difference' => $difference, 'soughtFor' => $soughtFor]);
             $this->assertResponseRedirects('/avis/'.$request->getToken().'/merci');
         }
 
         $summary = $this->service()->summary($request);
-        $this->assertSame(2, $summary['purposeCount'], 'le troisième proche n\'a répondu à aucune des trois questions');
+        $this->assertSame(3, $summary['purposeCount']);
         $this->assertCount(2, $summary['purpose']['spontane']);
         $this->assertCount(1, $summary['purpose']['difference']);
         $this->assertArrayHasKey('apaise', $summary['purposeWords']);
@@ -441,8 +445,8 @@ class FeedbackTest extends WebTestCase
         $this->service()->close($old); // ancienne demande, jamais de réponse
         $request = $this->service()->open($owner, false);
         $quality = FeedbackService::QUALITIES[0];
-        $this->assertSame([], $this->service()->submit($request, ['relationship' => 'ami', 'qualities' => [$quality], 'strengths' => 'Elle rassemble les gens', 'spontaneous' => 'Elle accueille chez elle', 'name' => 'Paul']));
-        $this->assertSame([], $this->service()->submit($request, ['relationship' => 'conjoint', 'qualities' => [$quality], 'strengths' => 'Secret du couple']));
+        $this->assertSame([], $this->service()->submit($request, ['relationship' => 'ami', 'qualities' => [$quality], 'word' => 'Lumineuse', 'strengths' => 'Elle rassemble les gens', 'spontaneous' => 'Elle accueille chez elle', 'name' => 'Paul']));
+        $this->assertSame([], $this->service()->submit($request, ['relationship' => 'conjoint', 'qualities' => [$quality], 'word' => 'Secret', 'difference' => 'Secret aussi', 'strengths' => 'Secret du couple']));
 
         $client->loginUser(static::getContainer()->get(UserRepository::class)->find($owner->getId()));
         $client->request('GET', '/mes-tests/feedback');
@@ -456,6 +460,10 @@ class FeedbackTest extends WebTestCase
         $this->assertStringNotContainsString('Secret du couple', $main, 'réponse anonyme cachée avant la synthèse');
         $this->assertStringNotContainsString('Le couple', $main, 'le lien d\'une réponse anonyme trahirait son auteur');
         $this->assertStringContainsString('Les questions posées à vos proches', $main);
+        $questions = $client->getCrawler()->filter('[data-questions] li');
+        $this->assertCount(11, $questions, 'toutes les questions du formulaire');
+        $this->assertStringContainsString('Pour quoi vient-on chercher Lydie ? · au moins une des trois', $questions->eq(8)->text());
+        $this->assertStringContainsString('décrire Lydie en un mot, que diriez-vous ? · obligatoire', $questions->eq(3)->text());
         $this->assertStringNotContainsString('Mes demandes précédentes', $main, 'ancienne demande sans réponse masquée');
     }
 
