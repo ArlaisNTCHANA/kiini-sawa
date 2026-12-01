@@ -206,6 +206,45 @@ class BibleTest extends WebTestCase
         $this->assertStringContainsString('code: null', (string) $client->getCrawler()->filter('[data-bible-picker]')->attr('x-data'));
     }
 
+    /** Chantier 3 : la Bible gardée sur l'appareil, lisible sans réseau. */
+    public function testTheBibleCanBeKeptForOfflineReading(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/bible');
+        $this->assertSelectorExists('[data-bible-offline] input[data-offline-translation="lsg"]');
+        $this->assertSelectorExists('[data-bible-offline] input[data-offline-translation="web"]');
+        $state = (string) $client->getCrawler()->filter('[data-bible-offline]')->attr('x-data');
+        $this->assertMatchesRegularExpression('/versions: \{"lsg":"[0-9a-f]{10}","darby":"[0-9a-f]{10}","bsb":"[0-9a-f]{10}","web":"[0-9a-f]{10}"\}/', $state);
+        preg_match('/"lsg":"([0-9a-f]{10})"/', $state, $m);
+
+        // Le fichier d'une traduction : complet, versionné, gardé longtemps quand l'adresse porte la version
+        $client->request('GET', '/bible/hors-ligne/lsg.json?v='.$m[1]);
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('max-age=31536000', (string) $client->getResponse()->headers->get('Cache-Control'));
+        ob_start();
+        $client->getResponse()->sendContent();
+        $data = json_decode((string) ob_get_clean(), true);
+        $this->assertSame(['lsg', 'Louis Segond 1910', 'fr', $m[1]], [$data['t'], $data['name'], $data['lang'], $data['version']]);
+        $this->assertCount(66, $data['books']);
+        $this->assertStringStartsWith('Car Dieu a tant aimé', $data['books']['JOH'][2]['16']);
+        $client->request('GET', '/bible/hors-ligne/xyz.json');
+        $this->assertResponseStatusCodeSame(404);
+
+        // La page de lecture sans réseau : la même pour tous, sans compte ni donnée personnelle
+        $client->request('GET', '/bible/hors-ligne');
+        $this->assertResponseIsSuccessful();
+        $html = (string) $client->getResponse()->getContent();
+        $this->assertStringContainsString('data-bible-offline-shell', $html);
+        $this->assertStringContainsString("caches.open('ks-bible')", $html);
+        $this->assertStringContainsString('"JOH":["jean","Jean","NT"]', $html);
+
+        // Le service worker la montre pour toute adresse /bible sans réseau, et ne l'efface pas en changeant de version
+        $sw = (string) file_get_contents(__DIR__.'/../../public/sw.js');
+        $this->assertStringContainsString("const BIBLE_URL = '/bible/hors-ligne'", $sw);
+        $this->assertMatchesRegularExpression('/PRECACHE = \[[^\]]*BIBLE_URL/', $sw);
+        $this->assertStringContainsString('k !== BIBLE_CACHE', $sw);
+    }
+
     public function testSingleChapterBooks(): void
     {
         $ref = BibleReference::parse('3 Jean 2');

@@ -136,6 +136,36 @@ final class BibleLibrary
         return $outline;
     }
 
+    /**
+     * La traduction entière en un fichier, pour la garder sur l'appareil (lecture hors ligne) :
+     * {t, name, lang, version, books: {CODE: [{verset: texte}, …chapitres]}}. Construit une fois dans le cache.
+     *
+     * @return array{path: string, version: string}
+     */
+    public function offlineFile(string $translation): array
+    {
+        $file = $this->cacheDir.'/'.$translation.'.offline.json';
+        $versionFile = $file.'.version';
+        if (!is_file($file) || !is_file($versionFile)) {
+            $books = [];
+            foreach (array_keys(BibleBooks::BOOKS) as $code) {
+                $books[$code] = array_values(array_map(fn (array $verses) => (object) $verses, $this->book($translation, $code)));
+            }
+            $body = json_encode(['books' => $books], \JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES);
+            $version = substr(md5((string) $body), 0, 10);
+            $t = self::TRANSLATIONS[$translation];
+            $json = json_encode(['t' => $translation, 'name' => $t[0], 'lang' => $t[4], 'version' => $version], \JSON_UNESCAPED_UNICODE);
+            if (!is_dir($this->cacheDir)) {
+                @mkdir($this->cacheDir, 0775, true);
+            }
+            file_put_contents($file.'.tmp', substr((string) $json, 0, -1).','.substr((string) $body, 1));
+            rename($file.'.tmp', $file);
+            file_put_contents($versionFile, $version);
+        }
+
+        return ['path' => $file, 'version' => trim((string) file_get_contents($versionFile))];
+    }
+
     /** @return list<string> « CODE|chapitre|verset| texte replié » */
     private function index(string $translation): array
     {

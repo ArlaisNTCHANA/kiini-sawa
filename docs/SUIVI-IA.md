@@ -9,6 +9,18 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — La Bible, chantier 3 : lecture hors ligne
+
+Case « Garder la … sur cet appareil » par traduction (page La Bible) ; sans réseau, toute adresse /bible ouvre une
+page de lecture autonome (chapitre, verset surligné, sélecteur, lecture continue, recherche de références et de mots)
+qui lit le Cache Storage `ks-bible`. Service worker `ks-v6`. Vérifié dans le navigateur, serveur arrêté : Jean 3:16,
+recherche « Éternel berger » (11 versets), « ps 23 ». Détail : `docs/modules/bible.md`.
+Au passage : `liens.js`, `/bible/passage` et les fichiers hors ligne étaient servis « private, max-age=0 » (session lue
+par le pare-feu) : `publicCache()` les rend cachables.
+Test : `BibleTest::testTheBibleCanBeKeptForOfflineReading` ; `SecurityGuardsTest` (2 routes publiques de plus).
+Non vérifié : sur un vrai téléphone (iPhone : le Cache Storage d'une application installée peut être vidé par iOS
+après plusieurs semaines sans ouverture).
+
 ## 01/12/2026 — La Bible : choisir jusqu'au verset, lecture continue
 
 Demande du fondateur : « descendre au verset » dans la sélection et « afficher le chapitre sans verset (comme un

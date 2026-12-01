@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+{# La Bible hors ligne (chantier 3, docs/modules/bible.md) : page autonome, identique pour tout le monde, sans donnée
+   personnelle. Le service worker la montre pour toute adresse /bible quand il n'y a pas de réseau ; elle lit l'adresse
+   demandée (/bible/jean/3?versets=16, /bible/recherche?q=…) et les traductions gardées sur l'appareil (Cache Storage
+   « ks-bible », rempli depuis la page La Bible). #}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>La Bible hors ligne — KIINI SAWA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#2E6B53">
+    {% include 'shared/_pwa_head.html.twig' %}
+    <style>
+        :root { --primary: #2E6B53; --primary-dark: #1F4D3A; --primary-soft: #EEF3EF; --gold-soft: #FAF4E6; --gold-light: #E9C46A; --bg: #F6F5F0; --card: #fff; --fg: #1e293b; --muted: #64748b; --border: #e2e8f0; --warn: #B45309; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif; line-height: 1.55; padding: env(safe-area-inset-top) 0 3rem; }
+        main { max-width: 760px; margin: 0 auto; padding: 1rem; }
+        h1, h2 { font-family: 'Playfair Display', Georgia, serif; margin: 0; color: var(--primary-dark); }
+        h1 { font-size: 1.7rem; margin: .3rem 0 .6rem; }
+        h2 { font-size: 1.2rem; margin: 1.2rem 0 .5rem; }
+        a { color: var(--primary); }
+        .banner { border-radius: 12px; padding: .6rem .9rem; margin: .4rem 0 1rem; font-size: .88rem; background: #FEF3C7; color: var(--warn); }
+        .banner.ok { background: #ECFDF3; color: #166534; }
+        .back { font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
+        .tabs { display: flex; gap: .35rem; flex-wrap: wrap; margin: .4rem 0 .8rem; }
+        .tabs a { padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--fg); text-decoration: none; font-size: .85rem; }
+        .tabs a[aria-current="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: .3rem; padding: .5rem 0; }
+        .grid a { text-align: center; padding: .35rem 0; border-radius: 6px; background: #ECEBE5; color: var(--fg); text-decoration: none; font-size: .85rem; }
+        .grid a[aria-current="true"] { background: var(--primary); color: #fff; }
+        .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .4rem; }
+        .books a { padding: .5rem .7rem; border-radius: 10px; background: var(--card); box-shadow: 0 4px 14px rgba(15, 23, 42, .05); color: var(--fg); text-decoration: none; font-size: .92rem; }
+        details { margin: .3rem 0; }
+        summary { cursor: pointer; color: var(--primary); font-size: .9rem; }
+        form { display: flex; gap: .5rem; margin: .5rem 0 1rem; }
+        input[type=search] { flex: 1; min-width: 0; padding: .6rem .8rem; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; }
+        button { font: inherit; cursor: pointer; }
+        .btn { padding: .55rem 1rem; border-radius: 10px; border: 0; background: var(--primary); color: #fff; font-weight: 700; }
+        .toggle { padding: .3rem .8rem; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-size: .85rem; margin: .4rem 0 1rem; }
+        .text { font-family: 'Playfair Display', Georgia, serif; font-size: 1.12rem; line-height: 1.85; }
+        .text.plain sup { display: none; }
+        .text.plain { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+        .v { border-radius: 6px; scroll-margin-top: 4rem; }
+        .v sup { font-family: sans-serif; font-size: .68rem; font-weight: 700; color: var(--primary); margin-right: .2rem; }
+        .v.sel { background: var(--gold-soft); box-shadow: 0 0 0 3px var(--gold-soft), inset 0 -2px 0 var(--gold-light); }
+        .nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .9rem; }
+        .nav a { text-decoration: none; }
+        .result { background: var(--card); border-radius: 12px; padding: .7rem 1rem; margin-bottom: .6rem; }
+        .result a { font-weight: 700; font-size: .9rem; text-decoration: none; }
+        .result p { font-family: Georgia, serif; margin: .2rem 0 0; }
+        .muted { color: var(--muted); font-size: .88rem; }
+    </style>
+</head>
+<body>
+<main id="app" data-bible-offline-shell>
+    <h1>La Bible</h1>
+    <p class="banner" role="status">Ouverture de la Bible gardée sur cet appareil…</p>
+</main>
+<script>
+(() => {
+    'use strict';
+    const BOOKS = {{ books|json_safe }};
+    const ALIASES = {{ aliases|json_safe }};
+    const SINGLE = {{ single|json_safe }};
+    const NAMES = {{ bible_translations()|map(t => t[0])|json_safe }};
+    const ORDER = Object.keys(BOOKS);
+    const app = document.getElementById('app');
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fold = (s) => s.replace(/[œŒ]/g, 'oe').replace(/[æÆ]/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+        .replace(/^([123])\s*(?:(?:re|ere|er|eme|e)\b\.?)?\s*/, '$1 ').replace(/[^a-z0-9]+/g, ' ').trim();
+    const chapterLabel = (code, c) => (code === 'PSA' ? 'Psaume' : BOOKS[code][1]) + ' ' + c;
+    let t = 'lsg', data = null, kept = [];
+
+    const url = (code, c, verses) => {
+        const q = [t !== 'lsg' ? 'traduction=' + t : '', verses ? 'versets=' + verses : ''].filter(Boolean).join('&');
+        return '/bible/' + BOOKS[code][0] + '/' + c + (q ? '?' + q : '') + (verses ? '#v' + String(verses).split('-')[0] : '');
+    };
+    const home = () => '/bible' + (t !== 'lsg' ? '?traduction=' + t : '');
+
+    function parse(text) {
+        const m = text.trim().replace(/\s+/g, ' ').match(/^(.+?)\s*(\d{1,3})(?:\s*[:.,]\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?)?$/);
+        if (!m) return null;
+        const code = ALIASES[fold(m[1])];
+        if (!code) return null;
+        let c = +m[2], start = m[3] ? +m[3] : null;
+        const end = m[4] ? +m[4] : null;
+        if (start === null && SINGLE.includes(code) && c > 1) { start = c; c = 1; }
+        if (!c || (end !== null && end < start)) return null;
+        return { code, c, verses: start === null ? null : (end && end !== start ? start + '-' + end : String(start)) };
+    }
+
+    function banner() {
+        const others = kept.filter((k) => k !== t);
+        return '<p class="banner' + (navigator.onLine ? ' ok' : '') + '" role="status">' + (navigator.onLine
+            ? 'Lecture de la copie gardée sur cet appareil : ' + esc(NAMES[t]) + '.'
+            : 'Hors ligne : lecture de la copie gardée sur cet appareil (' + esc(NAMES[t]) + ').') + '</p>'
+            + (kept.length > 1 ? '<nav class="tabs" aria-label="Traduction">' + kept.map((k) => {
+                const u = new URL(location.href);
+                k === 'lsg' ? u.searchParams.delete('traduction') : u.searchParams.set('traduction', k);
+                return '<a href="' + esc(u.pathname + u.search) + '" aria-current="' + (k === t) + '">' + esc(NAMES[k]) + '</a>';
+            }).join('') + '</nav>' : (others.length ? '' : ''));
+    }
+
+    function searchForm(q) {
+        return '<form action="/bible/recherche" method="get" role="search"><input type="search" name="q" value="' + esc(q || '') + '" placeholder="Jean 3:16 ou un mot" aria-label="Chercher dans la Bible">'
+            + (t !== 'lsg' ? '<input type="hidden" name="traduction" value="' + t + '">' : '') + '<button class="btn" type="submit">Chercher</button></form>';
+    }
+
+    function showHome() {
+        let html = '<h1>La Bible</h1>' + banner() + searchForm();
+        for (const [testament, label] of [['AT', 'Ancien Testament'], ['NT', 'Nouveau Testament']]) {
+            html += '<h2>' + label + '</h2><div class="books">' + ORDER.filter((c) => BOOKS[c][2] === testament)
+                .map((c) => '<a href="' + esc(url(c, 1)) + '">' + esc(BOOKS[c][1]) + '</a>').join('') + '</div>';
+        }
+        app.innerHTML = html;
+    }
+
+    function showChapter(code, c, verses) {
+        const chapters = data.books[code] || [];
+        const list = chapters[c - 1];
+        if (!list) return showHome();
+        let start = null, end = null;
+        if (verses) { [start, end] = verses.split('-').map(Number); end = end || start; }
+        const nums = Object.keys(list).map(Number).sort((a, b) => a - b);
+        let plain = false;
+        try { plain = localStorage.getItem('ks-bible-plain') === '1'; } catch (e) {}
+        const i = ORDER.indexOf(code);
+        const prev = c > 1 ? [code, c - 1] : (i > 0 ? [ORDER[i - 1], data.books[ORDER[i - 1]].length] : null);
+        const next = c < chapters.length ? [code, c + 1] : (i < ORDER.length - 1 ? [ORDER[i + 1], 1] : null);
+        app.innerHTML = '<a class="back" href="' + esc(home()) + '">← La Bible</a><h1>' + esc(chapterLabel(code, c)) + '</h1>' + banner()
+            + '<details><summary>Chapitres (' + chapters.length + ')</summary><div class="grid">'
+            + chapters.map((_, n) => '<a href="' + esc(url(code, n + 1)) + '" aria-current="' + (n + 1 === c) + '">' + (n + 1) + '</a>').join('') + '</div></details>'
+            + '<details><summary>Versets</summary><div class="grid">'
+            + nums.map((n) => '<a href="' + esc(url(code, c, n)) + '">' + n + '</a>').join('') + '</div></details>'
+            + '<button type="button" class="toggle" data-plain aria-pressed="' + plain + '">' + (plain ? 'Afficher les numéros de versets' : 'Lecture continue, sans numéros') + '</button>'
+            + '<div class="text' + (plain ? ' plain' : '') + '" lang="' + esc(data.lang) + '">'
+            + nums.map((n) => '<span class="v' + (start && n >= start && n <= end ? ' sel' : '') + '" id="v' + n + '"><sup>' + n + '</sup>' + esc(list[n]) + '</span>').join(' ')
+            + '</div><nav class="nav">' + (prev ? '<a href="' + esc(url(prev[0], prev[1])) + '">← ' + esc(chapterLabel(prev[0], prev[1])) + '</a>' : '<span></span>')
+            + (next ? '<a href="' + esc(url(next[0], next[1])) + '">' + esc(chapterLabel(next[0], next[1])) + ' →</a>' : '') + '</nav>';
+        app.querySelector('[data-plain]').addEventListener('click', (e) => {
+            plain = !plain;
+            try { localStorage.setItem('ks-bible-plain', plain ? '1' : '0'); } catch (x) {}
+            app.querySelector('.text').classList.toggle('plain', plain);
+            e.currentTarget.setAttribute('aria-pressed', plain);
+            e.currentTarget.textContent = plain ? 'Afficher les numéros de versets' : 'Lecture continue, sans numéros';
+        });
+        const sel = app.querySelector('.v.sel');
+        if (sel) sel.scrollIntoView({ block: 'center' });
+    }
+
+    function showSearch(q) {
+        const ref = parse(q);
+        if (ref && data.books[ref.code] && data.books[ref.code][ref.c - 1]) { location.replace(url(ref.code, ref.c, ref.verses)); return; }
+        const words = fold(q).split(' ').filter((w) => w.length >= 2);
+        const found = [];
+        let total = 0;
+        if (words.length) {
+            for (const code of ORDER) {
+                (data.books[code] || []).forEach((list, ci) => {
+                    for (const n of Object.keys(list)) {
+                        const plain = ' ' + fold(list[n]);
+                        if (words.every((w) => plain.includes(' ' + w))) { total++; if (found.length < 200) found.push([code, ci + 1, n, list[n]]); }
+                    }
+                });
+            }
+        }
+        app.innerHTML = '<a class="back" href="' + esc(home()) + '">← La Bible</a><h1>Chercher dans la Bible</h1>' + banner() + searchForm(q)
+            + '<p class="muted" data-total>' + (total ? total + ' verset' + (total > 1 ? 's' : '') + ' trouvé' + (total > 1 ? 's' : '') + (total > found.length ? ' (les ' + found.length + ' premiers sont affichés)' : '') + '.' : 'Aucun verset trouvé.') + '</p>'
+            + found.map(([code, c, n, text]) => '<div class="result"><a href="' + esc(url(code, c, n)) + '">' + esc(chapterLabel(code, c)) + ':' + n + '</a><p>' + esc(text) + '</p></div>').join('');
+    }
+
+    async function start() {
+        if (!('caches' in window)) throw new Error('none');
+        const cache = await caches.open('ks-bible');
+        kept = (await cache.keys()).map((r) => (new URL(r.url).pathname.match(/^\/bible\/hors-ligne\/([a-z]+)\.json$/) || [])[1]).filter((k) => k && NAMES[k]);
+        kept.sort((a, b) => Object.keys(NAMES).indexOf(a) - Object.keys(NAMES).indexOf(b));
+        if (!kept.length) throw new Error('none');
+        const params = new URLSearchParams(location.search);
+        const wanted = params.get('traduction') || 'lsg';
+        t = kept.includes(wanted) ? wanted : (kept.includes('lsg') ? 'lsg' : kept[0]);
+        data = await (await cache.match('/bible/hors-ligne/' + t + '.json')).json();
+        const path = location.pathname.replace(/\/+$/, '');
+        const m = path.match(/^\/bible\/([a-z0-9-]+)(?:\/(\d{1,3}))?$/);
+        const code = m ? ORDER.find((c) => BOOKS[c][0] === m[1]) : null;
+        if (path === '/bible/recherche') showSearch(params.get('q') || '');
+        else if (code) showChapter(code, m[2] ? +m[2] : 1, (params.get('versets') || '').match(/^\d{1,3}(-\d{1,3})?$/) ? params.get('versets') : null);
+        else showHome();
+    }
+
+    start().catch(() => {
+        app.innerHTML = '<h1>La Bible</h1><p class="banner" role="status">La Bible n\'est pas encore gardée sur cet appareil.</p>'
+            + '<p>Quand vous aurez du réseau, ouvrez <a href="/bible">La Bible</a> et cochez « Garder la Louis Segond 1910 sur cet appareil » (ou une autre traduction). Vous pourrez ensuite la lire sans connexion.</p>'
+            + '<p class="muted"><a href="/rapide">Aujourd\'hui en un geste</a> · <a href="/hors-ligne/lecture">Lecture hors ligne</a></p>';
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{# Lecture hors ligne (chantier 3) : la personne choisit, sur cet appareil, les traductions à garder. Rien de personnel :
+   la Bible est gardée dans le Cache Storage « ks-bible » ; la page /bible/hors-ligne la lit sans réseau. #}
+{% set names = {} %}
+{% for code, tr in bible_translations() %}{% set names = names|merge({(code): tr[0]}) %}{% endfor %}
+<section class="ks-card" data-bible-offline style="margin: 1.5rem 0;" x-cloak x-data="{
+        versions: {{ offlineVersions|json_safe|e('html_attr') }},
+        kept: {},
+        busy: null,
+        error: '',
+        supported: ('caches' in window) && ('serviceWorker' in navigator),
+        save() { try { localStorage.setItem('ks-bible-offline', JSON.stringify(this.kept)); } catch (e) {} },
+        async init() {
+            if (!this.supported) return;
+            let stored = {};
+            try { stored = JSON.parse(localStorage.getItem('ks-bible-offline') || '{}') || {}; } catch (e) {}
+            const cache = await caches.open('ks-bible');
+            for (const t of Object.keys(stored)) {
+                if (this.versions[t] && await cache.match('/bible/hors-ligne/' + t + '.json')) this.kept[t] = stored[t];
+            }
+            this.save();
+            // Mise à jour discrète si le texte a changé depuis le téléchargement
+            for (const t of Object.keys(this.kept)) { if (this.kept[t] !== this.versions[t]) await this.download(t); }
+        },
+        async download(t) {
+            this.busy = t; this.error = '';
+            try {
+                const res = await fetch('/bible/hors-ligne/' + t + '.json?v=' + this.versions[t]);
+                if (!res.ok) throw new Error();
+                const cache = await caches.open('ks-bible');
+                await cache.put('/bible/hors-ligne/' + t + '.json', res);
+                const shell = await fetch('/bible/hors-ligne');
+                if (shell.ok) await cache.put('/bible/hors-ligne', shell);
+                this.kept[t] = this.versions[t];
+                this.save();
+            } catch (e) {
+                this.error = 'Le téléchargement n\'a pas abouti. Réessayez quand vous aurez du réseau.';
+            }
+            this.busy = null;
+        },
+        async remove(t) {
+            const cache = await caches.open('ks-bible');
+            await cache.delete('/bible/hors-ligne/' + t + '.json');
+            delete this.kept[t];
+            this.kept = { ...this.kept };
+            this.save();
+        },
+        toggle(t) { this.kept[t] ? this.remove(t) : this.download(t); },
+    }">
+    <h2 style="font-family: var(--font-serif); font-size: 1.15rem; margin: 0 0 .3rem;"><i data-lucide="wifi-off" class="ks-ico" aria-hidden="true"></i> {{ t('bible.hors_ligne.titre', 'Lire la Bible sans réseau') }}</h2>
+    <p style="color: var(--fg-muted); font-size: .9rem; margin: 0 0 .75rem;">{{ t('bible.hors_ligne.intro', 'Gardez une ou plusieurs traductions sur cet appareil : vous pourrez les lire, y chercher un passage et les parcourir même sans connexion. Comptez 1 à 2 Mo par traduction.') }}</p>
+    <template x-if="!supported">
+        <p style="font-size: .9rem;">Ce navigateur ne permet pas de garder la Bible pour la lire sans réseau.</p>
+    </template>
+    <template x-if="supported">
+        <div style="display: flex; flex-direction: column; gap: .4rem;">
+            {% for code, name in names %}
+                <label style="display: flex; gap: .6rem; align-items: center; cursor: pointer;">
+                    <input type="checkbox" data-offline-translation="{{ code }}" :checked="!!kept['{{ code }}']" :disabled="busy !== null" @change="toggle('{{ code }}')">
+                    <span>Garder la {{ name }} sur cet appareil</span>
+                    <small style="color: var(--fg-muted);" x-show="busy === '{{ code }}'">téléchargement…</small>
+                    <small style="color: var(--primary);" x-show="kept['{{ code }}'] && busy !== '{{ code }}'">✓ gardée</small>
+                </label>
+            {% endfor %}
+            <p x-show="error" x-text="error" role="alert" style="color: var(--danger); font-size: .9rem; margin: .3rem 0 0;"></p>
+            <p x-show="Object.keys(kept).length" style="font-size: .85rem; margin: .4rem 0 0; color: var(--fg-muted);">Sans réseau, ouvrez simplement La Bible dans KIINI SAWA : la lecture se fait sur l'appareil. <a class="bb-link" href="{{ path('app_bible_offline') }}">Voir la lecture hors ligne</a></p>
+        </div>
+    </template>
+</section>

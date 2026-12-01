@@ -26,6 +26,7 @@
             {% endfor %}
         </div>
     {% endfor %}
+    {% include 'bible/_offline.html.twig' %}
     <p class="bb-credit"><a class="bb-link" href="{{ path('app_bible_about') }}">{{ t('bible.a_propos.lien', 'À propos des traductions') }}</a></p>
 </div>
 {% endblock %}

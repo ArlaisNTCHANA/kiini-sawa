@@ -63,6 +63,27 @@ la demande du fondateur.
   livres-prénoms (« Jean 11 », « Matthieu 25 ») restent du texte, volontairement.
 - Pas couverts : PDF, e-mails, copie hors ligne (pas de script).
 
+## Lecture hors ligne (chantier 3)
+
+- Sur `/bible`, encadré « Lire la Bible sans réseau » : une case par traduction (« Garder la Louis Segond 1910 sur cet
+  appareil »). Cocher télécharge `/bible/hors-ligne/{traduction}.json?v=…` (toute la traduction, ≈ 4,5 Mo, 1,2 à 1,3 Mo
+  compressé ; construit une fois dans `var/cache/{env}/bible/`, `BibleLibrary::offlineFile()`) et le range dans le
+  Cache Storage `ks-bible` (adresse sans `?v=`), avec la page `/bible/hors-ligne`. Décocher l'efface. Choix retenus dans
+  `localStorage` `ks-bible-offline` (traduction => version) ; si le texte change (nouvelle version), la page La Bible le
+  retélécharge discrètement.
+- Rien de personnel : pas d'effacement à la déconnexion (contrairement à `ks-lecture`), pas de limite de 30 jours.
+- `public/sw.js` (version `ks-v6`) : sans réseau, toute navigation `/bible…` reçoit `/bible/hors-ligne` (préchargée) ;
+  `/bible/hors-ligne/*.json` sans `?v=` est servi depuis l'appareil ; le cache `ks-bible` survit aux nouvelles versions.
+- `templates/bible/hors_ligne.html.twig` : page autonome (aucun fichier externe). Elle lit l'adresse demandée et affiche
+  le sommaire, un chapitre (`?versets=` surligné, sélecteur chapitres et versets, lecture continue, chapitre
+  précédent/suivant), ou la recherche (`/bible/recherche?q=` : référence ou mots, sur l'appareil). Choix de la
+  traduction parmi celles gardées.
+- Les références cliquables (chantier 2) mènent aussi à cette page sans réseau (la petite fenêtre ne peut pas se
+  remplir : le lien ouvre alors le chapitre).
+- Réponses identiques pour tous (texte, script des liens, passage) : cache public malgré la session
+  (`BibleController::publicCache()`, en-tête `NO_AUTO_CACHE_CONTROL_HEADER`) ; avant, `liens.js` était retéléchargé à
+  chaque page.
+
 ## Tests
 
 `tests/Bible/BibleTest.php` : nombre de chapitres et de versets de chaque traduction, versets connus, nettoyage de la
@@ -71,5 +92,5 @@ Darby, références, pages publiques, comparaison, recherche, menu et plan du si
 ## Reste à faire (étude, section 3 et 4)
 
 1. ~~Références cliquables~~ (fait le 01/12/2026 ; un passage sur plusieurs chapitres mène à son premier verset).
-2. Lecture hors ligne (case « Garder la Bible sur cet appareil »).
+2. ~~Lecture hors ligne~~ (fait le 01/12/2026).
 3. Lot 2 : commentaires sur un passage (notes du journal), « Mettre en pratique » vers un plan, un rituel ou l'agenda.

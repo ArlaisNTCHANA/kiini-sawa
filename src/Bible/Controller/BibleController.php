@@ -6,9 +6,11 @@ use App\Bible\Service\BibleBooks;
 use App\Bible\Service\BibleLibrary;
 use App\Bible\Service\BibleReference;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\EventListener\AbstractSessionListener;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
@@ -33,7 +35,8 @@ final class BibleController extends AbstractController
             $books[$b[2]][] = ['code' => $code, 'slug' => $b[0], 'name' => $b[1], 'chapters' => $this->bible->chapterCount($code, $translation)];
         }
 
-        return $this->render('bible/index.html.twig', ['books' => $books, 'translation' => $translation, 'outline' => $this->bible->outline($translation)]);
+        return $this->render('bible/index.html.twig', ['books' => $books, 'translation' => $translation, 'outline' => $this->bible->outline($translation),
+            'offlineVersions' => $this->offlineVersions()]);
     }
 
     #[Route('/recherche', name: 'search', methods: ['GET'])]
@@ -83,10 +86,7 @@ final class BibleController extends AbstractController
             'verses' => $list,
             'more' => \count($verses) > self::PASSAGE_MAX,
         ]);
-        $response->setPublic();
-        $response->setMaxAge(86400);
-
-        return $response;
+        return self::publicCache($response, 86400);
     }
 
     /** Le script qui rend les références cliquables dans tout le site (noms des livres compris). */
@@ -106,10 +106,8 @@ final class BibleController extends AbstractController
         }
         $response = $this->render('bible/liens.js.twig', ['aliases' => $aliases, 'books' => $books, 'names' => self::linkNames()]);
         $response->headers->set('Content-Type', 'application/javascript; charset=UTF-8');
-        $response->setPublic();
-        $response->setMaxAge(86400);
 
-        return $response;
+        return self::publicCache($response, 86400);
     }
 
     /**
@@ -134,6 +132,55 @@ final class BibleController extends AbstractController
         usort($names, fn ($a, $b) => mb_strlen($b) <=> mb_strlen($a));
 
         return $names;
+    }
+
+    /**
+     * Lecture hors ligne (chantier 3) : la page de lecture sans réseau, identique pour tout le monde (aucune donnée
+     * personnelle). Le service worker la garde et la montre pour toute adresse /bible quand il n'y a pas de réseau ; elle
+     * lit les traductions gardées sur l'appareil (Cache Storage « ks-bible »).
+     */
+    #[Route('/hors-ligne', name: 'offline', methods: ['GET'])]
+    public function offline(): Response
+    {
+        $aliases = [];
+        foreach (BibleBooks::BOOKS as $code => $b) {
+            foreach ([$b[1], $b[0], ...$b[3]] as $alias) {
+                $aliases[BibleBooks::fold($alias)] = $code;
+            }
+        }
+        $response = $this->render('bible/hors_ligne.html.twig', [
+            'books' => array_map(fn ($b) => [$b[0], $b[1], $b[2]], BibleBooks::BOOKS),
+            'aliases' => $aliases,
+            'single' => BibleBooks::SINGLE_CHAPTER,
+        ]);
+        $response->setPublic();
+        $response->setMaxAge(0);
+
+        return $response;
+    }
+
+    /** Une traduction entière (≈ 4,5 Mo, moins une fois compressée), à garder sur l'appareil. */
+    #[Route('/hors-ligne/{traduction}.json', name: 'offline_data', requirements: ['traduction' => '[a-z]+'], methods: ['GET'])]
+    public function offlineData(string $traduction, Request $request): Response
+    {
+        if (!BibleLibrary::isTranslation($traduction)) {
+            throw $this->createNotFoundException();
+        }
+        $file = $this->bible->offlineFile($traduction);
+        $response = new BinaryFileResponse($file['path'], 200, ['Content-Type' => 'application/json; charset=UTF-8']);
+        // Adresse versionnée (?v=) : le navigateur peut la garder longtemps
+        return self::publicCache($response, $request->query->getString('v') === $file['version'] ? 31536000 : 0);
+    }
+
+    /** @return array<string, string> traduction => version du fichier hors ligne */
+    private function offlineVersions(): array
+    {
+        $versions = [];
+        foreach (array_keys(BibleLibrary::TRANSLATIONS) as $t) {
+            $versions[$t] = $this->bible->offlineFile($t)['version'];
+        }
+
+        return $versions;
     }
 
     #[Route('/{livre}', name: 'book', requirements: ['livre' => '[a-z0-9-]+'], methods: ['GET'])]
@@ -184,6 +231,19 @@ final class BibleController extends AbstractController
             'previous' => $previous ? ['slug' => BibleBooks::slug($previous[0]), 'chapter' => $previous[1], 'label' => BibleBooks::chapterLabel($previous[0], $previous[1])] : null,
             'next' => $next ? ['slug' => BibleBooks::slug($next[0]), 'chapter' => $next[1], 'label' => BibleBooks::chapterLabel($next[0], $next[1])] : null,
         ]);
+    }
+
+    /**
+     * Réponse identique pour tout le monde (texte biblique, script) : cache public, même si la page a lu la session
+     * (sinon Symfony la marque « private, max-age=0 »).
+     */
+    private static function publicCache(Response $response, int $maxAge): Response
+    {
+        $response->setPublic();
+        $response->setMaxAge($maxAge);
+        $response->headers->set(AbstractSessionListener::NO_AUTO_CACHE_CONTROL_HEADER, 'true');
+
+        return $response;
     }
 
     private function translation(Request $request): string
