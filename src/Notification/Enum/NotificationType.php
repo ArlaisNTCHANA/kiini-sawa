@@ -21,6 +21,8 @@ enum NotificationType: string
     case PAYMENT_DECLARED = 'PAYMENT_DECLARED';
     case PAYMENT_VALIDATED = 'PAYMENT_VALIDATED';
     case PAYMENT_REJECTED = 'PAYMENT_REJECTED';
+    // Remboursement enregistré par l'administrateur (Admin › Paiements)
+    case PAYMENT_REFUNDED = 'PAYMENT_REFUNDED';
     case TRIAL_ENDING = 'TRIAL_ENDING';
     case SUBSCRIPTION_ENDING = 'SUBSCRIPTION_ENDING';
     // Accueil : conseils des deux premières semaines (désactivables)
@@ -58,7 +60,7 @@ enum NotificationType: string
             self::WEEKLY_REVIEW_REMINDER, self::MONTHLY_REVIEW_REMINDER => 'calendar-check',
             self::HABIT_REMINDER => 'repeat',
             self::GOAL_DEADLINE => 'flag',
-            self::PAYMENT_DECLARED, self::PAYMENT_VALIDATED, self::PAYMENT_REJECTED => 'credit-card',
+            self::PAYMENT_DECLARED, self::PAYMENT_VALIDATED, self::PAYMENT_REJECTED, self::PAYMENT_REFUNDED => 'credit-card',
             self::TRIAL_ENDING, self::SUBSCRIPTION_ENDING => 'hourglass',
             self::ONBOARDING => 'sparkles',
             self::CHALLENGE_DAY => 'trophy',
@@ -85,6 +87,6 @@ enum NotificationType: string
     /** Messages de service (paiement, fin d'essai) : envoyés quelles que soient les préférences. */
     public function isTransactional(): bool
     {
-        return \in_array($this, [self::PAYMENT_DECLARED, self::PAYMENT_VALIDATED, self::PAYMENT_REJECTED, self::TRIAL_ENDING, self::SUBSCRIPTION_ENDING, self::REFERRAL_REWARD], true);
+        return \in_array($this, [self::PAYMENT_DECLARED, self::PAYMENT_VALIDATED, self::PAYMENT_REJECTED, self::PAYMENT_REFUNDED, self::TRIAL_ENDING, self::SUBSCRIPTION_ENDING, self::REFERRAL_REWARD], true);
     }
 }

@@ -26,7 +26,7 @@ final class AccountingExport
     /** @return list<list<string>> en-tête puis lignes */
     public function payments(\DateTimeImmutable $from, \DateTimeImmutable $to): array
     {
-        $rows = [['Date de déclaration', 'N° de reçu', 'Membre', 'E-mail', 'Formule', 'Montant', 'Devise', 'Moyen de paiement', 'Référence', 'Décision', 'Date de décision', 'Note ou motif']];
+        $rows = [['Date de déclaration', 'N° de reçu', 'Membre', 'E-mail', 'Formule', 'Montant', 'Devise', 'Moyen de paiement', 'Référence', 'Décision', 'Date de décision', 'Note ou motif', 'Montant remboursé', 'Date du remboursement']];
         $list = $this->em->createQueryBuilder()->select('t', 's', 'u')->from(Transaction::class, 't')
             ->join('t.subscription', 's')->join('s.user', 'u')
             ->where('t.createdAt >= :from AND t.createdAt < :to')->setParameter('from', $from)->setParameter('to', $to)
@@ -47,6 +47,8 @@ final class AccountingExport
                 self::STATUS[(string) $t->getStatus()] ?? (string) $t->getStatus(),
                 $t->getProcessedAt()?->format('d/m/Y') ?? '',
                 (string) $t->getAdminNote(),
+                $t->isRefunded() ? $this->amount((float) $t->getRefundedAmount(), $t->getCurrency()) : '',
+                $t->getRefundedAt()?->format('d/m/Y') ?? '',
             ];
         }
 

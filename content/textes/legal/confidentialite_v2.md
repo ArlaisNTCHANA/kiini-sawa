@@ -14,6 +14,7 @@ KIINI SAWA vous aide à formuler votre raison d'être, vos valeurs, vos plans et
 | Plans, objectifs, rituels, planner, journal, résultats de tests de personnalité | Fournir le service d'accompagnement | Exécution du contrat |
 | Réflexions pouvant révéler vos convictions religieuses ou spirituelles | Fournir le service, dont l'approche est d'inspiration chrétienne | Votre consentement explicite, donné à l'inscription (art. 9.2.a du RGPD), retirable à tout moment en supprimant votre compte |
 | Données partagées avec un Partenaire de Redevabilité que vous choisissez | Redevabilité et encouragement mutuel | Votre action volontaire de partage |
+| Réponses de vos proches à votre demande de feedback (lien avec vous, réponses, prénom s'ils le donnent) | Vous transmettre leur regard | Leur action volontaire de réponse |
 | Données de facturation (offre payante) | Encaisser l'abonnement, obligations comptables | Exécution du contrat, obligation légale |
 | Journaux techniques (adresse IP, date de connexion) | Sécurité, prévention des abus | Intérêt légitime |
 
@@ -34,6 +35,18 @@ Vos réponses aux questionnaires sont conservées pour calculer vos résultats e
 ## Si vous rejoignez une organisation
 
 Quand vous rejoignez une organisation (église, association, entreprise) par son lien d'invitation, ses responsables et l'accompagnateur qui vous est confié voient uniquement des **indicateurs d'engagement** : fondations posées ou non, date de dernière activité, plans renseignés, nombre de revues, régularité des rituels. Ils ne voient le **contenu de vos plans** que si vous l'acceptez, et pouvez retirer cet accord à tout moment. Votre **journal n'est jamais visible**. En quittant l'organisation, tout partage cesse ; vos données restent les vôtres.
+
+## Si vous demandez un feedback à vos proches
+
+Les proches qui répondent à votre lien n'ont pas besoin de compte. Nous gardons seulement ce qu'ils écrivent : comment ils vous connaissent, leurs réponses et, s'ils le donnent ou si vous l'avez demandé, leur prénom. Nous ne leur demandons ni adresse e-mail ni numéro de téléphone.
+
+Une réponse anonyme reste anonyme : vous ne voyez les réponses anonymes qu'à partir de trois, ensemble, pour que personne ne puisse être reconnu par déduction. Les réponses sont supprimées avec votre compte. Un proche qui souhaite faire effacer sa réponse peut écrire à l'adresse indiquée plus haut.
+
+## Copie gardée sur votre appareil
+
+Si vous cochez « Garder mes données sur cet appareil » (page « Installer l'application »), une copie de lecture est enregistrée dans le navigateur de cet appareil : le livre KIINI, vos plans ouverts, le dernier rapport de chacun de vos tests et votre agenda des 30 prochains jours. Le mode rapide garde aussi les écrans du jour (rituels, bilan, journal) pour fonctionner sans réseau. Rien de ce qui concerne une autre personne n'y est copié.
+
+Cette copie ne quitte pas l'appareil. Elle est effacée quand vous vous déconnectez, et au bout de 30 jours sans connexion. Protégez l'accès à l'appareil, surtout s'il est partagé.
 
 ## Destinataires
 

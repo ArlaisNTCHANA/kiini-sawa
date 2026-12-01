@@ -9,6 +9,32 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — Pages légales corrigées et remboursement dans l'admin
+
+Le fondateur réside au Ghana, sans structure juridique pour l'instant. Paiements : on démarre en manuel (Mobile Money,
+virement) ; le paiement automatique (Notch Pay ou Campay au Cameroun, Flutterwave plus tard) attend un compte ouvert
+par le fondateur ou une associée.
+- **Nouveaux codes** des documents légaux (`LegalController::DOCS`) : `legal.cgu_v2`, `legal.cgv_v2`,
+  `legal.confidentialite_v2` (fichiers `content/textes/legal/*_v2.md`), pour qu'une version modifiée dans l'admin ne
+  masque pas la correction. `LaunchChecker` et `SiteTextsTest` lisent `DOCS`. Date : `legal.mise_a_jour_v2`.
+- CGV : tableau des prix tiré des réglages (`{pro_mensuel_eur}`…, `LegalController::prices()`, `doc(code, vars)`) ;
+  l'ancien texte affichait 3 000 / 25 000 / 39 000 FCFA. Article 4 : comment demander un remboursement. Article 7 :
+  la plateforme européenne de règlement des litiges (fermée en juillet 2025) est retirée.
+- CGU : article 5 (couple, organisation, défis, feedback des proches), copie hors ligne (article 4), droit applicable
+  passé en « [À COMPLÉTER] » (plus de « droit français »). Confidentialité : feedback des proches, copie sur l'appareil.
+- **Remboursement** : `Transaction::refundedAmount/refundedAt` (migration `Version20261201064727`),
+  `SubscriptionManager::refund()` (montant ≤ payé, une fois par paiement, pas sur un PRO offert ; retire la durée
+  payée, au conjoint aussi en Duo, jamais avant aujourd'hui), route `admin_payments_refund`, formulaire repliable dans
+  « Derniers paiements traités ». Le paiement reste VALIDATED (reçu valable) ; le montant rendu sort des revenus de
+  l'admin et figure dans l'export comptable (2 colonnes). Notification `PAYMENT_REFUNDED` (e-mail « refunded »,
+  modifiable, toujours envoyé). Historique du membre : `abonnement.historique.rembourse`.
+- Délai de rétractation : le fondateur voulait 7 jours ; laissé à 14 (minimum légal pour les clients de l'Union
+  européenne), en attente de sa décision.
+- Tests : `tests/Compte/LegalPagesTest.php`, `SubscriptionTest::testAdminRecordsARefund`,
+  `testARefundCanKeepProAndAGiftCannotBeRefunded`. Suite : 697 tests OK.
+- Reste : le bandeau « en cours d'immatriculation » (`legal.en_cours`) ; la statistique de revenus par provenance
+  (`SignupOriginRepository`) ne déduit pas les remboursements.
+
 ## 30/11/2026 — Feedback : une réponse anonyme ne se déduit plus des réponses signées
 
 Question du fondateur : « 3 réponses, deux signées et une anonyme… je saurais, non ? ». Oui : la synthèse s'ouvrait à

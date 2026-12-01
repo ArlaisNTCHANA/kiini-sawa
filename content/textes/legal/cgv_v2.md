@@ -7,9 +7,9 @@ Les présentes conditions s'appliquent à la souscription de l'offre payante de 
 | Offre | Prix TTC | Contenu |
 |---|---|---|
 | Gratuite | 0 € | Plan de Vie, rituels, planner, journal, dans les limites indiquées dans l'application |
-| PRO mensuelle | 9,99 € ou 3 000 FCFA / mois | Toutes les fonctionnalités, sans limite |
-| PRO annuelle | 79,99 € ou 25 000 FCFA / an | Toutes les fonctionnalités, sans limite |
-| Duo (couple) annuelle | 119,99 € ou 39 000 FCFA / an | PRO pour les deux conjoints et l'espace couple |
+| PRO mensuelle | {pro_mensuel_eur} ou {pro_mensuel_fcfa} / mois | Toutes les fonctionnalités, sans limite |
+| PRO annuelle | {pro_annuel_eur} ou {pro_annuel_fcfa} / an | Toutes les fonctionnalités, sans limite |
+| Duo (couple) annuelle | {duo_eur} ou {duo_fcfa} / an | PRO pour les deux conjoints et l'espace couple |
 
 Le détail des fonctionnalités de chaque offre est présenté sur la page d'abonnement au moment de la souscription. Les prix peuvent évoluer ; tout changement s'applique au renouvellement suivant, après information par email au moins 30 jours à l'avance.
 
@@ -29,6 +29,8 @@ Un essai gratuit de PRO est offert à l'inscription, une seule fois par compte, 
 
 Vous disposez de 14 jours à compter de la souscription pour vous rétracter et être remboursé, sans justification. Si vous demandez à accéder immédiatement aux fonctionnalités PRO, vous reconnaissez qu'en cas de rétractation, un montant proportionnel à la période déjà utilisée pourra être retenu.
 
+Pour demander un remboursement, écrivez à [contact@kiinisawa.com](mailto:contact@kiinisawa.com) depuis l'adresse e-mail de votre compte. Le remboursement est fait par le même moyen que votre paiement (virement, Mobile Money…), au plus tard 14 jours après votre demande. L'accès PRO correspondant prend alors fin ; vos données restent intactes.
+
 ## 5. Résiliation
 
 L'abonnement prend fin de lui-même à l'échéance de la période payée, sans démarche. Vous conservez l'accès PRO jusque-là, puis votre compte repasse à l'offre gratuite, sans perte de données.
@@ -39,7 +41,7 @@ Un reçu est disponible pour chaque paiement validé depuis votre espace abonnem
 
 ## 7. Réclamations et médiation
 
-Pour toute réclamation : [contact@kiinisawa.com](mailto:contact@kiinisawa.com). À défaut d'accord, vous pouvez saisir gratuitement le médiateur de la consommation : [À COMPLÉTER], ou la plateforme européenne de règlement des litiges en ligne.
+Pour toute réclamation : [contact@kiinisawa.com](mailto:contact@kiinisawa.com). À défaut d'accord, vous pouvez saisir gratuitement le médiateur de la consommation : [À COMPLÉTER].
 
 ## 8. Vendeur
 

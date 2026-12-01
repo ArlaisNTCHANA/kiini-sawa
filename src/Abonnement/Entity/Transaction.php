@@ -61,6 +61,13 @@ class Transaction
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $adminNote = null;
 
+    /** Montant rendu au client (remboursement, total ou partiel : droit de rétractation, CGV article 4). */
+    #[ORM\Column(nullable: true)]
+    private ?float $refundedAmount = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $refundedAt = null;
+
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $createdAt = null;
 
@@ -185,4 +192,10 @@ class Transaction
     public function getAdminNote(): ?string { return $this->adminNote; }
     public function setAdminNote(?string $adminNote): static { $this->adminNote = $adminNote; return $this; }
     public function isPending(): bool { return self::STATUS_PENDING === $this->status; }
+    public function getRefundedAmount(): ?float { return $this->refundedAmount; }
+    public function getRefundedAt(): ?\DateTimeImmutable { return $this->refundedAt; }
+    public function isRefunded(): bool { return null !== $this->refundedAt; }
+    public function markRefunded(float $amount): static { $this->refundedAmount = $amount; $this->refundedAt = new \DateTimeImmutable(); return $this; }
+    /** Un paiement réel validé, pas encore remboursé (un PRO offert ne se rembourse pas). */
+    public function isRefundable(): bool { return self::STATUS_VALIDATED === $this->status && 'GIFT' !== $this->method && !$this->isRefunded() && $this->amount > 0; }
 }

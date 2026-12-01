@@ -59,9 +59,10 @@ final class SiteTextExtension extends AbstractExtension
         return $text;
     }
 
-    public function document(string $code): string
+    /** @param array<string, scalar> $vars ex. les prix des CGV, tirés des réglages : {pro_mensuel_eur} */
+    public function document(string $code, array $vars = []): string
     {
-        return self::markdown($this->texts->document($code), false);
+        return self::markdown(self::fill($this->texts->document($code), $vars), false);
     }
 
     /** Markdown sans HTML brut (mode sûr) ; les passages « [À COMPLÉTER…] » restent surlignés. */

@@ -175,6 +175,7 @@
                         <td style="width: 120px;">{{ t.method == 'GIFT' ? 'Offert' : (t.amount)|money(t.currency) }}</td>
                         <td style="width: 150px;">
                             {% if t.status == 'VALIDATED' %}<span style="color: var(--primary); font-weight: 700;">Validé</span>{% if t.receiptNumber %}<br><a href="{{ path('app_subscription_receipt', {id: t.id}) }}" data-turbo="false" style="font-size: .8rem; color: var(--primary);">Reçu {{ t.receiptNumber }}</a>{% endif %}
+                            {% if t.refunded %}<br><small data-refunded>{{ t('abonnement.historique.rembourse', 'Remboursé : {montant}, le {date}', 'text', {montant: t.refundedAmount|money(t.currency), date: t.refundedAt|date('d/m/Y')}) }}</small>{% endif %}
                             {% elseif t.status == 'PENDING' %}<span style="color: var(--accent); font-weight: 700;">En vérification</span>
                             {% else %}<span style="color: var(--danger); font-weight: 700;">Refusé</span>{% if t.adminNote %}<br><small>{{ t.adminNote }}</small>{% endif %}{% endif %}
                         </td>

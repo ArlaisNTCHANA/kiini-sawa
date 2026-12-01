@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Tests\Compte;
+
+use App\Abonnement\Service\SubscriptionManager;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+/**
+ * Pages légales corrigées le 01/12/2026 : prix des CGV tirés des réglages, remboursement, plus de plateforme européenne
+ * de règlement des litiges (fermée en juillet 2025), partages, copie hors ligne et feedback des proches.
+ */
+class LegalPagesTest extends WebTestCase
+{
+    public function testTheSalesTermsShowTheCurrentPricesAndHowToGetARefund(): void
+    {
+        $client = static::createClient();
+        $s = static::getContainer()->get(SubscriptionManager::class);
+        $client->request('GET', '/cgv');
+        $this->assertResponseIsSuccessful();
+        $page = $client->getResponse()->getContent();
+        foreach ([['MONTHLY', 'EUR'], ['YEARLY', 'XAF'], ['DUO', 'XAF']] as [$period, $currency]) {
+            $this->assertStringContainsString(SubscriptionManager::formatAmount($s->price($period, $currency), $currency), $page);
+        }
+        $this->assertStringNotContainsString('{pro_', $page);
+        $this->assertStringContainsString('Pour demander un remboursement', $page);
+        $this->assertStringNotContainsString('plateforme européenne', $page);
+    }
+
+    public function testTheTermsAndPrivacyPolicyCoverSharingOfflineCopyAndFeedback(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/cgu');
+        $page = $client->getResponse()->getContent();
+        foreach (['Défis collectifs', 'Feedback de vos proches', 'Espace couple', 'sans réseau'] as $text) {
+            $this->assertStringContainsString($text, $page);
+        }
+        $this->assertStringNotContainsString('droit français', $page);
+
+        $client->request('GET', '/confidentialite');
+        $page = $client->getResponse()->getContent();
+        $this->assertStringContainsString('Si vous demandez un feedback à vos proches', $page);
+        $this->assertStringContainsString('Copie gardée sur votre appareil', $page);
+    }
+}

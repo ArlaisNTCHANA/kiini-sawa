@@ -162,6 +162,70 @@ class SubscriptionTest extends WebTestCase
         $this->assertStringContainsString('Aucun virement reçu', $n->getMessage());
     }
 
+    /** Remboursement (CGV article 4) : enregistré par l'administrateur, PRO retiré, client prévenu, hors chiffre d'affaires. */
+    public function testAdminRecordsARefund(): void
+    {
+        $user = $this->createUser();
+        $manager = static::getContainer()->get(SubscriptionManager::class);
+        $t = $manager->declare($user, 'YEARLY', 'XAF', 'MOBILE_MONEY', 'MM-REMB-'.uniqid(), null, null);
+        $manager->validate($t);
+        $this->assertTrue($this->entitlements()->isPro($user));
+        $this->assertTrue($t->isRefundable());
+
+        $admin = static::getContainer()->get(UserRepository::class)->findOneByEmail('admin@kiinisawa.com');
+        $this->client->loginUser($admin);
+        $crawler = $this->client->request('GET', '/admin/paiements');
+        $form = $crawler->filter('form[action="/admin/paiements/'.$t->getId().'/rembourser"]');
+        $this->assertCount(1, $form);
+        $this->assertSame('52500', $form->filter('input[name=amount]')->attr('value'));
+        // Un montant plus grand que le paiement est refusé
+        $this->client->submit($form->form(['amount' => '60000']));
+        $this->assertResponseRedirects('/admin/paiements');
+        $this->assertNull($this->em()->find(Transaction::class, $t->getId())->getRefundedAt());
+        // Remboursement partiel (au prorata), PRO retiré
+        $crawler = $this->client->request('GET', '/admin/paiements');
+        $this->client->submit($crawler->filter('form[action="/admin/paiements/'.$t->getId().'/rembourser"]')->form(['amount' => '48 000', 'note' => 'Rétractation']));
+        $this->assertResponseRedirects('/admin/paiements');
+
+        $this->em()->clear();
+        $t = $this->em()->find(Transaction::class, $t->getId());
+        $u = $this->findUser($user->getEmail());
+        $this->assertSame(48000.0, $t->getRefundedAmount());
+        $this->assertSame('VALIDATED', $t->getStatus(), 'Le reçu du paiement reste valable');
+        $this->assertStringContainsString('Remboursement : Rétractation', $t->getAdminNote());
+        $this->assertFalse($t->isRefundable(), 'Un seul remboursement par paiement');
+        $this->assertFalse($this->entitlements()->isPro($u));
+        $n = $this->em()->getRepository(Notification::class)->findOneBy(['user' => $u, 'metadata' => 'remboursement '.$t->getId()]);
+        $this->assertStringContainsString('48 000 FCFA', $n->getMessage());
+
+        // Affiché à l'administrateur et au client ; sorti du chiffre d'affaires de l'export
+        $this->client->request('GET', '/admin/paiements');
+        $this->assertSelectorTextContains('[data-refunded]', 'Remboursé : 48 000 FCFA');
+        $rows = static::getContainer()->get(\App\Abonnement\Service\AccountingExport::class)->payments(new \DateTimeImmutable('-1 day'), new \DateTimeImmutable('+1 day'));
+        $row = array_values(array_filter($rows, fn ($r) => $r[3] === $u->getEmail()))[0];
+        $this->assertSame('48000', preg_replace('/\D/', '', $row[12]));
+        $this->assertSame((new \DateTime())->format('d/m/Y'), $row[13]);
+        $this->client->loginUser($u);
+        $this->client->request('GET', '/abonnement');
+        $this->assertSelectorTextContains('[data-refunded]', 'Remboursé : 48 000 FCFA');
+    }
+
+    public function testARefundCanKeepProAndAGiftCannotBeRefunded(): void
+    {
+        $user = $this->createUser();
+        $manager = static::getContainer()->get(SubscriptionManager::class);
+        $t = $manager->declare($user, 'MONTHLY', 'EUR', 'BANK_TRANSFER', 'VIR-GESTE', null, null);
+        $manager->validate($t);
+        $manager->refund($t, 5, false, 'Geste commercial');
+        $this->assertTrue($this->entitlements()->isPro($user), 'PRO gardé si l\'administrateur le choisit');
+        $this->assertSame(5.0, $t->getRefundedAmount());
+
+        $gift = $manager->gift($this->createUser(), 1, null, false);
+        $this->assertFalse($gift->isRefundable());
+        $this->expectException(\InvalidArgumentException::class);
+        $manager->refund($gift, 1, true);
+    }
+
     public function testAdminGiftAndEndingReminder(): void
     {
         $user = $this->createUser();

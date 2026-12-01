@@ -99,6 +99,8 @@ final class EmailCatalog
                 + $notice('Paiement reçu : bienvenue en PRO !', 'Votre paiement de 79,99 € a été validé. Votre accès PRO est actif pour un an. Votre reçu est disponible dans votre espace abonnement.', '/abonnement', true),
             'rejected' => ['group' => 'paiement', 'label' => 'Paiement non retrouvé', 'when' => 'Quand vous refusez un paiement dans Admin › Paiements.']
                 + $notice('Nous n\'avons pas retrouvé votre paiement', 'Votre déclaration de paiement n\'a pas pu être validée. Motif : aucun virement reçu avec cette référence. Vous pouvez la refaire depuis votre espace abonnement ou nous répondre.', '/abonnement', true),
+            'refunded' => ['group' => 'paiement', 'label' => 'Paiement remboursé', 'when' => 'Quand vous enregistrez un remboursement dans Admin › Paiements.']
+                + $notice('Votre remboursement est enregistré', 'Nous vous avons remboursé 9,99 €, par le même moyen que votre paiement. Votre accès PRO correspondant a pris fin. Vos données restent intactes.', '/abonnement', true),
 
             'admin_payment' => ['group' => 'paiement', 'label' => 'Paiement à vérifier (pour vous)', 'when' => 'Quand un membre ou une organisation déclare un paiement : reçu par les administrateurs.']
                 + $notice('Paiement à vérifier', 'Esther Mbarga a déclaré un paiement de 79,99 € (virement, référence KS-4821).', '/admin/paiements', true),

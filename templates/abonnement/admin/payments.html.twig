@@ -101,7 +101,24 @@
                         <td>{{ t.processedAt ? t.processedAt|date('d/m/Y') }}</td>
                         <td data-label="Membre" style="overflow-wrap: anywhere;">{{ t.subscription.user.email }}</td>
                         <td data-label="Montant">{{ t.method == 'GIFT' ? 'Offert' : t.amount|money(t.currency) }} · {{ t.methodLabel }}</td>
-                        <td data-label="Décision">{% if t.status == 'VALIDATED' %}<span class="ks-badge ks-badge--success">Validé</span>{% if t.receiptNumber %} <a href="{{ path('app_subscription_receipt', {id: t.id}) }}" data-turbo="false" style="color: var(--primary);">{{ t.receiptNumber }}</a>{% endif %}{% else %}<span class="ks-badge ks-badge--danger">Refusé</span> <span class="ks-small">{{ t.adminNote }}</span>{% endif %}</td>
+                        <td data-label="Décision">{% if t.status == 'VALIDATED' %}<span class="ks-badge ks-badge--success">Validé</span>{% if t.receiptNumber %} <a href="{{ path('app_subscription_receipt', {id: t.id}) }}" data-turbo="false" style="color: var(--primary);">{{ t.receiptNumber }}</a>{% endif %}
+                            {% if t.refunded %}<br><span class="ks-badge ks-badge--warning" data-refunded>Remboursé : {{ t.refundedAmount|money(t.currency) }}, le {{ t.refundedAt|date('d/m/Y') }}</span>{% if t.adminNote %} <span class="ks-small">{{ t.adminNote }}</span>{% endif %}
+                            {% elseif t.refundable %}
+                                <details class="ks-small" style="margin-top: .35rem;" data-refund>
+                                    <summary style="cursor: pointer; color: var(--text-muted);">Rembourser</summary>
+                                    <form method="post" action="{{ path('admin_payments_refund', {id: t.id}) }}" style="display: grid; gap: .4rem; margin-top: .4rem; max-width: 22rem;"
+                                          onsubmit="return confirm('Enregistrer ce remboursement ? Faites d\'abord le remboursement vous-même (Mobile Money, virement…). Le client sera prévenu.');">
+                                        <p class="ks-small" style="margin: 0;">Rendez d'abord l'argent vous-même, par le même moyen que le paiement. Ici, vous enregistrez seulement le remboursement.</p>
+                                        <label class="ks-small">Montant rendu ({{ t.currency == 'XAF' ? 'FCFA' : '€' }})
+                                            <input class="ks-input ks-input--sm" name="amount" inputmode="decimal" required value="{{ t.currency == 'XAF' ? t.amount|number_format(0, ',', '') : t.amount|number_format(2, ',', '') }}"></label>
+                                        <label class="ks-small"><input type="checkbox" name="end_pro" value="1" checked> Retirer l'accès PRO payé par ce paiement</label>
+                                        <input class="ks-input ks-input--sm" name="note" placeholder="Note (facultatif) : motif, référence du remboursement" aria-label="Note sur le remboursement">
+                                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_payment') }}">
+                                        <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">Enregistrer le remboursement</button>
+                                    </form>
+                                </details>
+                            {% endif %}
+                            {% else %}<span class="ks-badge ks-badge--danger">Refusé</span> <span class="ks-small">{{ t.adminNote }}</span>{% endif %}</td>
                     </tr>
                 {% else %}
                     <tr><td colspan="4" class="is-empty">Aucun paiement traité pour l'instant.</td></tr>

@@ -14,9 +14,19 @@ KIINI SAWA est un outil de réflexion et d'organisation personnelle. Il ne rempl
 
 Vous restez propriétaire de tout ce que vous saisissez. Vous nous accordez uniquement le droit de les stocker et de les afficher pour vous fournir le service. Vous pouvez les exporter ou les supprimer à tout moment depuis votre profil.
 
-## 5. Partage avec d'autres utilisateurs
+Si vous choisissez de garder vos données sur un appareil (page « Installer l'application »), une copie de lecture y est conservée pour la consulter sans réseau. Protégez l'accès à cet appareil. La copie s'efface quand vous vous déconnectez, et au bout de 30 jours sans connexion.
 
-Vous pouvez inviter un Partenaire de Redevabilité et lui ouvrir certaines données. Vous choisissez ce que vous partagez et pouvez retirer l'accès à tout moment. Vous vous engagez à respecter la confidentialité de ce qu'un autre utilisateur partage avec vous.
+## 5. Partage avec d'autres personnes
+
+Vous choisissez toujours ce que vous partagez, et vous pouvez retirer un partage à tout moment.
+
+- **Partenaire de Redevabilité** : vous l'invitez et lui ouvrez les données de votre choix.
+- **Espace couple** : ce que vous y créez ensemble est visible par vous deux ; vos plans personnels et votre journal restent privés.
+- **Organisation** (église, association, entreprise) : ses responsables voient des indicateurs d'engagement, et le contenu de vos plans seulement si vous l'acceptez. Votre journal n'est jamais visible.
+- **Défis collectifs** : les autres participants voient votre prénom, l'initiale de votre nom et le nombre de jours validés.
+- **Feedback de vos proches** : les personnes à qui vous envoyez votre lien répondent avec ou sans leur prénom. Pour que personne ne puisse être reconnu, les réponses anonymes ne vous sont montrées qu'à partir de trois.
+
+Vous vous engagez à respecter la confidentialité de ce qu'une autre personne partage avec vous. Le détail figure dans la [politique de confidentialité](/confidentialite).
 
 ## 6. Comportements interdits
 
@@ -40,4 +50,4 @@ En cas de modification importante, vous serez prévenu par email au moins 30 jou
 
 ## 11. Droit applicable
 
-Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée avant toute action ; à défaut, les tribunaux compétents seront ceux prévus par la loi. Vous pouvez aussi recourir gratuitement au médiateur de la consommation : [À COMPLÉTER : nom et site du médiateur].
+Les présentes conditions sont soumises au droit [À COMPLÉTER : droit applicable, selon la structure juridique]. En cas de litige, une solution amiable sera recherchée avant toute action ; à défaut, les tribunaux compétents seront ceux prévus par la loi. Vous pouvez aussi recourir gratuitement au médiateur de la consommation : [À COMPLÉTER : nom et site du médiateur].

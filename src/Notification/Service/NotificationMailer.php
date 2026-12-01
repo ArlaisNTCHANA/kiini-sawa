@@ -45,13 +45,13 @@ final class NotificationMailer
                 ->htmlTemplate($template ?? 'notification/email/notification.html.twig')
                 ->context(['name' => $user->getDisplayName(), 'title' => $title, 'message' => $message, 'actionUrl' => $action, 'unsubscribeUrl' => $unsubscribe,
                     // Message de paiement : on ne se désabonne pas d'un reçu (relecture des e-mails, 27/11/2026)
-                    'transactional' => \in_array($type, [NotificationType::PAYMENT_VALIDATED, NotificationType::PAYMENT_REJECTED], true)] + $context);
+                    'transactional' => \in_array($type, [NotificationType::PAYMENT_VALIDATED, NotificationType::PAYMENT_REJECTED, NotificationType::PAYMENT_REFUNDED], true)] + $context);
             // Reconnu par Admin › Réglages › Les e-mails (coupé, réécrit, compté : EmailControlSubscriber)
             $emailKey ??= EmailRules::keyForNotification($type, $template, null);
             if (null !== $emailKey) {
                 $email->getHeaders()->addTextHeader('X-KS-Email', $emailKey);
             }
-            if (!\in_array($type, [NotificationType::PAYMENT_VALIDATED, NotificationType::PAYMENT_REJECTED], true)) {
+            if (!\in_array($type, [NotificationType::PAYMENT_VALIDATED, NotificationType::PAYMENT_REJECTED, NotificationType::PAYMENT_REFUNDED], true)) {
                 $email->getHeaders()->addTextHeader('List-Unsubscribe', '<'.$unsubscribe.'>');
             }
             $this->mailer->send($email);

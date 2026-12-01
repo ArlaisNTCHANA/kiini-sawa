@@ -77,6 +77,7 @@ final class EmailRules
                 'params' => ['jours' => ['Jours avant la fin de l\'abonnement', 7, 1, 30]], 'when' => '{jours} jours avant la fin d\'un abonnement PRO.'],
             'paid' => ['locked' => self::LOCK_PAYMENT, 'editable' => true, 'fields' => self::NOTICE, 'required' => ['message'], 'button' => 'actionUrl'],
             'rejected' => ['locked' => self::LOCK_PAYMENT, 'editable' => true, 'fields' => self::NOTICE, 'required' => ['message'], 'button' => 'actionUrl'],
+            'refunded' => ['locked' => self::LOCK_PAYMENT, 'editable' => true, 'fields' => self::NOTICE, 'required' => ['message'], 'button' => 'actionUrl'],
             'admin_payment' => ['locked' => self::LOCK_PAYMENT],
             'referral' => ['editable' => true, 'fields' => self::NOTICE, 'button' => 'actionUrl'],
 
@@ -169,6 +170,7 @@ final class EmailRules
             NotificationType::SUBSCRIPTION_ENDING => 'ending',
             NotificationType::PAYMENT_VALIDATED => 'paid',
             NotificationType::PAYMENT_REJECTED => 'rejected',
+            NotificationType::PAYMENT_REFUNDED => 'refunded',
             NotificationType::PAYMENT_DECLARED => 'admin_payment',
             NotificationType::REFERRAL_REWARD => 'referral',
             NotificationType::CONNECTION_REQUEST, NotificationType::CONNECTION_ACCEPTED, NotificationType::CHALLENGE_INVITE, NotificationType::CHALLENGE_ACCEPTED => 'social',

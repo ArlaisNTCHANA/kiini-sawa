@@ -269,7 +269,7 @@ final class EmailText
             \in_array($key, ['j0', 'j1', 'j3r', 'j3t', 'j7', 'j9'], true) => 'Vous recevez cet e-mail parce que vous avez créé votre compte KIINI SAWA récemment : quelques conseils pendant vos deux premières semaines.',
             str_starts_with($key, 'auto_') => 'Vous recevez ce message parce que vous avez un compte KIINI SAWA et que les messages de l\'équipe sont activés dans votre profil.',
             \in_array($key, ['code', 'reset', 'already', 'deleted', 'admin_code'], true) => 'Vous recevez cet e-mail parce qu\'une action a été demandée sur un compte KIINI SAWA associé à cette adresse.',
-            \in_array($key, ['paid', 'rejected'], true) => 'Vous recevez ce message parce que vous avez déclaré un paiement sur votre compte KIINI SAWA. Une question ? Répondez simplement à cet e-mail.',
+            \in_array($key, ['paid', 'rejected', 'refunded'], true) => 'Vous recevez ce message parce que vous avez déclaré un paiement sur votre compte KIINI SAWA. Une question ? Répondez simplement à cet e-mail.',
             default => 'Vous recevez ce message parce que vous avez un compte KIINI SAWA et que ce type de message est activé dans votre profil.',
         };
     }

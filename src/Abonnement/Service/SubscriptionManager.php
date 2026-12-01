@@ -150,6 +150,52 @@ final class SubscriptionManager
             '/abonnement', 'paiement '.$transaction->getId());
     }
 
+    /**
+     * Remboursement (CGV article 4, droit de rétractation de 14 jours) : l'administrateur rend l'argent lui-même par le
+     * même moyen que le paiement (Mobile Money, virement…), puis l'enregistre ici. Le paiement garde son reçu ; le
+     * montant rendu sort du chiffre d'affaires. Avec $endPro, la durée payée est retirée (pour le conjoint aussi en Duo),
+     * sans toucher à une autre période payée ni à une place d'organisation.
+     */
+    public function refund(Transaction $transaction, float $amount, bool $endPro, ?string $note = null): void
+    {
+        $amount = round($amount, 'XAF' === $transaction->getCurrency() ? 0 : 2);
+        if (!$transaction->isRefundable() || $amount <= 0 || $amount > (float) $transaction->getAmount()) {
+            throw new \InvalidArgumentException('Montant de remboursement invalide.');
+        }
+        $user = $transaction->getSubscription()->getUser();
+        $transaction->markRefunded($amount);
+        if (null !== $note && '' !== trim($note)) {
+            $transaction->setAdminNote(trim(($transaction->getAdminNote() ? $transaction->getAdminNote().' · ' : '').'Remboursement : '.trim($note)));
+        }
+        if ($endPro) {
+            $this->shorten($user, $transaction->getPeriod());
+            $partner = 'DUO' === $transaction->getPeriod() ? $this->couples->findFor($user)?->partnerOf($user) : null;
+            if ($partner) {
+                $this->shorten($partner, 'YEARLY');
+            }
+        }
+        $this->em->flush();
+
+        $this->notifier->notify($user, NotificationType::PAYMENT_REFUNDED, 'Votre remboursement est enregistré',
+            sprintf('Nous vous avons remboursé %s, par le même moyen que votre paiement.%s Vos données restent intactes.',
+                self::formatAmount($amount, $transaction->getCurrency()),
+                $endPro ? ' Votre accès PRO correspondant a pris fin.' : ''),
+            '/abonnement', 'remboursement '.$transaction->getId());
+    }
+
+    /** Retire une période payée de la fin du PRO personnel (jamais avant aujourd'hui). */
+    private function shorten(User $user, ?string $period): void
+    {
+        $sub = $user->getSubscription();
+        $end = $sub?->getCurrentPeriodEnd();
+        if (null === $sub || null === $end) {
+            return;
+        }
+        $now = new \DateTime();
+        $newEnd = \DateTime::createFromInterface($end)->modify(\in_array($period, ['YEARLY', 'DUO'], true) ? '-1 year' : '-1 month');
+        $sub->setCurrentPeriodEnd($newEnd > $now ? $newEnd : $now);
+    }
+
     /** PRO offert (pilotes, partenaires, églises…), tracé comme un paiement de 0. */
     /** @param bool $notify false si l'appelant envoie son propre message (ex. parrainage) */
     public function gift(User $user, int $months, ?string $note, bool $notify = true): Transaction

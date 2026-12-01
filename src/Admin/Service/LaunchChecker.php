@@ -82,8 +82,8 @@ final class LaunchChecker
         // Contenu légal
         $todo = 0;
         // Pages légales : le texte en ligne (modifiable dans Admin › Textes du site), pas seulement le texte d'origine
-        foreach (['mentions_legales', 'confidentialite', 'cgu', 'cgv'] as $page) {
-            $todo += substr_count($this->siteTexts->publishedDocument('legal.'.$page), '[À COMPLÉTER');
+        foreach (\App\Compte\Controller\LegalController::DOCS as $code) {
+            $todo += substr_count($this->siteTexts->publishedDocument($code), '[À COMPLÉTER');
         }
         foreach ([$this->dir.'/templates/abonnement/receipt.html.twig', $this->dir.'/templates/organisation/receipt.html.twig'] as $f) {
             $todo += substr_count((string) file_get_contents($f), '[À COMPLÉTER');

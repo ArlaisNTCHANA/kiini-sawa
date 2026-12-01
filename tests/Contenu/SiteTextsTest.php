@@ -49,8 +49,8 @@ class SiteTextsTest extends WebTestCase
         static::createClient();
         $all = static::getContainer()->get(SiteTextCatalog::class)->all();
         $this->assertGreaterThan(90, \count(array_filter(array_keys($all), fn ($c) => str_starts_with($c, 'vitrine.'))));
-        foreach (['mentions_legales', 'confidentialite', 'cgu', 'cgv'] as $p) {
-            $this->assertSame('markdown', $all['legal.'.$p]['format']);
+        foreach (\App\Compte\Controller\LegalController::DOCS as $code) {
+            $this->assertSame('markdown', $all[$code]['format']);
         }
     }
 

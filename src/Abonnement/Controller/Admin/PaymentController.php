@@ -26,7 +26,7 @@ class PaymentController extends AbstractController
         $conn = $em->getConnection();
         $revenue = $conn->fetchAllAssociative(
             "SELECT DATE_FORMAT(processed_at, '%Y-%m') AS month, currency, SUM(amount) AS total, COUNT(*) AS count
-             FROM (SELECT processed_at, currency, amount FROM transaction WHERE status = 'VALIDATED' AND method <> 'GIFT' AND processed_at IS NOT NULL
+             FROM (SELECT processed_at, currency, amount - COALESCE(refunded_amount, 0) AS amount FROM transaction WHERE status = 'VALIDATED' AND method <> 'GIFT' AND processed_at IS NOT NULL
                    UNION ALL SELECT processed_at, currency, amount FROM seat_order WHERE status = 'VALIDATED') p
              GROUP BY month, currency ORDER BY month DESC LIMIT 24"
         );
@@ -36,7 +36,7 @@ class PaymentController extends AbstractController
             'pendingOrders' => $em->getRepository(SeatOrder::class)->findBy(['status' => SeatOrder::STATUS_PENDING], ['createdAt' => 'ASC']),
             'processed' => $repo->createQueryBuilder('t')->where('t.status <> :p')->setParameter('p', Transaction::STATUS_PENDING)->orderBy('t.processedAt', 'DESC')->setMaxResults(30)->getQuery()->getResult(),
             'revenue' => $revenue,
-            'totals' => $conn->fetchAllKeyValue("SELECT currency, SUM(amount) FROM (SELECT currency, amount FROM transaction WHERE status = 'VALIDATED' AND method <> 'GIFT' UNION ALL SELECT currency, amount FROM seat_order WHERE status = 'VALIDATED') p GROUP BY currency"),
+            'totals' => $conn->fetchAllKeyValue("SELECT currency, SUM(amount) FROM (SELECT currency, amount - COALESCE(refunded_amount, 0) AS amount FROM transaction WHERE status = 'VALIDATED' AND method <> 'GIFT' UNION ALL SELECT currency, amount FROM seat_order WHERE status = 'VALIDATED') p GROUP BY currency"),
             'proCount' => (int) $conn->fetchOne("SELECT COUNT(*) FROM subscription WHERE tier <> 'FREE' AND status = 'ACTIVE' AND current_period_end > NOW()"),
             'trialCount' => (int) $conn->fetchOne("SELECT COUNT(*) FROM subscription WHERE status = 'TRIAL' AND trial_end_at > NOW()"),
             'userCount' => (int) $conn->fetchOne('SELECT COUNT(*) FROM `user`'),
@@ -63,6 +63,23 @@ class PaymentController extends AbstractController
             $this->addFlash('success', 'Paiement refusé : le client a été prévenu avec le motif.');
         } else {
             $this->addFlash('error', 'Indiquez le motif du refus : il est envoyé au client.');
+        }
+
+        return $this->redirectToRoute('admin_payments');
+    }
+
+    #[Route('/{id}/rembourser', name: '_refund', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function refund(Transaction $transaction, Request $request, SubscriptionManager $manager): Response
+    {
+        if (!$this->isCsrfTokenValid('admin_payment', $request->request->getString('_csrf_token'))) {
+            return $this->redirectToRoute('admin_payments');
+        }
+        $amount = (float) str_replace([' ', "\u{a0}", ','], ['', '', '.'], $request->request->getString('amount'));
+        try {
+            $manager->refund($transaction, $amount, $request->request->getBoolean('end_pro'), $request->request->getString('note') ?: null);
+            $this->addFlash('success', 'Remboursement enregistré : le client a été prévenu.');
+        } catch (\InvalidArgumentException) {
+            $this->addFlash('error', 'Remboursement non enregistré : indiquez un montant entre 0 et le montant payé, sur un paiement validé non encore remboursé.');
         }
 
         return $this->redirectToRoute('admin_payments');
