@@ -13,7 +13,7 @@ Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mention
 
 Demande du fondateur. Page `/journal/export` (bouton sur le journal) : période (ce mois, 3 mois, année, tout, entre deux
 dates), carnet, format. Texte ouvert à tous ; PDF selon la règle « Export PDF » des autres PDF (PRO sauf si
-l'administrateur l'ouvre aux comptes gratuits) — **à confirmer par le fondateur**. Détail : `docs/modules/journal.md`.
+l'administrateur l'ouvre aux comptes gratuits) — **confirmé par le fondateur le 01/12/2026**. Détail : `docs/modules/journal.md`.
 Au passage : libellés des types de note partagés (`ReflectionType::label()`) ; la Bible disait « Réflexion » et « Ce que
 je comprends » au lieu de « Pensée » et « Déclic » (lexique : un seul mot par chose).
 Tests : `tests/Journal/JournalExportTest.php` (3). Aperçu du PDF vérifié (exemple fabriqué puis supprimé).

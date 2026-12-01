@@ -54,5 +54,5 @@ Journal de réflexion et collections.
   que la page), carnet, passage biblique (lot 2 de la Bible) et lieu. Un carnet d'un autre compte est ignoré.
 - **Texte** (`.txt`, UTF-8 avec BOM, fins de ligne Windows : s'ouvre partout) : ouvert à tous, 5 000 notes au plus.
 - **PDF** (`templates/journal/export.pdf.twig`, `PdfFactory`) : suit la règle des autres PDF (Entitlements `pdf`,
-  « Export PDF » dans la configuration) ; 600 notes au plus (au-delà : message, période plus courte ou texte).
+  « Export PDF » dans la configuration ; réservé au PRO : décision du fondateur, 01/12/2026) ; 600 notes au plus (au-delà : message, période plus courte ou texte).
 - Fichiers `no-store` ; tests `tests/Journal/JournalExportTest.php`.
