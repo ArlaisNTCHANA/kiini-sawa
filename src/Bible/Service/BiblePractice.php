@@ -24,12 +24,12 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 final class BiblePractice
 {
-    /** Types de note proposés sous un passage (ceux du journal). */
+    /** Types de note proposés sous un passage (ceux du journal, mêmes libellés : ReflectionType::label()). */
     public const NOTE_TYPES = [
-        'REFLECTION' => 'Réflexion',
+        'REFLECTION' => 'Pensée',
         'PRAYER' => 'Prière',
         'RESOLUTION' => 'Résolution',
-        'INSIGHT' => 'Ce que je comprends',
+        'INSIGHT' => 'Déclic',
         'TEMOIGNAGE' => 'Témoignage',
     ];
 

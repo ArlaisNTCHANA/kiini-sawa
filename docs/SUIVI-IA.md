@@ -9,6 +9,15 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — Exporter son journal (PDF ou texte)
+
+Demande du fondateur. Page `/journal/export` (bouton sur le journal) : période (ce mois, 3 mois, année, tout, entre deux
+dates), carnet, format. Texte ouvert à tous ; PDF selon la règle « Export PDF » des autres PDF (PRO sauf si
+l'administrateur l'ouvre aux comptes gratuits) — **à confirmer par le fondateur**. Détail : `docs/modules/journal.md`.
+Au passage : libellés des types de note partagés (`ReflectionType::label()`) ; la Bible disait « Réflexion » et « Ce que
+je comprends » au lieu de « Pensée » et « Déclic » (lexique : un seul mot par chose).
+Tests : `tests/Journal/JournalExportTest.php` (3). Aperçu du PDF vérifié (exemple fabriqué puis supprimé).
+
 ## 01/12/2026 — La Bible, lot 2 : commenter un passage, le mettre en pratique
 
 Toucher un verset (puis un second pour un groupe) ou agir sur le chapitre : « Commenter » crée une note du journal

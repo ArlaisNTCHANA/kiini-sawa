@@ -90,8 +90,8 @@ la demande du fondateur.
   troisième recommence. Une barre en bas propose « Commenter » et « Mettre en pratique » ; au-dessus du texte,
   « Commenter ce chapitre » et « Mettre en pratique » portent sur le chapitre entier. Formulaires dans un panneau en
   bas d'écran (`templates/bible/_mine.html.twig`, parties `toolbar`, `panel`, `list`).
-- **Commentaire = note du journal** (`ReflectionNote.bibleRef`), types Réflexion, Prière, Résolution, Ce que je
-  comprends, Témoignage. Visible sous le chapitre (« Mes notes et mises en pratique », versets commentés soulignés en
+- **Commentaire = note du journal** (`ReflectionNote.bibleRef`), types Pensée, Prière, Résolution, Déclic, Témoignage
+  (libellés du journal, `ReflectionType::label()`). Visible sous le chapitre (« Mes notes et mises en pratique », versets commentés soulignés en
   pointillés dorés) et dans le journal (source « La Bible », pastille du passage avec lien).
 - **« Mettre en pratique »** : action dans un objectif du Plan de Croissance (`GrowthAction`, objectif obligatoire,
   accès `croissance`), rituel (`Habit`, fréquence, objectif facultatif du Plan de Croissance ou du Plan de Vie, limite

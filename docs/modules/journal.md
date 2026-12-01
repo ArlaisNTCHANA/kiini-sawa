@@ -44,3 +44,15 @@ Journal de réflexion et collections.
 ## Templates
 
 `journal/index.html.twig`
+
+## Exporter mon journal (01/12/2026)
+
+- Bouton « Exporter mon journal » sous le titre de la page Journal → `/journal/export` (formulaire) →
+  `/journal/export/fichier?periode=mois|trimestre|annee|tout|dates&du=&au=&carnet=&format=pdf|texte`.
+- `App\Journal\Service\JournalExporter` : notes de la personne seulement (`ReflectionNote`, pas les notes de revue des
+  objectifs), de la plus ancienne à la plus récente, groupées par mois, avec type (`ReflectionType::label()`, mêmes mots
+  que la page), carnet, passage biblique (lot 2 de la Bible) et lieu. Un carnet d'un autre compte est ignoré.
+- **Texte** (`.txt`, UTF-8 avec BOM, fins de ligne Windows : s'ouvre partout) : ouvert à tous, 5 000 notes au plus.
+- **PDF** (`templates/journal/export.pdf.twig`, `PdfFactory`) : suit la règle des autres PDF (Entitlements `pdf`,
+  « Export PDF » dans la configuration) ; 600 notes au plus (au-delà : message, période plus courte ou texte).
+- Fichiers `no-store` ; tests `tests/Journal/JournalExportTest.php`.

@@ -207,6 +207,7 @@
         <span class="ks-header__eyebrow"><i data-lucide="book-open" style="width: 14px; height: 14px;"></i>Mon journal</span>
         <h1 class="ks-header__title" x-text="activeCollectionName()"></h1>
         <p class="ks-header__lead">Notez vos pensées, vos prières et vos victoires pour les retrouver quand vous en aurez besoin.</p>
+        <a href="{{ path('app_journal_export') }}" class="ks-btn ks-btn--secondary ks-btn--sm" data-journal-export-link style="margin-top: .75rem; display: inline-flex; gap: .4rem; align-items: center;"><i data-lucide="download" style="width: 15px; height: 15px;"></i> Exporter mon journal</a>
     </header>
 
     {# ══════════════════════════════════════════════════════
