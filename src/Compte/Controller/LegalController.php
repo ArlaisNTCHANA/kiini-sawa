@@ -26,7 +26,7 @@ class LegalController extends AbstractController
      * qu'une ancienne version modifiée dans l'administration ne masque pas la correction.
      */
     public const DOCS = [
-        'mentions-legales' => 'legal.mentions_legales',
+        'mentions-legales' => 'legal.mentions_legales_v2',
         'confidentialite' => 'legal.confidentialite_v2',
         'cgu' => 'legal.cgu_v2',
         'cgv' => 'legal.cgv_v2',

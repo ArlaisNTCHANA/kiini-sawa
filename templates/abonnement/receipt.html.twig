@@ -18,7 +18,7 @@
 <body>
     <table style="margin: 0;">
         <tr>
-            <td style="border: none; padding: 0;"><div class="brand">KIINI SAWA</div><div class="muted">[À COMPLÉTER : raison sociale, adresse, n° d'immatriculation]<br>contact@kiinisawa.com</div></td>
+            <td style="border: none; padding: 0;"><div class="brand">KIINI SAWA</div><div class="muted">contact@kiinisawa.com</div></td>
             <td style="border: none; padding: 0; text-align: right;"><strong>Reçu n° {{ t.receiptNumber }}</strong><br><span class="muted">Émis le {{ t.processedAt|format_date(pattern: 'd MMMM y', locale: 'fr') }}</span></td>
         </tr>
     </table>
@@ -37,6 +37,6 @@
         <tr class="total"><td colspan="3">Total payé</td><td style="text-align: right;">{{ amount }}</td></tr>
     </table>
 
-    <p class="muted" style="margin-top: 10mm;">Ce reçu atteste du paiement ci-dessus. [À COMPLÉTER avant la mise en ligne : mention de TVA applicable ou « TVA non applicable, art. 293 B du CGI » selon le statut de la société ; une facture conforme sera émise dès l'immatriculation.]</p>
+    <p class="muted" style="margin-top: 10mm;">Ce reçu atteste du paiement ci-dessus.</p>
 </body>
 </html>

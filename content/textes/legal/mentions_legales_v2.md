@@ -1,8 +1,6 @@
 ## Éditeur du service
 
-KIINI SAWA est édité par [À COMPLÉTER : raison sociale et forme juridique], au capital de [À COMPLÉTER], immatriculée sous le numéro [À COMPLÉTER : SIREN/RCS], dont le siège est situé [À COMPLÉTER : adresse].
-Numéro de TVA intracommunautaire : [À COMPLÉTER].
-Directeur ou directrice de la publication : [À COMPLÉTER].
+KIINI SAWA est un projet indépendant, en cours de création.
 Contact : [contact@kiinisawa.com](mailto:contact@kiinisawa.com) · téléphone : [+233 53 53 00 108](tel:+233535300108).
 
 ## Hébergement

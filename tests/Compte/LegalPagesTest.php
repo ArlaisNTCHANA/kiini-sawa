@@ -36,9 +36,26 @@ class LegalPagesTest extends WebTestCase
         }
         $this->assertStringNotContainsString('droit français', $page);
 
+        $this->assertStringNotContainsString('COMPLÉTER', $page);
+
         $client->request('GET', '/confidentialite');
         $page = $client->getResponse()->getContent();
         $this->assertStringContainsString('Si vous demandez un feedback à vos proches', $page);
         $this->assertStringContainsString('Copie gardée sur votre appareil', $page);
+    }
+
+    public function testNoCompanyPlaceholderIsLeft(): void
+    {
+        $client = static::createClient();
+        foreach (['/mentions-legales', '/confidentialite', '/cgu', '/cgv'] as $url) {
+            $client->request('GET', $url);
+            $page = $client->getResponse()->getContent();
+            $this->assertStringNotContainsString('COMPLÉTER', $page, $url);
+            $this->assertStringNotContainsString('CONFIRMER', $page, $url);
+            $this->assertStringNotContainsString('immatricul', $page, $url);
+        }
+        foreach (['abonnement', 'organisation'] as $dir) {
+            $this->assertStringNotContainsString('COMPLÉTER', (string) file_get_contents(__DIR__.'/../../templates/'.$dir.'/receipt.html.twig'));
+        }
     }
 }

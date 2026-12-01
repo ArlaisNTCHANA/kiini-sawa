@@ -140,18 +140,26 @@ class SiteTextsTest extends WebTestCase
     public function testLegalDocumentIsEditableAndTheTodoNoticeFollowsIt(): void
     {
         $client = static::createClient();
+        // Depuis le 01/12/2026, plus aucune mention d'entreprise à compléter : pas d'avertissement
+        $client->request('GET', '/mentions-legales');
+        $this->assertStringContainsString('projet indépendant', $client->getResponse()->getContent());
+        $this->assertStringNotContainsString('est en cours', $client->getResponse()->getContent());
+
+        $this->admin($client);
+        $publish = function (string $content) use ($client): void {
+            $crawler = $client->request('GET', '/admin/textes/modifier?code=legal.mentions_legales_v2');
+            $token = $crawler->filter('input[name="_csrf_token"]')->first()->attr('value');
+            $client->request('POST', '/admin/textes/modifier?code=legal.mentions_legales_v2', ['_csrf_token' => $token, 'action' => 'publish', 'content' => $content]);
+        };
+        // Un passage « à compléter » ajouté dans l'administration fait revenir l'avertissement
+        $publish("## Éditeur\n\nKIINI SAWA, [À COMPLÉTER : adresse].");
         $client->request('GET', '/mentions-legales');
         $this->assertStringContainsString('est en cours', $client->getResponse()->getContent());
 
-        $this->admin($client);
-        $crawler = $client->request('GET', '/admin/textes/modifier?code=legal.mentions_legales');
-        $token = $crawler->filter('input[name="_csrf_token"]')->first()->attr('value');
-        $client->request('POST', '/admin/textes/modifier?code=legal.mentions_legales', ['_csrf_token' => $token, 'action' => 'publish', 'content' => "## Éditeur\n\nKIINI SAWA SAS, 1 rue Exemple."]);
-
+        $publish("## Éditeur\n\nKIINI SAWA SAS, 1 rue Exemple.");
         $client->restart();
-        $anon = $client;
-        $anon->request('GET', '/mentions-legales');
-        $html = $anon->getResponse()->getContent();
+        $client->request('GET', '/mentions-legales');
+        $html = $client->getResponse()->getContent();
         $this->assertStringContainsString('KIINI SAWA SAS, 1 rue Exemple.', $html);
         $this->assertStringNotContainsString('est en cours', $html, 'plus de passage à compléter : l\'avertissement disparaît');
     }

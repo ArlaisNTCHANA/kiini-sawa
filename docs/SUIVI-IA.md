@@ -9,6 +9,24 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — Mentions d'entreprise retirées (pas encore de structure)
+
+Demande du fondateur : retirer tout ce qui suppose une entreprise, qu'il ajoutera quand elle existera.
+- Mentions légales (nouveau code `legal.mentions_legales_v2`) : « KIINI SAWA est un projet indépendant, en cours de
+  création », contact, hébergeur ; plus de raison sociale, capital, SIREN, TVA ni directeur de la publication.
+- Confidentialité : responsable = « L'équipe KIINI SAWA » ; ligne « compte inactif 3 ans [À CONFIRMER] » retirée (la
+  suppression automatique n'existe pas). CGU : article 11 « Litiges » (solution amiable), sans droit applicable ni
+  médiateur. CGV : plus de « factures conformes » ni de médiateur (article 7 « Réclamations »). Les codes `_v2` de ces
+  trois pages sont gardés (mis en ligne le matin même, non modifiés dans l'admin).
+- Reçus PDF (abonnement, organisation) : plus de ligne d'entreprise ni de TVA.
+- Le bandeau `legal.en_cours` ne s'affiche plus (aucun « [À COMPLÉTER] ») ; `app:launch:check` : pages légales OK.
+- Pour remettre l'entreprise : **`docs/modele-mentions-entreprise.md`** (textes prêts à remplir, où les coller).
+  Les plateformes de paiement exigeront le nom et l'adresse du vendeur : à faire avant de s'y inscrire.
+- Tests : `LegalPagesTest::testNoCompanyPlaceholderIsLeft`, `SiteTextsTest` (l'avertissement revient si on ajoute un
+  « [À COMPLÉTER] » dans l'admin), `LaunchReadinessTest`. Suite : 698 tests OK.
+- Piège : `php bin/console cache:clear --env=test` sans `-d memory_limit=1G` manque de mémoire et laisse un dossier
+  `var/cache/tes_` (à supprimer).
+
 ## 01/12/2026 — Pages légales corrigées et remboursement dans l'admin
 
 Le fondateur réside au Ghana, sans structure juridique pour l'instant. Paiements : on démarre en manuel (Mobile Money,

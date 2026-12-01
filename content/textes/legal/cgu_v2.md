@@ -48,6 +48,6 @@ Vous pouvez supprimer votre compte à tout moment depuis votre profil. La suppre
 
 En cas de modification importante, vous serez prévenu par email au moins 30 jours à l'avance.
 
-## 11. Droit applicable
+## 11. Litiges
 
-Les présentes conditions sont soumises au droit [À COMPLÉTER : droit applicable, selon la structure juridique]. En cas de litige, une solution amiable sera recherchée avant toute action ; à défaut, les tribunaux compétents seront ceux prévus par la loi. Vous pouvez aussi recourir gratuitement au médiateur de la consommation : [À COMPLÉTER : nom et site du médiateur].
+En cas de litige, une solution amiable sera recherchée avant toute action.

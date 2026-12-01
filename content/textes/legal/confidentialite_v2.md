@@ -2,7 +2,7 @@ KIINI SAWA vous aide à formuler votre raison d'être, vos valeurs, vos plans et
 
 ## Responsable du traitement
 
-[À COMPLÉTER : raison sociale, adresse]. Contact pour toute question sur vos données : [contact@kiinisawa.com](mailto:contact@kiinisawa.com).
+L'équipe KIINI SAWA, joignable à [contact@kiinisawa.com](mailto:contact@kiinisawa.com) pour toute question sur vos données.
 
 ## Données traitées, finalités et bases légales
 
@@ -61,7 +61,6 @@ L'équipe KIINI SAWA n'accède pas au contenu de votre journal, sauf demande de 
 ## Durées de conservation
 
 - Données du compte : tant que votre compte existe. Vous pouvez le supprimer à tout moment depuis votre profil : la suppression est immédiate et définitive.
-- Compte inactif depuis 3 ans : supprimé après un email de prévenance [À CONFIRMER : traitement automatique à mettre en place].
 - Factures : 10 ans (obligation comptable).
 - Journaux techniques : 12 mois.
 

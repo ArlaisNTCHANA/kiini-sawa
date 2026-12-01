@@ -15,7 +15,7 @@
 </head>
 <body>
     <div class="brand">KIINI SAWA</div>
-    <div class="muted">[À COMPLÉTER : raison sociale, adresse, n° d'immatriculation]<br>contact@kiinisawa.com</div>
+    <div class="muted">contact@kiinisawa.com</div>
     <h1 style="font-size: 15pt; margin: 8mm 0 2mm;">Reçu de paiement n° {{ order.receiptNumber }}</h1>
     <p class="muted">Émis le {{ order.processedAt|format_date(pattern: 'd MMMM y', locale: 'fr') }}</p>
     <p><strong>Client :</strong> {{ order.organisation.name }} ({{ order.organisation.typeLabel }}){% if order.orderedBy %}, commandé par {{ order.orderedBy.displayName }} — {{ order.orderedBy.email }}{% endif %}</p>
@@ -24,6 +24,6 @@
         <tr><td>KIINI SAWA Organisation : {{ order.seats }} places PRO</td><td>12 mois</td><td>{{ order.methodLabel }}{% if order.reference %}<br><span class="muted">réf. {{ order.reference }}</span>{% endif %}</td><td style="text-align: right;">{{ amount }}</td></tr>
         <tr><td colspan="3"><strong>Total payé</strong></td><td style="text-align: right;"><strong>{{ amount }}</strong></td></tr>
     </table>
-    <p class="muted" style="margin-top: 10mm;">[À COMPLÉTER avant la mise en ligne : mention de TVA applicable ; une facture conforme sera émise dès l'immatriculation.]</p>
+    <p class="muted" style="margin-top: 10mm;">Ce reçu atteste du paiement ci-dessus.</p>
 </body>
 </html>

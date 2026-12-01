@@ -37,11 +37,11 @@ L'abonnement prend fin de lui-même à l'échéance de la période payée, sans 
 
 ## 6. Factures
 
-Un reçu est disponible pour chaque paiement validé depuis votre espace abonnement. [À COMPLÉTER : factures conformes dès l'immatriculation de la société]
+Un reçu est disponible pour chaque paiement validé depuis votre espace abonnement.
 
-## 7. Réclamations et médiation
+## 7. Réclamations
 
-Pour toute réclamation : [contact@kiinisawa.com](mailto:contact@kiinisawa.com). À défaut d'accord, vous pouvez saisir gratuitement le médiateur de la consommation : [À COMPLÉTER].
+Pour toute réclamation : [contact@kiinisawa.com](mailto:contact@kiinisawa.com).
 
 ## 8. Vendeur
 

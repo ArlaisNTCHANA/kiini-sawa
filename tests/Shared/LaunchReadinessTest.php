@@ -57,7 +57,8 @@ class LaunchReadinessTest extends WebTestCase
         $code = $tester->execute([]);
         $this->assertSame(1, $code, 'En environnement de test, des points bloquants sont attendus');
         $this->assertStringContainsString('Mode production', $tester->getDisplay());
-        $this->assertStringContainsString('[À COMPLÉTER]', $tester->getDisplay());
+        // Plus aucune mention d'entreprise à compléter (retirées le 01/12/2026, docs/modele-mentions-entreprise.md)
+        $this->assertMatchesRegularExpression('/✓\s+Pages légales et reçus complétés/u', $tester->getDisplay());
     }
 
     /** Fichiers de déploiement (Hostinger) : présents, exécutables, sans secret versionné. */
