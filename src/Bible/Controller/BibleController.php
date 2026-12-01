@@ -33,7 +33,7 @@ final class BibleController extends AbstractController
             $books[$b[2]][] = ['code' => $code, 'slug' => $b[0], 'name' => $b[1], 'chapters' => $this->bible->chapterCount($code, $translation)];
         }
 
-        return $this->render('bible/index.html.twig', ['books' => $books, 'translation' => $translation]);
+        return $this->render('bible/index.html.twig', ['books' => $books, 'translation' => $translation, 'outline' => $this->bible->outline($translation)]);
     }
 
     #[Route('/recherche', name: 'search', methods: ['GET'])]
@@ -172,6 +172,7 @@ final class BibleController extends AbstractController
             'slug' => $livre,
             'chapter' => $chapitre,
             'chapterCount' => $count,
+            'outline' => $this->bible->outline($translation),
             'title' => BibleBooks::chapterLabel($code, $chapitre),
             'translation' => $translation,
             'verses' => $verses,

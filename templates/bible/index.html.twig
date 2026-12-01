@@ -9,6 +9,10 @@
     <h1 class="ks-header__title">{{ t('bible.titre', 'La Bible') }}</h1>
     <p class="ks-header__lead">{{ t('bible.intro', 'Lisez, cherchez un passage et comparez les traductions. La Bible est gratuite pour tous, avec ou sans compte.') }}</p>
     {% include 'bible/_search.html.twig' %}
+    <details class="ks-card" data-bible-goto style="margin-bottom: 1rem;">
+        <summary class="bb-link" style="cursor: pointer; font-weight: 600;">Choisir un livre, un chapitre, un verset</summary>
+        {% include 'bible/_picker.html.twig' with {start: null} %}
+    </details>
     <nav class="bb-tabs" aria-label="Traduction">
         {% for code, tr in bible_translations() %}
             <a class="bb-tab" href="{{ path('app_bible_index', code != 'lsg' ? {traduction: code} : {}) }}" aria-current="{{ code == translation ? 'true' : 'false' }}" title="{{ tr[0] }}">{{ tr[1] }}{% if tr[4] != 'fr' %} <small>(anglais)</small>{% endif %}</a>

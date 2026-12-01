@@ -1,0 +1,42 @@
+{# Sélecteur livre → chapitre → verset (Alpine). Paramètres : outline (code => dernier verset de chaque chapitre),
+   start (code du livre ouvert au départ, ou null), translation. Sans JavaScript : la liste des chapitres en liens. #}
+{% set qs = translation != 'lsg' ? 'traduction=' ~ translation : '' %}
+{% set list = [] %}
+{% for code, counts in outline %}
+    {% set list = list|merge([[code, bible_book_slug(code), bible_book_name(code), counts]]) %}
+{% endfor %}
+<div class="bb-picker" data-bible-picker x-data="{
+        books: {{ list|json_safe|e('html_attr') }},
+        qs: {{ qs|json_safe|e('html_attr') }},
+        code: {{ start|json_safe|e('html_attr') }},
+        chapter: null,
+        get book() { return this.books.find((b) => b[0] === this.code); },
+        url(c, v) { const q = [this.qs, v ? 'versets=' + v : ''].filter(Boolean).join('&'); return '/bible/' + this.book[1] + '/' + c + (q ? '?' + q : '') + (v ? '#v' + v : ''); },
+    }" x-cloak>
+    <div class="bb-picker__path">
+        <button type="button" class="bb-link" @click="code = null; chapter = null" :aria-current="code === null">Livres</button>
+        <template x-if="code"><span> › <button type="button" class="bb-link" @click="chapter = null" x-text="book[2]"></button></span></template>
+        <template x-if="chapter"><span> › <span x-text="'Chapitre ' + chapter"></span></span></template>
+    </div>
+    <div class="bb-picker__grid bb-picker__grid--books" x-show="!code">
+        <template x-for="b in books" :key="b[0]">
+            <button type="button" @click="code = b[0]; chapter = b[3].length === 1 ? 1 : null" x-text="b[2]"></button>
+        </template>
+    </div>
+    <div x-show="code && !chapter">
+        <p class="bb-picker__hint">Choisissez un chapitre</p>
+        <div class="bb-chapters">
+            <template x-for="(n, i) in (book ? book[3] : [])" :key="i">
+                <a :href="url(i + 1)" @click.prevent="chapter = i + 1" x-text="i + 1"></a>
+            </template>
+        </div>
+    </div>
+    <div x-show="chapter">
+        <p class="bb-picker__hint">Choisissez un verset, ou <a class="bb-link" :href="url(chapter)" data-picker-chapter>lisez tout le chapitre <span x-text="chapter"></span></a></p>
+        <div class="bb-chapters">
+            <template x-for="v in (book && chapter ? book[3][chapter - 1] : 0)" :key="v">
+                <a :href="url(chapter, v)" x-text="v"></a>
+            </template>
+        </div>
+    </div>
+</div>

@@ -111,6 +111,31 @@ final class BibleLibrary
         return ['total' => $total, 'results' => $results];
     }
 
+    /**
+     * Plan de la Bible pour le sélecteur livre → chapitre → verset : pour chaque livre, le dernier numéro de verset de
+     * chaque chapitre. Gardé dans le cache (sinon il faudrait lire les 66 fichiers à chaque page).
+     *
+     * @return array<string, list<int>> code => [dernier verset du chapitre 1, du chapitre 2…]
+     */
+    public function outline(string $translation = self::DEFAULT): array
+    {
+        $file = $this->cacheDir.'/'.$translation.'.outline.json';
+        if (is_file($file) && \is_array($data = json_decode((string) file_get_contents($file), true))) {
+            return $data;
+        }
+        $outline = [];
+        foreach (array_keys(BibleBooks::BOOKS) as $code) {
+            $outline[$code] = array_values(array_map(fn (array $verses) => $verses ? max(array_keys($verses)) : 0, $this->book($translation, $code)));
+        }
+        if (!is_dir($this->cacheDir)) {
+            @mkdir($this->cacheDir, 0775, true);
+        }
+        @file_put_contents($file.'.tmp', json_encode($outline));
+        @rename($file.'.tmp', $file);
+
+        return $outline;
+    }
+
     /** @return list<string> « CODE|chapitre|verset| texte replié » */
     private function index(string $translation): array
     {

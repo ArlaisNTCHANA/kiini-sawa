@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — La Bible : choisir jusqu'au verset, lecture continue
+
+Demande du fondateur : « descendre au verset » dans la sélection et « afficher le chapitre sans verset (comme un
+livre) ». Sélecteur livre → chapitre → verset (sommaire et chapitres), défilement jusqu'au verset choisi, bouton
+« Lecture continue, sans numéros » mémorisé sur l'appareil. Détail : `docs/modules/bible.md`.
+Test : `BibleTest::testThePickerGoesDownToTheVerseAndTheChapterReadsLikeABook`.
+
 ## 01/12/2026 — La Bible, chantier 2 : références cliquables dans tout le site
 
 Un seul script (`/bible/liens.js`, chargé par `base.html.twig`) transforme « Jean 3:16 », « 1 Co 13:4-7 »,

@@ -182,6 +182,30 @@ class BibleTest extends WebTestCase
         $this->assertResponseStatusCodeSame(404);
     }
 
+    /** Demande du fondateur : choisir jusqu'au verset, et lire un chapitre sans numéros, comme un livre. */
+    public function testThePickerGoesDownToTheVerseAndTheChapterReadsLikeABook(): void
+    {
+        $client = static::createClient();
+        $bible = static::getContainer()->get(BibleLibrary::class);
+        $outline = $bible->outline();
+        $this->assertCount(66, $outline);
+        $this->assertSame(36, $outline['JOH'][2]);
+        $this->assertCount(150, $outline['PSA']);
+        $this->assertSame(176, $bible->outline('lsg')['PSA'][118]);
+
+        $client->request('GET', '/bible/jean/3?traduction=darby');
+        $this->assertSelectorExists('[data-bible-goto] [data-bible-picker]');
+        $picker = $client->getCrawler()->filter('[data-bible-picker]')->attr('x-data');
+        $this->assertStringContainsString('"JOH","jean","Jean",[51,25,36,', $picker);
+        $this->assertStringContainsString('qs: "traduction=darby"', $picker);
+        $this->assertStringContainsString('code: "JOH"', $picker);
+        $this->assertSelectorExists('[data-bible-plain-toggle]');
+        $this->assertSelectorExists('[data-bible-text] sup');
+
+        $client->request('GET', '/bible');
+        $this->assertStringContainsString('code: null', (string) $client->getCrawler()->filter('[data-bible-picker]')->attr('x-data'));
+    }
+
     public function testSingleChapterBooks(): void
     {
         $ref = BibleReference::parse('3 Jean 2');

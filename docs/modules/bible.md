@@ -8,6 +8,14 @@ Lecture de la Bible, gratuite et publique (sans compte). Décisions du fondateur
 - `/bible/{livre}/{chapitre}` : le chapitre ; `?traduction=darby|bsb|web` (Segond par défaut), `?comparer=…` (deux
   colonnes, une seule sur téléphone), `?versets=16-18` (versets surlignés ; l'adresse se termine par `#v16`).
 - `/bible/{livre}` renvoie au chapitre 1.
+- **Sélecteur livre → chapitre → verset** (`templates/bible/_picker.html.twig`, Alpine) : sur le sommaire (« Choisir un
+  livre, un chapitre, un verset ») et sur chaque chapitre (« Aller à un chapitre ou un verset », ouvert sur le livre
+  en cours). Le verset choisi s'ouvre surligné, la page descend jusqu'à lui. Données : `BibleLibrary::outline()`
+  (dernier verset de chaque chapitre, gardé dans `var/cache/{env}/bible/{traduction}.outline.json`). Sans JavaScript :
+  la liste des chapitres en liens.
+- **Lecture continue** : bouton « Lecture continue, sans numéros » (texte justifié, comme un livre) ; le choix est
+  gardé sur l'appareil (`localStorage` `ks-bible-plain`). Les éditions numériques n'ont pas de paragraphes : le texte
+  reste d'un seul bloc.
 - `/bible/recherche?q=` : une référence (« Jean 3:16 », « 1 Co 13 », « Ps 23 ») mène au passage ; sinon recherche de
   mots (tous les mots, début de mot, sans accents ni majuscules), 200 premiers versets affichés.
 - `/bible/a-propos` : crédits des traductions ; le texte « D'où viennent les textes » est le document modifiable

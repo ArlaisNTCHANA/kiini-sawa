@@ -18,13 +18,16 @@
     </nav>
 
     <div style="display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem;">
-        <details style="flex: 1 1 100%;">
-            <summary class="bb-link" style="cursor: pointer; font-size: .9rem;">Chapitres ({{ chapterCount }})</summary>
-            <div class="bb-chapters">
-                {% for n in 1..chapterCount %}
-                    <a href="{{ path('app_bible_chapter', {livre: slug, chapitre: n} + base) }}" aria-current="{{ n == chapter ? 'true' : 'false' }}">{{ n }}</a>
-                {% endfor %}
-            </div>
+        <details style="flex: 1 1 100%;" data-bible-goto>
+            <summary class="bb-link" style="cursor: pointer; font-size: .9rem;">Aller à un chapitre ou un verset</summary>
+            {% include 'bible/_picker.html.twig' with {start: code} %}
+            <noscript>
+                <div class="bb-chapters">
+                    {% for n in 1..chapterCount %}
+                        <a href="{{ path('app_bible_chapter', {livre: slug, chapitre: n} + base) }}" aria-current="{{ n == chapter ? 'true' : 'false' }}">{{ n }}</a>
+                    {% endfor %}
+                </div>
+            </noscript>
         </details>
         <form method="get" action="{{ path('app_bible_chapter', {livre: slug, chapitre: chapter}) }}" style="display: flex; gap: .5rem; align-items: center; font-size: .9rem;">
             {% if translation != 'lsg' %}<input type="hidden" name="traduction" value="{{ translation }}">{% endif %}
@@ -52,10 +55,18 @@
             {% endfor %}
         </div>
     {% else %}
-        <div class="bb-text" lang="{{ tr[4] }}" data-bible-text>
-            {% for n, text in verses %}
-                <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}" id="v{{ n }}"><sup>{{ n }}</sup>{{ text }}</span>
-            {% endfor %}
+        {# Lecture continue : le chapitre comme un livre, sans numéros (choix gardé sur l'appareil) #}
+        <div x-data="{ plain: (() => { try { return localStorage.getItem('ks-bible-plain') === '1'; } catch (e) { return false; } })(),
+                       toggle() { this.plain = !this.plain; try { localStorage.setItem('ks-bible-plain', this.plain ? '1' : '0'); } catch (e) {} } }">
+            <button type="button" class="bb-toggle" data-bible-plain-toggle @click="toggle()" :aria-pressed="plain ? 'true' : 'false'" x-cloak>
+                <i data-lucide="book-open-text" class="ks-ico" aria-hidden="true"></i>
+                <span x-text="plain ? 'Afficher les numéros de versets' : 'Lecture continue, sans numéros'"></span>
+            </button>
+            <div class="bb-text" :class="{ 'is-plain': plain }" lang="{{ tr[4] }}" data-bible-text>
+                {% for n, text in verses %}
+                    <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}" id="v{{ n }}"><sup>{{ n }}</sup>{{ text }}</span>
+                {% endfor %}
+            </div>
         </div>
     {% endif %}
 
@@ -66,4 +77,11 @@
         {% if next %}<a href="{{ path('app_bible_chapter', {livre: next.slug, chapitre: next.chapter} + base + (compare ? {comparer: compare} : {})) }}" rel="next">{{ next.label }} →</a>{% endif %}
     </nav>
 </article>
+{% if selected %}
+<script>
+    // Descendre jusqu'au verset choisi (le contenu défile dans la page de l'application, pas toujours dans la fenêtre)
+    (() => { const go = () => { const v = document.querySelector('.bb-v.is-selected'); if (v) v.scrollIntoView({ block: 'center' }); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); })();
+</script>
+{% endif %}
 {% endblock %}
