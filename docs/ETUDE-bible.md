@@ -38,12 +38,17 @@
 6. **Hors ligne** : une case « Garder la Bible sur cet appareil » (environ 2 Mo par traduction). Sans réseau, la Bible
    reste lisible en entier.
 
-## 4. Plus tard (lot 2, à décider après le lot 1)
+## 4. Lot 2 : la Bible au service des plans (demande du fondateur, 01/12/2026)
 
-- Surligner un verset, écrire une note ; « Noter dans mon journal » depuis un verset.
-- Plans de lecture (Bible en un an, un évangile en 30 jours…) qui deviennent un rituel du quotidien.
-- Verset du jour sur la page « Aujourd'hui ».
-- La Bible dans l'application mobile (`kiini-mobile`), par l'API existante.
+- **Commenter** un verset, un groupe de versets ou un chapitre entier. Recommandation : un commentaire est une **note
+  du journal** rattachée au passage (pas un second carnet). Il apparaît sous le passage dans la Bible *et* dans le
+  journal, se cherche et s'exporte avec le reste. Il est attaché au passage, pas à la traduction : visible en Louis
+  Segond comme en Darby.
+- **« Mettre en pratique »** depuis un passage : créer une action dans l'un des 6 plans, un rituel ou une tâche de
+  l'agenda. L'action garde le lien (« Inspiré de Jacques 1:22 ») ; le passage montre les actions qui en sont nées.
+- Personnel et privé : rien n'est partagé (ni Partenaire de Redevabilité, ni couple) sans décision ultérieure.
+- Ensuite, à décider : surligner, plans de lecture qui deviennent un rituel, verset du jour, Bible dans l'application
+  mobile.
 
 ## 5. Comment ce serait construit (pour le développeur)
 
@@ -63,15 +68,14 @@
 
 Taille estimée : lot 1 en deux ou trois chantiers (lecture et recherche ; liens dans le site ; hors ligne).
 
-## 6. Décisions à prendre par le fondateur
+## 6. Décisions du fondateur (01/12/2026)
 
-1. **Traductions au lancement** : Louis Segond 1910 et Darby (proposé). Ajouter la Néo-Crampon (catholique) ?
-2. **Gratuit pour tous** (proposé) : la Bible n'est pas réservée au PRO. Le rester garde ouverte la porte de
-   YouVersion ou d'accords gratuits avec des éditeurs plus tard.
-3. **Lisible sans compte** (proposé) : les pages de la Bible sont publiques, comme les 3 premiers chapitres du livre
-   KIINI ; elles peuvent faire venir des visiteurs par les moteurs de recherche. Les fonctions personnelles (lot 2)
-   demandent un compte.
-4. **Place dans le menu** : « La Méthode » devient « Le livre · La Bible · L'Académie » (proposé), ou une rubrique à
-   part, ou une entrée dans la barre du bas sur téléphone.
-5. **Liens sur les références** : partout dans le site (proposé), ou seulement dans le livre KIINI.
-6. **Ordre des chantiers** : lecture et recherche d'abord, puis les liens, puis le hors-ligne (proposé).
+Toutes les propositions sont validées :
+1. Louis Segond 1910 et Darby seulement (pas de Néo-Crampon pour l'instant).
+2. Gratuite pour tous. 3. Lisible sans compte. 4. Menu « La Méthode » : Le livre · La Bible · L'Académie.
+5. Références cliquables partout dans le site. 6. Ordre : lecture et recherche, puis liens, puis hors-ligne ; le lot 2
+   (commentaires, « Mettre en pratique ») vient après.
+
+Piège à vérifier dès le chantier 1 : la numérotation des versets peut différer entre Segond et Darby à quelques
+endroits (titres des Psaumes, fin de Malachie…). Les passages sont repérés par livre, chapitre et verset selon la
+Segond ; les écarts sont listés et testés.
