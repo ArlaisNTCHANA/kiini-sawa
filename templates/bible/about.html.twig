@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos des traductions de la Bible{% endblock %}
+
+{% block body %}
+{% include 'bible/_style.html.twig' %}
+{% if not app.user %}{% include 'shared/_public_header.html.twig' %}{% endif %}
+<div class="bb-wrap">
+    <a href="{{ path('app_bible_index') }}" class="ks-header__back">← La Bible</a>
+    <h1 class="ks-header__title">{{ t('bible.a_propos.titre', 'À propos des traductions') }}</h1>
+    <p class="ks-header__lead">{{ t('bible.a_propos.intro', 'Toutes les traductions proposées ici sont dans le domaine public : chacun peut les lire, les copier et les partager librement.') }}</p>
+    <div style="display: flex; flex-direction: column; gap: .75rem; margin: 1.5rem 0;">
+        {% for code, tr in bible_translations() %}
+            <section class="ks-card" data-translation="{{ code }}">
+                <h2 style="font-family: var(--font-serif); font-size: 1.15rem;">{{ tr[0] }}{% if tr[4] != 'fr' %} <small style="color: var(--fg-muted); font-size: .8rem;">(anglais)</small>{% endif %}</h2>
+                <p style="margin: .3rem 0; color: var(--fg-light);">{{ tr[2] }}</p>
+                <p style="font-size: .85rem; color: var(--fg-muted); margin: 0;">{{ tr[3] }}</p>
+            </section>
+        {% endfor %}
+    </div>
+    <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 2rem;">{{ t('bible.a_propos.source_titre', 'D\'où viennent les textes') }}</h2>
+    <div class="book-body" style="line-height: 1.7; color: var(--fg-light);">
+        {{ doc('bible.sources') }}
+    </div>
+</div>
+{% endblock %}

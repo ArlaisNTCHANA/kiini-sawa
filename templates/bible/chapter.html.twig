@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% set tr = bible_translations()[translation] %}
+{% set base = translation != 'lsg' ? {traduction: translation} : {} %}
+{% block title %}{{ title }} ({{ tr[1] }}){% endblock %}
+
+{% block body %}
+{% include 'bible/_style.html.twig' %}
+{% if not app.user %}{% include 'shared/_public_header.html.twig' %}{% endif %}
+<article class="bb-wrap{{ compare ? ' bb-wrap--wide' }}" data-bible-chapter>
+    <a href="{{ path('app_bible_index', base) }}" class="ks-header__back">← La Bible</a>
+    <h1 class="ks-header__title">{{ title }}</h1>
+
+    <nav class="bb-tabs" aria-label="Traduction">
+        {% for c, tt in bible_translations() %}
+            <a class="bb-tab" href="{{ path('app_bible_chapter', {livre: slug, chapitre: chapter} + (c != 'lsg' ? {traduction: c} : {}) + (compare and compare != c ? {comparer: compare} : {})) }}" aria-current="{{ c == translation ? 'true' : 'false' }}" title="{{ tt[0] }}">{{ tt[1] }}</a>
+        {% endfor %}
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem;">
+        <details style="flex: 1 1 100%;">
+            <summary class="bb-link" style="cursor: pointer; font-size: .9rem;">Chapitres ({{ chapterCount }})</summary>
+            <div class="bb-chapters">
+                {% for n in 1..chapterCount %}
+                    <a href="{{ path('app_bible_chapter', {livre: slug, chapitre: n} + base) }}" aria-current="{{ n == chapter ? 'true' : 'false' }}">{{ n }}</a>
+                {% endfor %}
+            </div>
+        </details>
+        <form method="get" action="{{ path('app_bible_chapter', {livre: slug, chapitre: chapter}) }}" style="display: flex; gap: .5rem; align-items: center; font-size: .9rem;">
+            {% if translation != 'lsg' %}<input type="hidden" name="traduction" value="{{ translation }}">{% endif %}
+            <label for="bible-compare">Comparer avec</label>
+            <select id="bible-compare" name="comparer" class="ks-input ks-input--sm" onchange="this.form.submit()">
+                <option value="">aucune</option>
+                {% for c, tt in bible_translations() %}{% if c != translation %}<option value="{{ c }}"{{ c == compare ? ' selected' }}>{{ tt[0] }}</option>{% endif %}{% endfor %}
+            </select>
+            <noscript><button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">Voir</button></noscript>
+        </form>
+    </div>
+
+    {% if compare %}
+        {% set tr2 = bible_translations()[compare] %}
+        {% if numberingDiffers %}
+            <p class="ks-card" data-numbering-differs style="font-size: .88rem; margin-bottom: 1rem;">Dans ce chapitre, les deux traductions ne numérotent pas tous les versets de la même façon : un même numéro peut désigner un texte un peu différent.</p>
+        {% endif %}
+        <p class="bb-legend">{{ tr[0] }}, puis <span>{{ tr2[0] }}</span></p>
+        <div class="bb-compare" data-bible-compare>
+            <span class="bb-head bb-head-n"></span><span class="bb-head">{{ tr[0] }}</span><span class="bb-head bb-b">{{ tr2[0] }}</span>
+            {% for n in numbers %}
+                <span class="bb-n" id="v{{ n }}">{{ n }}</span>
+                <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}" lang="{{ tr[4] }}">{{ verses[n] ?? '—' }}</span>
+                <span class="bb-v bb-b{{ selected and selected.contains(n) ? ' is-selected' }}" lang="{{ tr2[4] }}">{{ other[n] ?? '—' }}</span>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bb-text" lang="{{ tr[4] }}" data-bible-text>
+            {% for n, text in verses %}
+                <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}" id="v{{ n }}"><sup>{{ n }}</sup>{{ text }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <p class="bb-credit">Texte : {{ tr[0] }} ({{ tr[3]|lower }}){% if compare %} et {{ bible_translations()[compare][0] }}{% endif %}. <a class="bb-link" href="{{ path('app_bible_about') }}">À propos des traductions</a></p>
+
+    <nav class="bb-nav" aria-label="Chapitres">
+        {% if previous %}<a href="{{ path('app_bible_chapter', {livre: previous.slug, chapitre: previous.chapter} + base + (compare ? {comparer: compare} : {})) }}" rel="prev">← {{ previous.label }}</a>{% else %}<span></span>{% endif %}
+        {% if next %}<a href="{{ path('app_bible_chapter', {livre: next.slug, chapitre: next.chapter} + base + (compare ? {comparer: compare} : {})) }}" rel="next">{{ next.label }} →</a>{% endif %}
+    </nav>
+</article>
+{% endblock %}

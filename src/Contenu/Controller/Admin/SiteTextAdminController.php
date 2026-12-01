@@ -22,6 +22,7 @@ final class SiteTextAdminController extends AbstractController
     public const GROUPS = [
         'vitrine' => 'Page d\'accueil publique',
         'legal' => 'Pages légales',
+        'bible' => 'La Bible (introduction, crédits des traductions)',
         'couple' => 'Sanctuaire du Couple (versets, défis, méditations, signaux)',
     ];
 

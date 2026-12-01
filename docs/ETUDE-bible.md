@@ -71,7 +71,8 @@ Taille estimée : lot 1 en deux ou trois chantiers (lecture et recherche ; liens
 ## 6. Décisions du fondateur (01/12/2026)
 
 Toutes les propositions sont validées :
-1. Louis Segond 1910 et Darby seulement (pas de Néo-Crampon pour l'instant).
+1. Louis Segond 1910 et Darby (pas de Néo-Crampon pour l'instant) ; ajout demandé ensuite : Berean Standard Bible
+   et World English Bible (anglais, domaine public). Chantier 1 livré le 01/12/2026 : `docs/modules/bible.md`.
 2. Gratuite pour tous. 3. Lisible sans compte. 4. Menu « La Méthode » : Le livre · La Bible · L'Académie.
 5. Références cliquables partout dans le site. 6. Ordre : lecture et recherche, puis liens, puis hors-ligne ; le lot 2
    (commentaires, « Mettre en pratique ») vient après.

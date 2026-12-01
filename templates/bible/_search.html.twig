@@ -1,0 +1,8 @@
+{# Barre de recherche : un passage (« Jean 3:16 ») ou des mots (« pardon ») #}
+<form method="get" action="{{ path('app_bible_search') }}" class="bb-search" role="search">
+    <label for="bible-q" class="sr-only">{{ t('bible.recherche.libelle', 'Chercher dans la Bible') }}</label>
+    <input id="bible-q" type="search" name="q" value="{{ q ?? '' }}" class="ks-input" maxlength="100"
+           placeholder="{{ t('bible.recherche.exemple', 'Jean 3:16 ou un mot') }}">
+    {% if translation != 'lsg' %}<input type="hidden" name="traduction" value="{{ translation }}">{% endif %}
+    <button type="submit" class="ks-btn ks-btn--primary"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> Chercher</button>
+</form>

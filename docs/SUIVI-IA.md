@@ -9,6 +9,22 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — La Bible sur le site (chantier 1 : lecture, recherche, comparaison)
+
+Décisions du fondateur dans `docs/ETUDE-bible.md` (tout validé ; Segond et Darby, puis il a demandé d'ajouter la
+Berean Standard Bible et la World English Bible). Détail : **`docs/modules/bible.md`**.
+- Module `src/Bible` : `/bible` (sommaire, recherche), `/bible/{livre}/{chapitre}` (traduction, comparaison,
+  versets surlignés), `/bible/recherche`, `/bible/a-propos`. Public et gratuit (`security.yaml`, `SecurityGuardsTest`).
+- 4 traductions du domaine public (eBible.org), en fichiers `content/bible/` (≈ 18 Mo), sans base de données ;
+  `app:bible:import` pour en ajouter. Segond : coquille « Vat'en » corrigée ; Darby : signes de notes retirés,
+  numérotation hébraïque gardée ; WEB : texte non modifiable (marque).
+- Menu « La Méthode » › La Bible ; `sitemap.xml` : 1 189 chapitres ; robots.txt : `/bible` autorisé.
+- Texte modifiable `bible.sources` (Admin › Textes du site › La Bible).
+- Les 1 536 références de versets du contenu existent dans la Segond (sauf « Genèse 6:13 – 9 », sur plusieurs chapitres).
+- Piège : la suite complète peut s'arrêter à 120 s (le `set_time_limit(120)` d'`AcademyAdminController` s'applique au
+  processus de test) ; lancer `tests/Shared` à part si besoin.
+- Reste : références cliquables, hors ligne, puis lot 2 (commentaires, « Mettre en pratique »).
+
 ## 01/12/2026 — Étude : lire la Bible sur le site (rien de codé)
 
 Demande du fondateur : « télécharger les bibles » pour les lire dans KIINI SAWA. Plan dans **`docs/ETUDE-bible.md`** :

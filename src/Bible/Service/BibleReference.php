@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Bible\Service;
+
+/**
+ * Un passage : livre, chapitre, et éventuellement un verset ou un groupe de versets du même chapitre.
+ * Reconnaît « Jean 3:16 », « Jn 3.16 », « 1 Co 13:4-7 », « Psaume 23 », « 1re Pierre 5,7 ».
+ */
+final class BibleReference
+{
+    public function __construct(
+        public readonly string $book,
+        public readonly int $chapter,
+        public readonly ?int $verseStart = null,
+        public readonly ?int $verseEnd = null,
+    ) {
+    }
+
+    public static function parse(string $text): ?self
+    {
+        $text = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
+        if (!preg_match('/^(.+?)\s*(\d{1,3})(?:\s*[:.,]\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?)?$/u', $text, $m)) {
+            return null;
+        }
+        $book = BibleBooks::find($m[1]);
+        $chapter = (int) $m[2];
+        if (null === $book || $chapter < 1) {
+            return null;
+        }
+        $start = isset($m[3]) && '' !== $m[3] ? (int) $m[3] : null;
+        $end = isset($m[4]) && '' !== $m[4] ? (int) $m[4] : null;
+        if (null !== $start && ($start < 1 || (null !== $end && $end < $start))) {
+            return null;
+        }
+
+        return new self($book, $chapter, $start, $end === $start ? null : $end);
+    }
+
+    /** « Jean 3:16-18 », « Psaume 23 ». */
+    public function label(): string
+    {
+        $label = BibleBooks::chapterLabel($this->book, $this->chapter);
+        if (null !== $this->verseStart) {
+            $label .= ':'.$this->verseStart.(null !== $this->verseEnd ? '-'.$this->verseEnd : '');
+        }
+
+        return $label;
+    }
+
+    /** Valeur du paramètre « versets » des adresses (« 16 », « 16-18 »). */
+    public function verses(): ?string
+    {
+        return null === $this->verseStart ? null : $this->verseStart.(null !== $this->verseEnd ? '-'.$this->verseEnd : '');
+    }
+
+    public function contains(int $verse): bool
+    {
+        return null !== $this->verseStart && $verse >= $this->verseStart && $verse <= ($this->verseEnd ?? $this->verseStart);
+    }
+}

@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% set base = translation != 'lsg' ? {traduction: translation} : {} %}
+{% block title %}Recherche dans la Bible{% endblock %}
+
+{% block body %}
+{% include 'bible/_style.html.twig' %}
+{% if not app.user %}{% include 'shared/_public_header.html.twig' %}{% endif %}
+<div class="bb-wrap">
+    <a href="{{ path('app_bible_index', base) }}" class="ks-header__back">← La Bible</a>
+    <h1 class="ks-header__title">Chercher dans la Bible</h1>
+    {% include 'bible/_search.html.twig' %}
+    <nav class="bb-tabs" aria-label="Traduction">
+        {% for c, tt in bible_translations() %}
+            <a class="bb-tab" href="{{ path('app_bible_search', {q: q} + (c != 'lsg' ? {traduction: c} : {})) }}" aria-current="{{ c == translation ? 'true' : 'false' }}" title="{{ tt[0] }}">{{ tt[1] }}</a>
+        {% endfor %}
+    </nav>
+    {% if q is not empty %}
+        <p data-search-total style="color: var(--fg-muted); margin-bottom: 1rem;">
+            {% if total == 0 %}Aucun verset ne contient « {{ q }} » dans la {{ bible_translations()[translation][0] }}.
+            {% else %}{{ total }} verset{{ total > 1 ? 's' }} trouvé{{ total > 1 ? 's' }}{% if total > results|length %} (les {{ results|length }} premiers sont affichés){% endif %}.{% endif %}
+        </p>
+        <ol style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: .75rem;" lang="{{ bible_translations()[translation][4] }}">
+            {% for r in results %}
+                <li class="ks-card" style="padding: .85rem 1.1rem;">
+                    <a class="bb-link" style="font-weight: 700; font-size: .9rem;" href="{{ path('app_bible_chapter', {livre: bible_book_slug(r.book), chapitre: r.chapter, versets: r.verse} + base) }}#v{{ r.verse }}">{{ bible_chapter_label(r.book, r.chapter) }}:{{ r.verse }}</a>
+                    <p style="font-family: var(--font-serif); margin: .25rem 0 0; line-height: 1.6;">{{ r.text }}</p>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+</div>
+{% endblock %}

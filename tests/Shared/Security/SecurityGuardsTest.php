@@ -39,6 +39,7 @@ class SecurityGuardsTest extends WebTestCase
         'app_accountability_partner', 'app_accountability_respond', // partenaire de redevabilité : lien personnel reçu par e-mail, sans compte
         'app_challenges', 'app_challenge', 'app_challenge_join', // défis collectifs : pages publiques ; inscription sans compte (renvoie vers la création de compte)
         'app_methode_index', 'app_methode_chapter', // premiers chapitres en libre lecture, la suite verrouillée dans la page
+        'app_bible_index', 'app_bible_search', 'app_bible_about', 'app_bible_book', 'app_bible_chapter', // la Bible, gratuite et sans compte (01/12/2026)
         'app_notification_unsubscribe', // lien signé reçu par email
         'app_organisation_join', // lien d'invitation d'une organisation
         'app_couple_join', // lien d'invitation du conjoint
