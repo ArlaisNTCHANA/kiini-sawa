@@ -56,20 +56,37 @@
         </div>
     {% else %}
         {# Lecture continue : le chapitre comme un livre, sans numéros (choix gardé sur l'appareil) #}
+        {# Lot 2 (connecté) : toucher un verset le choisit, un second prend le groupe ; un troisième recommence #}
         <div x-data="{ plain: (() => { try { return localStorage.getItem('ks-bible-plain') === '1'; } catch (e) { return false; } })(),
-                       toggle() { this.plain = !this.plain; try { localStorage.setItem('ks-bible-plain', this.plain ? '1' : '0'); } catch (e) {} } }">
+                       toggle() { this.plain = !this.plain; try { localStorage.setItem('ks-bible-plain', this.plain ? '1' : '0'); } catch (e) {} },
+                       sel: null, end: null, done: false, panel: null,
+                       pick(n) {
+                           if (this.sel === null || this.done) { this.sel = this.end = n; this.done = false; }
+                           else if (n === this.sel && this.end === n) { this.sel = this.end = null; }
+                           else { const a = this.sel; this.sel = Math.min(a, n); this.end = Math.max(a, n); this.done = true; }
+                       },
+                       picked(n) { return this.sel !== null && n >= this.sel && n <= this.end; },
+                       get refKey() { return '{{ code }} {{ chapter }}' + (this.sel === null ? '' : ':' + this.sel + (this.end > this.sel ? '-' + this.end : '')); },
+                       get refLabel() { return '{{ title|e('js') }}' + (this.sel === null ? '' : ':' + this.sel + (this.end > this.sel ? '-' + this.end : '')); } }">
+            {% if mine is not null %}{% include 'bible/_mine.html.twig' with {part: 'toolbar'} %}{% endif %}
             <button type="button" class="bb-toggle" data-bible-plain-toggle @click="toggle()" :aria-pressed="plain ? 'true' : 'false'" x-cloak>
                 <i data-lucide="book-open-text" class="ks-ico" aria-hidden="true"></i>
                 <span x-text="plain ? 'Afficher les numéros de versets' : 'Lecture continue, sans numéros'"></span>
             </button>
             <div class="bb-text" :class="{ 'is-plain': plain }" lang="{{ tr[4] }}" data-bible-text>
                 {% for n, text in verses %}
-                    <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}" id="v{{ n }}"><sup>{{ n }}</sup>{{ text }}</span>
+                    <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}{{ mine and mine.verses[n] is defined ? ' has-note' }}{{ mine is not null ? ' bb-v--pick' }}" id="v{{ n }}"{% if mine is not null %} @click="pick({{ n }})" :class="{ 'is-picked': picked({{ n }}) }"{% endif %}><sup>{{ n }}</sup>{{ text }}</span>
                 {% endfor %}
             </div>
+            {% if mine is not null %}{% include 'bible/_mine.html.twig' with {part: 'panel'} %}{% endif %}
         </div>
     {% endif %}
 
+    {% if mine is not null %}
+        {% include 'bible/_mine.html.twig' with {part: 'list'} %}
+    {% else %}
+        <p class="ks-card" data-bible-signup style="font-size: .9rem; margin-top: 2rem;">{{ t('bible.lot2.compte', 'Avec un compte gratuit, vous pouvez écrire vos réflexions sur un verset ou un chapitre, et les mettre en pratique dans vos plans.') }} <a class="bb-link" href="{{ path('app_register') }}">Créer mon compte</a></p>
+    {% endif %}
     <p class="bb-credit">Texte : {{ tr[0] }} ({{ tr[3]|lower }}){% if compare %} et {{ bible_translations()[compare][0] }}{% endif %}. <a class="bb-link" href="{{ path('app_bible_about') }}">À propos des traductions</a></p>
 
     <nav class="bb-nav" aria-label="Chapitres">

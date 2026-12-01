@@ -24,6 +24,10 @@ class Habit
     #[ORM\Column]
     private ?int $id = null;
 
+    /** Rituel né de ce passage (« Mettre en pratique ») : clé du passage, « JAS 1:22 » ou « PSA 23 » (App\Bible\Service\BibleReference::key()). */
+    #[ORM\Column(length: 40, nullable: true)]
+    private ?string $bibleRef = null;
+
     #[ORM\ManyToOne(inversedBy: 'habits')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?User $user = null;
@@ -441,5 +445,16 @@ class Habit
         
         return $latestLogDate->format('Y-m-d') === $today->format('Y-m-d');
     }
-}
 
+    public function getBibleRef(): ?string
+    {
+        return $this->bibleRef;
+    }
+
+    public function setBibleRef(?string $bibleRef): static
+    {
+        $this->bibleRef = $bibleRef;
+
+        return $this;
+    }
+}

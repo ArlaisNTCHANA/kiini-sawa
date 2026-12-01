@@ -9,6 +9,17 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — La Bible, lot 2 : commenter un passage, le mettre en pratique
+
+Toucher un verset (puis un second pour un groupe) ou agir sur le chapitre : « Commenter » crée une note du journal
+rattachée au passage ; « Mettre en pratique » crée une action du Plan de Croissance, un rituel ou une tâche de l'agenda
+qui gardent le passage. Notes et mises en pratique listées sous le chapitre ; pastille du passage dans le journal.
+Migration `Version20261201233231` (4 colonnes `bible_ref`). Détail : `docs/modules/bible.md`.
+Tests : `tests/Bible/BiblePracticeTest.php` (4). Interface vérifiée dans le navigateur sur une copie de la page connectée
+(sélection 16-18, panneaux, téléphone : panneau au-dessus du menu du bas).
+Piège : le compte d'essai local n'a pas pu servir (lecture du mot de passe refusée par l'environnement) ; une copie de
+la page rendue par un test (`loginUser`) a été affichée puis supprimée.
+
 ## 01/12/2026 — La Bible, chantier 3 : lecture hors ligne
 
 Case « Garder la … sur cet appareil » par traduction (page La Bible) ; sans réseau, toute adresse /bible ouvre une

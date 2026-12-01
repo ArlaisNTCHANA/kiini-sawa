@@ -15,6 +15,10 @@ class GrowthAction
     #[ORM\Column]
     private ?int $id = null;
 
+    /** Action née de ce passage (« Mettre en pratique ») : clé du passage, « JAS 1:22 » ou « PSA 23 » (App\Bible\Service\BibleReference::key()). */
+    #[ORM\Column(length: 40, nullable: true)]
+    private ?string $bibleRef = null;
+
     #[ORM\ManyToOne(inversedBy: 'actions')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?GrowthGoal $growthGoal = null;
@@ -114,5 +118,17 @@ class GrowthAction
     public function getUpdatedAt(): ?\DateTimeInterface
     {
         return $this->updatedAt;
+    }
+
+    public function getBibleRef(): ?string
+    {
+        return $this->bibleRef;
+    }
+
+    public function setBibleRef(?string $bibleRef): static
+    {
+        $this->bibleRef = $bibleRef;
+
+        return $this;
     }
 }

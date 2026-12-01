@@ -84,6 +84,26 @@ la demande du fondateur.
   (`BibleController::publicCache()`, en-tête `NO_AUTO_CACHE_CONTROL_HEADER`) ; avant, `liens.js` était retéléchargé à
   chaque page.
 
+## Lot 2 : commenter un passage, le mettre en pratique (personne connectée)
+
+- Sur un chapitre (lecture simple, pas en comparaison) : toucher un verset le choisit, un second prend le groupe, un
+  troisième recommence. Une barre en bas propose « Commenter » et « Mettre en pratique » ; au-dessus du texte,
+  « Commenter ce chapitre » et « Mettre en pratique » portent sur le chapitre entier. Formulaires dans un panneau en
+  bas d'écran (`templates/bible/_mine.html.twig`, parties `toolbar`, `panel`, `list`).
+- **Commentaire = note du journal** (`ReflectionNote.bibleRef`), types Réflexion, Prière, Résolution, Ce que je
+  comprends, Témoignage. Visible sous le chapitre (« Mes notes et mises en pratique », versets commentés soulignés en
+  pointillés dorés) et dans le journal (source « La Bible », pastille du passage avec lien).
+- **« Mettre en pratique »** : action dans un objectif du Plan de Croissance (`GrowthAction`, objectif obligatoire,
+  accès `croissance`), rituel (`Habit`, fréquence, objectif facultatif du Plan de Croissance ou du Plan de Vie, limite
+  de l'offre gratuite respectée), tâche de l'agenda (`PlannerTask`, date, description « Inspiré de Jean 3:16 » qui
+  devient un lien grâce au chantier 2). Chacun garde `bibleRef`.
+- Clé du passage : `BibleReference::key()` (« JOH 3:16-18 », « PSA 23 »), relue par `fromKey()`. Migration
+  `Version20261201233231` (colonne `bible_ref` sur `reflection_note`, `growth_action`, `habit`, `planner_task`).
+- Service `BiblePractice` (`addNote`, `practice`, `goals`, `forChapter`) ; contrôleur `BiblePracticeController`
+  (`POST /mes-passages/note`, `POST /mes-passages/pratique`, hors de `/bible` pour exiger la connexion ; jeton CSRF
+  `bible_practice`). Un objectif d'un autre compte est refusé.
+- Privé : rien n'est montré au Partenaire de Redevabilité ni au couple. Visiteur : un encadré invite à créer un compte.
+
 ## Tests
 
 `tests/Bible/BibleTest.php` : nombre de chapitres et de versets de chaque traduction, versets connus, nettoyage de la
@@ -93,4 +113,5 @@ Darby, références, pages publiques, comparaison, recherche, menu et plan du si
 
 1. ~~Références cliquables~~ (fait le 01/12/2026 ; un passage sur plusieurs chapitres mène à son premier verset).
 2. ~~Lecture hors ligne~~ (fait le 01/12/2026).
-3. Lot 2 : commentaires sur un passage (notes du journal), « Mettre en pratique » vers un plan, un rituel ou l'agenda.
+3. ~~Lot 2~~ (fait le 01/12/2026). Idées pour la suite : surligner, plans de lecture devenant un rituel, verset du
+   jour, la Bible dans l'application mobile, notes sur un passage depuis la lecture hors ligne.

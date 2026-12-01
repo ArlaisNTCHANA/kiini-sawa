@@ -4,7 +4,9 @@ namespace App\Bible\Controller;
 
 use App\Bible\Service\BibleBooks;
 use App\Bible\Service\BibleLibrary;
+use App\Bible\Service\BiblePractice;
 use App\Bible\Service\BibleReference;
+use App\Compte\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -22,7 +24,7 @@ final class BibleController extends AbstractController
 {
     public const PASSAGE_MAX = 20;
 
-    public function __construct(private readonly BibleLibrary $bible)
+    public function __construct(private readonly BibleLibrary $bible, private readonly BiblePractice $practice)
     {
     }
 
@@ -214,7 +216,12 @@ final class BibleController extends AbstractController
         $numbers = $compare ? array_values(array_unique([...array_keys($verses), ...array_keys($other)])) : [];
         sort($numbers);
 
+        $user = $this->getUser();
+        $mine = $user instanceof User ? $this->practice->forChapter($user, $code, $chapitre) : null;
+
         return $this->render('bible/chapter.html.twig', [
+            'mine' => $mine,
+            'goals' => $user instanceof User ? $this->practice->goals($user) : null,
             'code' => $code,
             'slug' => $livre,
             'chapter' => $chapitre,

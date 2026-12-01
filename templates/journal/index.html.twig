@@ -439,6 +439,13 @@
                                             <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem;">
                                                 {# Source tag #}
                                                 <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: var(--fg-muted); letter-spacing: 0.02em;" x-text="entry.source"></span>
+                                                {# La Bible, lot 2 : le passage commenté #}
+                                                <template x-if="entry.passage">
+                                                    <a :href="entry.passage.url" data-journal-passage style="display: inline-flex; align-items: center; gap: 0.25rem; background: var(--primary-soft); color: var(--primary); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-decoration: none;">
+                                                        <i data-lucide="book-open" style="width: 10px; height: 10px;"></i>
+                                                        <span x-text="entry.passage.label"></span>
+                                                    </a>
+                                                </template>
                                                 
                                                 {# Location if exists #}
                                                 <template x-if="entry.location">

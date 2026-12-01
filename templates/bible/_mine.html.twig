@@ -1,0 +1,102 @@
+{# La Bible, lot 2 : ce que la personne connectée fait d'un passage (sélection, note, mise en pratique) et ce qu'elle en a
+   déjà fait. Inclus dans le composant Alpine du chapitre (variables sel, end, panel, refKey, refLabel). Voir
+   src/Bible/Service/BiblePractice.php. Parties : « toolbar », « panel », « list ». #}
+{% set kindsIcons = {action: 'target', rituel: 'repeat', agenda: 'calendar'} %}
+{% if part == 'toolbar' %}
+    <div class="bb-mine-tools" data-bible-mine-tools>
+        <button type="button" class="bb-toggle" @click="sel = null; end = null; panel = 'note'"><i data-lucide="pen-line" class="ks-ico" aria-hidden="true"></i> Commenter ce chapitre</button>
+        <button type="button" class="bb-toggle" @click="sel = null; end = null; panel = 'practice'"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Mettre en pratique</button>
+        <p class="bb-picker__hint" style="flex-basis: 100%;">Touchez un verset pour le choisir, puis un second pour prendre tout le groupe de versets.</p>
+    </div>
+{% elseif part == 'panel' %}
+    {# Barre de la sélection #}
+    <div class="bb-bar" x-show="sel !== null && !panel" x-cloak data-bible-selection>
+        <strong x-text="refLabel"></strong>
+        <button type="button" class="ks-btn ks-btn--primary ks-btn--sm" @click="panel = 'note'">Commenter</button>
+        <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" @click="panel = 'practice'">Mettre en pratique</button>
+        <button type="button" class="bb-bar__close" @click="sel = null; end = null" aria-label="Effacer la sélection">×</button>
+    </div>
+    {# Formulaires #}
+    <div class="bb-sheet" x-show="panel" x-cloak role="dialog" aria-modal="false" :aria-label="refLabel" @keydown.escape.window="panel = null">
+        <div class="bb-sheet__head"><strong x-text="refLabel"></strong><button type="button" class="bb-bar__close" @click="panel = null" aria-label="Fermer">×</button></div>
+        <form method="post" action="{{ path('app_bible_practice_note') }}" x-show="panel === 'note'" data-bible-note-form>
+            <input type="hidden" name="_token" value="{{ csrf_token('bible_practice') }}">
+            <input type="hidden" name="ref" :value="refKey">
+            <input type="hidden" name="traduction" value="{{ translation }}">
+            <label class="bb-field">Ma note
+                <textarea name="content" class="ks-input" rows="5" required maxlength="20000" placeholder="Ce que ce passage me dit, ce que je retiens, ma prière…"></textarea>
+            </label>
+            <label class="bb-field">Type
+                <select name="type" class="ks-input">
+                    {% for value, label in constant('App\\Bible\\Service\\BiblePractice::NOTE_TYPES') %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                </select>
+            </label>
+            <p class="bb-picker__hint">Votre note reste privée. Elle s'affiche sous ce passage et dans votre journal.</p>
+            <button type="submit" class="ks-btn ks-btn--primary">Enregistrer ma note</button>
+        </form>
+        <form method="post" action="{{ path('app_bible_practice_practice') }}" x-show="panel === 'practice'" x-data="{ kind: '{{ goals.growth is empty ? 'rituel' : 'action' }}' }" data-bible-practice-form>
+            <input type="hidden" name="_token" value="{{ csrf_token('bible_practice') }}">
+            <input type="hidden" name="ref" :value="refKey">
+            <input type="hidden" name="traduction" value="{{ translation }}">
+            <fieldset class="bb-field" style="border: 0; padding: 0; margin: 0 0 .75rem;">
+                <legend style="font-weight: 600; margin-bottom: .3rem;">Je le mets en pratique avec…</legend>
+                {% for value, label in constant('App\\Bible\\Service\\BiblePractice::KINDS') %}
+                    <label style="display: flex; gap: .5rem; align-items: center; font-weight: 400;"><input type="radio" name="kind" value="{{ value }}" x-model="kind"{{ value == 'action' and goals.growth is empty ? ' disabled' }}> {{ label }}</label>
+                {% endfor %}
+                {% if goals.growth is empty %}<p class="bb-picker__hint">Pour ajouter une action, créez d'abord un objectif dans votre <a class="bb-link" href="{{ path('app_plan_de_croissance') }}">Plan de Croissance</a>.</p>{% endif %}
+            </fieldset>
+            <label class="bb-field">Ce que je vais faire
+                <input type="text" name="title" class="ks-input" required maxlength="255" placeholder="Par exemple : appeler mon frère pour me réconcilier">
+            </label>
+            <label class="bb-field" x-show="kind === 'action'">Objectif du Plan de Croissance
+                <select name="goal" class="ks-input" :disabled="kind !== 'action'">
+                    {% for value, label in goals.growth %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                </select>
+            </label>
+            <label class="bb-field" x-show="kind !== 'action'">Rattacher à un objectif (facultatif)
+                <select name="goal" class="ks-input" :disabled="kind === 'action'">
+                    <option value="">Aucun</option>
+                    {% if goals.growth is not empty %}<optgroup label="Plan de Croissance">{% for value, label in goals.growth %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</optgroup>{% endif %}
+                    {% if goals.life is not empty %}<optgroup label="Plan de Vie" x-show="kind === 'rituel'">{% for value, label in goals.life %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</optgroup>{% endif %}
+                </select>
+            </label>
+            <label class="bb-field" x-show="kind === 'rituel'">Fréquence
+                <select name="frequency" class="ks-input">
+                    <option value="DAILY">Chaque jour</option><option value="WEEKLY">Chaque semaine</option><option value="MONTHLY">Chaque mois</option>
+                </select>
+            </label>
+            <label class="bb-field" x-show="kind === 'agenda'">Date
+                <input type="date" name="date" class="ks-input" value="{{ 'tomorrow'|date('Y-m-d') }}">
+            </label>
+            <p class="bb-picker__hint">Elle gardera son passage d'origine. Vous la retrouverez aussi sous ce chapitre.</p>
+            <button type="submit" class="ks-btn ks-btn--primary">Ajouter</button>
+        </form>
+    </div>
+{% elseif part == 'list' %}
+    <section id="mes-notes" class="bb-mine" data-bible-mine>
+        <h2>Mes notes et mises en pratique</h2>
+        {% if mine.notes is empty and mine.practices is empty %}
+            <p class="bb-picker__hint">Rien encore sur ce chapitre. Choisissez un verset pour écrire ce qu'il vous dit, ou le mettre en pratique.</p>
+        {% endif %}
+        {% for note in mine.notes %}
+            {% set r = bible_ref(note.bibleRef) %}
+            <article class="ks-card bb-note" data-bible-note>
+                <p class="bb-note__meta">
+                    {% if r and r.verseStart %}<a class="bb-link" href="#v{{ r.verseStart }}">{{ r.label }}</a>{% else %}{{ r ? r.label }}{% endif %}
+                    · {{ constant('App\\Bible\\Service\\BiblePractice::NOTE_TYPES')[note.type.value] ?? 'Note' }} · {{ note.date|date('d/m/Y') }}
+                </p>
+                <p class="bb-note__text">{{ note.content|nl2br }}</p>
+            </article>
+        {% endfor %}
+        {% if mine.practices is not empty %}
+            <ul class="bb-practices">
+                {% for p in mine.practices %}
+                    <li data-bible-practice="{{ p.kind }}"><i data-lucide="{{ kindsIcons[p.kind] }}" class="ks-ico" aria-hidden="true"></i>
+                        <span><strong>{{ p.title }}</strong> <small>({{ {action: 'action du Plan de Croissance', rituel: 'rituel', agenda: 'agenda'}[p.kind] }} · {{ p.ref.label }})</small></span>
+                        <a class="bb-link" href="{{ path({action: 'app_plan_de_croissance', rituel: 'app_user_habits', agenda: 'app_planner'}[p.kind]) }}">Voir</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <p class="bb-picker__hint"><a class="bb-link" href="{{ path('app_journal') }}">Toutes mes notes dans le journal</a></p>
+    </section>
+{% endif %}

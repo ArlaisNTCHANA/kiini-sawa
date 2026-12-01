@@ -242,6 +242,13 @@ class JournalController extends AbstractController
             }
 
             $source = 'Journal libre';
+            // La Bible, lot 2 : note écrite sous un passage, avec le lien pour y revenir
+            $passage = null;
+            if ($ref = \App\Bible\Service\BibleReference::fromKey($r->getBibleRef())) {
+                $source = 'La Bible';
+                $passage = ['label' => $ref->label(), 'url' => $this->generateUrl('app_bible_chapter', ['livre' => \App\Bible\Service\BibleBooks::slug($ref->book), 'chapitre' => $ref->chapter]
+                    + ($ref->verses() ? ['versets' => $ref->verses()] : [])).($ref->verseStart ? '#v'.$ref->verseStart : '')];
+            }
             if ($r->getGoal()) {
                 $source = $r->getGoal()->getTitle();
             } elseif ($r->getGrowthGoal()) {
@@ -258,6 +265,7 @@ class JournalController extends AbstractController
                 'location' => $r->getLocation(),
                 'collection' => $collData,
                 'source' => $source,
+                'passage' => $passage,
                 'category' => 'REFLECTION',
             ];
         }
