@@ -9,6 +9,14 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — Étude : lire la Bible sur le site (rien de codé)
+
+Demande du fondateur : « télécharger les bibles » pour les lire dans KIINI SAWA. Plan dans **`docs/ETUDE-bible.md`** :
+Louis Segond 1910 et Darby (domaine public) au lancement ; les Bibles modernes (Segond 21, Semeur…) sont protégées,
+à négocier après l'immatriculation ; l'API YouVersion est exclue (interdite aux applications avec abonnement).
+≈ 1 500 références de versets déjà présentes dans le contenu, à rendre cliquables. 6 décisions attendues du fondateur
+(section 6 de l'étude) avant de coder.
+
 ## 01/12/2026 — Mentions d'entreprise retirées (pas encore de structure)
 
 Demande du fondateur : retirer tout ce qui suppose une entreprise, qu'il ajoutera quand elle existera.
