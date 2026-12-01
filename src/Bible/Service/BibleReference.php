@@ -29,6 +29,10 @@ final class BibleReference
         }
         $start = isset($m[3]) && '' !== $m[3] ? (int) $m[3] : null;
         $end = isset($m[4]) && '' !== $m[4] ? (int) $m[4] : null;
+        // « Jude 3 », « 3 Jean 2 » : livre d'un seul chapitre, le nombre est le verset
+        if (null === $start && \in_array($book, BibleBooks::SINGLE_CHAPTER, true) && $chapter > 1) {
+            [$chapter, $start] = [1, $chapter];
+        }
         if (null !== $start && ($start < 1 || (null !== $end && $end < $start))) {
             return null;
         }

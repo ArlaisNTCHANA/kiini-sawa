@@ -6,6 +6,7 @@ use App\Bible\Service\BibleBooks;
 use App\Bible\Service\BibleLibrary;
 use App\Bible\Service\BibleReference;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -17,6 +18,8 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/bible', name: 'app_bible_')]
 final class BibleController extends AbstractController
 {
+    public const PASSAGE_MAX = 20;
+
     public function __construct(private readonly BibleLibrary $bible)
     {
     }
@@ -53,6 +56,84 @@ final class BibleController extends AbstractController
     public function about(): Response
     {
         return $this->render('bible/about.html.twig');
+    }
+
+    /**
+     * Le texte d'un passage, pour la petite fenêtre qui s'ouvre sur une référence cliquée ailleurs dans le site
+     * (script /bible/liens.js). 20 versets au plus.
+     */
+    #[Route('/passage', name: 'passage', methods: ['GET'])]
+    public function passage(Request $request): JsonResponse
+    {
+        $translation = $this->translation($request);
+        $ref = BibleReference::parse(mb_substr($request->query->getString('ref'), 0, 60));
+        $verses = $ref ? $this->bible->passage($ref, $translation) : [];
+        if (!$verses) {
+            return new JsonResponse(['error' => 'Passage introuvable.'], 404);
+        }
+        $list = [];
+        foreach (\array_slice($verses, 0, self::PASSAGE_MAX, true) as $n => $text) {
+            $list[] = [$n, $text];
+        }
+        $response = new JsonResponse([
+            'label' => $ref->label(),
+            'url' => $this->chapterUrl($ref, $translation),
+            'translation' => BibleLibrary::TRANSLATIONS[$translation][0],
+            'lang' => BibleLibrary::TRANSLATIONS[$translation][4],
+            'verses' => $list,
+            'more' => \count($verses) > self::PASSAGE_MAX,
+        ]);
+        $response->setPublic();
+        $response->setMaxAge(86400);
+
+        return $response;
+    }
+
+    /** Le script qui rend les références cliquables dans tout le site (noms des livres compris). */
+    #[Route('/liens.js', name: 'links_js', methods: ['GET'])]
+    public function linksScript(): Response
+    {
+        $aliases = [];
+        foreach (BibleBooks::BOOKS as $code => $b) {
+            foreach ([$b[1], ...$b[3]] as $alias) {
+                $aliases[BibleBooks::fold($alias)] = $code;
+            }
+        }
+        $books = [];
+        foreach (BibleBooks::BOOKS as $code => $b) {
+            // [slug, nom, nom replié, référence sans verset acceptée, livre d'un seul chapitre]
+            $books[$code] = [$b[0], $b[1], BibleBooks::fold($b[1]), !\in_array($code, BibleBooks::AMBIGUOUS, true), \in_array($code, BibleBooks::SINGLE_CHAPTER, true)];
+        }
+        $response = $this->render('bible/liens.js.twig', ['aliases' => $aliases, 'books' => $books, 'names' => self::linkNames()]);
+        $response->headers->set('Content-Type', 'application/javascript; charset=UTF-8');
+        $response->setPublic();
+        $response->setMaxAge(86400);
+
+        return $response;
+    }
+
+    /**
+     * Formes reconnues dans les textes : noms complets (avec et sans accents) et abréviations usuelles, toujours avec une
+     * majuscule (« Jean 3:16 », « 1 Co 13:4 », « Ps 23:1 ») pour ne pas confondre « est 3:1 » avec Esther.
+     *
+     * @return list<string>
+     */
+    public static function linkNames(): array
+    {
+        $names = ['Psaume'];
+        foreach (BibleBooks::BOOKS as $b) {
+            $names[] = $b[1];
+            $names[] = preg_replace_callback('/^(\\d )?([a-z])/', fn ($m) => $m[1].strtoupper($m[2]), BibleBooks::plain($b[1]));
+            foreach ($b[3] as $abbr) {
+                if (mb_strlen(preg_replace('/^\d /', '', $abbr)) >= 2 && !str_contains($abbr, 'apotres')) {
+                    $names[] = preg_replace_callback('/(^|\d )([a-z])/', fn ($m) => $m[1].strtoupper($m[2]), $abbr);
+                }
+            }
+        }
+        $names = array_values(array_unique($names));
+        usort($names, fn ($a, $b) => mb_strlen($b) <=> mb_strlen($a));
+
+        return $names;
     }
 
     #[Route('/{livre}', name: 'book', requirements: ['livre' => '[a-z0-9-]+'], methods: ['GET'])]

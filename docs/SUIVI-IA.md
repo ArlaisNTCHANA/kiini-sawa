@@ -9,6 +9,16 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 01/12/2026 — La Bible, chantier 2 : références cliquables dans tout le site
+
+Un seul script (`/bible/liens.js`, chargé par `base.html.twig`) transforme « Jean 3:16 », « 1 Co 13:4-7 »,
+« Psaume 23 », « Romains 12 » en liens ; un clic ouvre une petite fenêtre avec le texte (Segond) et « Lire le
+chapitre ». Couvre le livre KIINI, les fiches de personnages, les rapports, l'Académie, le Sanctuaire du couple, les
+citations… sans modifier aucun texte ni gabarit de contenu. ≈ 1 600 références reconnues dans `content/`.
+Détail, règles et limites : `docs/modules/bible.md`. Tests : `BibleTest::testReferencesInTheSiteBecomeLinks`,
+`testSingleChapterBooks` ; `SecurityGuardsTest` (2 routes publiques de plus). Piège : `XssHardeningTest` impose
+`|json_safe` (pas `|json_encode|raw`), y compris dans un gabarit JavaScript.
+
 ## 01/12/2026 — La Bible sur le site (chantier 1 : lecture, recherche, comparaison)
 
 Décisions du fondateur dans `docs/ETUDE-bible.md` (tout validé ; Segond et Darby, puis il a demandé d'ajouter la

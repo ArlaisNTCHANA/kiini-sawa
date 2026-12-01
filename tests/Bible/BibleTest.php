@@ -148,4 +148,44 @@ class BibleTest extends WebTestCase
         $this->assertStringContainsString('/bible/apocalypse/22</loc>', $xml);
         $this->assertSame(1189, substr_count($xml, '/bible/') - 1); // + /bible/a-propos
     }
+
+    /** Chantier 2 : les références du site deviennent cliquables (script /bible/liens.js) et ouvrent le passage. */
+    public function testReferencesInTheSiteBecomeLinks(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/methode');
+        $this->assertSelectorExists('script[src^="/bible/liens.js?v="]');
+
+        $client->request('GET', '/bible/liens.js');
+        $this->assertResponseIsSuccessful();
+        $this->assertStringStartsWith('application/javascript', (string) $client->getResponse()->headers->get('Content-Type'));
+        $js = (string) $client->getResponse()->getContent();
+        $this->assertStringContainsString('"1 Corinthiens"', $js);
+        $this->assertStringContainsString('"psaumes"', $js);
+        $this->assertStringContainsString("closest(SKIP)", $js);
+
+        $client->request('GET', '/bible/passage?ref='.urlencode('Jean 3:16-17'));
+        $this->assertResponseIsSuccessful();
+        $data = json_decode((string) $client->getResponse()->getContent(), true);
+        $this->assertSame('Jean 3:16-17', $data['label']);
+        $this->assertSame('/bible/jean/3?versets=16-17#v16', $data['url']);
+        $this->assertSame([16, 17], array_column($data['verses'], 0));
+        $this->assertFalse($data['more']);
+
+        $client->request('GET', '/bible/passage?ref='.urlencode('Psaume 119').'&traduction=darby');
+        $data = json_decode((string) $client->getResponse()->getContent(), true);
+        $this->assertCount(20, $data['verses']);
+        $this->assertTrue($data['more']);
+        $this->assertSame('Darby', $data['translation']);
+
+        $client->request('GET', '/bible/passage?ref=pardon');
+        $this->assertResponseStatusCodeSame(404);
+    }
+
+    public function testSingleChapterBooks(): void
+    {
+        $ref = BibleReference::parse('3 Jean 2');
+        $this->assertSame(['3JO', 1, 2], [$ref->book, $ref->chapter, $ref->verseStart]);
+        $this->assertSame('Jude 1:3', BibleReference::parse('Jude 3')->label());
+    }
 }

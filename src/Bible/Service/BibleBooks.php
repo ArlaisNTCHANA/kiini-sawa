@@ -80,6 +80,16 @@ final class BibleBooks
         'REV' => ['apocalypse', 'Apocalypse', 'NT', ['ap', 'apo', 'apoc']],
     ];
 
+    /** Livres d'un seul chapitre : « Jude 3 » désigne le verset 3. */
+    public const SINGLE_CHAPTER = ['OBA', 'PHM', '2JO', '3JO', 'JUD'];
+
+    /**
+     * Livres dont le nom est aussi un prénom ou un mot courant : dans un texte, « Marc 2 » sans verset n'est pas
+     * transformé en lien (« Marc 2:17 » l'est).
+     */
+    public const AMBIGUOUS = ['JOH', 'MAR', 'LUK', 'MAT', 'JAM', 'JUD', 'RUT', 'JOB', 'DAN', 'EST', 'JON', 'TIT', 'AMO',
+        'JOE', 'MIC', 'HOS', 'OBA', 'NAH', 'ZEC', 'MAL', 'PHM'];
+
     /** @var array<string, string>|null nom ou abréviation repliés => code */
     private static ?array $lookup = null;
 

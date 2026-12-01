@@ -38,6 +38,23 @@ la demande du fondateur.
   contenu (`content/`) existent toutes dans la Segond, sauf un passage sur plusieurs chapitres (« Genèse 6:13 – 9 »),
   pas encore reconnu.
 
+## Références cliquables dans tout le site (chantier 2)
+
+- `base.html.twig` charge `/bible/liens.js` (gabarit `templates/bible/liens.js.twig`, noms des livres compris, gardé un
+  jour par le navigateur ; `?v=` change avec `bible_links_version()`). Le script parcourt le texte de `main.ks-main`
+  (et ce qui s'y ajoute ensuite : composants Alpine, listes) et entoure les références d'un lien `a.bible-ref` vers
+  `/bible/{livre}/{chapitre}?versets=…`. Un clic ouvre une petite fenêtre (en bas de l'écran sur téléphone) remplie par
+  `/bible/passage?ref=…` (JSON, 20 versets au plus) ; Ctrl/Cmd-clic ouvre le chapitre.
+- Ignorés : liens, boutons, champs de saisie, `code`, `[contenteditable]`, `[data-no-bible-refs]`, les pages `/bible` et
+  `/admin`. Pas de JavaScript : rien ne change (le texte reste du texte).
+- Formes reconnues (avec majuscule) : noms complets avec ou sans accents et abréviations (`BibleController::linkNames()`),
+  « 1re Pierre », `3:16`, `3.16`, `16-18`. Sans verset (« Romains 12 ») : seulement le nom complet d'un livre qui n'est
+  pas aussi un prénom (`BibleBooks::AMBIGUOUS` : « Marc 2 » n'est pas un lien, « Marc 2:17 » l'est). Livres d'un seul
+  chapitre (`SINGLE_CHAPTER`) : « 3 Jean 2 » = verset 2.
+- Mesure du 01/12/2026 sur `content/` : ≈ 1 600 références reconnues ; une quinzaine de références sans verset sur des
+  livres-prénoms (« Jean 11 », « Matthieu 25 ») restent du texte, volontairement.
+- Pas couverts : PDF, e-mails, copie hors ligne (pas de script).
+
 ## Tests
 
 `tests/Bible/BibleTest.php` : nombre de chapitres et de versets de chaque traduction, versets connus, nettoyage de la
@@ -45,6 +62,6 @@ Darby, références, pages publiques, comparaison, recherche, menu et plan du si
 
 ## Reste à faire (étude, section 3 et 4)
 
-1. Rendre les références du site cliquables (fenêtre avec le verset), y compris les passages sur plusieurs chapitres.
+1. ~~Références cliquables~~ (fait le 01/12/2026 ; un passage sur plusieurs chapitres mène à son premier verset).
 2. Lecture hors ligne (case « Garder la Bible sur cet appareil »).
 3. Lot 2 : commentaires sur un passage (notes du journal), « Mettre en pratique » vers un plan, un rituel ou l'agenda.

@@ -571,6 +571,8 @@
 {% block javascripts %}
     {{ importmap('app') }}
 {% endblock %}
+{# Références bibliques cliquables dans le contenu (« Jean 3:16 ») : module Bible, docs/modules/bible.md #}
+<script defer src="{{ path('app_bible_links_js', {v: bible_links_version()}) }}"></script>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
