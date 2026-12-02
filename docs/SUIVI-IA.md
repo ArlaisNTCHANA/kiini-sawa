@@ -9,6 +9,15 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — Lettre de bienvenue d'Arlais (relue par six lecteurs)
+
+- Six lecteurs fictifs (Douala, Abidjan, Lyon, Bruxelles, Kinshasa, un éditeur) ont relu le premier texte : début « CV », pas de question, foi peu concrète (notes 5 à 7/10).
+- Nouvelle version, avec l'histoire d'Arlais dans ses mots : le rappel de son épouse, « donner du poids à ce qui compte vraiment ». Plus le verset 1 Pierre 4.10 et une question à laquelle on répond en une ligne.
+- La phrase sur la prière pour son épouse, Laprincesse (en un mot, avec son accord), va dans la lettre « Un an », pas dans la bienvenue.
+- `migrations/Version20261202190000.php` ne modifie que les brouillons restés intacts (corps identique). Les lettres restent en pause.
+- Test : `tests/Notification/FounderLettersTest.php`.
+- Reste à faire par le fondateur : relire dans Admin › Réglages › Les e-mails, s'envoyer un essai, puis activer.
+
 ## 02/12/2026 — Lettres du fondateur (e-mails personnels aux moments clés)
 
 Demande du fondateur : des e-mails signés de lui (bienvenue où il se présente, jalons, relâche, anniversaires), depuis
