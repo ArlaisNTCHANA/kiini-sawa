@@ -15,6 +15,8 @@
         }
     }
 
+    .capture-title { width: 100%; border: 0; border-bottom: 1px solid var(--border); background: transparent; padding: .5rem .25rem; font-family: var(--font-serif); font-size: 1.05rem; color: var(--fg); margin-bottom: .25rem; }
+    .capture-title:focus { outline: none; border-bottom-color: var(--primary); }
     .back-btn {
         display: inline-flex;
         align-items: center;
@@ -281,6 +283,8 @@
 
             {# Textarea Input #}
             <div style="padding: 0.75rem 1.25rem; position: relative;">
+                {# Titre facultatif (02/12/2026) #}
+                <input type="text" x-model="capture.title" maxlength="160" placeholder="Titre (facultatif)" class="capture-title" aria-label="Titre de la note (facultatif)" data-journal-title>
                 <textarea id="ecrire" x-model="capture.content" :placeholder="capturePlaceholder()" rows="3" class="capture-textarea" aria-label="Écrire une note dans le Journal" x-init="if (location.hash === '#ecrire') $nextTick(() => { $el.focus(); $el.scrollIntoView({ block: 'center' }); })"></textarea>
                 <button @click="capture.showExtras = !capture.showExtras"
                         style="position: absolute; top: 1.5rem; right: 2rem; width: 2.25rem; height: 2.25rem;
@@ -397,6 +401,10 @@
                     <button @click="filterType('MILESTONE')" class="type-pill" :class="activeTypeFilter === 'MILESTONE' ? 'active-milestone' : ''" style="padding: 0.35rem 0.85rem; font-size: 0.65rem;">
                         Victoires
                     </button>
+                    {# Notes écrites sous un passage de la Bible #}
+                    <button @click="filterType('BIBLE')" class="type-pill" :class="activeTypeFilter === 'BIBLE' ? 'active-reflection' : ''" style="padding: 0.35rem 0.85rem; font-size: 0.65rem;" data-journal-filter-bible>
+                        La Bible
+                    </button>
                 </div>
                 <div style="height: 1px; flex: 1; background: rgba(46, 107, 83, 0.08); min-width: 50px;"></div>
             </div>
@@ -480,6 +488,7 @@
                                 </div>
 
                                 {# Content #}
+                                <h3 x-show="entry.title" x-text="entry.title" data-journal-entry-title style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--fg); margin: 0 0 .35rem;"></h3>
                                 <p style="font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.7; color: var(--fg-light); white-space: pre-wrap; margin: 0;" x-text="entry.content"></p>
 
                                 {# Energy progress bar #}
@@ -593,6 +602,7 @@
             },
 
             capture: {
+                title: '',
                 content: '',
                 type: 'IDEA',
                 mood: 'HAPPY',
@@ -750,6 +760,7 @@
                     this.isSubmitting = false;
                     if (data.success) {
                         this.capture.content = '';
+                        this.capture.title = '';
                         this.capture.location = '';
                         this.capture.showExtras = false;
                         this.showToast('Note enregistrée dans votre journal.', 'success', 'send');

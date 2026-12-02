@@ -83,6 +83,7 @@ class JournalController extends AbstractController
         $note = new ReflectionNote();
         $note->setUser($user);
         $note->setContent(trim($data['content']));
+        $note->setTitle(\is_string($data['title'] ?? null) ? $data['title'] : null);
         $note->setDate(new \DateTime());
         $note->setMood($data['mood'] ?? 'HAPPY');
         $note->setEnergy(isset($data['energy']) ? (int)$data['energy'] : 7);
@@ -186,7 +187,9 @@ class JournalController extends AbstractController
         if ($collectionId) {
             $notes->andWhere('n.collection = :collectionId')->setParameter('collectionId', $collectionId);
         }
-        if ($type) {
+        if ('BIBLE' === $type) {
+            $notes->andWhere('n.bibleRef IS NOT NULL');
+        } elseif ($type) {
             $notes->andWhere('n.type = :type')->setParameter('type', $type);
         }
         $total = (int) $notes->getQuery()->getSingleScalarResult();
@@ -223,7 +226,10 @@ class JournalController extends AbstractController
             $qb->andWhere('n.collection = :collectionId')
                ->setParameter('collectionId', $collectionId);
         }
-        if ($type) {
+        if ('BIBLE' === $type) {
+            // Filtre « La Bible » : les notes écrites sous un passage
+            $qb->andWhere('n.bibleRef IS NOT NULL');
+        } elseif ($type) {
             $qb->andWhere('n.type = :type')
                ->setParameter('type', $type);
         }
@@ -258,6 +264,7 @@ class JournalController extends AbstractController
             $normalizedReflections[] = [
                 'id' => $r->getId(),
                 'type' => $r->getType()->value,
+                'title' => $r->getTitle(),
                 'content' => $r->getContent(),
                 'date' => $r->getDate()->format(\DateTime::ATOM),
                 'mood' => $r->getMood(),
@@ -272,7 +279,7 @@ class JournalController extends AbstractController
 
         // 2. Fetch Weekly Review Notes (scores) - only if no collection filter is active
         $normalizedScores = [];
-        if (!$collectionId) {
+        if (!$collectionId && 'BIBLE' !== $type) {
             $scoreQb = $em->getRepository(\App\PlanDeCroissance\Entity\GrowthGoalScore::class)->createQueryBuilder('s')
                 ->select('s', 'g')
                 ->join('s.growthGoal', 'g')

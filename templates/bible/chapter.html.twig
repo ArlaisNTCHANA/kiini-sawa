@@ -2,42 +2,82 @@
 
 {% set tr = bible_translations()[translation] %}
 {% set base = translation != 'lsg' ? {traduction: translation} : {} %}
+{% set colors = constant('App\\Bible\\Entity\\BibleHighlight::COLORS') %}
 {% block title %}{{ title }} ({{ tr[1] }}){% endblock %}
 
 {% block body %}
 {% include 'bible/_style.html.twig' %}
 {% if not app.user %}{% include 'shared/_public_header.html.twig' %}{% endif %}
-<article class="bb-wrap{{ compare ? ' bb-wrap--wide' }}" data-bible-chapter>
+{#
+  Page d'un chapitre (design du 02/12/2026, docs/modules/bible.md) : barre d'outils (chapitres, traduction, comparer,
+  réglages « Aa », mes notes), versets à toucher (copier, partager ; connecté : surligner, commenter, mettre en
+  pratique), bulles des notes dans la marge. Le composant ksBibleChapter est défini plus bas.
+#}
+{% set notesJson = [] %}
+{% if mine %}
+    {% for note in mine.notes %}
+        {% set r = bible_ref(note.bibleRef) %}
+        {% set notesJson = notesJson|merge([{id: note.id, title: note.title, content: note.content, type: note.type.value, typeLabel: note.type.label, date: note.date|date('d/m/Y'), label: r ? r.label : '', start: r ? r.verseStart : null, end: r ? (r.verseEnd ?? r.verseStart) : null}]) %}
+    {% endfor %}
+{% endif %}
+<article class="bb-wrap{{ compare ? ' bb-wrap--wide' }} bb-reader" data-bible-chapter
+         x-data="ksBibleChapter({{ {
+             base: code ~ ' ' ~ chapter,
+             title: title,
+             translation: tr[0],
+             token: mine is not null ? csrf_token('bible_practice') : null,
+             highlights: mine ? mine.highlights : {},
+             notes: notesJson,
+             highlightUrl: mine is not null ? path('app_bible_practice_highlight') : null,
+             noteUrl: mine is not null ? path('app_bible_practice_note') : null,
+         }|json_safe|e('html_attr') }})"
+         :class="{ 'is-night': prefs.night, 'is-airy': prefs.airy }" :style="'--bb-size:' + sizes[prefs.size] + 'rem'">
     <a href="{{ path('app_bible_index', base) }}" class="ks-header__back">← La Bible</a>
-    <h1 class="ks-header__title">{{ title }}</h1>
+    <header class="bb-head">
+        <span class="bb-eyebrow">{{ bible_book_name(code) }}</span>
+        <div class="bb-head__row">
+            <h1 class="bb-title">{{ code == 'PSA' ? 'Psaume ' ~ chapter : 'Chapitre ' ~ chapter }}</h1>
+            <button type="button" class="bb-pill" @click="tool = tool === 'traduction' ? null : 'traduction'" :aria-expanded="tool === 'traduction'" title="Changer de traduction">{{ tr[1] }}{% if compare %} + {{ bible_translations()[compare][1] }}{% endif %} <i data-lucide="chevron-down" class="ks-ico" aria-hidden="true"></i></button>
+        </div>
+    </header>
 
-    <nav class="bb-tabs" aria-label="Traduction">
-        {% for c, tt in bible_translations() %}
-            <a class="bb-tab" href="{{ path('app_bible_chapter', {livre: slug, chapitre: chapter} + (c != 'lsg' ? {traduction: c} : {}) + (compare and compare != c ? {comparer: compare} : {})) }}" aria-current="{{ c == translation ? 'true' : 'false' }}" title="{{ tt[0] }}">{{ tt[1] }}</a>
-        {% endfor %}
+    {# Barre d'outils #}
+    <nav class="bb-toolbar" aria-label="Outils de lecture">
+        <button type="button" @click="tool = tool === 'aller' ? null : 'aller'" :aria-expanded="tool === 'aller'" data-bible-tool="aller"><i data-lucide="list" aria-hidden="true"></i><span>Chapitres</span></button>
+        <button type="button" @click="tool = tool === 'traduction' ? null : 'traduction'" :aria-expanded="tool === 'traduction'" data-bible-tool="traduction"><i data-lucide="languages" aria-hidden="true"></i><span>Traduction</span></button>
+        <button type="button" @click="tool = tool === 'comparer' ? null : 'comparer'" :aria-expanded="tool === 'comparer'" data-bible-tool="comparer"{{ compare ? ' class=is-on' }}><i data-lucide="columns-2" aria-hidden="true"></i><span>Comparer</span></button>
+        <button type="button" @click="tool = tool === 'aa' ? null : 'aa'" :aria-expanded="tool === 'aa'" data-bible-tool="aa"><i data-lucide="type" aria-hidden="true"></i><span>Aa</span></button>
+        {% if mine is not null %}
+            <a href="#mes-notes" data-bible-tool="notes"><i data-lucide="notebook-pen" aria-hidden="true"></i><span>Notes{% if mine.notes|length %} ({{ mine.notes|length }}){% endif %}</span></a>
+        {% endif %}
     </nav>
 
-    <div style="display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem;">
-        <details style="flex: 1 1 100%;" data-bible-goto>
-            <summary class="bb-link" style="cursor: pointer; font-size: .9rem;">Aller à un chapitre ou un verset</summary>
+    <div class="bb-toolpanel" x-show="tool" x-cloak @keydown.escape.window="tool = null">
+        <div x-show="tool === 'aller'" data-bible-goto>
             {% include 'bible/_picker.html.twig' with {start: code} %}
-            <noscript>
-                <div class="bb-chapters">
-                    {% for n in 1..chapterCount %}
-                        <a href="{{ path('app_bible_chapter', {livre: slug, chapitre: n} + base) }}" aria-current="{{ n == chapter ? 'true' : 'false' }}">{{ n }}</a>
-                    {% endfor %}
-                </div>
-            </noscript>
-        </details>
-        <form method="get" action="{{ path('app_bible_chapter', {livre: slug, chapitre: chapter}) }}" style="display: flex; gap: .5rem; align-items: center; font-size: .9rem;">
-            {% if translation != 'lsg' %}<input type="hidden" name="traduction" value="{{ translation }}">{% endif %}
-            <label for="bible-compare">Comparer avec</label>
-            <select id="bible-compare" name="comparer" class="ks-input ks-input--sm" onchange="this.form.submit()">
-                <option value="">aucune</option>
-                {% for c, tt in bible_translations() %}{% if c != translation %}<option value="{{ c }}"{{ c == compare ? ' selected' }}>{{ tt[0] }}</option>{% endif %}{% endfor %}
-            </select>
-            <noscript><button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">Voir</button></noscript>
-        </form>
+        </div>
+        <div x-show="tool === 'traduction'" class="bb-choices">
+            {% for c, tt in bible_translations() %}
+                <a href="{{ path('app_bible_chapter', {livre: slug, chapitre: chapter} + (c != 'lsg' ? {traduction: c} : {}) + (compare and compare != c ? {comparer: compare} : {})) }}" aria-current="{{ c == translation ? 'true' : 'false' }}">{{ tt[0] }}{% if tt[4] != 'fr' %} <small>(anglais)</small>{% endif %}</a>
+            {% endfor %}
+        </div>
+        <div x-show="tool === 'comparer'" class="bb-choices">
+            <p class="bb-picker__hint" style="flex-basis: 100%;">La seconde traduction s'affiche à côté de chaque verset.</p>
+            <a href="{{ path('app_bible_chapter', {livre: slug, chapitre: chapter} + base) }}" aria-current="{{ compare ? 'false' : 'true' }}">Ne pas comparer</a>
+            {% for c, tt in bible_translations() %}{% if c != translation %}
+                <a href="{{ path('app_bible_chapter', {livre: slug, chapitre: chapter, comparer: c} + base) }}" aria-current="{{ c == compare ? 'true' : 'false' }}">{{ tt[0] }}</a>
+            {% endif %}{% endfor %}
+        </div>
+        <div x-show="tool === 'aa'" class="bb-aa" data-bible-aa>
+            <div class="bb-aa__row"><span>Taille du texte</span>
+                <span class="bb-seg"><button type="button" @click="setPref('size', Math.max(0, prefs.size - 1))" aria-label="Plus petit">A−</button><button type="button" @click="setPref('size', Math.min(sizes.length - 1, prefs.size + 1))" aria-label="Plus grand">A+</button></span></div>
+            <div class="bb-aa__row"><span>Interligne</span>
+                <span class="bb-seg"><button type="button" @click="setPref('airy', false)" :aria-pressed="!prefs.airy">Normal</button><button type="button" @click="setPref('airy', true)" :aria-pressed="prefs.airy">Aéré</button></span></div>
+            <div class="bb-aa__row"><span>Numéros des versets</span>
+                <span class="bb-seg"><button type="button" @click="setPref('plain', false)" :aria-pressed="!prefs.plain" data-bible-plain-toggle>Affichés</button><button type="button" @click="setPref('plain', true)" :aria-pressed="prefs.plain">Lecture continue</button></span></div>
+            <div class="bb-aa__row"><span>Mode nuit</span>
+                <span class="bb-seg"><button type="button" @click="setPref('night', false)" :aria-pressed="!prefs.night">Jour</button><button type="button" @click="setPref('night', true)" :aria-pressed="prefs.night">Nuit</button></span></div>
+        </div>
     </div>
 
     {% if compare %}
@@ -47,42 +87,41 @@
         {% endif %}
         <p class="bb-legend">{{ tr[0] }}, puis <span>{{ tr2[0] }}</span></p>
         <div class="bb-compare" data-bible-compare>
-            <span class="bb-head bb-head-n"></span><span class="bb-head">{{ tr[0] }}</span><span class="bb-head bb-b">{{ tr2[0] }}</span>
+            <span class="bb-head-cell bb-head-n"></span><span class="bb-head-cell">{{ tr[0] }}</span><span class="bb-head-cell bb-b">{{ tr2[0] }}</span>
             {% for n in numbers %}
                 <span class="bb-n" id="v{{ n }}">{{ n }}</span>
-                <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}" lang="{{ tr[4] }}">{{ verses[n] ?? '—' }}</span>
+                <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}" lang="{{ tr[4] }}" :class="hlClass({{ n }})">{{ verses[n] ?? '—' }}</span>
                 <span class="bb-v bb-b{{ selected and selected.contains(n) ? ' is-selected' }}" lang="{{ tr2[4] }}">{{ other[n] ?? '—' }}</span>
             {% endfor %}
         </div>
     {% else %}
-        {# Lecture continue : le chapitre comme un livre, sans numéros (choix gardé sur l'appareil) #}
-        {# Lot 2 (connecté) : toucher un verset le choisit, un second prend le groupe ; un troisième recommence #}
-        <div x-data="{ plain: (() => { try { return localStorage.getItem('ks-bible-plain') === '1'; } catch (e) { return false; } })(),
-                       toggle() { this.plain = !this.plain; try { localStorage.setItem('ks-bible-plain', this.plain ? '1' : '0'); } catch (e) {} },
-                       sel: null, end: null, done: false, panel: null,
-                       pick(n) {
-                           if (this.sel === null || this.done) { this.sel = this.end = n; this.done = false; }
-                           else if (n === this.sel && this.end === n) { this.sel = this.end = null; }
-                           else { const a = this.sel; this.sel = Math.min(a, n); this.end = Math.max(a, n); this.done = true; }
-                       },
-                       picked(n) { return this.sel !== null && n >= this.sel && n <= this.end; },
-                       get refKey() { return '{{ code }} {{ chapter }}' + (this.sel === null ? '' : ':' + this.sel + (this.end > this.sel ? '-' + this.end : '')); },
-                       get refLabel() { return '{{ title|e('js') }}' + (this.sel === null ? '' : ':' + this.sel + (this.end > this.sel ? '-' + this.end : '')); } }">
-            {% if mine is not null %}{% include 'bible/_mine.html.twig' with {part: 'toolbar'} %}{% endif %}
-            <button type="button" class="bb-toggle" data-bible-plain-toggle @click="toggle()" :aria-pressed="plain ? 'true' : 'false'" x-cloak>
-                <i data-lucide="book-open-text" class="ks-ico" aria-hidden="true"></i>
-                <span x-text="plain ? 'Afficher les numéros de versets' : 'Lecture continue, sans numéros'"></span>
-            </button>
-            <div class="bb-text" :class="{ 'is-plain': plain }" lang="{{ tr[4] }}" data-bible-text>
-                {% for n, text in verses %}
-                    <span class="bb-v{{ selected and selected.contains(n) ? ' is-selected' }}{{ mine and mine.verses[n] is defined ? ' has-note' }}{{ mine is not null ? ' bb-v--pick' }}" id="v{{ n }}"{% if mine is not null %} @click="pick({{ n }})" :class="{ 'is-picked': picked({{ n }}) }"{% endif %}><sup>{{ n }}</sup>{{ text }}</span>
-                {% endfor %}
-            </div>
-            {% if mine is not null %}{% include 'bible/_mine.html.twig' with {part: 'panel'} %}{% endif %}
+        <div class="bb-text" :class="{ 'is-plain': prefs.plain }" lang="{{ tr[4] }}" data-bible-text>
+            {% for n, text in verses %}
+                <span class="bb-v bb-v--pick{{ selected and selected.contains(n) ? ' is-selected' }}{{ mine and mine.verses[n] is defined ? ' has-note' }}" id="v{{ n }}" data-v="{{ n }}" @click="pick({{ n }})" :class="[picked({{ n }}) ? 'is-picked' : '', hlClass({{ n }})]"><sup>{{ n }}</sup><span class="bb-vt">{{ text }}</span>{% if mine and mine.notesByVerse[n] is defined %}<button type="button" class="bb-bubble" @click.stop="openNotes({{ n }})" data-bible-bubble="{{ n }}" aria-label="{{ mine.notesByVerse[n]|length }} note{{ mine.notesByVerse[n]|length > 1 ? 's' }} sur ce passage"><i data-lucide="message-circle" aria-hidden="true"></i>{% if mine.notesByVerse[n]|length > 1 %}{{ mine.notesByVerse[n]|length }}{% endif %}</button>{% endif %}</span>
+            {% endfor %}
         </div>
+        <p class="bb-picker__hint" style="margin-top: 1rem;">{{ mine is not null ? 'Touchez un verset pour le choisir (un second prend le groupe) : surligner, commenter, mettre en pratique, copier, partager.' : 'Touchez un verset pour le copier ou le partager.' }}</p>
     {% endif %}
 
+    {# Barre de la sélection #}
+    <div class="bb-bar" x-show="sel !== null && !panel" x-cloak data-bible-selection>
+        <strong class="bb-bar__label" x-text="refLabel"></strong>
+        {% if mine is not null %}
+            <span class="bb-swatches" role="group" aria-label="Surligner">
+                {% for key, c in colors %}<button type="button" class="bb-swatch" style="--sw: {{ c[1] }};" @click="color('{{ key }}')" aria-label="Surligner en {{ c[0]|lower }}" title="{{ c[0] }}" data-bible-color="{{ key }}"></button>{% endfor %}
+                <button type="button" class="bb-swatch bb-swatch--erase" @click="color('')" aria-label="Effacer le surlignage" title="Effacer"><i data-lucide="eraser" aria-hidden="true"></i></button>
+            </span>
+            <button type="button" class="ks-btn ks-btn--primary ks-btn--sm" @click="newNote()">Commenter</button>
+            <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" @click="panel = 'practice'">Mettre en pratique</button>
+        {% endif %}
+        <button type="button" class="bb-iconbtn" @click="copy()" aria-label="Copier" title="Copier"><i data-lucide="copy" aria-hidden="true"></i></button>
+        <button type="button" class="bb-iconbtn" @click="share()" aria-label="Partager" title="Partager"><i data-lucide="share-2" aria-hidden="true"></i></button>
+        <button type="button" class="bb-bar__close" @click="clear()" aria-label="Effacer la sélection">×</button>
+    </div>
+    <p class="bb-toast" x-show="toast" x-text="toast" x-cloak role="status"></p>
+
     {% if mine is not null %}
+        {% include 'bible/_mine.html.twig' with {part: 'panel'} %}
         {% include 'bible/_mine.html.twig' with {part: 'list'} %}
     {% else %}
         <p class="ks-card" data-bible-signup style="font-size: .9rem; margin-top: 2rem;">{{ t('bible.lot2.compte', 'Avec un compte gratuit, vous pouvez écrire vos réflexions sur un verset ou un chapitre, et les mettre en pratique dans vos plans.') }} <a class="bb-link" href="{{ path('app_register') }}">Créer mon compte</a></p>
@@ -94,6 +133,69 @@
         {% if next %}<a href="{{ path('app_bible_chapter', {livre: next.slug, chapitre: next.chapter} + base + (compare ? {comparer: compare} : {})) }}" rel="next">{{ next.label }} →</a>{% endif %}
     </nav>
 </article>
+<script>
+    window.ksBibleChapter = function (cfg) {
+        const load = () => { try { return JSON.parse(localStorage.getItem('ks-bible-lecture') || '{}') || {}; } catch (e) { return {}; } };
+        const saved = load();
+        // Ancienne préférence « lecture continue » (avant le 02/12/2026)
+        let oldPlain = false;
+        try { oldPlain = localStorage.getItem('ks-bible-plain') === '1'; } catch (e) {}
+        return {
+            cfg, tool: null, panel: null, sel: null, end: null, done: false, toast: '',
+            hl: Object.assign({}, cfg.highlights || {}), notes: cfg.notes || [], noteVerse: null, editing: null,
+            sizes: [0.95, 1.05, 1.12, 1.25, 1.4],
+            prefs: { size: Number.isInteger(saved.size) ? saved.size : 2, airy: !!saved.airy, plain: saved.plain ?? oldPlain, night: !!saved.night },
+            setPref(k, v) { this.prefs[k] = v; try { localStorage.setItem('ks-bible-lecture', JSON.stringify(this.prefs)); } catch (e) {} },
+            pick(n) {
+                if (this.sel === null || this.done) { this.sel = this.end = n; this.done = false; }
+                else if (n === this.sel && this.end === n) { this.clear(); }
+                else { const a = this.sel; this.sel = Math.min(a, n); this.end = Math.max(a, n); this.done = true; }
+            },
+            clear() { this.sel = this.end = null; this.done = false; },
+            picked(n) { return this.sel !== null && n >= this.sel && n <= this.end; },
+            hlClass(n) { return this.hl[n] ? 'bb-hl--' + this.hl[n] : ''; },
+            get verses() { return this.sel === null ? '' : this.sel + (this.end > this.sel ? '-' + this.end : ''); },
+            get refKey() { return cfg.base + (this.sel === null ? '' : ':' + this.verses); },
+            get refLabel() { return cfg.title + (this.sel === null ? '' : ':' + this.verses); },
+            flash(m) { this.toast = m; clearTimeout(this._t); this._t = setTimeout(() => { this.toast = ''; }, 2500); },
+            selectedText() {
+                if (this.sel === null) return '';
+                const parts = [];
+                for (let n = this.sel; n <= this.end; n++) { const el = document.querySelector('#v' + n + ' .bb-vt') || document.getElementById('v' + n); if (el) parts.push(el.textContent.trim()); }
+                return parts.join(' ') + '\n— ' + this.refLabel + ' (' + cfg.translation + ')';
+            },
+            async copy() {
+                try { await navigator.clipboard.writeText(this.selectedText()); this.flash('Copié : ' + this.refLabel); } catch (e) { this.flash('Copie impossible sur ce navigateur.'); }
+            },
+            async share() {
+                const text = this.selectedText();
+                if (navigator.share) { try { await navigator.share({ text }); } catch (e) {} return; }
+                this.copy();
+            },
+            async color(c) {
+                if (this.sel === null || !cfg.highlightUrl) return;
+                const body = new FormData();
+                body.append('_token', cfg.token); body.append('ref', this.refKey); body.append('couleur', c);
+                try {
+                    const res = await fetch(cfg.highlightUrl, { method: 'POST', body, headers: { Accept: 'application/json' } });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || '');
+                    this.hl = Object.assign({}, data.surlignages || {});
+                    this.flash(c ? 'Surligné : ' + this.refLabel : 'Surlignage effacé');
+                    this.clear();
+                } catch (e) { this.flash(e.message || 'Le surlignage n\'a pas été enregistré.'); }
+            },
+            notesFor(n) { return this.notes.filter((x) => x.start !== null && n >= x.start && n <= x.end); },
+            openNotes(n) { this.noteVerse = n; this.panel = 'notes'; },
+            newNote() { this.editing = null; this.panel = 'note'; },
+            editNote(note) {
+                this.editing = note;
+                if (note.start) { this.sel = note.start; this.end = note.end; this.done = true; } else { this.clear(); }
+                this.panel = 'note';
+            },
+        };
+    };
+</script>
 {% if selected %}
 <script>
     // Descendre jusqu'au verset choisi (le contenu défile dans la page de l'application, pas toujours dans la fenêtre)

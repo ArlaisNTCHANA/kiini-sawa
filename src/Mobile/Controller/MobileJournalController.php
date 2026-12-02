@@ -96,6 +96,7 @@ class MobileJournalController extends AbstractController
         $note = (new ReflectionNote())
             ->setUser($user)
             ->setContent($content)
+            ->setTitle(\is_string($data['title'] ?? null) ? $data['title'] : null)
             ->setDate(new \DateTime())
             ->setType($type);
 
@@ -310,6 +311,7 @@ class MobileJournalController extends AbstractController
             'id' => $note->getId(),
             'type' => $typeValue,
             'typeLabel' => QuickDay::JOURNAL_TYPES[$typeValue] ?? 'Pensée',
+            'title' => $note->getTitle(),
             'content' => (string) $note->getContent(),
             'date' => $note->getDate()?->format(\DATE_ATOM),
             'location' => $note->getLocation(),

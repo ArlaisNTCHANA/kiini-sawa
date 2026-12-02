@@ -66,7 +66,7 @@ class BiblePracticeTest extends WebTestCase
         $user = $this->createUser();
         $this->client->loginUser($user);
         $token = $this->token();
-        $this->assertSelectorExists('[data-bible-mine-tools]');
+        $this->assertSelectorExists('[data-bible-tool="notes"]');
         $this->assertSelectorExists('[data-bible-practice-form]');
         $this->assertSelectorExists('[data-bible-text] .bb-v--pick#v16');
 

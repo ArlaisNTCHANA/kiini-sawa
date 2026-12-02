@@ -23,6 +23,10 @@ class ReflectionNote
     #[ORM\Column(length: 40, nullable: true)]
     private ?string $bibleRef = null;
 
+    /** Titre facultatif (« Dieu pourvoit ») au-dessus du texte de la note (02/12/2026). */
+    #[ORM\Column(length: 160, nullable: true)]
+    private ?string $title = null;
+
     #[ORM\ManyToOne(inversedBy: 'reflectionNotes')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?User $user = null;
@@ -226,6 +230,19 @@ class ReflectionNote
     public function setBibleRef(?string $bibleRef): static
     {
         $this->bibleRef = $bibleRef;
+
+        return $this;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(?string $title): static
+    {
+        $title = null !== $title ? trim($title) : null;
+        $this->title = '' === $title ? null : mb_substr((string) $title, 0, 160);
 
         return $this;
     }

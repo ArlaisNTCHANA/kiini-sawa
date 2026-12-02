@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes surlignages et notes{% endblock %}
+
+{% block body %}
+{% include 'bible/_style.html.twig' %}
+{% set colors = constant('App\\Bible\\Entity\\BibleHighlight::COLORS') %}
+{% set noteTypes = constant('App\\Bible\\Service\\BiblePractice::NOTE_TYPES') %}
+<div class="bb-wrap" data-bible-overview>
+    <a href="{{ path('app_bible_index') }}" class="ks-header__back">← La Bible</a>
+    <header class="bb-head">
+        <span class="bb-eyebrow">La Bible</span>
+        <h1 class="bb-title">Mes surlignages et notes</h1>
+    </header>
+
+    <form method="get" class="bb-filters" data-bible-filters>
+        <select name="livre" class="ks-input ks-input--sm" onchange="this.form.submit()" aria-label="Livre">
+            <option value="">Tous les livres</option>
+            {% for code, b in constant('App\\Bible\\Service\\BibleBooks::BOOKS') %}<option value="{{ code }}"{{ filters.livre == code ? ' selected' }}>{{ b[1] }}</option>{% endfor %}
+        </select>
+        <div class="bb-chips" role="group" aria-label="Couleur">
+            <a class="bb-filterchip{{ not filters.couleur and not filters.type ? ' is-on' }}" href="{{ path('app_bible_practice_overview', filters.livre ? {livre: filters.livre} : {}) }}">Tout</a>
+            {% for key, c in colors %}
+                <a class="bb-filterchip{{ filters.couleur == key ? ' is-on' }}" href="{{ path('app_bible_practice_overview', {couleur: key} + (filters.livre ? {livre: filters.livre} : {})) }}"><span class="bb-dot" style="background: {{ c[1] }};"></span>{{ c[0] }}</a>
+            {% endfor %}
+            {% for key, label in noteTypes %}
+                <a class="bb-filterchip{{ filters.type == key ? ' is-on' }}" href="{{ path('app_bible_practice_overview', {type: key} + (filters.livre ? {livre: filters.livre} : {})) }}">{{ label }}</a>
+            {% endfor %}
+        </div>
+        <noscript><button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">Filtrer</button></noscript>
+    </form>
+
+    {% for g in groups %}
+        {% set label = bible_chapter_label(g.book, g.chapter) %}
+        <section class="bb-ov" data-bible-overview-chapter="{{ g.book }} {{ g.chapter }}">
+            <h2><a href="{{ path('app_bible_chapter', {livre: bible_book_slug(g.book), chapitre: g.chapter}) }}">{{ label }}</a></h2>
+            {% for h in g.highlights %}
+                <a class="bb-ov__hl bb-hl--{{ h.color }}" href="{{ path('app_bible_chapter', {livre: bible_book_slug(g.book), chapitre: g.chapter, versets: h.ref.verses}) }}#v{{ h.ref.verseStart }}" data-bible-overview-highlight="{{ h.color }}">
+                    <strong>{{ h.ref.label }}</strong> <span>{{ bible_passage_text(h.ref) }}</span>
+                </a>
+            {% endfor %}
+            {% for note in g.notes %}
+                {% set r = bible_ref(note.bibleRef) %}
+                <article class="ks-card bb-note" data-bible-overview-note>
+                    <p class="bb-note__meta"><a class="bb-link" href="{{ path('app_bible_chapter', {livre: bible_book_slug(g.book), chapitre: g.chapter} + (r and r.verses ? {versets: r.verses} : {})) }}{{ r and r.verseStart ? '#v' ~ r.verseStart }}">{{ r ? r.label }}</a> · {{ note.type.label }} · {{ note.date|date('d/m/Y') }}</p>
+                    {% if note.title %}<h3 class="bb-note__title">{{ note.title }}</h3>{% endif %}
+                    <p class="bb-note__text">{{ note.content|nl2br }}</p>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p class="ks-card" style="margin-top: 1rem;">{{ filters.livre or filters.couleur or filters.type ? 'Rien ne correspond à ce filtre.' : 'Vous n\'avez encore rien surligné ni commenté. Ouvrez un chapitre, touchez un verset, puis choisissez une couleur ou « Commenter ».' }}</p>
+    {% endfor %}
+</div>
+{% endblock %}

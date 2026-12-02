@@ -84,7 +84,10 @@ class BibleTest extends WebTestCase
 
         $client->request('GET', '/bible/jean/3?versets=16');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Jean 3');
+        // En-tête (design du 02/12/2026) : le livre en petit, le chapitre en grand ; le titre de la page garde « Jean 3 »
+        $this->assertSelectorTextContains('.bb-eyebrow', 'Jean');
+        $this->assertSelectorTextContains('h1', 'Chapitre 3');
+        $this->assertSelectorTextContains('title', 'Jean 3');
         $this->assertSelectorTextContains('#v16.is-selected', 'Car Dieu a tant aimé le monde');
         $this->assertSelectorExists('a[rel="next"][href="/bible/jean/4"]');
 

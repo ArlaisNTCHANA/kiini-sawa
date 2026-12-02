@@ -83,6 +83,7 @@ final class JournalExporter
             $months[$key][] = [
                 'date' => $this->day($d),
                 'type' => $n->getType()->label(),
+                'title' => $n->getTitle(),
                 'collection' => $n->getCollection()?->getName(),
                 'passage' => BibleReference::fromKey($n->getBibleRef())?->label(),
                 'location' => $n->getLocation(),
@@ -115,6 +116,9 @@ final class JournalExporter
             foreach ($entries as $e) {
                 $out[] = '';
                 $out[] = '— '.$e['date'].' · '.$e['type'].($e['collection'] ? ' · '.$e['collection'] : '').($e['passage'] ? ' · '.$e['passage'] : '').($e['location'] ? ' · '.$e['location'] : '');
+                if ($e['title']) {
+                    $out[] = mb_strtoupper($e['title']);
+                }
                 $out[] = $e['content'];
             }
         }

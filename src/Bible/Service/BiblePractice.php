@@ -3,6 +3,7 @@
 namespace App\Bible\Service;
 
 use App\Abonnement\Service\Entitlements;
+use App\Bible\Entity\BibleHighlight;
 use App\Compte\Entity\User;
 use App\Journal\Entity\ReflectionNote;
 use App\Journal\Enum\ReflectionType;
@@ -41,10 +42,11 @@ final class BiblePractice
     ) {
     }
 
-    public function addNote(User $user, BibleReference $ref, string $content, string $type): ReflectionNote
+    public function addNote(User $user, BibleReference $ref, string $content, string $type, ?string $title = null): ReflectionNote
     {
         $note = (new ReflectionNote())
             ->setUser($user)
+            ->setTitle($title)
             ->setContent($content)
             ->setDate(new \DateTime())
             ->setType(ReflectionType::tryFrom($type) ?? ReflectionType::REFLECTION)
@@ -53,6 +55,120 @@ final class BiblePractice
         $this->em->flush();
 
         return $note;
+    }
+
+    /** Modifier une note de la personne (titre, texte, type). Null si elle n'existe pas ou n'est pas à elle. */
+    public function updateNote(User $user, int $id, ?string $title, string $content, string $type): ?ReflectionNote
+    {
+        $note = $this->em->getRepository(ReflectionNote::class)->findOneBy(['id' => $id, 'user' => $user]);
+        if (!$note) {
+            return null;
+        }
+        $note->setTitle($title)->setContent($content)->setType(ReflectionType::tryFrom($type) ?? $note->getType());
+        $this->em->flush();
+
+        return $note;
+    }
+
+    public function deleteNote(User $user, int $id): bool
+    {
+        $note = $this->em->getRepository(ReflectionNote::class)->findOneBy(['id' => $id, 'user' => $user]);
+        if (!$note) {
+            return false;
+        }
+        $this->em->remove($note);
+        $this->em->flush();
+
+        return true;
+    }
+
+    /**
+     * Surligner les versets d'un passage dans une couleur, ou effacer le surlignage (couleur vide).
+     *
+     * @return list<int> versets touchés
+     */
+    public function highlight(User $user, BibleReference $ref, ?string $color): array
+    {
+        if (null === $ref->verseStart) {
+            throw new \InvalidArgumentException('Choisissez au moins un verset à surligner.');
+        }
+        if (null !== $color && '' !== $color && !isset(BibleHighlight::COLORS[$color])) {
+            throw new \InvalidArgumentException('Couleur inconnue.');
+        }
+        $verses = range($ref->verseStart, $ref->verseEnd ?? $ref->verseStart);
+        $existing = [];
+        foreach ($this->em->getRepository(BibleHighlight::class)->findBy(['user' => $user, 'book' => $ref->book, 'chapter' => $ref->chapter, 'verse' => $verses]) as $h) {
+            $existing[$h->getVerse()] = $h;
+        }
+        foreach ($verses as $v) {
+            if (null === $color || '' === $color) {
+                if (isset($existing[$v])) {
+                    $this->em->remove($existing[$v]);
+                }
+            } elseif (isset($existing[$v])) {
+                $existing[$v]->setColor($color);
+            } else {
+                $this->em->persist(new BibleHighlight($user, $ref->book, $ref->chapter, $v, $color));
+            }
+        }
+        $this->em->flush();
+
+        return $verses;
+    }
+
+    /**
+     * Tout ce que la personne a fait dans la Bible, dans l'ordre des livres : surlignages (groupés par versets qui se
+     * suivent et ont la même couleur) et notes. Filtres facultatifs : livre (code), couleur, type de note.
+     *
+     * @return list<array{book: string, chapter: int, highlights: list<array{ref: BibleReference, color: string}>, notes: list<ReflectionNote>}>
+     */
+    public function overview(User $user, ?string $book = null, ?string $color = null, ?string $type = null): array
+    {
+        $groups = [];
+        $add = function (string $b, int $c) use (&$groups): string {
+            $k = $b.' '.$c;
+            $groups[$k] ??= ['book' => $b, 'chapter' => $c, 'highlights' => [], 'notes' => []];
+
+            return $k;
+        };
+        if (null === $type || '' === $type) {
+            $criteria = ['user' => $user] + ($book ? ['book' => $book] : []) + ($color ? ['color' => $color] : []);
+            $rows = $this->em->getRepository(BibleHighlight::class)->findBy($criteria, ['book' => 'ASC', 'chapter' => 'ASC', 'verse' => 'ASC']);
+            $run = null;
+            foreach ($rows as $h) {
+                if ($run && $run['book'] === $h->getBook() && $run['chapter'] === $h->getChapter() && $run['color'] === $h->getColor() && $run['end'] + 1 === $h->getVerse()) {
+                    $run['end'] = $h->getVerse();
+                    continue;
+                }
+                if ($run) {
+                    $groups[$add($run['book'], $run['chapter'])]['highlights'][] = ['ref' => new BibleReference($run['book'], $run['chapter'], $run['start'], $run['end'] > $run['start'] ? $run['end'] : null), 'color' => $run['color']];
+                }
+                $run = ['book' => $h->getBook(), 'chapter' => $h->getChapter(), 'color' => $h->getColor(), 'start' => $h->getVerse(), 'end' => $h->getVerse()];
+            }
+            if ($run) {
+                $groups[$add($run['book'], $run['chapter'])]['highlights'][] = ['ref' => new BibleReference($run['book'], $run['chapter'], $run['start'], $run['end'] > $run['start'] ? $run['end'] : null), 'color' => $run['color']];
+            }
+        }
+        if (null === $color || '' === $color) {
+            $qb = $this->em->getRepository(ReflectionNote::class)->createQueryBuilder('n')
+                ->where('n.user = :user')->andWhere('n.bibleRef IS NOT NULL')->setParameter('user', $user)
+                ->orderBy('n.date', 'DESC')->setMaxResults(2000);
+            if ($book) {
+                $qb->andWhere('n.bibleRef LIKE :book')->setParameter('book', $book.' %');
+            }
+            if ($type && ReflectionType::tryFrom($type)) {
+                $qb->andWhere('n.type = :type')->setParameter('type', $type);
+            }
+            foreach ($qb->getQuery()->getResult() as $note) {
+                if ($ref = BibleReference::fromKey($note->getBibleRef())) {
+                    $groups[$add($ref->book, $ref->chapter)]['notes'][] = $note;
+                }
+            }
+        }
+        $order = array_flip(array_keys(BibleBooks::BOOKS));
+        uasort($groups, fn ($a, $b) => [$order[$a['book']] ?? 99, $a['chapter']] <=> [$order[$b['book']] ?? 99, $b['chapter']]);
+
+        return array_values($groups);
     }
 
     /**
@@ -121,7 +237,7 @@ final class BiblePractice
     /**
      * Notes et mises en pratique de la personne sur un chapitre (tous les passages de ce chapitre).
      *
-     * @return array{notes: list<ReflectionNote>, practices: list<array{kind: string, title: string, ref: BibleReference}>, verses: array<int, true>}
+     * @return array{notes: list<ReflectionNote>, practices: list<array{kind: string, title: string, ref: BibleReference}>, verses: array<int, true>, notesByVerse: array<int, list<int>>, highlights: array<int, string>}
      */
     public function forChapter(User $user, string $book, int $chapter): array
     {
@@ -145,16 +261,23 @@ final class BiblePractice
             }
         }
         $verses = [];
+        $byVerse = [];
         foreach ($notes as $note) {
             $ref = BibleReference::fromKey($note->getBibleRef());
             if ($ref && null !== $ref->verseStart) {
                 foreach (range($ref->verseStart, $ref->verseEnd ?? $ref->verseStart) as $v) {
                     $verses[$v] = true;
                 }
+                // La bulle de la marge se pose sur le dernier verset du passage commenté
+                $byVerse[$ref->verseEnd ?? $ref->verseStart][] = $note->getId();
             }
         }
+        $highlights = [];
+        foreach ($this->em->getRepository(BibleHighlight::class)->findBy(['user' => $user, 'book' => $book, 'chapter' => $chapter]) as $h) {
+            $highlights[$h->getVerse()] = $h->getColor();
+        }
 
-        return ['notes' => $notes, 'practices' => $practices, 'verses' => $verses];
+        return ['notes' => $notes, 'practices' => $practices, 'verses' => $verses, 'notesByVerse' => $byVerse, 'highlights' => $highlights];
     }
 
     /** @return array{0: ?GrowthGoal, 1: ?LifeGoal} l'objectif choisi, s'il appartient bien à la personne */

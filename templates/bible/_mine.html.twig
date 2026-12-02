@@ -1,40 +1,58 @@
-{# La Bible, lot 2 : ce que la personne connectée fait d'un passage (sélection, note, mise en pratique) et ce qu'elle en a
-   déjà fait. Inclus dans le composant Alpine du chapitre (variables sel, end, panel, refKey, refLabel). Voir
-   src/Bible/Service/BiblePractice.php. Parties : « toolbar », « panel », « list ». #}
+{# La Bible : ce que la personne connectée fait d'un passage (src/Bible/Service/BiblePractice.php). Inclus dans le
+   composant ksBibleChapter de la page du chapitre (sel, panel, editing, notes, refKey, refLabel). Parties : « panel »
+   (notes d'un verset, écrire ou modifier une note, mettre en pratique) et « list » (sous le chapitre). #}
 {% set kindsIcons = {action: 'target', rituel: 'repeat', agenda: 'calendar'} %}
-{% if part == 'toolbar' %}
-    <div class="bb-mine-tools" data-bible-mine-tools>
-        <button type="button" class="bb-toggle" @click="sel = null; end = null; panel = 'note'"><i data-lucide="pen-line" class="ks-ico" aria-hidden="true"></i> Commenter ce chapitre</button>
-        <button type="button" class="bb-toggle" @click="sel = null; end = null; panel = 'practice'"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Mettre en pratique</button>
-        <p class="bb-picker__hint" style="flex-basis: 100%;">Touchez un verset pour le choisir, puis un second pour prendre tout le groupe de versets.</p>
-    </div>
-{% elseif part == 'panel' %}
-    {# Barre de la sélection #}
-    <div class="bb-bar" x-show="sel !== null && !panel" x-cloak data-bible-selection>
-        <strong x-text="refLabel"></strong>
-        <button type="button" class="ks-btn ks-btn--primary ks-btn--sm" @click="panel = 'note'">Commenter</button>
-        <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" @click="panel = 'practice'">Mettre en pratique</button>
-        <button type="button" class="bb-bar__close" @click="sel = null; end = null" aria-label="Effacer la sélection">×</button>
-    </div>
-    {# Formulaires #}
-    <div class="bb-sheet" x-show="panel" x-cloak role="dialog" aria-modal="false" :aria-label="refLabel" @keydown.escape.window="panel = null">
-        <div class="bb-sheet__head"><strong x-text="refLabel"></strong><button type="button" class="bb-bar__close" @click="panel = null" aria-label="Fermer">×</button></div>
-        <form method="post" action="{{ path('app_bible_practice_note') }}" x-show="panel === 'note'" data-bible-note-form>
+{% set noteTypes = constant('App\\Bible\\Service\\BiblePractice::NOTE_TYPES') %}
+{% if part == 'panel' %}
+    <div class="bb-sheet" x-show="panel" x-cloak role="dialog" aria-modal="false" :aria-label="refLabel" @keydown.escape.window="if (editing) { editing = null; clear(); } panel = null">
+        <div class="bb-sheet__head">
+            <strong x-text="panel === 'notes' ? cfg.title + ':' + noteVerse : (editing ? 'Modifier ma note · ' + (editing.label || cfg.title) : refLabel)"></strong>
+            <button type="button" class="bb-bar__close" @click="if (editing) { editing = null; clear(); } panel = null" aria-label="Fermer">×</button>
+        </div>
+
+        {# Les notes d'un verset (bulle de la marge) #}
+        <div x-show="panel === 'notes'" data-bible-verse-notes>
+            <template x-for="note in notesFor(noteVerse || 0)" :key="note.id">
+                <article class="bb-note bb-note--sheet">
+                    <p class="bb-note__meta"><span x-text="note.label"></span> · <span x-text="note.typeLabel"></span> · <span x-text="note.date"></span></p>
+                    <h3 class="bb-note__title" x-show="note.title" x-text="note.title"></h3>
+                    <p class="bb-note__text" x-text="note.content"></p>
+                    <button type="button" class="bb-link bb-linkbtn" @click="editNote(note)">Modifier</button>
+                </article>
+            </template>
+        </div>
+
+        {# Écrire ou modifier une note #}
+        <form method="post" :action="editing ? '{{ path('app_bible_practice_note') }}/' + editing.id : '{{ path('app_bible_practice_note') }}'" x-show="panel === 'note'" data-bible-note-form>
             <input type="hidden" name="_token" value="{{ csrf_token('bible_practice') }}">
             <input type="hidden" name="ref" :value="refKey">
             <input type="hidden" name="traduction" value="{{ translation }}">
+            <label class="bb-field">Titre <small style="font-weight: 400; color: var(--fg-muted);">(facultatif)</small>
+                <input type="text" name="title" class="ks-input" maxlength="160" placeholder="Par exemple : Dieu pourvoit" :value="editing ? (editing.title || '') : ''">
+            </label>
             <label class="bb-field">Ma note
-                <textarea name="content" class="ks-input" rows="5" required maxlength="20000" placeholder="Ce que ce passage me dit, ce que je retiens, ma prière…"></textarea>
+                <textarea name="content" class="ks-input" rows="6" required maxlength="20000" placeholder="Ce que ce passage me dit, ce que je retiens, ma prière…" x-effect="if (panel === 'note') $el.value = editing ? editing.content : ''"></textarea>
             </label>
-            <label class="bb-field">Type
-                <select name="type" class="ks-input">
-                    {% for value, label in constant('App\\Bible\\Service\\BiblePractice::NOTE_TYPES') %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
-                </select>
-            </label>
+            <div class="bb-field">Type
+                <div class="bb-chips" role="radiogroup">
+                    {% for value, label in noteTypes %}
+                        <label class="bb-chip"><input type="radio" name="type" value="{{ value }}" :checked="editing ? editing.type === '{{ value }}' : {{ loop.first ? 'true' : 'false' }}"> <span>{{ label }}</span></label>
+                    {% endfor %}
+                </div>
+            </div>
             <p class="bb-picker__hint">Votre note reste privée. Elle s'affiche sous ce passage et dans votre journal.</p>
-            <button type="submit" class="ks-btn ks-btn--primary">Enregistrer ma note</button>
+            <div style="display: flex; gap: .5rem; align-items: center; flex-wrap: wrap;">
+                <button type="submit" class="ks-btn ks-btn--primary" x-text="editing ? 'Enregistrer les changements' : 'Enregistrer ma note'">Enregistrer ma note</button>
+            </div>
         </form>
-        <form method="post" action="{{ path('app_bible_practice_practice') }}" x-show="panel === 'practice'" x-data="{ kind: '{{ goals.growth is empty ? 'rituel' : 'action' }}' }" data-bible-practice-form>
+        <form method="post" x-show="panel === 'note' && editing" :action="editing ? '{{ path('app_bible_practice_note') }}/' + editing.id + '/supprimer' : '#'" onsubmit="return confirm('Supprimer cette note ? Elle disparaîtra aussi de votre journal.');" data-bible-note-delete style="margin-top: .5rem;">
+            <input type="hidden" name="_token" value="{{ csrf_token('bible_practice') }}">
+            <input type="hidden" name="ref" value="{{ code }} {{ chapter }}">
+            <input type="hidden" name="traduction" value="{{ translation }}">
+            <button type="submit" class="bb-link bb-linkbtn bb-danger"><i data-lucide="trash-2" class="ks-ico" aria-hidden="true"></i> Supprimer cette note</button>
+        </form>
+
+    <form method="post" action="{{ path('app_bible_practice_practice') }}" x-show="panel === 'practice'" x-data="{ kind: '{{ goals.growth is empty ? 'rituel' : 'action' }}' }" data-bible-practice-form>
             <input type="hidden" name="_token" value="{{ csrf_token('bible_practice') }}">
             <input type="hidden" name="ref" :value="refKey">
             <input type="hidden" name="traduction" value="{{ translation }}">
@@ -74,18 +92,23 @@
     </div>
 {% elseif part == 'list' %}
     <section id="mes-notes" class="bb-mine" data-bible-mine>
-        <h2>Mes notes et mises en pratique</h2>
+        <div class="bb-mine__head">
+            <h2>Mes notes et mises en pratique</h2>
+            <a class="bb-link" href="{{ path('app_bible_practice_overview') }}">Tout voir</a>
+        </div>
         {% if mine.notes is empty and mine.practices is empty %}
-            <p class="bb-picker__hint">Rien encore sur ce chapitre. Choisissez un verset pour écrire ce qu'il vous dit, ou le mettre en pratique.</p>
+            <p class="bb-picker__hint">Rien encore sur ce chapitre. Choisissez un verset pour le surligner, écrire ce qu'il vous dit, ou le mettre en pratique.</p>
         {% endif %}
         {% for note in mine.notes %}
             {% set r = bible_ref(note.bibleRef) %}
             <article class="ks-card bb-note" data-bible-note>
                 <p class="bb-note__meta">
                     {% if r and r.verseStart %}<a class="bb-link" href="#v{{ r.verseStart }}">{{ r.label }}</a>{% else %}{{ r ? r.label }}{% endif %}
-                    · {{ constant('App\\Bible\\Service\\BiblePractice::NOTE_TYPES')[note.type.value] ?? 'Note' }} · {{ note.date|date('d/m/Y') }}
+                    · {{ note.type.label }} · {{ note.date|date('d/m/Y') }}
                 </p>
+                {% if note.title %}<h3 class="bb-note__title">{{ note.title }}</h3>{% endif %}
                 <p class="bb-note__text">{{ note.content|nl2br }}</p>
+                <button type="button" class="bb-link bb-linkbtn" @click="editNote(notes.find((x) => x.id === {{ note.id }}))" data-bible-note-edit="{{ note.id }}"><i data-lucide="pencil" class="ks-ico" aria-hidden="true"></i> Modifier</button>
             </article>
         {% endfor %}
         {% if mine.practices is not empty %}

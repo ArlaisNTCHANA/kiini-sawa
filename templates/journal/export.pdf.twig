@@ -17,6 +17,7 @@
     .meta { color: #64748b; font-size: 8.5pt; margin-bottom: 1mm; }
     .meta strong { color: #2E6B53; }
     .passage { color: #9A6B12; }
+    .title { font-family: 'Playfair Display', 'DejaVu Serif', serif; font-size: 12.5pt; color: #0f172a; margin: 0 0 1mm; }
     .content { margin: 0; }
     .empty { color: #64748b; font-style: italic; }
 </style>
@@ -33,6 +34,7 @@
     {% for e in entries %}
         <div class="note">
             <div class="meta"><strong>{{ e.date }}</strong> · {{ e.type }}{% if e.collection %} · {{ e.collection }}{% endif %}{% if e.passage %} · <span class="passage">{{ e.passage }}</span>{% endif %}{% if e.location %} · {{ e.location }}{% endif %}</div>
+            {% if e.title %}<div class="title">{{ e.title }}</div>{% endif %}
             <p class="content">{{ e.content|nl2br }}</p>
         </div>
     {% endfor %}
