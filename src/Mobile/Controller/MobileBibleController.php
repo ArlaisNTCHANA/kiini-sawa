@@ -7,6 +7,8 @@ use App\Bible\Service\BibleBooks;
 use App\Bible\Service\BibleLibrary;
 use App\Bible\Service\BiblePractice;
 use App\Bible\Service\BibleReference;
+use App\Bible\Service\ReadingPlans;
+use App\Bible\Service\VerseOfDay;
 use App\Journal\Entity\ReflectionNote;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -191,6 +193,100 @@ final class MobileBibleController extends AbstractController
         }
 
         return $this->jsonNoStore(['ok' => true, 'passage' => $ref->key(), 'libelle' => $ref->label()], Response::HTTP_CREATED);
+    }
+
+    /** Verset du jour et lecture du jour des plans en cours (écran « Aujourd'hui » de l'application). */
+    #[Route('/api/mobile/v1/bible/aujourdhui', name: 'api_mobile_v1_bible_today', methods: ['GET'])]
+    public function today(VerseOfDay $verseOfDay, ReadingPlans $plans): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        $v = $verseOfDay->forUser($user);
+
+        return $this->jsonNoStore([
+            'verset' => $v ? ['passage' => $v['ref']->key(), 'libelle' => $v['ref']->label(), 'texte' => $v['text'], 'personnel' => $v['mine']] : null,
+            'lectures' => array_map(fn ($p) => self::planStatus($plans->status($p)), $plans->active($user)),
+        ]);
+    }
+
+    #[Route('/api/mobile/v1/bible/plans', name: 'api_mobile_v1_bible_plans', methods: ['GET'])]
+    public function plans(ReadingPlans $plans): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        $out = [];
+        foreach (ReadingPlans::PLANS as $key => $p) {
+            $progress = $plans->progress($user, $key);
+            $out[] = ['cle' => $key, 'titre' => $p[0], 'description' => $p[1], 'jours' => $p[2], 'suivi' => $progress ? self::planStatus($plans->status($progress)) : null];
+        }
+
+        return $this->jsonNoStore(['plans' => $out]);
+    }
+
+    #[Route('/api/mobile/v1/bible/plans/{key}', name: 'api_mobile_v1_bible_plan', requirements: ['key' => '[a-z0-9-]+'], methods: ['GET'])]
+    public function plan(string $key, ReadingPlans $plans): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        if (!ReadingPlans::exists($key)) {
+            return $this->jsonError('Plan inconnu.', Response::HTTP_NOT_FOUND, 'PLAN_NOT_FOUND');
+        }
+        $progress = $plans->progress($user, $key);
+        $days = [];
+        foreach ($plans->calendar($key) as $i => $chapters) {
+            $days[] = ['jour' => $i + 1, 'libelle' => ReadingPlans::label($chapters), 'chapitres' => array_map(fn ($c) => ['livre' => $c[0], 'chapitre' => $c[1]], $chapters), 'lu' => $progress?->isDone($i + 1) ?? false];
+        }
+        $p = ReadingPlans::PLANS[$key];
+
+        return $this->jsonNoStore(['cle' => $key, 'titre' => $p[0], 'description' => $p[1], 'jours' => $p[2],
+            'suivi' => $progress ? self::planStatus($plans->status($progress)) : null, 'calendrier' => $days]);
+    }
+
+    #[Route('/api/mobile/v1/bible/plans/{key}/commencer', name: 'api_mobile_v1_bible_plan_start', requirements: ['key' => '[a-z0-9-]+'], methods: ['POST'])]
+    public function startPlan(string $key, ReadingPlans $plans): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        if (!ReadingPlans::exists($key)) {
+            return $this->jsonError('Plan inconnu.', Response::HTTP_NOT_FOUND, 'PLAN_NOT_FOUND');
+        }
+        [$progress, $habit] = $plans->start($user, $key);
+
+        return $this->jsonNoStore(['suivi' => self::planStatus($plans->status($progress)), 'rituelCree' => $habit], Response::HTTP_CREATED);
+    }
+
+    #[Route('/api/mobile/v1/bible/plans/{key}/jour', name: 'api_mobile_v1_bible_plan_day', requirements: ['key' => '[a-z0-9-]+'], methods: ['POST'])]
+    public function planDay(string $key, Request $request, ReadingPlans $plans): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        $progress = ReadingPlans::exists($key) ? $plans->progress($user, $key) : null;
+        if (!$progress) {
+            return $this->jsonError('Ce plan n\'est pas en cours.', Response::HTTP_NOT_FOUND, 'PLAN_NOT_STARTED');
+        }
+        $data = $this->decodeJson($request) ?? [];
+        try {
+            $plans->markDay($progress, (int) ($data['jour'] ?? 0), (bool) ($data['fait'] ?? true));
+        } catch (\InvalidArgumentException $e) {
+            return $this->jsonError($e->getMessage(), Response::HTTP_BAD_REQUEST, 'INVALID_DAY');
+        }
+
+        return $this->jsonNoStore(['suivi' => self::planStatus($plans->status($progress)), 'termine' => null !== $progress->getFinishedAt()]);
+    }
+
+    #[Route('/api/mobile/v1/bible/plans/{key}/arreter', name: 'api_mobile_v1_bible_plan_stop', requirements: ['key' => '[a-z0-9-]+'], methods: ['POST'])]
+    public function stopPlan(string $key, ReadingPlans $plans): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        $progress = ReadingPlans::exists($key) ? $plans->progress($user, $key) : null;
+        if ($progress) {
+            $plans->stop($progress);
+        }
+
+        return $this->jsonNoStore(['ok' => true]);
+    }
+
+    /** @return array<string, mixed> */
+    private static function planStatus(array $st): array
+    {
+        return ['cle' => $st['key'], 'titre' => $st['title'], 'total' => $st['total'], 'lus' => $st['done'], 'jour' => $st['next'],
+            'retard' => $st['behind'], 'pourcentage' => $st['percent'], 'libelle' => $st['nextLabel'],
+            'chapitres' => array_map(fn ($c) => ['livre' => $c[0], 'chapitre' => $c[1]], $st['nextChapters'])];
     }
 
     /** @return array<string, mixed> */

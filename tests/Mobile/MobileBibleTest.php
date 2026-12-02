@@ -130,4 +130,35 @@ final class MobileBibleTest extends WebTestCase
         $this->assertSame(200, $this->api('DELETE', '/api/mobile/v1/bible/notes/'.$note['id'], bearer: $token)['status']);
         $this->assertSame([], $this->api('GET', '/api/mobile/v1/bible/JOH/3', bearer: $token)['json']['notes']);
     }
+
+    /** Lot 3 (02/12/2026) : verset du jour et plans de lecture depuis le téléphone. */
+    public function testVerseOfTheDayAndReadingPlansFromThePhone(): void
+    {
+        [, $token] = $this->login();
+        $today = $this->api('GET', '/api/mobile/v1/bible/aujourdhui', bearer: $token)['json'];
+        $this->assertNotEmpty($today['verset']['texte']);
+        $this->assertFalse($today['verset']['personnel']);
+        $this->assertSame([], $today['lectures']);
+
+        $plans = $this->api('GET', '/api/mobile/v1/bible/plans', bearer: $token)['json']['plans'];
+        $this->assertSame(['bible-un-an', 'nouveau-testament-90-jours', 'evangiles-30-jours', 'psaumes-30-jours', 'proverbes-31-jours'], array_column($plans, 'cle'));
+
+        $res = $this->api('POST', '/api/mobile/v1/bible/plans/proverbes-31-jours/commencer', bearer: $token);
+        $this->assertSame(201, $res['status']);
+        $this->assertTrue($res['json']['rituelCree']);
+        $this->assertSame([1, 'Proverbes 1', [['livre' => 'PRO', 'chapitre' => 1]]], [$res['json']['suivi']['jour'], $res['json']['suivi']['libelle'], $res['json']['suivi']['chapitres']]);
+
+        $res = $this->api('POST', '/api/mobile/v1/bible/plans/proverbes-31-jours/jour', ['jour' => 1, 'fait' => true], $token);
+        $this->assertSame(2, $res['json']['suivi']['jour']);
+        $this->assertSame(400, $this->api('POST', '/api/mobile/v1/bible/plans/proverbes-31-jours/jour', ['jour' => 40], $token)['status']);
+
+        $plan = $this->api('GET', '/api/mobile/v1/bible/plans/proverbes-31-jours', bearer: $token)['json'];
+        $this->assertCount(31, $plan['calendrier']);
+        $this->assertTrue($plan['calendrier'][0]['lu']);
+        $this->assertSame('Proverbes 2', $this->api('GET', '/api/mobile/v1/bible/aujourdhui', bearer: $token)['json']['lectures'][0]['libelle']);
+
+        $this->api('POST', '/api/mobile/v1/bible/plans/proverbes-31-jours/arreter', bearer: $token);
+        $this->assertSame([], $this->api('GET', '/api/mobile/v1/bible/aujourdhui', bearer: $token)['json']['lectures']);
+        $this->assertSame(404, $this->api('GET', '/api/mobile/v1/bible/plans/inconnu', bearer: $token)['status']);
+    }
 }
