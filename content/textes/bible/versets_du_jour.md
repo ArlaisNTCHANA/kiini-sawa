@@ -1,0 +1,64 @@
+Versets proposés comme « verset du jour » quand la personne n'a pas encore de versets surlignés (un jour sur deux, ses propres versets surlignés reviennent). Une référence par ligne, commençant par « - » ; le texte vient de la Louis Segond 1910.
+
+- Jérémie 29:11
+- Proverbes 16:3
+- Proverbes 16:9
+- Proverbes 3:5-6
+- Proverbes 4:23
+- Proverbes 21:5
+- Proverbes 19:21
+- Psaume 1:1-3
+- Psaume 23:1-3
+- Psaume 37:4-5
+- Psaume 90:12
+- Psaume 119:105
+- Psaume 139:14
+- Psaume 46:2
+- Psaume 27:1
+- Ésaïe 40:31
+- Ésaïe 41:10
+- Ésaïe 43:19
+- Josué 1:9
+- Deutéronome 31:8
+- Néhémie 8:10
+- Habacuc 2:2-3
+- Lamentations 3:22-23
+- Michée 6:8
+- Ecclésiaste 3:1
+- Matthieu 6:33
+- Matthieu 5:14-16
+- Matthieu 7:24
+- Matthieu 11:28-29
+- Matthieu 25:21
+- Marc 10:45
+- Luc 14:28
+- Luc 16:10
+- Jean 3:16
+- Jean 10:10
+- Jean 15:5
+- Jean 14:27
+- Romains 8:28
+- Romains 12:2
+- Romains 12:6
+- 1 Corinthiens 10:31
+- 1 Corinthiens 13:4-7
+- 1 Corinthiens 15:58
+- 2 Corinthiens 5:17
+- 2 Corinthiens 12:9
+- Galates 6:9
+- Éphésiens 2:10
+- Éphésiens 5:15-16
+- Philippiens 1:6
+- Philippiens 3:13-14
+- Philippiens 4:6-7
+- Philippiens 4:13
+- Colossiens 3:23
+- 1 Thessaloniciens 5:16-18
+- 2 Timothée 1:7
+- 2 Timothée 3:16-17
+- Hébreux 12:1-2
+- Jacques 1:5
+- Jacques 1:22
+- 1 Pierre 4:10
+- 1 Pierre 5:7
+- 1 Jean 4:18

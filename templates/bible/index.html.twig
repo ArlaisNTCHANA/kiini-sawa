@@ -9,6 +9,10 @@
     <h1 class="ks-header__title">{{ t('bible.titre', 'La Bible') }}</h1>
     <p class="ks-header__lead">{{ t('bible.intro', 'Lisez, cherchez un passage et comparez les traductions. La Bible est gratuite pour tous, avec ou sans compte.') }}</p>
     {% include 'bible/_search.html.twig' %}
+    <nav class="bb-choices" style="margin-bottom: 1rem;" aria-label="Raccourcis" data-bible-shortcuts>
+        <a href="{{ path('app_bible_plans') }}"><i data-lucide="calendar-check" class="ks-ico" aria-hidden="true"></i> Plans de lecture</a>
+        {% if app.user %}<a href="{{ path('app_bible_practice_overview') }}"><i data-lucide="notebook-pen" class="ks-ico" aria-hidden="true"></i> Mes surlignages et notes</a>{% endif %}
+    </nav>
     <details class="ks-card" data-bible-goto style="margin-bottom: 1rem;">
         <summary class="bb-link" style="cursor: pointer; font-weight: 600;">Choisir un livre, un chapitre, un verset</summary>
         {% include 'bible/_picker.html.twig' with {start: null} %}

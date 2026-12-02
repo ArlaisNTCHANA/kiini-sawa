@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Plans de lecture de la Bible{% endblock %}
+
+{% block body %}
+{% include 'bible/_style.html.twig' %}
+{% if not app.user %}{% include 'shared/_public_header.html.twig' %}{% endif %}
+<div class="bb-wrap" data-bible-plans>
+    <a href="{{ path('app_bible_index') }}" class="ks-header__back">← La Bible</a>
+    <header class="bb-head">
+        <span class="bb-eyebrow">La Bible</span>
+        <h1 class="bb-title">{{ t('bible.plans.titre', 'Plans de lecture') }}</h1>
+    </header>
+    <p class="ks-header__lead">{{ t('bible.plans.intro', 'Choisissez un parcours : chaque jour, sa lecture. Le plan devient un rituel dans Mon quotidien, et vous reprenez toujours là où vous en étiez.') }}</p>
+
+    <div class="bb-plans">
+        {% for key, p in plans %}
+            {% set st = mine[key] ?? null %}
+            <article class="ks-card bb-plan" data-bible-plan="{{ key }}">
+                <div class="bb-plan__head">
+                    <h2>{{ p[0] }}</h2>
+                    <span class="bb-plan__days">{{ p[2] }} jours</span>
+                </div>
+                <p>{{ p[1] }}</p>
+                {% if st %}
+                    <div class="bb-progress" role="progressbar" aria-valuenow="{{ st.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement"><span style="width: {{ st.percent }}%;"></span></div>
+                    <p class="bb-plan__status" data-no-bible-refs>{{ st.done }} jour{{ st.done > 1 ? 's' }} lu{{ st.done > 1 ? 's' }} sur {{ st.total }}{% if st.nextLabel %} · prochaine lecture : {{ st.nextLabel }}{% endif %}</p>
+                    <a class="ks-btn ks-btn--primary ks-btn--sm" href="{{ path('app_bible_plan_show', {key: key}) }}">Continuer</a>
+                {% elseif app.user %}
+                    <div style="display: flex; gap: .5rem; flex-wrap: wrap;">
+                        <form method="post" action="{{ path('app_bible_plan_start', {key: key}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('bible_plan') }}">
+                            <button type="submit" class="ks-btn ks-btn--primary ks-btn--sm">Commencer</button>
+                        </form>
+                        <a class="ks-btn ks-btn--ghost ks-btn--sm" href="{{ path('app_bible_plan_show', {key: key}) }}">Voir le calendrier</a>
+                    </div>
+                {% else %}
+                    <a class="ks-btn ks-btn--secondary ks-btn--sm" href="{{ path('app_register', {utm_source: 'bible', utm_content: 'plan-' ~ key}) }}">Créer mon compte gratuit pour commencer</a>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

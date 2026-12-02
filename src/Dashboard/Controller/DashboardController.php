@@ -41,7 +41,7 @@ class DashboardController extends AbstractController
     }
 
     #[Route('/dashboard', name: 'app_dashboard', methods: ['GET'])]
-    public function index(EntityManagerInterface $entityManager, DashboardData $dashboard, \App\Defis\Service\ChallengeService $challenges, \App\Dashboard\Service\NextStep $nextStep): Response
+    public function index(EntityManagerInterface $entityManager, DashboardData $dashboard, \App\Defis\Service\ChallengeService $challenges, \App\Dashboard\Service\NextStep $nextStep, \App\Bible\Service\VerseOfDay $verseOfDay, \App\Bible\Service\ReadingPlans $readingPlans): Response
     {
         /** @var User $user */
         $user = $this->getUser();
@@ -65,6 +65,9 @@ class DashboardController extends AbstractController
             'journeyWeek' => $journey && !$journey->isFinished() ? \App\Methode\Service\Journey::PLAN[$journey->currentWeek()] + ['n' => $journey->currentWeek()] : null,
             'user' => $user,
             'quote' => $dashboard->quote(),
+            // La Bible (02/12/2026) : verset du jour et lecture du jour des plans en cours
+            'verseOfDay' => $verseOfDay->forUser($user),
+            'readings' => array_map(fn ($p) => $readingPlans->status($p), $readingPlans->active($user)),
             'stats' => $dashboard->stats($habits),
             'deadlines' => $dashboard->upcomingDeadlines($user),
             'habits' => $habits,

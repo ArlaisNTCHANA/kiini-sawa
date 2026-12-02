@@ -1,0 +1,43 @@
+{# « Aujourd'hui » (02/12/2026) : le verset du jour (VerseOfDay) et la lecture du jour des plans en cours (ReadingPlans).
+   Variables : verseOfDay (ou null), readings (liste des statuts des plans en cours). #}
+{% if verseOfDay or readings is not empty %}
+<section class="ks-card bb-dash" data-bible-today style="max-width: 1100px; margin: 1.25rem auto 0;">
+    {% if verseOfDay %}
+        {% set r = verseOfDay.ref %}
+        <p class="ks-eyebrow" style="margin: 0;"><i data-lucide="book-open" class="ks-ico" aria-hidden="true"></i> {{ verseOfDay.mine ? 'Un verset que vous avez surligné' : 'Le verset du jour' }}</p>
+        <blockquote class="bb-dash__verse" data-bible-verse-of-day>« {{ verseOfDay.text }} »</blockquote>
+        <div class="bb-dash__actions">
+            <a class="bb-link" style="font-weight: 700;" href="{{ path('app_bible_chapter', {livre: bible_book_slug(r.book), chapitre: r.chapter} + (r.verses ? {versets: r.verses} : {})) }}{{ r.verseStart ? '#v' ~ r.verseStart }}">{{ r.label }} · lire le chapitre</a>
+        </div>
+    {% endif %}
+    {% for st in readings %}
+        <div class="bb-dash__reading" data-bible-reading="{{ st.key }}">
+            <div style="flex: 1; min-width: 200px;">
+                <p class="ks-eyebrow" style="margin: 0;"><i data-lucide="calendar-check" class="ks-ico" aria-hidden="true"></i> {{ st.title }}{% if st.next %} · jour {{ st.next }}{% endif %}</p>
+                <p style="margin: .2rem 0 0; font-weight: 600;" data-no-bible-refs>{{ st.nextLabel ?? 'Plan terminé. Bravo !' }}{% if st.behind > 0 %} <small style="color: var(--fg-muted); font-weight: 400;">({{ st.behind }} jour{{ st.behind > 1 ? 's' }} de retard)</small>{% endif %}</p>
+            </div>
+            {% if st.next %}
+                <div style="display: flex; gap: .5rem; flex-wrap: wrap;">
+                    <a class="ks-btn ks-btn--secondary ks-btn--sm" href="{{ path('app_bible_plan_show', {key: st.key}) }}">Lire</a>
+                    <form method="post" action="{{ path('app_bible_plan_day', {key: st.key}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('bible_plan') }}">
+                        <input type="hidden" name="jour" value="{{ st.next }}">
+                        <input type="hidden" name="fait" value="1">
+                        <input type="hidden" name="retour" value="{{ path('app_dashboard') }}">
+                        <button type="submit" class="ks-btn ks-btn--primary ks-btn--sm"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> Lu</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    {% if readings is empty %}
+        <p style="margin: .6rem 0 0; font-size: .88rem;"><a class="bb-link" href="{{ path('app_bible_plans') }}">Suivre un plan de lecture de la Bible</a></p>
+    {% endif %}
+</section>
+<style>
+    .bb-dash__verse { font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.6; color: var(--fg); margin: .5rem 0 .4rem; padding-left: .9rem; border-left: 3px solid var(--gold); }
+    .bb-dash__actions { font-size: .9rem; }
+    .bb-dash__reading { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); }
+    .bb-dash .bb-link { color: var(--primary); text-decoration: none; }
+</style>
+{% endif %}

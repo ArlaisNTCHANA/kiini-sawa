@@ -57,6 +57,21 @@ final class BibleController extends AbstractController
         return $this->render('bible/search.html.twig', ['q' => $q, 'translation' => $translation] + $found);
     }
 
+    /** Les plans de lecture (liste publique ; le suivi demande un compte). */
+    #[Route('/plans', name: 'plans', methods: ['GET'])]
+    public function plans(\App\Bible\Service\ReadingPlans $plans): Response
+    {
+        $user = $this->getUser();
+        $mine = [];
+        if ($user instanceof User) {
+            foreach ($plans->active($user) as $p) {
+                $mine[$p->getPlan()] = $plans->status($p);
+            }
+        }
+
+        return $this->render('bible/plans.html.twig', ['plans' => \App\Bible\Service\ReadingPlans::PLANS, 'mine' => $mine]);
+    }
+
     #[Route('/a-propos', name: 'about', methods: ['GET'])]
     public function about(): Response
     {

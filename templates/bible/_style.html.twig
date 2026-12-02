@@ -111,6 +111,28 @@
     .bb-ov h2 a { color: var(--primary-dark); text-decoration: none; }
     .bb-ov__hl { display: block; padding: .6rem .8rem; border-radius: var(--r-md); margin-bottom: .4rem; color: var(--fg); text-decoration: none; font-family: var(--font-serif); line-height: 1.6; }
     .bb-ov__hl strong { font-family: var(--font-sans, inherit); font-size: .8rem; color: var(--primary-dark); margin-right: .25rem; }
+    /* Plans de lecture et verset du jour (02/12/2026) */
+    .bb-plans { display: grid; gap: .9rem; margin-top: 1.25rem; }
+    .bb-plan h2 { font-family: var(--font-serif); font-size: 1.2rem; margin: 0; color: var(--primary-dark); }
+    .bb-plan__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .bb-plan__days { font-size: .8rem; color: var(--fg-muted); white-space: nowrap; }
+    .bb-plan > p { color: var(--fg-light); margin: .35rem 0 .75rem; line-height: 1.55; }
+    .bb-plan__status { font-size: .85rem; color: var(--fg-muted); margin: .4rem 0 .6rem; }
+    .bb-plan__behind { font-size: .88rem; background: var(--gold-soft); color: var(--fg-light); padding: .5rem .75rem; border-radius: var(--r-md); margin: .5rem 0; }
+    .bb-progress { height: 8px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; }
+    .bb-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--gold)); border-radius: inherit; }
+    .bb-today { margin: 1rem 0 1.5rem; }
+    .bb-today__title { font-family: var(--font-serif); font-size: 1.45rem; color: var(--fg); margin: .1rem 0 .6rem; }
+    .bb-today__chapters { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .bb-calendar summary { cursor: pointer; margin-bottom: .6rem; }
+    .bb-calendar__list { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+    .bb-calendar__list li { display: flex; align-items: center; gap: .75rem; padding: .45rem .6rem; border-radius: var(--r-md); background: var(--card-bg); border: 1px solid var(--border); font-size: .9rem; }
+    .bb-calendar__list li.is-done { color: var(--fg-muted); }
+    .bb-calendar__list li.is-done .bb-calendar__label { text-decoration: line-through; }
+    .bb-calendar__n { width: 2.2rem; font-weight: 700; color: var(--primary); }
+    .bb-calendar__label { flex: 1; }
+    .bb-check { width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--border-strong, var(--border)); background: var(--card-bg); color: #fff; font-weight: 800; cursor: pointer; }
+    .bb-check.is-on { background: var(--primary); border-color: var(--primary); }
     .bb-compare { display: grid; grid-template-columns: 2rem 1fr 1fr; gap: .4rem 1rem; font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.7; }
     .bb-compare .bb-n { font-family: inherit; font-size: .75rem; font-weight: 700; color: var(--primary); padding-top: .3rem; }
     .bb-compare .bb-head-cell { font-family: var(--font-sans, inherit); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-muted); }

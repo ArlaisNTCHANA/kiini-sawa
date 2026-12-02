@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ plan[0] }}{% endblock %}
+
+{% block body %}
+{% include 'bible/_style.html.twig' %}
+<div class="bb-wrap" data-bible-plan-page="{{ key }}">
+    <a href="{{ path('app_bible_plans') }}" class="ks-header__back">← Plans de lecture</a>
+    <header class="bb-head">
+        <span class="bb-eyebrow">Plan de lecture</span>
+        <h1 class="bb-title">{{ plan[0] }}</h1>
+    </header>
+    <p class="ks-header__lead">{{ plan[1] }}</p>
+
+    {% if status %}
+        <section class="ks-card bb-today" data-bible-plan-today>
+            <div class="bb-progress" role="progressbar" aria-valuenow="{{ status.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement"><span style="width: {{ status.percent }}%;"></span></div>
+            <p class="bb-plan__status">{{ status.done }} jour{{ status.done > 1 ? 's' }} lu{{ status.done > 1 ? 's' }} sur {{ status.total }} · {{ status.percent }} %</p>
+            {% if status.next %}
+                <p class="bb-eyebrow" style="margin-top: .75rem;">Jour {{ status.next }}</p>
+                <h2 class="bb-today__title" data-no-bible-refs>{{ status.nextLabel }}</h2>
+                {% if status.behind > 0 %}
+                    <p class="bb-plan__behind" data-bible-plan-behind>Vous avez {{ status.behind }} jour{{ status.behind > 1 ? 's' }} de retard : pas d'inquiétude, reprenez simplement ici. Lire deux jours d'un coup quelques fois suffit à rattraper.</p>
+                {% endif %}
+                <div class="bb-today__chapters">
+                    {% for c in days[status.next - 1].chapters %}
+                        <a class="ks-btn ks-btn--secondary ks-btn--sm" href="{{ path('app_bible_chapter', {livre: c.slug, chapitre: c.chapter}) }}"><i data-lucide="book-open" class="ks-ico" aria-hidden="true"></i> {{ c.label }}</a>
+                    {% endfor %}
+                </div>
+                <form method="post" action="{{ path('app_bible_plan_day', {key: key}) }}" style="margin-top: 1rem;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('bible_plan') }}">
+                    <input type="hidden" name="jour" value="{{ status.next }}">
+                    <input type="hidden" name="fait" value="1">
+                    <button type="submit" class="ks-btn ks-btn--primary" data-bible-plan-done><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> J'ai lu le jour {{ status.next }}</button>
+                </form>
+            {% else %}
+                <h2 class="bb-today__title">Plan terminé. Bravo !</h2>
+            {% endif %}
+        </section>
+    {% else %}
+        <form method="post" action="{{ path('app_bible_plan_start', {key: key}) }}" style="margin: 1rem 0 1.5rem;">
+            <input type="hidden" name="_token" value="{{ csrf_token('bible_plan') }}">
+            <button type="submit" class="ks-btn ks-btn--primary">Commencer ce plan aujourd'hui</button>
+        </form>
+    {% endif %}
+
+    <details data-no-bible-refs class="bb-calendar" {{ status ? '' : 'open' }}>
+        <summary class="bb-link">Le calendrier complet ({{ plan[2] }} jours)</summary>
+        <ol class="bb-calendar__list">
+            {% for day in days %}
+                {% set n = loop.index %}
+                {% set done = progress and progress.isDone(n) %}
+                <li class="{{ done ? 'is-done' }}" data-bible-plan-day="{{ n }}">
+                    <span class="bb-calendar__n">{{ n }}</span>
+                    <span class="bb-calendar__label">{{ day.label }}</span>
+                    {% if progress %}
+                        <form method="post" action="{{ path('app_bible_plan_day', {key: key}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('bible_plan') }}">
+                            <input type="hidden" name="jour" value="{{ n }}">
+                            <input type="hidden" name="fait" value="{{ done ? '0' : '1' }}">
+                            <button type="submit" class="bb-check{{ done ? ' is-on' }}" aria-label="{{ done ? 'Marquer le jour ' ~ n ~ ' comme non lu' : 'Marquer le jour ' ~ n ~ ' comme lu' }}">{{ done ? '✓' : '' }}</button>
+                        </form>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    </details>
+
+    {% if progress %}
+        <form method="post" action="{{ path('app_bible_plan_stop', {key: key}) }}" onsubmit="return confirm('Arrêter ce plan ? Si vous le recommencez plus tard, il repartira du jour 1.');" style="margin-top: 2rem;">
+            <input type="hidden" name="_token" value="{{ csrf_token('bible_plan') }}">
+            <button type="submit" class="bb-link bb-linkbtn bb-danger">Arrêter ce plan</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}
