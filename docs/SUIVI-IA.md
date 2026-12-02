@@ -15,7 +15,7 @@ Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mention
 - Version finale réécrite par Arlais lui-même (le rappel de son épouse, 1 Pierre 4.10, la raison d'être comme premier pas, une question). Seul changement de ma part : « quelqu'un… ce qu'il porte en lui » devient « une personne… ce qu'elle porte en elle » (tournure neutre). Signature retirée du corps : le gabarit l'ajoute.
 - La phrase sur la prière pour son épouse, Laprincesse (en un mot, avec son accord), va dans la lettre « Un an », pas dans la bienvenue.
 - `migrations/Version20261202190000.php` ne modifie que les brouillons restés intacts (corps identique). Les lettres restent en pause.
-- Puis `Version20261202200000` : les fonctionnalités présentées une à une (livre et parcours, 6 plans, rituels, tests et feedback, Partenaires de Redevabilité expliqués, Bible, journal et revues).
+- Puis `Version20261202200000` : les fonctionnalités présentées une à une (livre et parcours, 6 plans, rituels, tests et feedback, Partenaires de Redevabilité expliqués, puis « et bien d'autres choses encore » pour ne pas allonger).
 - Test : `tests/Notification/FounderLettersTest.php`.
 - Reste à faire par le fondateur : relire dans Admin › Réglages › Les e-mails, s'envoyer un essai, puis activer.
 
