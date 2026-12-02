@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — Page d'inscription : la dimension de foi dite dès le début
+
+- Phrase du fondateur sous « Créer mon compte » : « KIINI SAWA : donnez du poids à ce qui compte vraiment. Vivez la vie que Dieu a prévue pour vous, pas celle de quelqu'un d'autre. » Puis, en petit, « Gratuit, sans carte bancaire. »
+- Il proposait « la vie pour laquelle vous avez été créé ». Il a choisi la version avec Dieu, qui reste neutre (pas d'accord au masculin).
+- Textes modifiables : `inscription.accroche`, `inscription.gratuit` (`templates/compte/register.html.twig`, styles `.auth-text--lead` et `--note` dans `_auth_layout`). Test : `RegistrationTest::testTheSignupPageSaysWhatKiiniSawaIs`.
+- Remarqué, non modifié : le titre de la vitrine « Bâtissez la vie pour laquelle Dieu vous a créé » est au masculin.
+
 ## 02/12/2026 — Lettres d'Arlais : promesse des 45 jours tenue, « 90 jours » après 90 jours réels
 
 - Le fondateur a vérifié les déclencheurs des 10 lettres. Les points déjà bons : fondations (écran enregistré et valide), 30 jours distincts de rituels, comptes supprimés et désabonnés exclus, lettre 8 annulée si la personne revient, « Un an » envoyée une seule fois, anniversaire envoyé une fois par an (tournée à 7 h UTC).

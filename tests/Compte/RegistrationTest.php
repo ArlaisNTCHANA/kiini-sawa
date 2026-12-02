@@ -41,6 +41,14 @@ class RegistrationTest extends WebTestCase
         $this->client->submit($form, $values);
     }
 
+    /** Phrase du fondateur (02/12/2026) : la dimension de foi dite dès l'inscription, modifiable dans Admin › Textes du site. */
+    public function testTheSignupPageSaysWhatKiiniSawaIs(): void
+    {
+        $this->client->request('GET', '/inscription');
+        $this->assertSelectorTextContains('[data-register-lead]', 'Vivez la vie que Dieu a prévue pour vous, pas celle de quelqu\'un d\'autre.');
+        $this->assertSelectorTextContains('.auth-text--note', 'Gratuit, sans carte bancaire.');
+    }
+
     public function testFullJourneyFromRegistrationToLifePlan(): void
     {
         $email = $this->uniqueEmail('parcours');
