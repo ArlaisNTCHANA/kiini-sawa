@@ -9,6 +9,16 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — La Bible : surligner, notes avec titre, design de lecture (site et application)
+
+Lots 1 et 2 proposés au fondateur et validés (« lot 1 et ensuite lot 2 ») : surligner en 5 couleurs, titre des notes
+(aussi dans le journal et l'export), modifier/supprimer une note, bulles dans la marge, page « Mes surlignages et
+notes » ; barre d'outils, réglages Aa (taille, interligne, lecture continue, mode nuit), copier/partager. Migration
+`Version20261202070927` (table `bible_highlight`, `reflection_note.title`). Détail : `docs/modules/bible.md`.
+Site : 721 tests ; vérifié dans le navigateur sur une copie de page connectée (supprimée). Application : `tsc`,
+`npm test` (59), export iOS ; **non essayée dans le simulateur**. Lot 3 (sens des couleurs, verset du jour, plans de
+lecture) non commencé.
+
 ## 02/12/2026 — Application mobile : comparer deux traductions de la Bible
 
 Bouton « Comparer » sur un chapitre : seconde traduction sous chaque verset, sans réseau (téléchargée si besoin), avec

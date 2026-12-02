@@ -122,6 +122,27 @@ la demande du fondateur.
   téléchargée si besoin, choix retenu (`bible_comparer`), avertissement si la numérotation diffère (`compareVerses`).
   Pas encore de références cliquables dans le livre sur mobile.
 
+## Design du 02/12/2026 (lots 1 et 2 proposés au fondateur)
+
+- **Surligner** : 5 couleurs (`BibleHighlight::COLORS` : jaune, vert, bleu, rose, orange), une ligne par verset
+  (table `bible_highlight`, unique par personne/livre/chapitre/verset, repérée sur la numérotation Segond : visible dans
+  toutes les traductions). Site : pastilles dans la barre de sélection, `POST /mes-passages/surligner` (JSON, sans
+  recharger) ; mobile : `POST /api/mobile/v1/bible/surligner`, appliqué tout de suite sur le téléphone et mis en file
+  (`bible_surlignages_en_attente`) sans réseau. Un chapitre entier ne se surligne pas.
+- **Notes** : titre facultatif (`ReflectionNote.title`, 160 caractères) aussi dans le journal (saisie, affichage, filtre
+  « La Bible » = `type=BIBLE`), l'export PDF/texte et l'application. Modifier/supprimer depuis la Bible
+  (`/mes-passages/note/{id}`, `/supprimer` ; API `PATCH`/`DELETE /api/mobile/v1/bible/notes/{id}`).
+- **Bulles** : icône sur le dernier verset d'un passage commenté (`forChapter()['notesByVerse']`), ouvre ses notes.
+- **Mes surlignages et notes** : `/mes-passages` (site) et `app/bible/mes-passages.tsx` (API
+  `/api/mobile/v1/bible/mes-passages`) : dans l'ordre de la Bible, surlignages regroupés par versets qui se suivent,
+  filtres couleur, type, livre (`BiblePractice::overview()`).
+- **Page du chapitre** : en-tête (livre en petit, « Chapitre N » ou « Psaume N », pastille de traduction), barre d'outils
+  collante (Chapitres, Traduction, Comparer, Aa, Notes), réglages Aa (taille, interligne, numéros ou lecture continue,
+  mode nuit ; `localStorage` `ks-bible-lecture`, mobile `bible_lecture`), copier/partager le passage avec sa référence.
+  Composant Alpine `ksBibleChapter` dans `templates/bible/chapter.html.twig`. Visiteur : copier/partager seulement.
+- Tests : `tests/Bible/BibleDesignTest.php`, `MobileBibleTest::testHighlightsAndEditableNotesFromThePhone`,
+  mobile `__tests__/bible.test.ts`.
+
 ## Tests
 
 `tests/Bible/BibleTest.php` : nombre de chapitres et de versets de chaque traduction, versets connus, nettoyage de la
