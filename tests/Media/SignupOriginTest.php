@@ -78,6 +78,23 @@ class SignupOriginTest extends WebTestCase
         $this->assertSelectorTextContains('body', 'Créer un lien suivi');
     }
 
+    /** Page merci du feedback (02/12/2026) : chaque choix a son « contenu », compté à part. */
+    public function testAdminSeesWhichFeedbackInvitationChoiceBroughtTheSignup(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/inscription?commencer=disc&utm_source=feedback&utm_medium=formulaire&utm_campaign=feedback-nourricier&utm_content=merci-disc');
+        $email = $this->uniqueEmail('merci-disc');
+        $this->signUp($client, $email);
+        $this->assertSame(['feedback', 'merci-disc'], [$this->originOf($email)->getSource(), $this->originOf($email)->getContent()]);
+
+        $rows = array_column($this->em()->getRepository(SignupOrigin::class)->funnel('content', new \DateTimeImmutable('-1 day')), null, 'label');
+        $this->assertGreaterThanOrEqual(1, $rows['merci-disc']['signups']);
+
+        $client->loginUser(static::getContainer()->get(UserRepository::class)->findOneByEmail('admin@kiinisawa.com'));
+        $client->request('GET', '/admin/provenance?periode=7');
+        $this->assertSelectorTextContains('[data-origins-content]', 'merci-disc');
+    }
+
     public function testPayingUsersAreCountedPerChannel(): void
     {
         static::createClient();

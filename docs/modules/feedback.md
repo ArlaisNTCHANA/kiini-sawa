@@ -52,6 +52,16 @@ Porte d'entrée vers KIINI SAWA : les proches qui reçoivent le lien découvrent
     (`_discover.html.twig`, aussi utilisée après une confirmation de test) : **action principale « Faire ma Boussole 360
     gratuite »** (`/boussole`, sans compte), puis « Créer mon compte gratuit » et « Découvrir KIINI SAWA », provenance
     `utm_source=feedback`. Revenir sur le lien après avoir répondu mène à cette page.
+  - **Invitation refaite le 02/12/2026** (demande du fondateur : mieux exploiter ce premier contact) :
+    phrase « miroir » avec les qualités que le proche vient de choisir (« Vous avez reconnu chez Paul : générosité et
+    créativité. » ; gardées en session pour la page merci seulement, `feedback_qualities_<jeton>`), puis **deux
+    choix** : « Recevoir moi aussi le regard de mes proches » (`/inscription?commencer=feedback`) et « Découvrir mon
+    profil DISC » (`/inscription?commencer=disc`). Après la vérification de l'e-mail, la personne arrive directement
+    sur sa page Feedback nourricier ou sur le test DISC (`App\Compte\Service\SignupIntent`), l'accueil complet vient
+    ensuite. La Boussole 360 reste proposée sans compte. Provenance distincte par choix (`utm_content` =
+    `merci-feedback`, `merci-disc`, `merci-boussole`, `merci-decouvrir`, ou `lien-termine-…`), visible dans Admin ›
+    Provenance des inscrits, tableau « Par contenu ». Membre connecté : « Demander mon feedback nourricier » et « Faire
+    mon test DISC ». Tests : `FeedbackTest`, `tests/Compte/SignupIntentTest.php`, `SignupOriginTest`.
   - Lien expiré ou fermé : page « Ce lien n'accepte plus de réponses » (410) qui explique la durée d'une semaine ; lien
     inconnu : 404 ; avec la même invitation (`utm_content=lien-termine`).
   - **Aperçu du lien** (WhatsApp, Facebook…) : balises Open Graph (`_share_meta.html.twig`) « [prénom] vous demande

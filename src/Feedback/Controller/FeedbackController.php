@@ -173,6 +173,10 @@ class FeedbackController extends AbstractController
             }
             if ([] === $errors) {
                 $session->set($doneKey, true);
+                // Pour la page merci seulement (« Vous avez reconnu chez Paul… ») : rien de plus n'est gardé
+                $session->set('feedback_qualities_'.$token, \array_slice(array_values(array_unique([
+                    ...array_intersect(FeedbackService::QUALITIES, $data['qualities']), ...$data['otherQualities'],
+                ])), 0, 3));
 
                 // Redirection après l'envoi : sans elle, Turbo laisse le formulaire affiché et la personne croit que rien n'est parti
                 return $this->redirectToRoute('app_feedback_thanks', ['token' => $token]);
@@ -195,7 +199,10 @@ class FeedbackController extends AbstractController
             return $this->redirectToRoute('app_feedback_form', ['token' => $token]);
         }
 
-        return $this->render('feedback/thanks.html.twig', ['firstName' => $feedbackRequest->getUser()->getDisplayName()]);
+        return $this->render('feedback/thanks.html.twig', [
+            'firstName' => $feedbackRequest->getUser()->getDisplayName(),
+            'qualities' => (array) $request->getSession()->get('feedback_qualities_'.$token, []),
+        ]);
     }
 
     /** Adresse publique du formulaire, à partager. */

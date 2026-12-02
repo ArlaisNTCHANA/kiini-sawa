@@ -153,6 +153,19 @@
     .fb-offer strong { display: block; color: var(--fg); font-size: .93rem; }
     .fb-offer span { font-size: .85rem; color: var(--fg-light); line-height: 1.45; }
     .fb-invite__actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+    /* Deux choix (02/12/2026) : recevoir son propre feedback, découvrir son DISC */
+    .fb-mirror { margin: 0 0 .35rem !important; font-family: var(--font-serif); font-style: italic; color: var(--accent) !important; }
+    .fb-paths { display: grid; gap: .65rem; margin: 0 0 1.1rem; }
+    @media (min-width: 720px) { .fb-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .fb-path { display: flex; gap: .75rem; align-items: center; padding: .95rem 1rem; border-radius: 14px; border: 1.5px solid var(--border); background: var(--card-bg); text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+    .fb-path:hover, .fb-path:focus-visible { border-color: var(--primary); box-shadow: 0 6px 18px rgba(46, 107, 83, .12); }
+    .fb-path__icon { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; }
+    .fb-path__icon svg { width: 1.25rem; height: 1.25rem; }
+    .fb-path__body { display: flex; flex-direction: column; gap: .2rem; flex: 1; }
+    .fb-path__body strong { color: var(--fg); font-size: 1rem; }
+    .fb-path__body span { font-size: .86rem; color: var(--fg-light); line-height: 1.45; }
+    .fb-path__arrow { flex: none; width: 1.1rem; height: 1.1rem; color: var(--fg-muted); }
+    .fb-invite__actions--more { padding-top: .25rem; }
     @media (max-width: 480px) { .fb-invite__actions { justify-content: center; } .fb-invite__actions .ks-btn { width: 100%; justify-content: center; } }
     .fb-invite__link { font-size: .9rem; color: var(--primary); font-weight: 600; }
 </style>

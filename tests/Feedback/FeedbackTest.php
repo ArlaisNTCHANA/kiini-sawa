@@ -346,17 +346,23 @@ class FeedbackTest extends WebTestCase
         $this->assertResponseRedirects('/avis/'.$request->getToken().'/merci');
         $crawler = $client->followRedirect();
         $this->assertSelectorTextContains('main', 'Merci pour votre regard');
-        $boussole = $crawler->filter('main a.ks-btn--primary');
-        $this->assertCount(1, $boussole, 'une seule action principale');
-        $this->assertStringStartsWith('/boussole?', (string) $boussole->attr('href'), 'la Boussole 360, sans compte');
-        $this->assertStringContainsString('utm_source=feedback', (string) $boussole->attr('href'));
-        $this->assertCount(1, $crawler->filter('main a[href^="/inscription?"]'));
+        // Invitation (02/12/2026) : phrase « miroir » avec la qualité reconnue, puis deux choix menant à l'inscription
+        $this->assertSelectorTextContains('[data-feedback-mirror]', 'Vous avez reconnu chez Noémie : '.mb_strtolower(\App\Feedback\Service\FeedbackService::QUALITIES[0]));
+        $feedbackChoice = (string) $crawler->filter('[data-invite-choice="feedback"]')->attr('href');
+        $this->assertStringStartsWith('/inscription?commencer=feedback', $feedbackChoice);
+        $this->assertStringContainsString('utm_source=feedback', $feedbackChoice);
+        $this->assertStringContainsString('utm_content=merci-feedback', $feedbackChoice);
+        $this->assertStringContainsString('utm_content=merci-disc', (string) $crawler->filter('[data-invite-choice="disc"]')->attr('href'));
+        $boussole = $crawler->filter('main a[href^="/boussole?"]');
+        $this->assertCount(1, $boussole, 'la Boussole 360 reste proposée, sans compte');
+        $this->assertStringContainsString('utm_content=merci-boussole', (string) $boussole->attr('href'));
 
-        // Lien inconnu : même porte d'entrée
+        // Lien inconnu : même porte d'entrée (sans phrase miroir)
         $client->getCookieJar()->clear();
         $crawler = $client->request('GET', '/avis/'.str_repeat('1', 24));
         $this->assertResponseStatusCodeSame(404);
-        $this->assertStringContainsString('utm_content=lien-termine', (string) $crawler->filter('main a.ks-btn--primary')->attr('href'));
+        $this->assertStringContainsString('utm_content=lien-termine-feedback', (string) $crawler->filter('[data-invite-choice="feedback"]')->attr('href'));
+        $this->assertCount(0, $crawler->filter('[data-feedback-mirror]'));
     }
 
     /** Les phrases du livre citées sur les pages des proches existent mot pour mot dans le livre. */

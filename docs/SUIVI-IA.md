@@ -9,6 +9,15 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — Feedback nourricier : mieux transformer les proches en membres
+
+Question du fondateur : exploite-t-on l'occasion quand un proche donne un feedback ? En partie (Boussole, compte,
+découverte). Ajouts validés : phrase « miroir » avec les qualités choisies, deux choix (recevoir son propre feedback,
+découvrir son DISC) qui mènent après l'inscription directement au bon endroit (`SignupIntent`, après la vérification
+de l'e-mail, avant l'accueil complet), provenance distincte par choix et tableau « Par contenu » dans Admin ›
+Provenance des inscrits. Piège : la classe `.fb-choice` existait déjà (boutons radio du formulaire) : nouvelles cartes
+en `.fb-path`. 726 tests. Détail : `docs/modules/feedback.md`.
+
 ## 02/12/2026 — La Bible : surligner, notes avec titre, design de lecture (site et application)
 
 Lots 1 et 2 proposés au fondateur et validés (« lot 1 et ensuite lot 2 ») : surligner en 5 couleurs, titre des notes

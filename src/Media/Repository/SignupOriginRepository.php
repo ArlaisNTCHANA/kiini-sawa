@@ -18,13 +18,18 @@ class SignupOriginRepository extends ServiceEntityRepository
     /**
      * Inscrits, comptes vérifiés, onboarding terminé et payants, regroupés par canal ou par campagne.
      *
-     * @param 'source'|'campaign' $by
+     * @param 'source'|'campaign'|'content' $by
      *
      * @return list<array{label: string, signups: int, verified: int, onboarded: int, paying: int}>
      */
     public function funnel(string $by, ?\DateTimeImmutable $since): array
     {
-        $field = 'campaign' === $by ? "COALESCE(o.campaign, '(sans campagne)')" : 'o.source';
+        $field = match ($by) {
+            'campaign' => "COALESCE(o.campaign, '(sans campagne)')",
+            // Contenu : distingue par exemple les choix de la page merci du feedback (merci-feedback, merci-disc, merci-boussole)
+            'content' => "COALESCE(o.content, '(sans contenu)')",
+            default => 'o.source',
+        };
 
         $qb = $this->createQueryBuilder('o')
             ->select($field.' AS label', 'COUNT(o.id) AS signups',

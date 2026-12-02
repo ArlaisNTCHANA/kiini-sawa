@@ -50,6 +50,26 @@
         {% endif %}
     </section>
 
+    {# Par contenu (02/12/2026) : quel lien, quel bouton a amené l'inscription (ex. merci-feedback, merci-disc) #}
+    <section class="ks-card" data-origins-content>
+        <h2 class="ks-card__title"><i data-lucide="mouse-pointer-click"></i> Par contenu</h2>
+        {% if byContent is empty %}
+            <p class="ks-muted">Aucun contenu suivi pour l'instant.</p>
+        {% else %}
+            <div class="ks-table-wrap">
+                <table class="ks-table ks-table--cards">
+                    <thead><tr><th>Contenu</th><th class="is-num">Inscrits</th><th class="is-num">Email vérifié</th><th class="is-num">Fondations posées</th><th class="is-num">Payants</th></tr></thead>
+                    <tbody>
+                    {% for r in byContent %}
+                        <tr><td>{{ r.label }}</td><td data-label="Inscrits" class="is-num">{{ r.signups }}</td><td data-label="Email vérifié" class="is-num">{{ r.verified }}</td><td data-label="Fondations posées" class="is-num">{{ r.onboarded }}</td><td data-label="Payants" class="is-num">{{ r.paying }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="ks-muted" style="margin-top: .8rem;">Après un feedback : « merci-feedback » (veut recevoir son propre feedback), « merci-disc » (veut son profil DISC), « merci-boussole » (a fait la Boussole 360 d'abord), « merci-decouvrir » (présentation). Même chose avec « lien-termine-… » quand le lien n'acceptait plus de réponses.</p>
+        {% endif %}
+    </section>
+
     <section class="ks-card">
         <h2 class="ks-card__title"><i data-lucide="megaphone"></i> Par campagne</h2>
         {% if byCampaign is empty %}

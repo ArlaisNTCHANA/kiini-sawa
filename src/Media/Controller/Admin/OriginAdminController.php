@@ -41,6 +41,7 @@ class OriginAdminController extends AbstractController
             'periods' => self::PERIODS,
             'bySource' => $bySource,
             'byCampaign' => $origins->funnel('campaign', $since),
+            'byContent' => array_values(array_filter($origins->funnel('content', $since), fn (array $r) => '(sans contenu)' !== $r['label'])),
             'totals' => $totals,
             'latest' => $origins->latest(),
             'sources' => self::SOURCES,

@@ -60,8 +60,10 @@ class RegistrationController extends AbstractController
         \App\Media\Service\ReferralService $referrals,
         \App\Contenu\Service\SiteTexts $texts,
     ): Response {
+        // Lien « Recevoir moi aussi le regard de mes proches » / « Découvrir mon profil DISC » (page merci du feedback)
+        \App\Compte\Service\SignupIntent::remember($request->getSession(), $request->query->getString('commencer') ?: null);
         if ($this->getUser()) {
-            return $this->redirectToRoute('app_dashboard');
+            return ($next = \App\Compte\Service\SignupIntent::consume($request->getSession())) ? $this->redirect($next) : $this->redirectToRoute('app_dashboard');
         }
 
         $data = [];
@@ -176,7 +178,10 @@ class RegistrationController extends AbstractController
                 $referrals->reward($user);
                 $this->addFlash('success', 'Votre adresse e-mail est vérifiée. Bienvenue !');
 
-                return ($invite = PendingInvitation::redirectPath($request->getSession())) ? $this->redirect($invite) : $this->redirectToRoute('app_onboarding');
+                // Invitation en attente, sinon ce que la personne voulait faire en s'inscrivant (SignupIntent), sinon l'accueil
+                $next = PendingInvitation::redirectPath($request->getSession()) ?? \App\Compte\Service\SignupIntent::consume($request->getSession());
+
+                return $next ? $this->redirect($next) : $this->redirectToRoute('app_onboarding');
             } else {
                 $this->addFlash('error', 'Code incorrect ou expiré. Après 5 essais, demandez un nouveau code.');
             }
