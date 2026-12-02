@@ -9,6 +9,14 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — La Bible, lot 3 : verset du jour et plans de lecture (site et application)
+
+Validé par le fondateur (« tout sauf le sens des couleurs »). Verset du jour sur « Aujourd'hui » (un jour sur deux un
+verset surligné, sinon la liste modifiable `bible.versets_du_jour`) ; 5 plans de lecture qui deviennent un rituel
+quotidien, « J'ai lu » coche le rituel, rattrapage doux. Migration `Version20261202081316`. Détail :
+`docs/modules/bible.md`. Application : carte sur Aujourd'hui, écrans des plans ; `tsc`, tests, export iOS OK, non
+essayée dans le simulateur. Idée non faite : suivi de la régularité par un Partenaire de Redevabilité.
+
 ## 02/12/2026 — Feedback nourricier : mieux transformer les proches en membres
 
 Question du fondateur : exploite-t-on l'occasion quand un proche donne un feedback ? En partie (Boussole, compte,

@@ -143,6 +143,25 @@ la demande du fondateur.
 - Tests : `tests/Bible/BibleDesignTest.php`, `MobileBibleTest::testHighlightsAndEditableNotesFromThePhone`,
   mobile `__tests__/bible.test.ts`.
 
+## Lot 3 (02/12/2026) : verset du jour et plans de lecture (le sens des couleurs n'a pas été retenu)
+
+- **Verset du jour** (`VerseOfDay`) : sur « Aujourd'hui » (`templates/bible/_today.html.twig`) et dans l'application
+  (`GET /api/mobile/v1/bible/aujourdhui`, carte `BibleTodayCard`). Un jour sur deux, un passage que la personne a
+  surligné (« Un verset que vous avez surligné ») ; sinon la liste du fondateur, document modifiable
+  `bible.versets_du_jour` (`content/textes/bible/versets_du_jour.md`, une référence par ligne « - Jean 3:16 », 62 au
+  départ, toutes vérifiées). Le même verset toute la journée.
+- **Plans de lecture** (`ReadingPlans::PLANS`) : la Bible en un an (365 j), le Nouveau Testament en 90 jours, les
+  Évangiles en 30 jours, les Psaumes en un mois, les Proverbes en 31 jours. Calendriers calculés (chapitres de la Segond
+  répartis régulièrement, rien en base). Suivi `ReadingPlanProgress` (table `bible_reading_plan` : départ, jours lus,
+  rituel, fin, arrêt ; migration `Version20261202081316`). Commencer crée le rituel quotidien « Lecture biblique : … »
+  (sauf limite de rituels de l'offre gratuite : le plan marche sans) ; « J'ai lu » coche aussi le rituel du jour.
+  Rattrapage doux : on reprend au premier jour non lu, le retard est indiqué sans culpabiliser.
+- Pages : `/bible/plans` (publique), `/mes-passages/plans/{clé}` (jour à lire, chapitres, « J'ai lu », calendrier à
+  cocher, arrêter) ; carte « Lecture du jour » sur « Aujourd'hui ». API mobile : `/api/mobile/v1/bible/plans`,
+  `/plans/{clé}`, `/commencer`, `/jour`, `/arreter` ; écrans `app/bible/plans.tsx`, `app/bible/plan/[cle].tsx`.
+- Les libellés « Genèse 1-3 » ne sont pas transformés en liens (`data-no-bible-refs`) : ils désignent plusieurs chapitres.
+- Tests : `tests/Bible/BibleDailyTest.php`, `MobileBibleTest::testVerseOfTheDayAndReadingPlansFromThePhone`.
+
 ## Tests
 
 `tests/Bible/BibleTest.php` : nombre de chapitres et de versets de chaque traduction, versets connus, nettoyage de la
