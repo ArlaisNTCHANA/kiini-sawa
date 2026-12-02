@@ -31,8 +31,12 @@ final class AutomationSender
         private readonly Notifier $notifier,
         private readonly Entitlements $entitlements,
         private readonly UrlGeneratorInterface $urls,
+        #[\Symfony\Component\DependencyInjection\Attribute\Autowire('%app.founder_from%')] private readonly string $founderFrom = 'Arlais NTCHANA <contact@kiinisawa.com>',
     ) {
     }
+
+    /** Lettres du fondateur : au plus une par personne sur cette durée (les autres attendent leur tour). */
+    public const FOUNDER_GAP_DAYS = 7;
 
     /** @return array<int, int> envois par e-mail automatique */
     public function sendAll(\DateTimeImmutable $today): array
@@ -44,8 +48,13 @@ final class AutomationSender
                 if ($n >= self::PER_RUN) {
                     break;
                 }
+                $key = $this->key($automation, $suffix);
+                // Une lettre d'Arlais par semaine au plus : celle-ci attend (elle reste due les jours suivants)
+                if ($automation->isFounderLetter() && $this->recentFounderLetter($userId, $key, $today)) {
+                    continue;
+                }
                 $user = $this->em->find(User::class, $userId);
-                if (null !== $user && $this->send($automation, $user, 'auto-'.$automation->getId().'-'.$suffix)) {
+                if (null !== $user && $this->send($automation, $user, $key)) {
                     ++$n;
                 }
             }
@@ -64,7 +73,22 @@ final class AutomationSender
         $context = $this->context($automation, $user);
 
         return $this->notifier->notify($user, NotificationType::AUTOMATED, EmailText::subject($automation->getKey(), $automation->getSubject(), $context),
-            $automation->getName(), $automation->getButtonPath(), $key, ['template' => EmailText::TEMPLATE, 'context' => $this->templateContext($automation, $context)]);
+            $automation->getName(), $automation->getButtonPath(), $key, ['template' => EmailText::TEMPLATE, 'context' => $this->templateContext($automation, $context)]
+            + ($automation->isFounderLetter() ? ['from' => $this->founderFrom] : []));
+    }
+
+    /** Clé anti-doublon : « auto-<id>-… » ; « lettre-<id>-… » pour une lettre du fondateur (repérée par la règle d'une par semaine). */
+    public function key(EmailAutomation $automation, string $suffix): string
+    {
+        return ($automation->isFounderLetter() ? 'lettre-' : 'auto-').$automation->getId().'-'.$suffix;
+    }
+
+    private function recentFounderLetter(int $userId, string $key, \DateTimeImmutable $today): bool
+    {
+        return (bool) $this->db->fetchOne(
+            "SELECT 1 FROM notification WHERE user_id = :u AND metadata LIKE 'lettre-%' AND metadata <> :k AND created_at >= :since LIMIT 1",
+            ['u' => $userId, 'k' => $key, 'since' => $today->setTime(0, 0)->modify('-'.(self::FOUNDER_GAP_DAYS - 1).' days')->format('Y-m-d H:i:s')],
+        );
     }
 
     /**
@@ -91,6 +115,16 @@ final class AutomationSender
             'PRO_START' => $this->db->fetchAllNumeric("SELECT u.id, DATE_FORMAT(s.current_period_start, '%Y%m%d') FROM `user` u JOIN subscription s ON s.user_id = u.id WHERE $base AND s.tier <> 'FREE' AND s.status <> 'TRIAL' AND s.current_period_start >= :low AND s.current_period_start < :high", $p),
             'TRIAL_END' => $this->db->fetchAllNumeric("SELECT u.id, 'x' FROM `user` u JOIN subscription s ON s.user_id = u.id WHERE $base AND s.trial_end_at >= :low AND s.trial_end_at < :high", $p),
             'COURSE_DONE' => $this->db->fetchAllNumeric("SELECT u.id, e.id FROM `user` u JOIN academy_enrollment e ON e.user_id = u.id WHERE $base AND e.completed_at >= :low AND e.completed_at < :high", $p),
+            // Lettres du fondateur (02/12/2026)
+            'FOUNDATIONS' => $this->db->fetchAllNumeric("SELECT u.id, 'x' FROM `user` u WHERE $base AND u.foundations_at >= :low AND u.foundations_at < :high", $p),
+            'JOURNEY_DONE' => $this->db->fetchAllNumeric("SELECT u.id, 'x' FROM `user` u JOIN journey_progress j ON j.user_id = u.id WHERE $base AND j.finished_at >= :low AND j.finished_at < :high", $p),
+            'READING_PLAN_DONE' => $this->db->fetchAllNumeric("SELECT u.id, r.id FROM `user` u JOIN bible_reading_plan r ON r.user_id = u.id WHERE $base AND r.finished_at >= :low AND r.finished_at < :high", $p),
+            // 30e jour (distinct) avec au moins un rituel coché
+            'RITUALS_30' => $this->db->fetchAllNumeric("SELECT u.id, 'x' FROM `user` u JOIN (SELECT d.user_id, d.day FROM (SELECT x.user_id, x.day, ROW_NUMBER() OVER (PARTITION BY x.user_id ORDER BY x.day) AS rn FROM (SELECT DISTINCT h.user_id, l.date AS day FROM habit_log l JOIN habit h ON h.id = l.habit_id WHERE l.status = 1) x) d WHERE d.rn = 30) t ON t.user_id = u.id WHERE $base AND t.day >= :low AND t.day < :high", $p),
+            // 3e réponse reçue sur une demande de feedback
+            'FEEDBACK_3' => $this->db->fetchAllNumeric("SELECT u.id, t.rid FROM `user` u JOIN (SELECT f.user_id, c.feedback_request_id AS rid, c.created_at, ROW_NUMBER() OVER (PARTITION BY c.feedback_request_id ORDER BY c.created_at, c.id) AS rn FROM community_feedback c JOIN feedback_request f ON f.id = c.feedback_request_id) t ON t.user_id = u.id WHERE $base AND t.rn = 3 AND t.created_at >= :low AND t.created_at < :high", $p),
+            // Anniversaire de cette année (et de l'an passé, pour un envoi juste après le 1er janvier)
+            'BIRTHDAY' => $this->birthdays($base, $p),
             default => [],
         };
 
@@ -100,6 +134,22 @@ final class AutomationSender
         }
 
         return $out;
+    }
+
+    /** @param array<string, string> $p @return list<array{0: int|string, 1: string}> */
+    private function birthdays(string $base, array $p): array
+    {
+        $rows = [];
+        $year = (int) substr($p['high'], 0, 4);
+        foreach ([$year - 1, $year] as $y) {
+            foreach ($this->db->fetchAllNumeric("SELECT u.id, :y FROM `user` u JOIN user_profile pr ON pr.user_id = u.id WHERE $base AND pr.date_of_birth IS NOT NULL
+                AND STR_TO_DATE(CONCAT(:y, '-', DATE_FORMAT(pr.date_of_birth, '%m-%d')), '%Y-%m-%d') >= :low
+                AND STR_TO_DATE(CONCAT(:y, '-', DATE_FORMAT(pr.date_of_birth, '%m-%d')), '%Y-%m-%d') < :high", $p + ['y' => (string) $y]) as $row) {
+                $rows[] = $row;
+            }
+        }
+
+        return $rows;
     }
 
     /** Nombre de membres qui le recevraient (aperçu) : aujourd'hui, et sur les 30 derniers jours. @return array{today: int, month: int} */
@@ -154,7 +204,10 @@ final class AutomationSender
             'customHtml' => EmailText::html($automation->getKey(), $automation->getBody(), $context),
             'buttonLabel' => $automation->getButton(),
             'buttonUrl' => null !== $automation->getButton() && '' !== trim((string) $automation->getButton()) ? $context['actionUrl'] : null,
-            'footerText' => 'Vous recevez ce message parce que vous avez un compte KIINI SAWA et que les messages de l\'équipe sont activés dans votre profil.',
+            'footerText' => $automation->isFounderLetter()
+                ? 'Vous recevez cette lettre parce que vous avez un compte KIINI SAWA et que les messages de l\'équipe sont activés dans votre profil. Vous pouvez y répondre directement.'
+                : 'Vous recevez ce message parce que vous avez un compte KIINI SAWA et que les messages de l\'équipe sont activés dans votre profil.',
+            'founderSignature' => $automation->isFounderLetter(),
         ];
     }
 }

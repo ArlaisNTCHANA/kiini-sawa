@@ -28,7 +28,7 @@ final class NotificationMailer
     }
 
     /** @param array<string, mixed> $context */
-    public function send(User $user, NotificationType $type, string $title, string $message, ?string $actionUrl, ?string $template = null, array $context = [], ?string $emailKey = null): void
+    public function send(User $user, NotificationType $type, string $title, string $message, ?string $actionUrl, ?string $template = null, array $context = [], ?string $emailKey = null, ?string $from = null): void
     {
         $unsubscribe = $this->signer->sign($this->urls->generate('app_notification_unsubscribe', ['user' => $user->getId(), 'type' => $type->value], UrlGeneratorInterface::ABSOLUTE_URL));
         // Lien de l'action en adresse absolue (les notifications stockent des chemins relatifs)
@@ -39,7 +39,8 @@ final class NotificationMailer
 
         try {
             $email = (new TemplatedEmail())
-                ->from(Address::create($this->from))
+                // Lettre du fondateur : « Arlais NTCHANA <contact@…> » ; les réponses vont à contact@ pour tous les e-mails (mailer.yaml)
+                ->from(Address::create($from ?? $this->from))
                 ->to($user->getEmail())
                 ->subject($title)
                 ->htmlTemplate($template ?? 'notification/email/notification.html.twig')

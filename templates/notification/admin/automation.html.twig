@@ -64,6 +64,14 @@
                     </select>
                 </div>
             </div>
+            {# Lettres du fondateur (02/12/2026) : expéditeur Arlais NTCHANA <contact@kiinisawa.com>, signature en bas #}
+            <div class="ks-field">
+                <label class="ks-label" for="au-sender">Qui signe</label>
+                <select id="au-sender" name="sender" class="ks-input" data-automation-sender>
+                    {% for k, l in senders %}<option value="{{ k }}" {{ a.sender == k ? 'selected' }}>{{ l }}</option>{% endfor %}
+                </select>
+                <p class="ks-help">Une lettre d'Arlais part de « Arlais NTCHANA &lt;contact@kiinisawa.com&gt; », avec sa signature en bas (Admin › Textes du site, « email.signature_fondateur_nom » et « _titre »). Au plus une lettre par semaine à une même personne : les autres attendent leur tour.</p>
+            </div>
             {% include 'notification/admin/_email_editor.html.twig' with {subject: a.subject, body: a.body, button: a.button, fields: fields, required: [], hasButton: true} %}
             <div class="ks-field">
                 <label class="ks-label" for="au-path">Page ouverte par le bouton</label>

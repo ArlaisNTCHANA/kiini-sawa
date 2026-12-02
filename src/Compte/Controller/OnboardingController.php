@@ -158,6 +158,7 @@ class OnboardingController extends AbstractController
             ->setPlanDeVie($plan));
 
         $user->setIsOnboardingCompleted(true);
+        $user->setFoundationsAt($user->getFoundationsAt() ?? new \DateTimeImmutable());
         $em->flush();
     }
 }

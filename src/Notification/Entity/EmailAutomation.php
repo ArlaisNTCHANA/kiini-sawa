@@ -22,6 +22,19 @@ class EmailAutomation
         'PRO_START' => ['label' => 'Jours après le passage en PRO', 'when' => '{jours} jour(s) après le début d\'un abonnement PRO payé'],
         'TRIAL_END' => ['label' => 'Jours après la fin de l\'essai, sans abonnement', 'when' => '{jours} jour(s) après la fin de l\'essai PRO, s\'il n\'a pas pris d\'abonnement'],
         'COURSE_DONE' => ['label' => 'Jours après la fin d\'un parcours de l\'Académie', 'when' => '{jours} jour(s) après avoir terminé un parcours de l\'Académie'],
+        // Lettres du fondateur (02/12/2026) : jalons et anniversaires
+        'FOUNDATIONS' => ['label' => 'Jours après avoir posé ses fondations', 'when' => '{jours} jour(s) après avoir posé ses fondations (raison d\'être, valeurs, objectif)'],
+        'RITUALS_30' => ['label' => 'Jours après le 30e jour de rituels', 'when' => '{jours} jour(s) après son 30e jour de rituels cochés'],
+        'JOURNEY_DONE' => ['label' => 'Jours après la fin du parcours de 90 jours', 'when' => '{jours} jour(s) après avoir terminé le parcours de 90 jours'],
+        'FEEDBACK_3' => ['label' => 'Jours après le 3e regard reçu (feedback)', 'when' => '{jours} jour(s) après la 3e réponse à son feedback nourricier'],
+        'READING_PLAN_DONE' => ['label' => 'Jours après un plan de lecture terminé', 'when' => '{jours} jour(s) après avoir terminé un plan de lecture de la Bible'],
+        'BIRTHDAY' => ['label' => 'Jours après son anniversaire (0 = le jour même)', 'when' => '{jours} jour(s) après son anniversaire, chaque année'],
+    ];
+
+    /** Qui signe : l'équipe (noreply@) ou le fondateur (lettre personnelle, réponses possibles). */
+    public const SENDERS = [
+        'equipe' => 'L\'équipe KIINI SAWA (sans réponse possible)',
+        'fondateur' => 'Lettre d\'Arlais NTCHANA (contact@kiinisawa.com, on peut lui répondre)',
     ];
 
     public const AUDIENCES = [
@@ -39,6 +52,9 @@ class EmailAutomation
     /** Nom interne, vu seulement par l'administrateur */
     #[ORM\Column(length: 120)]
     private string $name = '';
+
+    #[ORM\Column(length: 20, options: ['default' => 'equipe'])]
+    private string $sender = 'equipe';
 
     #[ORM\Column(name: 'trigger_type', length: 20)] // « trigger » est un mot réservé de MariaDB
     private string $trigger = 'SIGNUP';
@@ -90,6 +106,9 @@ class EmailAutomation
     public function getKey(): string { return 'auto_'.$this->id; }
     public function getName(): string { return $this->name; }
     public function setName(string $name): static { $this->name = $name; return $this; }
+    public function getSender(): string { return $this->sender; }
+    public function setSender(string $sender): static { $this->sender = isset(self::SENDERS[$sender]) ? $sender : 'equipe'; return $this; }
+    public function isFounderLetter(): bool { return 'fondateur' === $this->sender; }
     public function getTrigger(): string { return $this->trigger; }
     public function setTrigger(string $trigger): static { $this->trigger = $trigger; return $this; }
     public function getDays(): int { return $this->days; }

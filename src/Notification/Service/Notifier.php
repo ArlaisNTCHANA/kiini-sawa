@@ -113,7 +113,7 @@ final class Notifier
         $this->em->flush();
 
         if ($byEmail) {
-            $this->mailer->send($user, $type, $title, $message, $actionUrl, $email['template'] ?? null, $email['context'] ?? [], EmailRules::keyForNotification($type, $email['template'] ?? null, $key));
+            $this->mailer->send($user, $type, $title, $message, $actionUrl, $email['template'] ?? null, $email['context'] ?? [], EmailRules::keyForNotification($type, $email['template'] ?? null, $key), $email['from'] ?? null);
         }
         if ($byPush) {
             $this->push->send($user, $title, $title === $message ? '' : $message, $actionUrl, $type->value.($key ? '-'.$key : ''));

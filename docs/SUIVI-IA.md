@@ -9,6 +9,15 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — Lettres du fondateur (e-mails personnels aux moments clés)
+
+Demande du fondateur : des e-mails signés de lui (bienvenue où il se présente, jalons, relâche, anniversaires), depuis
+« Arlais NTCHANA <contact@kiinisawa.com> », signature « Arlais NTCHANA, Co-fondateur de KIINI SAWA » ; tous les autres
+restent en noreply@. Fait avec les e-mails automatiques existants : choix « Qui signe », 6 nouveaux moments, une
+lettre par semaine au plus, dix brouillons **en pause** à réécrire par le fondateur. Migrations `Version20261202164502`
+(expéditeur, `user.foundations_at`, `journey_progress.finished_at`) et `Version20261202170000` (brouillons). Détail :
+`docs/modules/notification.md`. Mémoire : son nom est permis dans ces lettres seulement.
+
 ## 02/12/2026 — La Bible, lot 3 : verset du jour et plans de lecture (site et application)
 
 Validé par le fondateur (« tout sauf le sens des couleurs »). Verset du jour sur « Aujourd'hui » (un jour sur deux un

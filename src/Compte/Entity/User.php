@@ -84,6 +84,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $lastActiveAt = null;
 
+    /** Fondations posées (accueil rempli, pas « plus tard ») : lettre du fondateur, 02/12/2026. */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $foundationsAt = null;
+
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
@@ -1513,5 +1517,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         
         return $data;
     }
-}
 
+    public function getFoundationsAt(): ?\DateTimeImmutable
+    {
+        return $this->foundationsAt;
+    }
+
+    public function setFoundationsAt(?\DateTimeImmutable $at): static
+    {
+        $this->foundationsAt = $at;
+
+        return $this;
+    }
+}

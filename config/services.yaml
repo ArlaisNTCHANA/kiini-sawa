@@ -10,6 +10,9 @@ parameters:
     # Expéditeur des emails de l'application
     app.mailer_from: '%env(default:app.mailer_from_default:MAILER_FROM)%'
     app.mailer_from_default: 'KIINI SAWA <noreply@kiinisawa.com>'
+    # Lettres du fondateur (e-mails automatiques « Qui signe : Arlais ») : on peut y répondre
+    app.founder_from: '%env(default:app.founder_from_default:FOUNDER_FROM)%'
+    app.founder_from_default: 'Arlais NTCHANA <contact@kiinisawa.com>'
     # Contrôle d'origine « fail-closed » (voir App\Shared\Security\SameOriginRequestSubscriber) ; 1 = actif
     env(APP_SAME_ORIGIN_STRICT): '1'
 

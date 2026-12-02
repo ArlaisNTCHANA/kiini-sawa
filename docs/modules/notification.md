@@ -126,3 +126,24 @@ et passent sans contrôle. **Un nouvel e-mail** : l'ajouter à `EmailCatalog` *e
 (tous, gratuit, essai, PRO), un texte. Jamais rétroactif (seulement les déclencheurs survenus depuis l'activation), une
 fois par personne (clé `auto-<id>-…`), 300 au plus par tournée, jamais aux administrateurs ni à qui a coupé « Les
 annonces de l'équipe » (type `AUTOMATED`, même préférence et même lien de désabonnement que les annonces).
+
+## Lettres du fondateur (02/12/2026)
+
+E-mails automatiques (Admin › Réglages › Les e-mails › e-mails automatiques) avec **« Qui signe : Lettre d'Arlais
+NTCHANA »** (`EmailAutomation::sender = 'fondateur'`) : expéditeur « Arlais NTCHANA <contact@kiinisawa.com> »
+(paramètre `app.founder_from`, variable `FOUNDER_FROM`), signature en bas (textes `email.signature_fondateur_nom` et
+`email.signature_fondateur_titre`, Admin › Textes du site), pied de page « Vous pouvez y répondre directement ». Les
+réponses vont à contact@ comme pour tous les e-mails (`mailer.yaml`, en-tête Reply-To). Les autres e-mails restent en
+noreply@ « L'équipe KIINI SAWA ».
+
+- **Au plus une lettre par semaine** à une même personne (`AutomationSender::FOUNDER_GAP_DAYS`, clé « lettre-<id>-… ») :
+  une lettre due attend les jours suivants.
+- **Nouveaux moments** (`EmailAutomation::TRIGGERS`) : fondations posées (`user.foundations_at`, rempli par l'accueil,
+  pas par « plus tard »), 30e jour de rituels cochés, parcours de 90 jours terminé (`journey_progress.finished_at`),
+  3e réponse au feedback nourricier, plan de lecture terminé, anniversaire (chaque année, clé avec l'année). Existants
+  aussi utilisés : X jours après l'inscription (bienvenue J+1, un an J+365), X jours sans visite (14 et 45).
+- **Dix brouillons en pause** (migration `Version20261202170000`) à relire, réécrire avec la voix du fondateur
+  (passages « [À ÉCRIRE PAR ARLAIS : …] »), essayer puis activer un par un. Tournures neutres.
+- La date de naissance est lue par `AutomationSender` (lettre d'anniversaire) : ajouté à la liste de
+  `BirthDateTest::testTheDateIsReadOnlyWhereItBelongs`.
+- Tests : `tests/Notification/FounderLettersTest.php`.

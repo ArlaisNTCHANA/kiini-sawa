@@ -337,7 +337,7 @@ class EmailPreviewAdminController extends AbstractController
             }
             $r = $request->request;
             $a->setName(trim($r->getString('name')))->setTrigger($r->getString('trigger'))->setDays($r->getInt('days'))
-                ->setAudience($r->getString('audience'))->setSubject(trim($r->getString('subject')))->setBody(trim($r->getString('body')))
+                ->setAudience($r->getString('audience'))->setSender($r->getString('sender'))->setSubject(trim($r->getString('subject')))->setBody(trim($r->getString('body')))
                 ->setButton('' === trim($r->getString('button')) ? null : trim($r->getString('button')))
                 ->setButtonPath('' === trim($r->getString('buttonPath')) ? null : trim($r->getString('buttonPath')));
             $errors = $this->automationProblems($a);
@@ -356,7 +356,7 @@ class EmailPreviewAdminController extends AbstractController
 
         return $this->render('notification/admin/automation.html.twig', [
             'a' => $a, 'errors' => $errors, 'html' => $html, 'subject' => EmailText::subject($a->getKey(), $a->getSubject(), $context),
-            'triggers' => EmailAutomation::TRIGGERS, 'audiences' => EmailAutomation::AUDIENCES,
+            'triggers' => EmailAutomation::TRIGGERS, 'audiences' => EmailAutomation::AUDIENCES, 'senders' => EmailAutomation::SENDERS,
             'preview' => null !== $a->getId() ? $this->automations->preview($a, new \DateTimeImmutable('today')) : null,
             'sent' => null !== $a->getId() ? $this->stats()[$a->getKey()] ?? ['week' => 0, 'month' => 0] : null,
             'fields' => array_keys(EmailText::fields('auto_0')),

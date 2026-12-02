@@ -234,6 +234,7 @@ final class BirthDateTest extends WebTestCase
             'src/Mobile/Service/MobileUserSerializer.php',
             'src/Mobile/Controller/MobileAccountController.php',
             'src/Notification/Service/BirthdayGreeter.php',
+            'src/Notification/Service/AutomationSender.php', // lettre d'anniversaire du fondateur (jour et mois seulement, 02/12/2026)
             'templates/compte/profile.html.twig',
             'templates/compte/register.html.twig',
             'templates/dashboard/index.html.twig', // invitation de l'accueil : champ vide, envoyé par la personne elle-même
