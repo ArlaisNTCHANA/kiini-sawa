@@ -104,6 +104,22 @@ la demande du fondateur.
   `bible_practice`). Un objectif d'un autre compte est refusé.
 - Privé : rien n'est montré au Partenaire de Redevabilité ni au couple. Visiteur : un encadré invite à créer un compte.
 
+## Dans l'application mobile (02/12/2026)
+
+- API (`src/Mobile/Controller/MobileBibleController.php`, clés en français, jeton) :
+  `GET /api/mobile/v1/bible` (traductions avec version et `fichier` à télécharger, 66 livres, abréviations, types de
+  note, objectifs de la personne), `GET /api/mobile/v1/bible/{CODE}/{chapitre}` (notes, mises en pratique, versets
+  commentés), `POST /api/mobile/v1/bible/notes` (`passage`, `contenu`, `type`), `POST /api/mobile/v1/bible/pratique`
+  (`passage`, `type`, `titre`, `objectif`, `frequence`, `date`). Test : `tests/Mobile/MobileBibleTest.php`.
+- Le texte : le téléphone télécharge le fichier public `/bible/hors-ligne/{t}.json?v=` (le même que la lecture hors
+  ligne du site) et le garde dans sa table SQLite `bible_text` (non effacée à la déconnexion : rien de personnel). La
+  première ouverture télécharge la Segond ; une nouvelle version est retéléchargée discrètement.
+- Application (`../mobile-v1`) : `app/bible/index.tsx` (sommaire, recherche, traductions gardées),
+  `app/bible/[livre]/[chapitre].tsx` (lecture avec ou sans numéros, chapitres, versets, choix d'un ou plusieurs versets,
+  « Commenter », « Mettre en pratique », mes notes), `app/bible/recherche.tsx` (mots, sans réseau) ; logique pure
+  `src/bible/reference.ts` (tests `__tests__/bible.test.ts`), état `src/bible/useBible.ts`. Menu : La Méthode › La Bible
+  en premier. Pas de comparaison de deux traductions ni de références cliquables dans le livre sur mobile pour l'instant.
+
 ## Tests
 
 `tests/Bible/BibleTest.php` : nombre de chapitres et de versets de chaque traduction, versets connus, nettoyage de la

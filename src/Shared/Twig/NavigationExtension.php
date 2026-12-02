@@ -48,8 +48,9 @@ final class NavigationExtension extends AbstractExtension
             ['Inviter mes proches', 'app_referral', 'gift', '1 mois PRO offert par ami'],
         ]],
         'method' => ['label' => 'La Méthode', 'icon' => 'library', 'route' => 'app_methode_index', 'match' => ['/methode', '/academie', '/bible'], 'items' => [
-            ['Le livre', 'app_methode_index', 'library', 'Le livre KIINI, chapitre par chapitre'],
+            // La Bible d'abord (demande du fondateur, 02/12/2026) : la Bible dit, le livre KIINI guide
             ['La Bible', 'app_bible_index', 'book-open', 'Lire, chercher un passage, comparer les traductions'],
+            ['Le livre', 'app_methode_index', 'library', 'Le livre KIINI, chapitre par chapitre'],
             ['L\'Académie', 'app_academie', 'graduation-cap', 'Des parcours courts pour passer à l\'action dans vos plans'],
         ]],
     ];

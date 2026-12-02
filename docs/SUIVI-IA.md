@@ -9,6 +9,18 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — La Bible dans l'application mobile ; La Bible en premier dans La Méthode
+
+Demande du fondateur : « la mise à jour de la Bible dans l'application mobile » et « Bible vient en premier ».
+- Site : menu La Méthode = La Bible, Le livre, L'Académie (`NavigationExtension`) ; API mobile `MobileBibleController`
+  (4 routes) ; `SecurityGuardsTest` passe (la route du chapitre accepte tout code court et renvoie 401 sans jeton).
+- Application `mobile-v1` : écrans Bible (sommaire, chapitre, recherche), texte gardé sur le téléphone, notes et mises en
+  pratique (en ligne seulement), menu. `npx tsc --noEmit`, `npm test` (57) et `npx expo export --platform ios` passent.
+  **Non essayé dans le simulateur** (connexion nécessaire ; mot de passe d'un compte d'essai inaccessible à l'IA).
+  `npx expo lint` n'est pas installé dans le projet (il tente d'ajouter eslint : modification annulée).
+- Pour que les téléphones l'aient : nouvelle version de l'application (EAS, par le fondateur).
+Détail : `docs/modules/bible.md`.
+
 ## 01/12/2026 — Exporter son journal (PDF ou texte)
 
 Demande du fondateur. Page `/journal/export` (bouton sur le journal) : période (ce mois, 3 mois, année, tout, entre deux
