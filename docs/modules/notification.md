@@ -147,3 +147,10 @@ noreply@ « L'équipe KIINI SAWA ».
 - La date de naissance est lue par `AutomationSender` (lettre d'anniversaire) : ajouté à la liste de
   `BirthDateTest::testTheDateIsReadOnlyWhereItBelongs`.
 - Tests : `tests/Notification/FounderLettersTest.php`.
+
+### Lettres d'Arlais : garde-fous (02/12/2026)
+
+- Une lettre par semaine au plus (`FOUNDER_GAP_DAYS`).
+- Plus aucune après 45 jours sans visite, sauf les lettres d'absence (`FOUNDER_SILENCE_DAYS`) ; elles reprennent au retour.
+- « Parcours terminé » pas avant 90 jours réels depuis le début (`JOURNEY_DAYS`).
+

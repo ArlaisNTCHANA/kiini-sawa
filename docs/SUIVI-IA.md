@@ -9,6 +9,15 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — Lettres d'Arlais : promesse des 45 jours tenue, « 90 jours » après 90 jours réels
+
+- Le fondateur a vérifié les déclencheurs des 10 lettres. Les points déjà bons : fondations (écran enregistré et valide), 30 jours distincts de rituels, comptes supprimés et désabonnés exclus, lettre 8 annulée si la personne revient, « Un an » envoyée une seule fois, anniversaire envoyé une fois par an (tournée à 7 h UTC).
+- **Règle des 45 jours** (`AutomationSender::FOUNDER_SILENCE_DAYS`, dans `matches()`) : après 45 jours sans visite, plus aucune lettre d'Arlais, sauf les lettres d'absence. La lettre 8 promet « Je ne vous écrirai plus ». Les lettres reprennent si la personne revient. Les e-mails de l'équipe ne sont pas concernés.
+- **Lettre « 90 jours »** (`JOURNEY_DAYS`) : 13 semaines cochées ET 90 jours réels depuis le début (`GREATEST(finished_at, started_at + 90 j)`). Cocher toutes les semaines le premier jour ne déclenche plus de « bravo ».
+- Écartés par le fondateur (pas utiles) : lettre 5 (« trois personnes »), lettre 6 (une lettre par plan terminé), lettre 9 (29 février).
+- Tests : `FounderLettersTest::testNoLetterAfterFortyFiveDaysAway`, `testTheJourneyLetterWaitsForNinetyRealDays`.
+- Recommandé au fondateur, non fait : une phrase « méthode d'inspiration chrétienne » sur la page d'inscription. En attente : les textes des lettres 3, 8 et 10 (sa version de la phrase sur Laprincesse).
+
 ## 02/12/2026 — Formule de fin des e-mails : « Donnez du poids à ce qui compte vraiment, »
 
 - Décision du fondateur : « Avec vous sur le chemin » le dérangeait (« je ne suis pas Christ qui a promis d'être avec nous »). Remplacé **partout** : lettres d'Arlais, e-mails de l'équipe (annonces, conseils, premiers jours), Académie (`t('academie.email.signature')`), aperçu de l'administration.

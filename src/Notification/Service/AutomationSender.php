@@ -38,6 +38,15 @@ final class AutomationSender
     /** Lettres du fondateur : au plus une par personne sur cette durée (les autres attendent leur tour). */
     public const FOUNDER_GAP_DAYS = 7;
 
+    /**
+     * Lettres du fondateur : après ce nombre de jours sans visite, plus aucune (la lettre « 45 jours sans visite »
+     * promet « Je ne vous écrirai plus »), sauf les lettres d'absence elles-mêmes. Elles reprennent si la personne revient.
+     */
+    public const FOUNDER_SILENCE_DAYS = 45;
+
+    /** « Parcours de 90 jours terminé » : pas avant ce nombre de jours depuis le début du parcours. */
+    public const JOURNEY_DAYS = 90;
+
     /** @return array<int, int> envois par e-mail automatique */
     public function sendAll(\DateTimeImmutable $today): array
     {
@@ -117,7 +126,8 @@ final class AutomationSender
             'COURSE_DONE' => $this->db->fetchAllNumeric("SELECT u.id, e.id FROM `user` u JOIN academy_enrollment e ON e.user_id = u.id WHERE $base AND e.completed_at >= :low AND e.completed_at < :high", $p),
             // Lettres du fondateur (02/12/2026)
             'FOUNDATIONS' => $this->db->fetchAllNumeric("SELECT u.id, 'x' FROM `user` u WHERE $base AND u.foundations_at >= :low AND u.foundations_at < :high", $p),
-            'JOURNEY_DONE' => $this->db->fetchAllNumeric("SELECT u.id, 'x' FROM `user` u JOIN journey_progress j ON j.user_id = u.id WHERE $base AND j.finished_at >= :low AND j.finished_at < :high", $p),
+            // 13 semaines cochées ET 90 jours réels depuis le début : cocher tout le premier jour ne vaut pas un « bravo »
+            'JOURNEY_DONE' => $this->db->fetchAllNumeric("SELECT u.id, 'x' FROM `user` u JOIN journey_progress j ON j.user_id = u.id WHERE $base AND j.finished_at IS NOT NULL AND GREATEST(j.finished_at, DATE_ADD(j.started_at, INTERVAL ".self::JOURNEY_DAYS." DAY)) >= :low AND GREATEST(j.finished_at, DATE_ADD(j.started_at, INTERVAL ".self::JOURNEY_DAYS." DAY)) < :high", $p),
             'READING_PLAN_DONE' => $this->db->fetchAllNumeric("SELECT u.id, r.id FROM `user` u JOIN bible_reading_plan r ON r.user_id = u.id WHERE $base AND r.finished_at >= :low AND r.finished_at < :high", $p),
             // 30e jour (distinct) avec au moins un rituel coché
             'RITUALS_30' => $this->db->fetchAllNumeric("SELECT u.id, 'x' FROM `user` u JOIN (SELECT d.user_id, d.day FROM (SELECT x.user_id, x.day, ROW_NUMBER() OVER (PARTITION BY x.user_id ORDER BY x.day) AS rn FROM (SELECT DISTINCT h.user_id, l.date AS day FROM habit_log l JOIN habit h ON h.id = l.habit_id WHERE l.status = 1) x) d WHERE d.rn = 30) t ON t.user_id = u.id WHERE $base AND t.day >= :low AND t.day < :high", $p),
@@ -175,6 +185,12 @@ final class AutomationSender
         }
         if (false === $user->getNotificationPreference()?->isNotifyAnnouncements()) {
             return false;
+        }
+        if ($automation->isFounderLetter() && 'INACTIVE' !== $automation->getTrigger()) {
+            $last = $user->getLastActiveAt() ?? $user->getCreatedAt();
+            if (null !== $last && $last < new \DateTimeImmutable('-'.self::FOUNDER_SILENCE_DAYS.' days')) {
+                return false; // « Je ne vous écrirai plus » : promesse tenue tant que la personne ne revient pas
+            }
         }
         if ('TRIAL_END' === $automation->getTrigger() && $this->entitlements->isPro($user)) {
             return false; // a pris un abonnement entre-temps

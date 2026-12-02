@@ -154,4 +154,45 @@ class FounderLettersTest extends WebTestCase
             $this->assertStringEndsWith('Donnez du poids à ce qui compte vraiment,', $a->getBody(), $a->getName());
         }
     }
+
+    /** La lettre « 45 jours sans visite » promet « Je ne vous écrirai plus » : les autres lettres d'Arlais se taisent ensuite. */
+    public function testNoLetterAfterFortyFiveDaysAway(): void
+    {
+        $sender = static::getContainer()->get(AutomationSender::class);
+        $user = $this->createUser();
+        $this->em()->getConnection()->update('`user`', ['last_active_at' => (new \DateTimeImmutable('-50 days'))->format('Y-m-d H:i:s')], ['id' => $user->getId()]);
+        $this->em()->refresh($user);
+
+        $this->assertFalse($sender->matches($this->letter('BIRTHDAY'), $user), 'Plus de lettre après 45 jours d\'absence');
+        $this->assertTrue($sender->matches($this->letter('INACTIVE', 45), $user), 'Sauf la lettre d\'absence elle-même');
+        $team = $this->letter('SIGNUP', 365)->setSender('equipe');
+        $this->assertTrue($sender->matches($team, $user), 'Les e-mails de l\'équipe ne sont pas concernés');
+
+        $this->em()->getConnection()->update('`user`', ['last_active_at' => (new \DateTimeImmutable())->format('Y-m-d H:i:s')], ['id' => $user->getId()]);
+        $this->em()->refresh($user);
+        $this->assertTrue($sender->matches($this->letter('BIRTHDAY'), $user), 'De retour : les lettres reprennent');
+    }
+
+    /** « 90 jours terminé » : les 13 semaines cochées ET 90 jours réels depuis le début du parcours. */
+    public function testTheJourneyLetterWaitsForNinetyRealDays(): void
+    {
+        $sender = static::getContainer()->get(AutomationSender::class);
+        $today = new \DateTimeImmutable('today');
+        $letter = $this->letter('JOURNEY_DONE');
+        $ids = function () use ($sender, $letter, $today) { return array_column($sender->due($letter, $today, $today->modify('-200 days')), 0); };
+
+        $hasty = $this->createUser();
+        $honest = $this->createUser();
+        foreach ([[$hasty, '-3 days'], [$honest, '-95 days']] as [$u, $start]) {
+            $j = (new \App\Methode\Entity\JourneyProgress())->setUser($u)->setStartedAt(new \DateTimeImmutable($start));
+            foreach (range(1, \App\Methode\Service\Journey::WEEKS) as $w) {
+                $j->toggleWeek($w);
+            }
+            $this->em()->persist($j);
+        }
+        $this->em()->flush();
+
+        $this->assertNotContains($hasty->getId(), $ids(), 'Tout coché en 3 jours : pas encore de « bravo »');
+        $this->assertContains($honest->getId(), $ids(), '95 jours et 13 semaines : la lettre part');
+    }
 }
