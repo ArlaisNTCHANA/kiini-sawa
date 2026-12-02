@@ -55,6 +55,7 @@ class FounderLettersTest extends WebTestCase
         $this->assertStringContainsString('mon épouse m\'a fait comprendre', $drafts[0]->getBody(), 'Bienvenue écrite avec Arlais (Version20261202190000)');
         $this->assertStringContainsString('Qu\'est-ce qui vous a donné envie de vous inscrire sur KIINI SAWA ?', $drafts[0]->getBody(), 'Une question à laquelle répondre');
         $this->assertStringNotContainsString('[À ÉCRIRE', $drafts[0]->getBody());
+        $this->assertStringContainsString('des Partenaires de Redevabilité, pour avancer à plusieurs', $drafts[0]->getBody(), 'Fonctionnalités présentées (Version20261202200000)');
         $all = $this->em()->getRepository(EmailAutomation::class)->findBy(['sender' => 'fondateur']);
         foreach ($all as $a) {
             $this->assertArrayHasKey($a->getTrigger(), EmailAutomation::TRIGGERS, $a->getName());
