@@ -272,7 +272,7 @@ class EmailPreviewAdminController extends AbstractController
     #[Route('/automatiques/nouveau', name: '_auto_new', methods: ['GET', 'POST'], priority: 10)]
     public function newAutomation(Request $request): Response
     {
-        $a = (new EmailAutomation())->setName('')->setSubject('Bonjour {prénom}')->setBody("Bonjour {prénom},\n\n\n\nAvec vous sur le chemin,\n**L'équipe KIINI SAWA**")
+        $a = (new EmailAutomation())->setName('')->setSubject('Bonjour {prénom}')->setBody("Bonjour {prénom},\n\n\n\nDonnez du poids à ce qui compte vraiment,\n**L'équipe KIINI SAWA**")
             ->setButton('Ouvrir KIINI SAWA')->setButtonPath('/dashboard');
 
         return $this->automationForm($a, $request);

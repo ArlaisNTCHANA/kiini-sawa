@@ -38,7 +38,7 @@ class FounderLettersTest extends WebTestCase
     private function letter(string $trigger, int $days = 0): EmailAutomation
     {
         $a = (new EmailAutomation())->setName('Essai '.$trigger)->setSender('fondateur')->setTrigger($trigger)->setDays($days)->setAudience('ALL')
-            ->setSubject('Bonjour {prénom}')->setBody("Bonjour {prénom},\n\nUn mot.\n\nAvec vous sur le chemin,");
+            ->setSubject('Bonjour {prénom}')->setBody("Bonjour {prénom},\n\nUn mot.\n\nDonnez du poids à ce qui compte vraiment,");
         $this->em()->persist($a);
         $this->em()->flush();
         $a->setEnabled(true, new \DateTimeImmutable('-1 day'));
@@ -141,5 +141,17 @@ class FounderLettersTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('[data-automation-sender] option[value="fondateur"][selected]');
         $this->assertStringContainsString('Arlais&#x20;NTCHANA', (string) $client->getResponse()->getContent(), 'Aperçu signé (dans l\'iframe, texte échappé)');
+    }
+
+    /** Décision du fondateur (02/12/2026) : « Avec vous sur le chemin » n'est plus employé (lui n'est pas le Christ). */
+    public function testTheClosingIsGiveWeightToWhatTrulyMatters(): void
+    {
+        $dir = \dirname(__DIR__, 2).'/templates';
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)) as $file) {
+            $this->assertStringNotContainsString('Avec vous sur le chemin', (string) file_get_contents((string) $file), (string) $file);
+        }
+        foreach ($this->em()->getRepository(EmailAutomation::class)->findBy(['sender' => 'fondateur']) as $a) {
+            $this->assertStringEndsWith('Donnez du poids à ce qui compte vraiment,', $a->getBody(), $a->getName());
+        }
     }
 }

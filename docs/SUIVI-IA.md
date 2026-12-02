@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — Formule de fin des e-mails : « Donnez du poids à ce qui compte vraiment, »
+
+- Décision du fondateur : « Avec vous sur le chemin » le dérangeait (« je ne suis pas Christ qui a promis d'être avec nous »). Remplacé **partout** : lettres d'Arlais, e-mails de l'équipe (annonces, conseils, premiers jours), Académie (`t('academie.email.signature')`), aperçu de l'administration.
+- `migrations/Version20261202210000.php` ne remplace que la formule dans `email_automation` et `site_text` ; le reste d'un texte retouché ne bouge pas.
+- Test : `FounderLettersTest::testTheClosingIsGiveWeightToWhatTrulyMatters` (aucun gabarit ne garde l'ancienne formule).
+- En attente de validation du fondateur : lettre 3 (« trente jours que vous cochez »), lettres 8 et 10 réécrites pour qui n'a rien construit, et règle « plus aucune lettre après 45 jours d'absence ». La lettre anniversaire attend son vœu.
+
 ## 02/12/2026 — Lettre de bienvenue d'Arlais (relue par six lecteurs)
 
 - Six lecteurs fictifs (Douala, Abidjan, Lyon, Bruxelles, Kinshasa, un éditeur) ont relu le premier texte : début « CV », pas de question, foi peu concrète (notes 5 à 7/10).

@@ -15,7 +15,7 @@
   {% if actionUrl %}
     <p style="text-align:center;margin:28px 0;"><a href="{{ actionUrl }}" style="background:#2E6B53;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:bold;display:inline-block;">{{ t('academie.email_seance.bouton', 'Commencer la séance, {minutes} min', 'text', {minutes: lesson.durationMinutes}) }}</a></p>
   {% endif %}
-  <p style="margin-top:24px;">{{ t('academie.email.signature', 'Avec vous sur le chemin,') }}<br><strong>L'équipe KIINI SAWA</strong></p>
+  <p style="margin-top:24px;">{{ t('academie.email.signature', 'Donnez du poids à ce qui compte vraiment,') }}<br><strong>L'équipe KIINI SAWA</strong></p>
 {% endblock %}
 {% block footer %}
   {{ pace == 'DAILY' ? t('academie.email_seance.pied_quotidien', 'Vous recevez cet e-mail parce que vous suivez ce parcours au rythme d\'une séance par jour.') : t('academie.email_seance.pied_semaine', 'Vous recevez cet e-mail parce que vous suivez ce parcours au rythme de trois séances par semaine.') }}
