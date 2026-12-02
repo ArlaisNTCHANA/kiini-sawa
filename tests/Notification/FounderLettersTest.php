@@ -52,8 +52,8 @@ class FounderLettersTest extends WebTestCase
         $drafts = $this->em()->getRepository(EmailAutomation::class)->findBy(['sender' => 'fondateur', 'name' => "Lettre d'Arlais : bienvenue (je me présente)"]);
         $this->assertNotEmpty($drafts);
         $this->assertFalse($drafts[0]->isEnabled(), 'Brouillon en pause : rien ne part avant la relecture du fondateur');
-        $this->assertStringContainsString('mon épouse m\'a rappelé', $drafts[0]->getBody(), 'Bienvenue écrite avec Arlais (Version20261202190000)');
-        $this->assertStringContainsString('qu\'est-ce qui vous a donné envie de vous inscrire ?', $drafts[0]->getBody(), 'Une question à laquelle répondre');
+        $this->assertStringContainsString('mon épouse m\'a fait comprendre', $drafts[0]->getBody(), 'Bienvenue écrite avec Arlais (Version20261202190000)');
+        $this->assertStringContainsString('Qu\'est-ce qui vous a donné envie de vous inscrire sur KIINI SAWA ?', $drafts[0]->getBody(), 'Une question à laquelle répondre');
         $this->assertStringNotContainsString('[À ÉCRIRE', $drafts[0]->getBody());
         $all = $this->em()->getRepository(EmailAutomation::class)->findBy(['sender' => 'fondateur']);
         foreach ($all as $a) {
