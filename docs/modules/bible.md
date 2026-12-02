@@ -118,7 +118,9 @@ la demande du fondateur.
   `app/bible/[livre]/[chapitre].tsx` (lecture avec ou sans numéros, chapitres, versets, choix d'un ou plusieurs versets,
   « Commenter », « Mettre en pratique », mes notes), `app/bible/recherche.tsx` (mots, sans réseau) ; logique pure
   `src/bible/reference.ts` (tests `__tests__/bible.test.ts`), état `src/bible/useBible.ts`. Menu : La Méthode › La Bible
-  en premier. Pas de comparaison de deux traductions ni de références cliquables dans le livre sur mobile pour l'instant.
+  en premier. Comparaison (02/12/2026) : bouton « Comparer » du chapitre, seconde traduction sous chaque verset (bordure dorée),
+  téléchargée si besoin, choix retenu (`bible_comparer`), avertissement si la numérotation diffère (`compareVerses`).
+  Pas encore de références cliquables dans le livre sur mobile.
 
 ## Tests
 

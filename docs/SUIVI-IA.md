@@ -9,6 +9,12 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 02/12/2026 — Application mobile : comparer deux traductions de la Bible
+
+Bouton « Comparer » sur un chapitre : seconde traduction sous chaque verset, sans réseau (téléchargée si besoin), avec
+l'avertissement de numérotation différente (Darby). Sélection, notes et mise en pratique restent possibles.
+`tsc`, `npm test` (58) et export iOS OK ; non essayé dans le simulateur. Commit `mobile-v1`. Rien à déployer côté site.
+
 ## 02/12/2026 — La Bible dans l'application mobile ; La Bible en premier dans La Méthode
 
 Demande du fondateur : « la mise à jour de la Bible dans l'application mobile » et « Bible vient en premier ».
