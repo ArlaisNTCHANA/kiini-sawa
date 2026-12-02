@@ -95,4 +95,39 @@ final class MobileBibleTest extends WebTestCase
         [, $other] = $this->login();
         $this->assertSame([], $this->api('GET', '/api/mobile/v1/bible/JOH/3', bearer: $other)['json']['notes']);
     }
+
+    /** Design du 02/12/2026 : surligner, titre, modifier et supprimer une note, liste de tout. */
+    public function testHighlightsAndEditableNotesFromThePhone(): void
+    {
+        [, $token] = $this->login();
+        $meta = $this->api('GET', '/api/mobile/v1/bible', bearer: $token)['json'];
+        $this->assertSame(['jaune', 'vert', 'bleu', 'rose', 'orange'], array_column($meta['couleurs'], 'cle'));
+
+        $res = $this->api('POST', '/api/mobile/v1/bible/surligner', ['passage' => 'JOH 3:16-17', 'couleur' => 'vert'], $token);
+        $this->assertSame(200, $res['status']);
+        $this->assertSame(['16' => 'vert', '17' => 'vert'], $res['json']['surlignages']);
+        $this->assertSame(['16' => 'vert'], $this->api('POST', '/api/mobile/v1/bible/surligner', ['passage' => 'JOH 3:17', 'couleur' => ''], $token)['json']['surlignages']);
+        $this->assertSame(400, $this->api('POST', '/api/mobile/v1/bible/surligner', ['passage' => 'JOH 3', 'couleur' => 'vert'], $token)['status']);
+
+        $note = $this->api('POST', '/api/mobile/v1/bible/notes', ['passage' => 'JOH 3:16-18', 'titre' => 'Aimé', 'contenu' => 'Merci.', 'type' => 'PRAYER'], $token)['json']['note'];
+        $this->assertSame(['Aimé', 16, 18], [$note['titre'], $note['debut'], $note['fin']]);
+        $chapter = $this->api('GET', '/api/mobile/v1/bible/JOH/3', bearer: $token)['json'];
+        $this->assertSame(['16' => 'vert'], $chapter['surlignages']);
+        $this->assertSame(['18' => [$note['id']]], $chapter['notesParVerset']);
+
+        $res = $this->api('PATCH', '/api/mobile/v1/bible/notes/'.$note['id'], ['titre' => '', 'contenu' => 'Merci encore.', 'type' => 'REFLECTION'], $token);
+        $this->assertSame([null, 'Merci encore.', 'Pensée'], [$res['json']['note']['titre'], $res['json']['note']['contenu'], $res['json']['note']['typeLibelle']]);
+
+        $groups = $this->api('GET', '/api/mobile/v1/bible/mes-passages', bearer: $token)['json']['groupes'];
+        $this->assertSame('Jean 3', $groups[0]['libelle']);
+        $this->assertSame('vert', $groups[0]['surlignages'][0]['couleur']);
+        $this->assertStringStartsWith('Car Dieu a tant aimé', $groups[0]['surlignages'][0]['texte']);
+        $this->assertSame('Merci encore.', $groups[0]['notes'][0]['contenu']);
+        $this->assertSame([], $this->api('GET', '/api/mobile/v1/bible/mes-passages?couleur=rose', bearer: $token)['json']['groupes']);
+
+        [, $other] = $this->login();
+        $this->assertSame(404, $this->api('DELETE', '/api/mobile/v1/bible/notes/'.$note['id'], bearer: $other)['status']);
+        $this->assertSame(200, $this->api('DELETE', '/api/mobile/v1/bible/notes/'.$note['id'], bearer: $token)['status']);
+        $this->assertSame([], $this->api('GET', '/api/mobile/v1/bible/JOH/3', bearer: $token)['json']['notes']);
+    }
 }

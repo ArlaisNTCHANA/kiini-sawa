@@ -2,6 +2,7 @@
 
 namespace App\Mobile\Controller;
 
+use App\Bible\Entity\BibleHighlight;
 use App\Bible\Service\BibleBooks;
 use App\Bible\Service\BibleLibrary;
 use App\Bible\Service\BiblePractice;
@@ -57,6 +58,7 @@ final class MobileBibleController extends AbstractController
             'parDefaut' => BibleLibrary::DEFAULT,
             'livres' => $books,
             'abreviations' => $aliases,
+            'couleurs' => array_map(fn ($k, $c) => ['cle' => $k, 'libelle' => $c[0], 'fond' => $c[1]], array_keys(BibleHighlight::COLORS), BibleHighlight::COLORS),
             'typesDeNote' => array_map(fn ($v, $l) => ['cle' => $v, 'libelle' => $l], array_keys(BiblePractice::NOTE_TYPES), BiblePractice::NOTE_TYPES),
             'misesEnPratique' => array_map(fn ($v, $l) => ['cle' => $v, 'libelle' => $l], array_keys(BiblePractice::KINDS), BiblePractice::KINDS),
             'objectifs' => [
@@ -80,7 +82,78 @@ final class MobileBibleController extends AbstractController
             'notes' => array_map(self::serializeNote(...), $mine['notes']),
             'misesEnPratique' => array_map(fn (array $p) => ['type' => $p['kind'], 'titre' => $p['title'], 'passage' => $p['ref']->key(), 'libelle' => $p['ref']->label()], $mine['practices']),
             'versetsCommentes' => array_keys($mine['verses']),
+            'notesParVerset' => (object) $mine['notesByVerse'],
+            'surlignages' => (object) $mine['highlights'],
         ]);
+    }
+
+    /** Surligner (couleur) ou effacer (couleur vide) les versets d'un passage. */
+    #[Route('/api/mobile/v1/bible/surligner', name: 'api_mobile_v1_bible_highlight', methods: ['POST'])]
+    public function highlight(Request $request): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        $data = $this->decodeJson($request) ?? [];
+        $ref = BibleReference::fromKey(\is_string($data['passage'] ?? null) ? $data['passage'] : null);
+        if (!$ref || !$this->bible->chapter(BibleLibrary::DEFAULT, $ref->book, $ref->chapter)) {
+            return $this->jsonError('Passage introuvable.', Response::HTTP_BAD_REQUEST, 'INVALID_PASSAGE');
+        }
+        try {
+            $this->practice->highlight($user, $ref, \is_string($data['couleur'] ?? null) ? $data['couleur'] : '');
+        } catch (\InvalidArgumentException $e) {
+            return $this->jsonError($e->getMessage(), Response::HTTP_BAD_REQUEST, 'INVALID_HIGHLIGHT');
+        }
+
+        return $this->jsonNoStore(['surlignages' => (object) $this->practice->forChapter($user, $ref->book, $ref->chapter)['highlights']]);
+    }
+
+    #[Route('/api/mobile/v1/bible/notes/{id}', name: 'api_mobile_v1_bible_note_update', requirements: ['id' => '\d+'], methods: ['PATCH'])]
+    public function updateNote(int $id, Request $request): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        $data = $this->decodeJson($request) ?? [];
+        $content = \is_string($data['contenu'] ?? null) ? trim($data['contenu']) : '';
+        if ('' === $content || mb_strlen($content) > 20000) {
+            return $this->jsonError('Le texte de la note ne peut pas être vide.', Response::HTTP_BAD_REQUEST, 'EMPTY_NOTE');
+        }
+        $note = $this->practice->updateNote($user, $id, \is_string($data['titre'] ?? null) ? $data['titre'] : null, $content, \is_string($data['type'] ?? null) ? $data['type'] : '');
+        if (!$note) {
+            return $this->jsonError('Note introuvable.', Response::HTTP_NOT_FOUND, 'NOTE_NOT_FOUND');
+        }
+
+        return $this->jsonNoStore(['note' => self::serializeNote($note)]);
+    }
+
+    #[Route('/api/mobile/v1/bible/notes/{id}', name: 'api_mobile_v1_bible_note_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
+    public function deleteNote(int $id): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        if (!$this->practice->deleteNote($user, $id)) {
+            return $this->jsonError('Note introuvable.', Response::HTTP_NOT_FOUND, 'NOTE_NOT_FOUND');
+        }
+
+        return $this->jsonNoStore(['ok' => true]);
+    }
+
+    /** Tous mes surlignages et notes, dans l'ordre de la Bible (filtres : livre, couleur, type). */
+    #[Route('/api/mobile/v1/bible/mes-passages', name: 'api_mobile_v1_bible_overview', methods: ['GET'])]
+    public function overview(Request $request): JsonResponse
+    {
+        $user = $this->currentMobileUser();
+        $q = $request->query;
+        $book = isset(BibleBooks::BOOKS[$q->getString('livre')]) ? $q->getString('livre') : null;
+        $color = isset(BibleHighlight::COLORS[$q->getString('couleur')]) ? $q->getString('couleur') : null;
+        $type = isset(BiblePractice::NOTE_TYPES[$q->getString('type')]) ? $q->getString('type') : null;
+        $groups = [];
+        foreach ($this->practice->overview($user, $book, $color, $type) as $g) {
+            $groups[] = [
+                'livre' => $g['book'], 'chapitre' => $g['chapter'], 'libelle' => BibleBooks::chapterLabel($g['book'], $g['chapter']),
+                'surlignages' => array_map(fn (array $h) => ['passage' => $h['ref']->key(), 'libelle' => $h['ref']->label(), 'couleur' => $h['color'],
+                    'texte' => implode(' ', $this->bible->passage($h['ref']))], $g['highlights']),
+                'notes' => array_map(self::serializeNote(...), $g['notes']),
+            ];
+        }
+
+        return $this->jsonNoStore(['groupes' => $groups]);
     }
 
     #[Route('/api/mobile/v1/bible/notes', name: 'api_mobile_v1_bible_note', methods: ['POST'])]
@@ -96,7 +169,7 @@ final class MobileBibleController extends AbstractController
         if ('' === $content || mb_strlen($content) > 20000) {
             return $this->jsonError('Écrivez votre note avant de l\'enregistrer.', Response::HTTP_BAD_REQUEST, 'EMPTY_NOTE');
         }
-        $note = $this->practice->addNote($user, $ref, $content, \is_string($data['type'] ?? null) ? $data['type'] : 'REFLECTION');
+        $note = $this->practice->addNote($user, $ref, $content, \is_string($data['type'] ?? null) ? $data['type'] : 'REFLECTION', \is_string($data['titre'] ?? null) ? $data['titre'] : null);
 
         return $this->jsonNoStore(['note' => self::serializeNote($note)], Response::HTTP_CREATED);
     }
@@ -125,7 +198,8 @@ final class MobileBibleController extends AbstractController
     {
         $ref = BibleReference::fromKey($n->getBibleRef());
 
-        return ['id' => $n->getId(), 'passage' => $ref?->key(), 'libelle' => $ref?->label(), 'type' => $n->getType()->value,
+        return ['id' => $n->getId(), 'passage' => $ref?->key(), 'libelle' => $ref?->label(), 'debut' => $ref?->verseStart, 'fin' => $ref ? ($ref->verseEnd ?? $ref->verseStart) : null,
+            'titre' => $n->getTitle(), 'type' => $n->getType()->value,
             'typeLibelle' => $n->getType()->label(), 'contenu' => $n->getContent(), 'date' => $n->getDate()->format(\DATE_ATOM)];
     }
 
