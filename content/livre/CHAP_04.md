@@ -121,7 +121,7 @@ Il est temps de mettre des mots sur ta fonction. Voici la formule :
 - L'**action** décrit ce que tu fais naturellement, partout où tu passes : structurer, éclairer, apaiser, protéger, investir, restaurer. Elle peut tenir en un, deux ou trois verbes, s'ils décrivent une même fonction.
 - Le **changement** est ce qui est différent après ton passage.
 
-Pourquoi « à ce jour » ? Parce que ton but ne change pas, mais ta compréhension de ton but grandit (chapitre 3). La phrase que tu écris aujourd'hui est la plus juste que tu puisses écrire aujourd'hui, pas la dernière.
+Pourquoi « à ce jour » ? Parce que ton but ne change pas, mais ta compréhension du but de Dieu pour ta vie évolue (chapitre 3). La phrase que tu écris aujourd'hui est la plus juste que tu puisses écrire aujourd'hui, pas la dernière.
 
 | Personnage | Son Équation du But |
 | --- | --- |

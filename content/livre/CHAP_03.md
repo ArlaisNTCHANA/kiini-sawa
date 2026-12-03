@@ -16,7 +16,7 @@ Le but est la raison d'être : la réponse à la question **« pour quoi est-ce 
 
 Dans l'Écriture, ce but est d'abord commun avant d'être personnel : glorifier Dieu, porter du fruit, refléter son image. Tout croyant partage ce but fondamental, quels que soient sa personnalité, son métier ou son histoire.
 
-Mais ce but commun s'exprime en chacun d'une manière unique, comme une fonction particulière que Dieu a déposée en toi. C'est cette fonction que nous chercherons à discerner au chapitre 4. Elle ne change pas au fil de ta vie. Seule ta compréhension d'elle grandit. C'est pourquoi la phrase qui la résume, au chapitre 4, commence par « à ce jour ».
+Mais ce but commun s'exprime en chacun d'une manière unique, comme une fonction particulière que Dieu a déposée en toi. C'est cette fonction que nous chercherons à discerner au chapitre 4. Elle ne change pas au fil de ta vie. Seule ta compréhension d'elle évolue. C'est pourquoi la phrase qui la résume, au chapitre 4, commence par « à ce jour ».
 
 ### 2. L'appel
 
