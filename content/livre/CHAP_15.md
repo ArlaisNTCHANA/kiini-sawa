@@ -27,10 +27,12 @@ Dans la méthode KIINI, ton réseau est bien plus qu'une liste de contacts : ce 
 | **Réseau d'orientation** | Mentors, guides, ceux qui ont marché avant toi | Te montrer la route, t'aider à discerner | Paul pour Timothée |
 | **Réseau de croissance** | Pairs, compagnons de route | Te stimuler, apprendre ensemble | Paul et Barnabas |
 | **Réseau de soutien** | Amis proches, famille, conjoint | Te porter dans l'épreuve, te consoler | Jonathan pour David |
-| **Réseau de responsabilité** | Ceux à qui tu rends des comptes | Te confronter avec amour, te garder fidèle | Nathan pour David |
+| **Réseau de redevabilité** | Tes Partenaires de Redevabilité, ceux à qui tu rends des comptes | Te confronter avec amour, te garder fidèle | Nathan pour David |
 | **Réseau d'environnement** | Ta communauté, ton église, ton cercle social | Façonner ton climat quotidien | L'Église d'Antioche |
 
 Regarde David : Jonathan l'a soutenu quand Saül voulait sa mort. Nathan l'a confronté après Bath-Schéba, avec cette phrase terrible : « Tu es cet homme-là ! » (2 Samuel 12:7). Il avait besoin des deux : quelqu'un pour le porter, et quelqu'un pour lui dire la vérité.
+
+Dans ce réseau, choisis au moins une personne : ton Partenaire de Redevabilité. C'est une personne de confiance que tu invites à t'encourager et à t'interpeller sur un objectif ou une habitude.
 
 ### Le réseau d'orientation : trouver un mentor
 
@@ -68,6 +70,7 @@ Dans l'axe **Relation & Réseau** :
 - **Ma carte des cinq réseaux**, avec les noms.
 - **Le réseau à renforcer** cette saison, et l'action concrète pour le faire.
 - **Une relation à ajuster**, et comment.
+- **Mon Partenaire de Redevabilité**, et l'objectif ou l'habitude que je lui confie.
 
 ### À retenir
 

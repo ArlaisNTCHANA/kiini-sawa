@@ -25,7 +25,7 @@ Dans la revue hebdomadaire, apprends à lire tes signaux. Ta semaine était-elle
 
 L'oubli est humain. L'échec aussi. Il y aura des jours sans prière, des semaines sans sport, des revues sautées. Le danger n'est pas de manquer une fois. Le danger est de conclure « j'ai raté, donc j'abandonne ».
 
-La règle est simple : **ne manque jamais deux fois de suite.** Quand tu chutes, reprends le lendemain, sans te flageller. La culpabilité est le poison de la croissance ; la responsabilité en est le remède. « Les bontés de l'Éternel ne sont pas épuisées \[…\] ; elles se renouvellent chaque matin » (Lamentations 3:22-23).
+La règle est simple : **ne manque jamais deux fois de suite.** Quand tu chutes, reprends le lendemain, sans te flageller. Ta valeur ne dépend pas de ta régularité : « Il n'y a donc maintenant aucune condamnation pour ceux qui sont en Jésus-Christ » (Romains 8:1). La culpabilité est le poison de la croissance ; la responsabilité en est le remède. « Les bontés de l'Éternel ne sont pas épuisées \[…\] ; elles se renouvellent chaque matin » (Lamentations 3:22-23).
 
 ### Le regard : le feedback nourricier
 
@@ -48,7 +48,7 @@ Un **défi de croissance** est une action limitée dans le temps, souvent liée 
 Pourquoi les défis fonctionnent-ils ?
 
 - **L'émulation** : voir les autres avancer te prouve que c'est possible.
-- **La redevabilité** : savoir que d'autres suivent ta progression te pousse à ne pas lâcher.
+- **La redevabilité** : savoir que ton Partenaire de Redevabilité suit ta progression te pousse à ne pas lâcher.
 - **La célébration** : une victoire partagée en vaut deux.
 
 C'est aussi ainsi que ta croissance personnelle commence à influencer les autres. En vivant aligné, tu deviens sans le chercher une source d'inspiration pour ceux qui t'entourent.
@@ -66,7 +66,7 @@ C'est aussi ainsi que ta croissance personnelle commence à influencer les autre
 
 - **Mon calendrier de revues** : hebdomadaire, mensuelle, de saison, annuelle.
 - **Ma banque de découvertes**, que j'enrichis au fil du temps.
-- **Mon défi de croissance** en cours, avec mes partenaires.
+- **Mon défi de croissance** en cours, avec mon Partenaire de Redevabilité.
 
 ### À retenir
 

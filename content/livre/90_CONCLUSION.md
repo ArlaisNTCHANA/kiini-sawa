@@ -22,7 +22,7 @@ Tu te souviens de l'enfant du chapitre 4 : je voulais changer le monde, et j'ai 
 
 Aujourd'hui, je sais ceci : le monde ne changera pas grâce à quelques héros isolés. Il changera grâce à une génération de femmes et d'hommes qui savent qui ils sont, pourquoi ils sont là et ce que Dieu a déposé en eux. Des leaders qui ont la pensée de Christ. Des leaders qui portent cette lumière dans leur famille, leur entreprise, leur école, leur église, leur ville et leur nation.
 
-Paul l'écrit ainsi : « la création attend avec un ardent désir la révélation des fils de Dieu » (Romains 8:19). Le monde attend que tu deviennes pleinement ce que Dieu a pensé pour toi.
+Jésus le dit à ses disciples : « Vous êtes la lumière du monde. \[…\] Que votre lumière luise ainsi devant les hommes, afin qu'ils voient vos bonnes œuvres, et qu'ils glorifient votre Père qui est dans les cieux » (Matthieu 5:14-16). Autour de toi, des gens ont besoin que tu deviennes pleinement ce que Dieu a pensé pour toi.
 
 Chaque graine porte en elle le potentiel d'une forêt. Toi aussi.
 

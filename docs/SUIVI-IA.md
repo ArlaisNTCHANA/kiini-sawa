@@ -9,6 +9,14 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre KIINI : relecture par 8 lecteurs, points bloquants corrigés
+
+- Le fondateur a fait relire le manuscrit par 8 agents (structure, théologie, international, faits et droits, 3 lecteurs types, 3 correcteurs). Rapport complet avec cases à cocher : `livre-et-ressources/relecture-livre-2026-12-02.md` (synthèse + ≈ 200 corrections ligne par ligne, rien d'autre appliqué).
+- Sauvegarde avant correction : `manuscrit.avant-bloquants-2026-12-03.md`. Puis `app:livre:sync` (8 fichiers `content/livre/` modifiés).
+- Appliqué après validation : traces de brouillon retirées (l. 3 et « premier jet ») ; une phrase de grâce à la place où le livre dit ce qu'il ne promet pas (Éphésiens 2:8-9) et Romains 8:1 au « rattrapage bienveillant » ; Habacuc 2:3 précisé (révélation au prophète, la vision personnelle reste une proposition humaine) ; Romains 8:19 remplacé par Matthieu 5:14-16 en conclusion ; encadré « Saison 1 : le socle » dans « Comment lire » et 3 domaines sur 7 au ch. 10 ; « Partenaire de Redevabilité » introduit au ch. 15 et repris au ch. 23 ; chiffres non vérifiables sur Aya Gertrude Konan retirés.
+- **Décision du fondateur** : ne jamais mêler grâce et but. Le but s'identifie (il est inscrit en nous, comme le groupe sanguin), il ne « se reçoit » pas ; la grâce répond à une autre question (on ne gagne pas l'amour de Dieu). Ajout refusé au ch. 4.
+- En attente du fondateur : 13 encarts personnels à écrire (liste dans le rapport), accords écrits de Laprincesse (livre) et du Dr François Tchidje, puis les points « Important » et la langue.
+
 ## 02/12/2026 — Page d'inscription : la dimension de foi dite dès le début
 
 - Phrase du fondateur sous « Créer mon compte » : « KIINI SAWA : donnez du poids à ce qui compte vraiment. Vivez la vie que Dieu a prévue pour vous, pas celle de quelqu'un d'autre. » Puis, en petit, « Gratuit, sans carte bancaire. »

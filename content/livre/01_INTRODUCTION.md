@@ -38,7 +38,7 @@ Je connais cette question de l'intérieur. Depuis l'enfance, je voulais changer 
 
 Ce livre te propose un chemin : passer d'une vie dispersée à une vie alignée. Tu y découvriras ton But de Dieu, puis tu bâtiras, couche après couche, six plans qui couvrent toute ton existence : qui tu es, qui tu deviens, ce que tu développes, ce qui te soutient, ce que tu gères et ce que tu laisseras.
 
-Mais je veux être honnête avec toi dès la première page. Un plan de vie n'est pas un contrat avec Dieu. Ce n'est ni une formule magique ni une garantie contre l'épreuve. C'est un exercice de clarté, de préparation et de fidélité. **Le plan est ta part. La providence reste celle de Dieu.** Nous en parlerons dès le chapitre 2, et nous y reviendrons à la fin, au chapitre 24.
+Mais je veux être honnête avec toi dès la première page. Un plan de vie n'est pas un contrat avec Dieu. Ce n'est ni une formule magique ni une garantie contre l'épreuve. Ce n'est pas non plus un moyen de gagner son amour : celui-là t'est déjà donné, par grâce (Éphésiens 2:8-9). C'est un exercice de clarté, de préparation et de fidélité. **Le plan est ta part. La providence reste celle de Dieu.** Nous en parlerons dès le chapitre 2, et nous y reviendrons à la fin, au chapitre 24.
 
 ### Trois mots pour la route
 

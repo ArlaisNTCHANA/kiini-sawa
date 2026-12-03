@@ -32,7 +32,7 @@ Sa passion était plus forte que ses obstacles, parce qu'elle était reliée à 
 
 ### Une passion qui se révèle par paliers : Aya Gertrude Konan
 
-La passion n'est pas toujours claire dès le départ. Aya Gertrude Konan a commencé sa carrière comme hôtesse de l'air. Son rêve d'aviation remontait à l'enfance, mais la formation de pilote coûtait trop cher. Fin 2014, Air Côte d'Ivoire lance un concours pour former de jeunes Ivoiriens. Elle postule. Sur environ 1 500 candidats, quinze sont retenus, et elle est la seule femme. Après deux ans et quatre mois de formation, elle devient la première femme pilote de ligne formée par l'État ivoirien.
+La passion n'est pas toujours claire dès le départ. Aya Gertrude Konan a commencé sa carrière comme hôtesse de l'air. Son rêve d'aviation remontait à l'enfance, mais la formation de pilote coûtait trop cher. Fin 2014, Air Côte d'Ivoire lance un concours pour former de jeunes Ivoiriens. Elle postule et fait partie des rares candidats retenus. Après plus de deux ans de formation, elle devient l'une des premières femmes pilotes de ligne de Côte d'Ivoire.
 
 Son parcours ne suit pas une ligne droite. Il avance par paliers, chaque étape ouvrant la porte suivante, sans que la dernière soit visible au départ. C'est souvent ainsi que la passion se révèle : au fil des occasions saisies.
 

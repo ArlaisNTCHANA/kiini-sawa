@@ -69,7 +69,7 @@ Ajoutes-y deux questions que la méthode SMART ne pose pas. **Pourquoi** cet obj
 
 ### Le Sanctuaire : de la vision aux objectifs
 
-1. Relis ta vision. Pour chacun des sept domaines, écris un objectif pour les 12 prochains mois.
+1. Relis ta vision. Pour chacun des sept domaines, note une intention pour les douze prochains mois. Puis entoure les trois domaines sur lesquels tu agiras vraiment cette saison.
 2. Classe-les selon les quatre dimensions : Être, Faire, Avoir, Donner. Quelle dimension est vide ?
 3. Rends chaque objectif SMART.
 4. Pour chacun, écris en une ligne *pourquoi* il compte et *qui* peut t'aider.

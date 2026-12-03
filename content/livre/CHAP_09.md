@@ -54,9 +54,11 @@ Voici un exemple de vision personnelle :
 
 ### Quand ta vision semble impossible
 
-Une vision qui ne te soutient que dans le succès n'est pas encore assez grande. La vraie vision te donne la force de traverser les nuits où rien ne semble fonctionner. Habacuc a reçu cet encouragement avec sa vision : « si elle tarde, attends-la, car elle s'accomplira, elle s'accomplira certainement » (Habacuc 2:3).
+Une vision qui ne te soutient que dans le succès n'est pas encore assez grande. La vraie vision te donne la force de traverser les nuits où rien ne semble fonctionner.
 
-Mais rappelle-toi le chapitre 2 : la vision t'appartient, le calendrier appartient à Dieu. Tiens ta vision fermement, et ton agenda humblement.
+Une précision, pourtant. Quand Dieu dit à Habacuc : « si elle tarde, attends-la, car elle s'accomplira » (Habacuc 2:3), il parle d'une révélation qu'il a lui-même donnée à son prophète. Ta vision personnelle, elle, reste une proposition humaine, que tu soumets à Dieu. La seule certitude porte sur sa fidélité, lui qui dirige tes pas (Proverbes 16:9), et non sur chaque ligne que tu as écrite.
+
+Rappelle-toi le chapitre 2 : la vision t'appartient, le calendrier appartient à Dieu. Tiens ta vision fermement, et ton agenda humblement.
 
 ### Le Sanctuaire : voir l'avenir
 
@@ -77,7 +79,7 @@ Dans la section **Vision** :
 - **Ma vision personnelle**, en un paragraphe, datée.
 - **Ma phrase de vision**, la même idée résumée en une ligne, que je peux réciter de mémoire.
 
-Écris-la, grave-la, comme Habacuc : affiche-la là où tu la verras chaque jour.
+Écris-la et garde-la sous tes yeux : affiche-la là où tu la verras chaque jour.
 
 ### À retenir
 

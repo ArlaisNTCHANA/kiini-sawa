@@ -26,3 +26,11 @@ Chaque chapitre suit le même chemin :
 Tu peux lire ce livre seul. Mais il porte tout son fruit quand on le vit à plusieurs : en couple, en cellule, en groupe de leaders. Le guide pour groupes, en annexe, te propose un parcours de treize rencontres.
 
 Enfin, prends ton temps. Ne cherche pas à tout remplir en une semaine. Une saison, soit environ 90 jours, est un bon rythme. L'annexe A te propose un parcours semaine par semaine.
+
+**Saison 1 : le socle.** Ce livre te fera beaucoup écrire : six plans, des objectifs, des habitudes, des revues. Écrire ne veut pas dire tout faire en même temps. Pour ta première saison, voici la règle :
+
+- **Écris** tes six plans, même incomplets.
+- **Vis**, cette saison, une seule action par plan, une seule habitude nouvelle et une revue chaque semaine.
+- **Garde** le reste pour les saisons suivantes. Rien n'est perdu : c'est écrit.
+
+Et si la fatigue te pèse déjà, lis d'abord le chapitre 17 : il parle de prendre soin de toi.
