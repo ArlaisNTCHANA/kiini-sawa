@@ -104,11 +104,11 @@
                 {% endfor %}
                 <div class="ks-card ks-card--flat" style="margin-top: 1rem; background: var(--bg-alt);">
                     <p style="font-weight: 700; margin: 0 0 .4rem;">{{ t('feedback.membre.apporte_exercice', 'Pour écrire votre Équation du But') }}</p>
-                    <p style="margin: 0 0 .5rem; font-style: italic;">{{ t('feedback.membre.apporte_formule', 'Je suis créé pour [verbe] afin d\'apporter [impact] chez [cible].') }}</p>
+                    <p style="margin: 0 0 .5rem; font-style: italic;">{{ t('feedback.membre.apporte_formule_v2', 'À ce jour, je discerne que Dieu m\'a fait pour [action] afin que [changement].') }}</p>
                     <ol style="list-style: decimal; padding-left: 1.3rem; margin: 0 0 .8rem; color: var(--fg-light); line-height: 1.7;">
-                        <li>{{ t('feedback.membre.apporte_q1', 'Quel verbe revient dans ce que vos proches racontent ? Celui de ce que vous ne pouvez pas vous empêcher de faire.') }}</li>
-                        <li>{{ t('feedback.membre.apporte_q2', 'Qu\'est-ce qui change autour de vous, d\'après leurs récits ? C\'est l\'impact.') }}</li>
-                        <li>{{ t('feedback.membre.apporte_q3', 'Chez qui ? Chaque proche vous voit dans son propre cadre : c\'est à vous de discerner les personnes que vous servez naturellement.') }}</li>
+                        <li>{{ t('feedback.membre.apporte_q1_v2', 'Quelle action revient dans ce que vos proches racontent ? Celle que vous ne pouvez pas vous empêcher de faire, partout où vous passez.') }}</li>
+                        <li>{{ t('feedback.membre.apporte_q2_v2', 'Qu\'est-ce qui change autour de vous, d\'après leurs récits ? C\'est le changement que vous produisez.') }}</li>
+                        <li>{{ t('feedback.membre.apporte_q3_v2', 'Chaque proche vous voit dans son propre cadre. Votre phrase se vérifie-t-elle partout : en famille, au travail, à l\'église, avec vos amis ?') }}</li>
                     </ol>
                     <a href="{{ path('app_plan_wizard', {step: 1, single: 1}) }}" class="ks-btn ks-btn--primary ks-btn--sm"><i data-lucide="pen-line" aria-hidden="true"></i> {{ t('feedback.membre.apporte_bouton', 'Écrire le But de Dieu pour ma vie') }}</a>
                 </div>

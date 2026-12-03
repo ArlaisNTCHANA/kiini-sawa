@@ -35,7 +35,7 @@ Elle se lit dans les deux sens. De haut en bas, elle répond à la question : *c
 
 | Niveau | Exemple |
 | --- | --- |
-| But de Dieu | Je suis créé pour équiper des leaders afin d'apporter la transformation chez les jeunes de ma ville |
+| But de Dieu | À ce jour, je discerne que Dieu m'a fait pour équiper les autres afin qu'ils grandissent et transforment leur entourage |
 | Vision | Dans cinq ans, une école de leadership forme chaque année cinquante jeunes |
 | Objectif | Lancer une première promotion de dix jeunes d'ici 18 mois |
 | Plan de Croissance | Caractère : affermir ma patience ; Réseau : trouver un mentor qui a déjà lancé une école |

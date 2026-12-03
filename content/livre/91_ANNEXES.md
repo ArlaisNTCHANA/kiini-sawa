@@ -28,7 +28,7 @@ Recopie ces trames dans ton carnet, ou retrouve-les dans l'application KIINI.
 
 **Plan de Vie**
 
-- [ ] Mon But de Dieu : *Je suis créé pour… afin d'apporter… chez…*
+- [ ] Mon But de Dieu : *À ce jour, je discerne que Dieu m'a fait pour… afin que…*
 - [ ] Ma balance interne : convictions (profonde, raisonnée, circonstancielle), valeurs (vécues, déclarées, contre-valeurs), croyances recadrées
 - [ ] Mes passions et intérêts
 - [ ] Mes dons et talents

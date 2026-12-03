@@ -71,18 +71,18 @@ final class BookFigures
         ],
         'fig_equation' => [
             'title' => 'L\'Équation du But, trois exemples du livre', 'chapter' => 'CHAP_04',
-            'hint' => 'La formule : Je suis créé pour [verbe] afin d\'apporter [impact] chez [cible]. Ces phrases sont des interprétations utiles, pas des révélations.',
+            'hint' => 'La formule : À ce jour, je discerne que Dieu m\'a fait pour [action] afin que [changement]. Ces phrases sont des interprétations utiles, pas des révélations.',
             'items' => [
-                ['JOSEPH', 'Joseph', 'wheat', 'var(--gold)', 'Je suis créé pour administrer les ressources et optimiser les systèmes afin d\'apporter la préservation de la vie et l\'abondance chez ceux que je sers.', [['Verbe', 'administrer les ressources et optimiser les systèmes'], ['Impact', 'la préservation de la vie et l\'abondance'], ['Cible', 'ceux que je sers']]],
-                ['NEHEMIE', 'Néhémie', 'brick-wall', 'var(--primary)', 'Je suis créé pour structurer et restaurer les systèmes effondrés afin d\'apporter la sécurité et la dignité chez mon peuple.', [['Verbe', 'structurer et restaurer les systèmes effondrés'], ['Impact', 'la sécurité et la dignité'], ['Cible', 'mon peuple']]],
-                ['BARNABAS', 'Barnabas', 'hand-heart', 'var(--success)', 'Je suis créé pour identifier et investir dans le potentiel humain afin d\'apporter la restauration et la multiplication chez ceux que les autres ont abandonnés.', [['Verbe', 'identifier et investir dans le potentiel humain'], ['Impact', 'la restauration et la multiplication'], ['Cible', 'ceux que les autres ont abandonnés']]],
+                ['JOSEPH', 'Joseph', 'wheat', 'var(--gold)', 'Dieu l\'a fait pour administrer ce qui lui est confié, afin que la vie soit préservée et l\'abondance partagée.', [['Action', 'administrer ce qui lui est confié'], ['Changement', 'la vie soit préservée et l\'abondance partagée'], ['Partout', 'chez Potiphar, en prison, en Égypte']]],
+                ['NEHEMIE', 'Néhémie', 'brick-wall', 'var(--primary)', 'Dieu l\'a fait pour restaurer ce qui est effondré, afin que chacun retrouve sécurité et dignité.', [['Action', 'restaurer ce qui est effondré'], ['Changement', 'chacun retrouve sécurité et dignité']]],
+                ['BARNABAS', 'Barnabas', 'hand-heart', 'var(--success)', 'Dieu l\'a fait pour discerner le potentiel des autres et y investir, afin qu\'ils deviennent ce qu\'ils peuvent être.', [['Action', 'discerner le potentiel des autres et y investir'], ['Changement', 'ils deviennent ce qu\'ils peuvent être']]],
             ],
         ],
         'fig_cascade' => [
             'title' => 'La cascade de l\'alignement', 'chapter' => 'CHAP_21',
             'hint' => 'Elle se lit dans les deux sens : de haut en bas, comment ma vision va-t-elle se réaliser ? De bas en haut, pourquoi est-ce que je fais ceci aujourd\'hui ?',
             'items' => [
-                ['BUT', 'But de Dieu', 'compass', 'var(--primary)', 'Pour quoi tu existes.', [['Exemple', 'Je suis créé pour équiper des leaders afin d\'apporter la transformation chez les jeunes de ma ville']]],
+                ['BUT', 'But de Dieu', 'compass', 'var(--primary)', 'Pour quoi tu existes.', [['Exemple', 'À ce jour, je discerne que Dieu m\'a fait pour équiper les autres afin qu\'ils grandissent et transforment leur entourage']]],
                 ['VISION', 'Vision', 'eye', 'var(--gold)', 'L\'image de ton avenir.', [['Exemple', 'Dans cinq ans, une école de leadership forme chaque année cinquante jeunes']]],
                 ['OBJECTIFS', 'Objectifs', 'target', 'var(--success)', 'Ce que tu dois accomplir, domaine par domaine.', [['Exemple', 'Lancer une première promotion de dix jeunes d\'ici 18 mois']]],
                 ['SOUTIEN', 'Plans de soutien', 'layers', 'var(--accent)', 'Ce que tes Plans de Croissance, de Développement, d\'Hygiène, d\'Intendance et de Transmission apportent à chaque objectif.', [['Croissance', 'Caractère : affermir ma patience ; Réseau : trouver un mentor qui a déjà lancé une école'], ['Développement', 'Bâtir une compétence en conception de formation'], ['Hygiène', 'Protéger mon sommeil pour tenir la charge'], ['Intendance', 'Réserver deux soirées par mois et un budget de démarrage pour l\'atelier pilote']]],

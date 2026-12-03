@@ -116,19 +116,34 @@ Rassemble enfin ces six indices et cherche **l'élément commun** : l'action ré
 
 Il est temps de mettre des mots sur ta fonction. Voici la formule :
 
-> **Je suis créé pour \[VERBE\] afin d'apporter \[IMPACT\] chez \[CIBLE\].**
+> **À ce jour, je discerne que Dieu m'a fait pour \[ACTION\] afin que \[CHANGEMENT\].**
 
-- Le **verbe** décrit une action permanente : structurer, éclairer, apaiser, protéger, investir, restaurer.
-- L'**impact** est le changement que tu produis.
-- La **cible**, ce sont les personnes que tu sers naturellement.
+- L'**action** décrit ce que tu fais naturellement, partout où tu passes : structurer, éclairer, apaiser, protéger, investir, restaurer. Elle peut tenir en un, deux ou trois verbes, s'ils décrivent une même fonction.
+- Le **changement** est ce qui est différent après ton passage.
+
+Pourquoi « à ce jour » ? Parce que ton but ne change pas, mais ta compréhension de ton but grandit (chapitre 3). La phrase que tu écris aujourd'hui est la plus juste que tu puisses écrire aujourd'hui, pas la dernière.
 
 | Personnage | Son Équation du But |
 | --- | --- |
-| Joseph | Je suis créé pour **administrer** les ressources et optimiser les systèmes afin d'apporter **la préservation de la vie** et l'abondance chez **ceux que je sers**. |
-| Néhémie | Je suis créé pour **structurer** et restaurer les systèmes effondrés afin d'apporter **la sécurité et la dignité** chez **mon peuple**. |
-| Barnabas | Je suis créé pour **identifier et investir** dans le potentiel humain afin d'apporter **la restauration et la multiplication** chez **ceux que les autres ont abandonnés**. |
+| Joseph | Dieu l'a fait pour **administrer ce qui lui est confié**, afin que **la vie soit préservée et l'abondance partagée**. Chez Potiphar, en prison, en Égypte : partout la même fonction. |
+| Néhémie | Dieu l'a fait pour **restaurer ce qui est effondré**, afin que **chacun retrouve sécurité et dignité**. |
+| Barnabas | Dieu l'a fait pour **discerner le potentiel des autres et y investir**, afin qu'**ils deviennent ce qu'ils peuvent être**. |
+
+Pour eux, la phrase s'écrit à la troisième personne : personne ne peut dire « je » à leur place. La tienne s'écrira à la première.
+
+Pour vérifier ta phrase, passe-la à trois tests :
+
+1. **Le test du temps** : ta phrase était-elle déjà vraie quand tu étais enfant ? Avant même que tu connaisses Christ ?
+2. **Le test des matières** : se vérifie-t-elle dans ta famille, ton travail, ton église et tes amitiés, et pas dans un seul domaine ?
+3. **Le test de l'humilité** : peux-tu la dire en sachant qu'elle sera peut-être plus juste dans dix ans ?
 
 Une mise en garde, pour que cette formule ne devienne pas un piège. Ces phrases sont des interprétations utiles, pas des révélations. Ton but est réel ; ta compréhension de ton but reste partielle ; ta formulation n'est qu'une approximation. Si le dessein d'un Dieu infini tenait entièrement en dix mots, ce serait un slogan. « La gloire de Dieu, c'est de cacher les choses ; la gloire des rois, c'est de sonder les choses » (Proverbes 25:2). Ton travail est de sonder. Dans dix ans, tu reformuleras peut-être ta phrase avec plus de justesse ; la première n'était pas fausse, seulement incomplète.
+
+Ma propre phrase a changé. J'ai d'abord écrit : « Je suis créé pour former des leaders christocentriques afin d'apporter la transformation chez ceux que je sers. » Elle n'était pas fausse, mais elle était trop étroite. Elle ne parlait que de leaders, et seulement de ceux qui connaissent Christ. Or ce que Dieu a mis en moi était déjà là quand j'étais enfant, bien avant que je le connaisse.
+
+Aujourd'hui, je l'écris ainsi : « À ce jour, je discerne que Dieu m'a fait pour aider les personnes et les organisations à voir plus clair, à mieux s'organiser et à développer pleinement ce qu'elles portent en elles. »
+
+Et former des leaders qui ont la pensée de Christ ? C'est mon appel pour cette saison : la manière dont ce but se vit aujourd'hui (chapitre 3). Le but reste ; l'appel en est une expression.
 
 ### Et si je ne trouve pas ?
 
@@ -151,7 +166,7 @@ Prends ton carnet et accorde-toi une heure, sans téléphone. Commence par une p
 5. Dans quelles situations te sens-tu inutile, comme un outil dans le mauvais tiroir ?
 6. Quel changement observe-t-on chez les autres après ton passage ?
 7. Relis tout. Quelle action revient partout ? Entoure les verbes qui reviennent.
-8. Écris trois versions de ton Équation du But, puis garde celle qui fait battre ton cœur le plus fort.
+8. Écris trois versions de ton Équation du But et passe chacune aux trois tests. Garde celle qui fait battre ton cœur le plus fort.
 
 Pour aller plus loin, pose les questions 2 et 6 à trois personnes qui te connaissent bien, et compare leurs réponses aux tiennes.
 
@@ -159,7 +174,7 @@ Pour aller plus loin, pose les questions 2 et 6 à trois personnes qui te connai
 
 En haut de la première page de ton Plan de Vie, écris :
 
-**Mon But de Dieu :** Je suis créé pour ………… afin d'apporter ………… chez …………
+**Mon But de Dieu :** À ce jour, je discerne que Dieu m'a fait pour ………… afin que …………
 
 Date-la. Tu la reliras à chaque fin de saison. Elle devient le filtre de tes décisions : *est-ce que cela me permet d'exercer ma fonction, ou est-ce que cela m'en éloigne ?*
 

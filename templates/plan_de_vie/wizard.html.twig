@@ -276,22 +276,22 @@
                         Le But de Dieu pour votre vie est une fonction, une nature, pas un projet : ce que vous êtes fait pour accomplir, quel que soit le lieu. Formulez-le avec l'Équation du But.
                     </p>
                     {{ book_panel('wizard.1') }}
-                    {% include 'methode/_figure.html.twig' with {name: 'fig_equation', alt: 'L\'Équation du But : je suis créé pour un verbe, afin d\'apporter un impact, chez une cible', caption: 'l\'Équation du But', collapsed: true, max: '560px'} only %}
+                    {% include 'methode/_figure.html.twig' with {name: 'fig_equation', alt: 'L\'Équation du But : à ce jour, je discerne que Dieu m\'a fait pour une action, afin qu\'un changement se produise', caption: 'l\'Équation du But', collapsed: true, max: '560px'} only %}
 
                     <div class="wiz-equation" data-purpose-equation>
-                        <p class="wiz-equation__formula">Je suis créé pour <em>[verbe]</em> afin d'apporter <em>[impact]</em> chez <em>[cible]</em>.</p>
+                        <p class="wiz-equation__formula">À ce jour, je discerne que Dieu m'a fait pour <em>[action]</em> afin que <em>[changement]</em>.</p>
                         <div class="wiz-equation__fields">
-                            <label>Je suis créé pour<input type="text" class="wiz-input" data-eq="verb" placeholder="administrer, structurer, enseigner…"></label>
-                            <label>afin d'apporter<input type="text" class="wiz-input" data-eq="impact" placeholder="la sécurité, la restauration…"></label>
-                            <label>chez<input type="text" class="wiz-input" data-eq="target" placeholder="ceux que je sers, mon peuple…"></label>
+                            <label>À ce jour, je discerne que Dieu m'a fait pour<input type="text" class="wiz-input" data-eq="action" placeholder="restaurer ce qui est effondré, éclairer, apaiser…"></label>
+                            <label>afin que<input type="text" class="wiz-input" data-eq="change" placeholder="chacun retrouve sécurité et dignité…"></label>
                         </div>
+                        <p class="wiz-equation__example">« À ce jour » : votre but ne change pas, mais votre compréhension de votre but grandit. Vérifiez votre phrase : était-elle déjà vraie dans votre enfance ? Se vérifie-t-elle dans tous les domaines de votre vie ?</p>
                         <button type="button" class="wiz-chip" onclick="composePurposeEquation(this)">Écrire mon But avec cette équation</button>
-                        <p class="wiz-equation__example">Joseph : « Je suis créé pour administrer les ressources et optimiser les systèmes afin d'apporter la préservation de la vie et l'abondance chez ceux que je sers. »</p>
+                        <p class="wiz-equation__example">Joseph : Dieu l'a fait pour administrer ce qui lui est confié, afin que la vie soit préservée et l'abondance partagée.</p>
                     </div>
 
                     <div style="display: flex; flex-direction: column; gap: 0.5rem;">
                         <label style="font-size: 0.75rem; font-weight: 700; color: var(--fg-light); letter-spacing: 0.05em; text-transform: uppercase;">Mon But de Dieu</label>
-                        <textarea name="purpose_statement" class="wiz-textarea" rows="5" placeholder="Je suis créé pour … afin d'apporter … chez …">{% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% else %}{{ defaultPurposeStatement }}{% endif %}</textarea>
+                        <textarea name="purpose_statement" class="wiz-textarea" rows="5" placeholder="À ce jour, je discerne que Dieu m'a fait pour … afin que …">{% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% else %}{{ defaultPurposeStatement }}{% endif %}</textarea>
                     </div>
                 </div>
                 {% endif %}
@@ -1710,12 +1710,13 @@
     function composePurposeEquation(button) {
         const box = button.closest('[data-purpose-equation]');
         const val = (k) => box.querySelector('[data-eq="' + k + '"]').value.trim();
-        if (!val('verb') || !val('impact') || !val('target')) {
-            box.querySelector('[data-eq="' + (!val('verb') ? 'verb' : (!val('impact') ? 'impact' : 'target')) + '"]').focus();
+        if (!val('action') || !val('change')) {
+            box.querySelector('[data-eq="' + (!val('action') ? 'action' : 'change') + '"]').focus();
             return;
         }
         const textarea = box.parentElement.querySelector('textarea[name="purpose_statement"]');
-        textarea.value = 'Je suis créé pour ' + val('verb') + ' afin d\'apporter ' + val('impact') + ' chez ' + val('target') + '.';
+        const change = val('change').replace(/[.\s]+$/, '');
+        textarea.value = 'À ce jour, je discerne que Dieu m\'a fait pour ' + val('action') + (/^[aeiouhéèêàâîôû]/i.test(change) ? ' afin qu\'' : ' afin que ') + change + '.';
         textarea.focus();
     }
 

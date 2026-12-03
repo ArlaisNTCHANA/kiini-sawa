@@ -142,13 +142,14 @@ class WizardTestResultsTest extends WebTestCase
         $this->assertSelectorNotExists('[data-croissance-balance]');
     }
 
-    /** Étape 1 : l'Équation du But du livre (« Je suis créé pour … afin d'apporter … chez … »). */
+    /** Étape 1 : l'Équation du But du livre (« À ce jour, je discerne que Dieu m'a fait pour … afin que … »). */
     public function testPurposeEquationInStepOne(): void
     {
         $this->client->loginUser($this->user);
         $crawler = $this->client->request('GET', '/plan-de-vie/assistant?step=1&single=1');
-        $this->assertSelectorTextContains('[data-purpose-equation]', 'Je suis créé pour');
-        $this->assertCount(3, $crawler->filter('[data-purpose-equation] input[data-eq]'));
+        $this->assertSelectorTextContains('[data-purpose-equation]', 'À ce jour, je discerne que Dieu m\'a fait pour');
+        $this->assertSelectorTextNotContains('[data-purpose-equation]', 'Je suis créé pour', 'l\'ancienne formule a disparu');
+        $this->assertCount(2, $crawler->filter('[data-purpose-equation] input[data-eq]'), 'Deux champs : l\'action et le changement');
         $this->assertCount(0, $crawler->filter('[data-purpose-equation] input[name]'), 'Les champs de l\'équation ne sont pas enregistrés seuls');
     }
 }

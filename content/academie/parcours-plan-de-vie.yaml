@@ -48,14 +48,15 @@ modules:
 
           Il est temps de mettre des mots sur ta fonction. Voici la formule :
 
-          > **Je suis créé pour \[VERBE\] afin d'apporter \[IMPACT\] chez \[CIBLE\].**
+          > **À ce jour, je discerne que Dieu m'a fait pour \[ACTION\] afin que \[CHANGEMENT\].**
 
-          - Le **verbe** décrit une action permanente : structurer, éclairer, apaiser, protéger, investir, restaurer.
-          - L'**impact** est le changement que tu produis.
-          - La **cible**, ce sont les personnes que tu sers naturellement.
+          - L'**action** décrit ce que tu fais naturellement, partout où tu passes : structurer, éclairer, apaiser, protéger, investir, restaurer.
+          - Le **changement** est ce qui est différent après ton passage.
+
+          « À ce jour », parce que ton but ne change pas, mais ta compréhension de ton but grandit.
 
           :::exemple Joseph, un exemple du livre KIINI
-          Je suis créé pour **administrer** les ressources et optimiser les systèmes afin d'apporter **la préservation de la vie** et l'abondance chez **ceux que je sers**.
+          Dieu l'a fait pour **administrer ce qui lui est confié**, afin que **la vie soit préservée et l'abondance partagée**. Chez Potiphar, en prison, en Égypte : partout la même fonction.
           :::
 
           Ces phrases sont des interprétations utiles, pas des révélations. Ton but est réel ; ta compréhension de ton but reste partielle ; ta formulation n'est qu'une approximation.
@@ -81,7 +82,7 @@ modules:
         practice:
           target: VIE
           action: write_purpose
-          prompt: "Écrivez le But de Dieu pour ma vie avec la formule de la méthode KIINI : « Je suis créé pour… afin d'apporter… chez… »."
+          prompt: "Écrivez le But de Dieu pour ma vie avec la formule de la méthode KIINI : « À ce jour, je discerne que Dieu m'a fait pour… afin que… »."
 
       - title: Vos convictions
         duration: 10

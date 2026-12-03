@@ -9,6 +9,14 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Nouvelle Équation du But : « À ce jour, je discerne que Dieu m'a fait pour… afin que… »
+
+- **Décision du fondateur** : l'ancienne formule (« Je suis créé pour [verbe] afin d'apporter [impact] chez [cible] ») était trop catégorique (comme si l'on connaissait la pensée de Dieu avec certitude) et trop étroite (une cible, une catégorie de personnes). Le but doit être vrai avant et après la conversion, et dans tous les domaines. « À ce jour » dit que la compréhension du but grandit (précisé aux ch. 3 et 4).
+- Nouvelle formule : **À ce jour, je discerne que Dieu m'a fait pour [action] afin que [changement].** Plus de cible ; « m'a fait » évite l'accord au masculin. Trois tests ajoutés au ch. 4 (temps, matières, humilité). Personnages bibliques à la 3ᵉ personne (« Dieu l'a fait pour… »).
+- Encart de l'auteur rédigé avec ses mots (ch. 4) : ancienne phrase (« leaders christocentriques », confirmée par lui), nouvelle phrase, et « former des leaders » présenté comme son **appel** de cette saison, distinct du but.
+- Modifié partout : manuscrit (sauvegarde `manuscrit.avant-equation-2026-12-03.md`, puis `app:livre:sync`), assistant du Plan de Vie (2 champs `data-eq="action|change"`, élision « afin qu' »), vitrine (`vitrine.s2.action`, `vitrine.s2.changement`), synthèse du feedback (codes `_v2`, pour ne pas garder d'anciennes versions publiées dans Admin › Textes), `BookFigures` (le test exige que chaque phrase figure dans le chapitre), Académie, image `assets/images/livre/fig_equation.png` (et `figs.py` de l'auteur). Les plans déjà écrits par les inscrits ne sont pas touchés.
+- Piège : la base de test avait grossi (dépassements de 120 s) ; recréée selon AGENTS.md.
+
 ## 03/12/2026 — Livre KIINI : relecture par 8 lecteurs, points bloquants corrigés
 
 - Le fondateur a fait relire le manuscrit par 8 agents (structure, théologie, international, faits et droits, 3 lecteurs types, 3 correcteurs). Rapport complet avec cases à cocher : `livre-et-ressources/relecture-livre-2026-12-02.md` (synthèse + ≈ 200 corrections ligne par ligne, rien d'autre appliqué).
