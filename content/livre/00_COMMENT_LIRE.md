@@ -17,7 +17,7 @@ Pour cela, nous avancerons à travers **six plans** :
 
 Chaque chapitre suit le même chemin :
 
-- **La parole** : un verset qui ancre le chapitre.
+- **La parole** : un verset qui ancre le chapitre. Sauf mention contraire, les citations bibliques sont tirées de la Bible Louis Segond 1910.
 - **L'enseignement** : l'idée, expliquée simplement, avec des histoires vraies et des personnages bibliques.
 - **Le Sanctuaire** : un exercice à faire par écrit. Prends un carnet que tu réserves à ce voyage.
 - **Ce que j'écris dans mon plan** : la ligne précise à ajouter à l'un de tes six plans.

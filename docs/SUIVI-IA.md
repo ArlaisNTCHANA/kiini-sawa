@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre : citations bibliques vérifiées contre la Segond 1910 (paquet A)
+
+- Les 99 citations suivies d'une référence ont été comparées automatiquement au texte de `content/bible/lsg/*.json` (script de session : normalisation de la ponctuation, fragments coupés par « […] »). 92 étaient exactes ; 7 corrigées : 2 Co 10:12, Actes 4:36 ×2 (« fils d'exhortation », c'est-à-dire d'encouragement), Exode 4:10, Juges 13:5, Juges 16:30, Habacuc 3:17. Galates 5:22 devient 5:22-23. Résultat après correction : 0 écart.
+- Proverbes 27:17 : la leçon ne s'appuie plus sur « excite la colère » (traduction discutée) mais sur l'image du fer contre le fer.
+- « Comment lire » : mention « Sauf mention contraire, les citations bibliques sont tirées de la Bible Louis Segond 1910. »
+- Limite : une citation entre guillemets sans référence juste à côté n'est pas vérifiée automatiquement. Sauvegarde : `manuscrit.avant-citations-2026-12-03.md`.
+
 ## 03/12/2026 — Livre, relecture « Bible et théologie » : points 5 et 6
 
 - Chapitre 4 : « Dieu ne change pas ce que tu es » devient « Dieu ne change pas la fonction qu'il a mise en toi ; il change ce que tu en fais » (2 Corinthiens 5:17 : la nouvelle naissance change la personne ; c'est la fonction qui demeure).

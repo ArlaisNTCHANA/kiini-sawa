@@ -24,7 +24,7 @@ Il existe des personnes très talentueuses qui ont détruit leur vie et celle de
 
 Le caractère, c'est qui tu es quand personne ne regarde. C'est la cohérence entre ce que tu professes et ce que tu pratiques. C'est la capacité à tenir tes engagements quand c'est difficile, à dire la vérité quand c'est coûteux, à rester debout quand tout invite à se coucher.
 
-Pour le croyant, le caractère n'est pas seulement le fruit de l'effort. C'est aussi le fruit de l'Esprit : « l'amour, la joie, la paix, la patience, la bonté, la bénignité, la fidélité, la douceur, la tempérance » (Galates 5:22). Tu coopères à ce travail par tes choix ; Dieu le mène à son terme.
+Pour le croyant, le caractère n'est pas seulement le fruit de l'effort. C'est aussi le fruit de l'Esprit : « l'amour, la joie, la paix, la patience, la bonté, la bénignité, la fidélité, la douceur, la tempérance » (Galates 5:22-23). Tu coopères à ce travail par tes choix ; Dieu le mène à son terme.
 
 ### Développer, affermir, abandonner
 

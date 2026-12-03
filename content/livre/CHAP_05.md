@@ -48,7 +48,7 @@ Il existe un troisième obstacle intérieur, distinct des contre-valeurs. Une co
 - « Les gens comme moi ne réussissent pas dans ce domaine. »
 - « L'argent est sale. »
 
-La Bible est pleine de croyances limitantes. Quand Dieu appelle Gédéon, il répond : « Ah ! mon seigneur, avec quoi délivrerai-je Israël ? Voici, ma famille est la plus pauvre en Manassé, et je suis le plus petit dans la maison de mon père » (Juges 6:15). Quand Dieu appelle Moïse, il objecte : « je n'ai pas la parole facile » (Exode 4:10). Dans les deux cas, Dieu ne nie pas la réalité de leur faiblesse. Il refuse qu'elle ait le dernier mot.
+La Bible est pleine de croyances limitantes. Quand Dieu appelle Gédéon, il répond : « Ah ! mon seigneur, avec quoi délivrerai-je Israël ? Voici, ma famille est la plus pauvre en Manassé, et je suis le plus petit dans la maison de mon père » (Juges 6:15). Quand Dieu appelle Moïse, il objecte : « je ne suis pas un homme qui ait la parole facile » (Exode 4:10). Dans les deux cas, Dieu ne nie pas la réalité de leur faiblesse. Il refuse qu'elle ait le dernier mot.
 
 Ces croyances ont souvent une part de vérité à leur origine : un échec réel, une parole blessante réellement prononcée. Mais elles se sont figées en verdict permanent sur ce que tu es, alors qu'elles ne décrivaient qu'un moment.
 

@@ -12,7 +12,7 @@ Ma propre histoire en témoigne. J'ai essayé de changer le monde seul pendant d
 
 ### Le fer et le fer
 
-On cite souvent ce verset : « Comme le fer aiguise le fer, ainsi un homme excite la colère d'un homme » (Proverbes 27:17). D'autres traductions le rendent par une image plus douce : l'homme aiguise le visage de son ami. La traduction Louis Segond garde une nuance précieuse : la friction du fer contre le fer n'est pas confortable, et celle entre deux personnes proches ne l'est pas non plus.
+On cite souvent ce verset : « Comme le fer aiguise le fer, ainsi un homme excite la colère d'un homme » (Proverbes 27:17). D'autres traductions le rendent par une image plus douce : l'homme aiguise le visage de son ami. Les traductions varient sur la fin du verset, mais l'image du début suffit : le fer n'aiguise le fer que par le frottement. Entre deux personnes proches, ce frottement n'est pas confortable non plus.
 
 C'est précisément là sa force. Une relation qui ne te met jamais en tension, qui ne te confronte jamais, ne te façonne pas : elle te laisse tel que tu étais.
 

@@ -48,7 +48,7 @@ Elles montrent souvent que tu as perdu de vue ta propre boussole, et que tu as c
 
 La comparaison a une cousine : la dispersion. Tu vois quelqu'un réussir dans l'immobilier, tu veux te lancer dans l'immobilier. Un ami lance une chaîne vidéo, tu veux ta chaîne. Un prédicateur remplit des salles, tu veux sa scène. On appelle cela le **syndrome de l'objet brillant** : courir après chaque nouveauté qui scintille, sans jamais aller au bout d'aucune.
 
-Paul a une phrase saisissante sur ceux qui se comparent : « en se mesurant à leur mesure et en se comparant à eux-mêmes, ils manquent d'intelligence » (2 Corinthiens 10:12). La comparaison fait souffrir ; pire, elle rend aveugle.
+Paul a une phrase saisissante sur ceux qui se comparent : « en se mesurant à leur propre mesure et en se comparant à eux-mêmes, ils manquent d'intelligence » (2 Corinthiens 10:12). La comparaison fait souffrir ; pire, elle rend aveugle.
 
 ### Changer de référentiel
 

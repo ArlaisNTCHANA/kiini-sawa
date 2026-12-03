@@ -2,7 +2,7 @@
 
 *La limite honnête de ce livre*
 
-> « Car le figuier ne fleurira pas, la vigne ne produira rien, le produit de l'olivier manquera, les champs ne donneront pas de nourriture ; les brebis disparaîtront du pâturage, et il n'y aura plus de bœufs dans les étables. Toutefois, je veux me réjouir en l'Éternel, je veux me réjouir dans le Dieu de mon salut. » Habacuc 3:17-18
+> « Car le figuier ne fleurira pas, la vigne ne produira rien, le fruit de l'olivier manquera, les champs ne donneront pas de nourriture ; les brebis disparaîtront du pâturage, et il n'y aura plus de bœufs dans les étables. Toutefois, je veux me réjouir en l'Éternel, je veux me réjouir dans le Dieu de mon salut. » Habacuc 3:17-18
 
 Tu viens de traverser six plans, des dizaines d'exercices, des centaines de questions. Je te dois maintenant une vérité : il est possible de faire tout cela avec sincérité, avec rigueur, avec foi, et de ne pas obtenir le résultat espéré.
 

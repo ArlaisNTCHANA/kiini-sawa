@@ -93,7 +93,7 @@ Comment discerner ta fonction ? En regardant derrière toi plutôt que loin deva
 
 **1. Ce que Dieu t'a déjà dit.** Un songe marquant, une parole prophétique, une conviction profonde qui revient depuis des années. Un signe de Dieu se reconnaît à sa persistance, à sa cohérence avec ta nature et à la paix qu'il apporte, même quand il dérange. Note-les, et soumets-les à des personnes mûres dans la foi.
 
-**2. Ce que les autres voient en toi.** Tu es souvent le dernier à percevoir ce qui te caractérise. « Quand tu es là, les choses deviennent plus claires. » « On vient toujours te voir pour apaiser les tensions. » Ces phrases répétées sont l'écho de ta nature. Barnabas s'appelait Joseph ; les apôtres l'ont surnommé « fils d'encouragement » (Actes 4:36), parce que c'est ce qu'ils voyaient en lui.
+**2. Ce que les autres voient en toi.** Tu es souvent le dernier à percevoir ce qui te caractérise. « Quand tu es là, les choses deviennent plus claires. » « On vient toujours te voir pour apaiser les tensions. » Ces phrases répétées sont l'écho de ta nature. Barnabas s'appelait Joseph ; les apôtres l'ont surnommé « fils d'exhortation » (Actes 4:36), c'est-à-dire d'encouragement, parce que c'est ce qu'ils voyaient en lui.
 
 **3. Ce que tu fais sans effort.** À l'école, en famille, au travail, à l'église : qu'est-ce que tu commences à faire sans qu'on te le demande ? Prendre la tête du groupe ? Expliquer aux autres ? Mettre de l'ordre dans le chaos ?
 

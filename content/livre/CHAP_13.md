@@ -4,7 +4,7 @@
 
 *Pourquoi et comment croître*
 
-> « Car l'enfant sera consacré à Dieu dès le ventre de sa mère, et ce sera lui qui commencera à délivrer Israël de la main des Philistins. » Juges 13:5
+> « Cet enfant sera consacré à Dieu dès le ventre de sa mère ; et ce sera lui qui commencera à délivrer Israël de la main des Philistins. » Juges 13:5
 
 Tu as terminé ton Plan de Vie. Tu as une boussole (ton but), une carte (ta vision), des outils (tes dons) et un itinéraire (tes objectifs). Mais il reste une question décisive : es-tu devenu la personne capable de porter tout cela ?
 
@@ -30,7 +30,7 @@ Samson n'a pas échoué par manque de puissance. Il a échoué par manque d'inte
 
 ### Le but restauré
 
-Mais l'histoire ne s'arrête pas dans la prison. Aveugle et enchaîné, Samson crie à Dieu une dernière fois. Il demande la force, et l'Écriture conclut : « Ceux qu'il fit périr à sa mort furent plus nombreux que ceux qu'il avait fait périr pendant sa vie » (Juges 16:30).
+Mais l'histoire ne s'arrête pas dans la prison. Aveugle et enchaîné, Samson crie à Dieu une dernière fois. Il demande la force, et l'Écriture conclut : « Ceux qu'il fit périr à sa mort furent plus nombreux que ceux qu'il avait tués pendant sa vie » (Juges 16:30).
 
 Dieu peut utiliser une vie brisée pour accomplir un but intact. Le but de Dieu demeure, même à travers nos échecs. Mais quel gaspillage ! Combien d'années de délivrance perdues, faute d'un caractère à la hauteur du don ?
 
