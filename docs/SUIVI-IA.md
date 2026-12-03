@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, histoires personnelles : chapitre 12 (la bagarre et les lentilles de la petite sœur)
+
+- Histoire tirée d'un discours du fondateur (seule l'histoire est reprise, pas le reste du discours). Placée au chapitre 12, juste après « Pour grandir, nous avons besoin de miroirs », avant « Demander conseil » ; l'ancien marqueur facultatif de fin de chapitre est retiré.
+- Leçon retenue : le fondateur veut **sa voix** (humour, exagération d'enfant, rythme), pas un résumé factuel. Garder ses tournures, n'ajouter que le strict nécessaire et le signaler.
+- Sauvegarde : `manuscrit.avant-histoire-ch12-2026-12-03.md`. Sœur d'accord pour figurer (sans prénom).
+- Mise de côté : l'histoire de la course scolaire (classe de première, dernier sur 83, puis 82e après quatre semaines d'entraînement à 5 h). Place à décider (chapitre 22 ?). Son lien avec « Tout le monde regarde mes moindres faux pas » est incertain : ne pas l'utiliser comme origine de la phrase au chapitre 5.
+
 ## 03/12/2026 — Nouvelle Équation du But : « À ce jour, je discerne que Dieu m'a fait pour… afin que… »
 
 - **Décision du fondateur** : l'ancienne formule (« Je suis créé pour [verbe] afin d'apporter [impact] chez [cible] ») était trop catégorique (comme si l'on connaissait la pensée de Dieu avec certitude) et trop étroite (une cible, une catégorie de personnes). Le but doit être vrai avant et après la conversion, et dans tous les domaines. « À ce jour » dit que la compréhension du but grandit (précisé aux ch. 3 et 4).

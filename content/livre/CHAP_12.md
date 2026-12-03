@@ -32,7 +32,23 @@ C'est le sommet de la confirmation : quand ce que tu crois être est reconnu, no
 
 ### Demander conseil
 
-Personne n'a une vue à 360 degrés sur lui-même. Pour grandir, nous avons besoin de miroirs. Mais beaucoup de demandes de retour sont trop vagues : « Qu'est-ce que tu penses de moi ? » On reçoit alors des réponses polies, et inutiles.
+Personne n'a une vue à 360 degrés sur lui-même. Pour grandir, nous avons besoin de miroirs.
+
+À dix ans, j'étais le champion invaincu du karaté. Jamais le monde n'avait connu pareil prodige des arts martiaux. Je remportais absolument tous les tournois… qui se déroulaient dans mon imagination. Dans mes rêves d'enfant, j'étais la sentinelle qui veille, et je faisais régner la justice à coups de poing.
+
+Ma chute est venue d'une vraie bagarre, qui m'a brutalement tiré de ce sommeil. Un garçon s'en prenait à ma petite sœur. Je me suis jeté sur lui, farouchement, comme dans un de mes tournois. À un moment, j'ai arrêté de compter les coups que je recevais : ils venaient de partout, à une vitesse que je n'avais jamais soupçonnée. Ce garçon avait de grosses joues. Depuis ce jour, je tiens pour acquis que les garçons aux grosses joues sont très forts. Il ne faut pas les énerver.
+
+Après cette bagarre, je me sentais faible, lâche, diminué. Un souvenir à effacer, et vite.
+
+Jusqu'à ce que ma petite sœur me prête ses lentilles.
+
+Car elle racontait une tout autre histoire. Dans la sienne, j'étais venu à son secours. Je m'étais attaqué à plus fort que moi. J'avais été courageux. J'étais son héros. Je te laisse imaginer ma cote auprès des filles après cela.
+
+Même bagarre, mêmes coups, deux récits. Moi, je n'avais vu que les coups reçus. Elle avait vu pourquoi je m'étais battu.
+
+Nous interprétons les événements que nous vivons à la lumière des lentilles que nous portons. Parfois, il faut que quelqu'un d'autre nous prête les siennes.
+
+Mais beaucoup de demandes de retour sont trop vagues : « Qu'est-ce que tu penses de moi ? » On reçoit alors des réponses polies, et inutiles.
 
 Une bonne demande de conseil est précise, et porte sur un comportement observable :
 
