@@ -1,7 +1,5 @@
 # Chapitre 2 : Le Plan et la Providence
 
-**Partie I. Avant de planifier**
-
 *Ce que l'histoire de Joseph dit vraiment*
 
 > « Le cœur de l'homme médite sa voie, mais c'est l'Éternel qui dirige ses pas. » Proverbes 16:9

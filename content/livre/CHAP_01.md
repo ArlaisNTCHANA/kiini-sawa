@@ -1,5 +1,7 @@
 # Chapitre 1 : Le danger de comparer
 
+**Partie I. Avant de planifier**
+
 *Pourquoi tu perds quand tu imites*
 
 > « Que chacun examine ses propres œuvres, et alors il aura sujet de se glorifier pour lui seul, et non par rapport à autrui. » Galates 6:4

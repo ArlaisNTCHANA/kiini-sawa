@@ -1,12 +1,12 @@
 # Chapitre 3 : Clarifier les notions
 
-*But, appel, dons, plan de Dieu, vision : de quoi parle-t-on ?*
+*But, appel, dons, providence, vision : de quoi parle-t-on ?*
 
 > « Car Dieu ne se repent pas de ses dons et de son appel. » Romains 11:29
 
-Ce livre emploie plusieurs mots qui se ressemblent et que beaucoup confondent : but, appel, dons, talents, plan de Dieu, vision. Ces confusions ont un prix : elles produisent des découragements bien réels.
+Ce livre emploie plusieurs mots qui se ressemblent et que beaucoup confondent : but, appel, dons, talents, providence, vision. Ces confusions ont un prix : elles produisent des découragements bien réels.
 
-Celui qui confond son but et sa vision croit avoir perdu son but le jour où sa vision change. Celui qui confond son appel et le plan de Dieu se croit en échec quand le calendrier ne suit pas. Celui qui confond ses dons et ses compétences pense qu'il n'a rien reçu parce qu'il n'a pas encore tout appris.
+Celui qui confond son but et sa vision croit avoir perdu son but le jour où sa vision change. Celui qui confond son appel et la providence se croit en échec quand le calendrier ne suit pas. Celui qui confond ses dons et ses compétences pense qu'il n'a rien reçu parce qu'il n'a pas encore tout appris.
 
 Prenons donc le temps de poser des repères clairs. Ils ne prétendent pas trancher les débats que des traditions chrétiennes sérieuses continuent d'avoir entre elles : réformés, pentecôtistes, charismatiques, catholiques et d'autres n'emploient pas toujours « appel » ou « don spirituel » de la même façon. L'objectif est plus modeste : te donner des repères pratiques, assez larges pour respecter ces sensibilités, et qui éclaireront tout le reste du livre.
 
@@ -36,9 +36,9 @@ Les dons et talents sont **les outils** donnés pour accomplir cet appel. On peu
 
 Les deux ne s'opposent pas. Un talent naturel peut être mis au service de Dieu, et un don spirituel s'appuie souvent sur une aptitude déjà présente. Les compétences, elles, sont différentes : elles se construisent. Nous en parlerons au chapitre 16.
 
-### 4. Le plan de Dieu
+### 4. La providence (le plan de Dieu)
 
-Le plan de Dieu, ou providence, désigne ce que Dieu orchestre dans le temps et les circonstances. C'est une réalité qui dépasse nos plans personnels, et parfois les contredit.
+La providence, ou plan de Dieu, désigne ce que Dieu orchestre dans le temps et les circonstances. C'est une réalité qui dépasse nos plans personnels, et parfois les contredit.
 
 C'est ce que nous avons vu avec Joseph au chapitre précédent. Son but (préserver la vie), son appel (administrer avec intégrité) et ses dons (l'interprétation des rêves, la gestion) sont restés stables tout au long de son parcours. Mais le plan, le calendrier, la trajectoire concrète, lui ont totalement échappé.
 
@@ -57,7 +57,7 @@ Contrairement au but et à l'appel, la vision peut et doit évoluer. Elle se pr�
 | **But** | Pour quoi est-ce que j'existe ? | Immuable | Le discerner |
 | **Appel** | Pour quoi suis-je fait, spécifiquement ? | Stable | Y répondre |
 | **Dons & talents** | Avec quels outils ? | Stables | Les découvrir et les développer |
-| **Plan de Dieu** | Selon quel calendrier ? | Hors de ma maîtrise | M'y confier |
+| **Providence (plan de Dieu)** | Selon quel calendrier ? | Hors de ma maîtrise | M'y confier |
 | **Vision** | Comment est-ce que je choisis d'y marcher aujourd'hui ? | Évolutive | La rédiger et la réviser |
 
 Garde ce tableau sous les yeux. Les trois premières lignes sont relativement stables. La quatrième t'échappe largement. La dernière est entièrement ta responsabilité.

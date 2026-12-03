@@ -9,6 +9,12 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, famille « Structure »
+
+- **Manuscrit** (sauvegarde `manuscrit.avant-structure-2026-12-03.md`) : « Comment lire » dit que le Plan de Vie est la racine et annonce une rencontre de lancement ; le titre « Partie I. Avant de planifier » passe avant le chapitre 1 (la synchronisation le place en tête de `CHAP_01.md`) ; ch. 3, notion 4 renommée « La providence (le plan de Dieu) », sous-titre, liste et tableau alignés ; la conclusion rappelle la question « Si je mourais demain » ; annexe C : même découpage que l'annexe A, rencontre de lancement, tour de table en trios au-delà de six personnes ; « À propos de l'auteur » déplacé avant les annexes (toujours retiré du site par `app:livre:sync`).
+- **Gardé** (décision de l'auteur) : ouverture, gabarit des chapitres, questions de Sanctuaire. Pas d'exemple de plan rempli aux ch. 16-17.
+- **Reste** : familles « International et inclusion », puis langue (annexe 2 du rapport).
+
 ## 03/12/2026 — Livre, famille « Faits, sources, juridique »
 
 - **Manuscrit** (sauvegarde `manuscrit.avant-sources-2026-12-03.md`) : nouvelle **annexe D « Sources »** (Wilberforce, cinq grands traits, Sinek, SMART, chiffre « 85 % », sommeil, OMS, volonté, Fogg, Clear, Welwood ; mention des marques) ; crédits à BJ Fogg (fin de « La loi de l'action minimale », ch. 22) et James Clear (« ne manque jamais deux fois », ch. 23) ; « Beaucoup font l'expérience que la volonté ressemble à la batterie… » ; ligne Extraversion du tableau des cinq grands traits (ch. 8) ; santé ch. 17 : « au moins 7 heures », « 150 à 300 minutes (OMS) » ; « Comment lire » : renvoi à l'annexe D et avertissement (médecin, psychologue, juriste, conseiller financier) ; *kiini* = « le noyau, le cœur, le centre » ; page auteur : « Coach certifié Maxwell Leadership », « Distinguished Toastmaster (DTM) » (choix de l'auteur).

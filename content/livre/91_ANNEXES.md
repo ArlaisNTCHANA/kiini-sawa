@@ -80,32 +80,36 @@ Recopie ces trames dans ton carnet, ou retrouve-les dans l'application KIINI.
 
 ### Annexe C : Le guide pour groupes
 
-Ce parcours de treize rencontres convient aux cellules, aux groupes de jeunes, aux couples et aux équipes de leaders. Chaque rencontre dure environ 90 minutes.
+Ce parcours convient aux cellules, aux groupes de jeunes, aux couples et aux équipes de leaders. Il compte une rencontre de lancement, puis treize rencontres : une par semaine du parcours de 90 jours (annexe A). Chaque rencontre dure environ 90 minutes.
 
 **Déroulement type d'une rencontre**
 
 1. **Accueil et prière** (10 minutes).
-2. **Tour de table** : une victoire et un défi depuis la dernière rencontre (15 minutes).
+2. **Tour de table** : une victoire et un défi depuis la dernière rencontre (15 minutes). Si le groupe dépasse six personnes, faites-le en trios.
 3. **Lecture du verset** du chapitre et de la phrase à retenir (5 minutes).
 4. **Discussion** sur les trois questions pour les groupes (35 minutes).
 5. **Partage du Sanctuaire** : chacun partage ce qu'il souhaite de son exercice, sans obligation (15 minutes).
 6. **Engagement et prière** : chacun nomme une action pour la semaine (10 minutes).
 
+**La rencontre de lancement**
+
+Avant la première semaine, prenez une rencontre pour faire connaissance, présenter le parcours et lire ensemble « Comment lire ce livre ». Formez les trios qui se retrouveront pendant toute la saison. Le reste du déroulement type ne s'applique pas encore.
+
 | Rencontre | Chapitres à lire avant |
 | --- | --- |
-| 1 | Introduction, 1 et 2 |
-| 2 | 3 et 4 |
-| 3 | 5 |
-| 4 | 6 et 7 |
-| 5 | 8 et 9 |
-| 6 | 10 et 11 |
-| 7 | 12 et 13 |
-| 8 | 14 et 15 |
-| 9 | 16 et 17 |
-| 10 | 18 |
-| 11 | 19 et 20 |
-| 12 | 21 et 22 |
-| 13 | 23, 24 et conclusion, puis célébration |
+| 1 | Introduction et 1 |
+| 2 | 2 et 3 |
+| 3 | 4 |
+| 4 | 5 |
+| 5 | 6 et 7 |
+| 6 | 8 et 9 |
+| 7 | 10 et 11 |
+| 8 | 12 |
+| 9 | 13 et 14 |
+| 10 | 15 et 16 |
+| 11 | 17 et 18 |
+| 12 | 19 et 20 |
+| 13 | 21 à 24 et conclusion, puis célébration |
 
 **Conseils pour l'animateur**
 
