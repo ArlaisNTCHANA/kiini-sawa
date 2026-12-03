@@ -38,7 +38,7 @@ Depuis plusieurs décennies, les chercheurs en psychologie convergent vers un mo
 | --- | --- | --- | --- |
 | **Ouverture** | Curiosité, imagination, goût de la nouveauté | Explorer des idées et des expériences inédites | Préférer le familier et le concret |
 | **Conscienciosité** | Organisation, rigueur, fiabilité | Planifier, tenir ses engagements | Improviser, s'adapter au fil de l'eau |
-| **Extraversion** | Source d'énergie | Se recharger au contact des autres | Se recharger dans le calme et la réflexion |
+| **Extraversion** | Sociabilité, énergie, enthousiasme | Rechercher la compagnie et l'action | Préférer le calme et les petits groupes |
 | **Agréabilité** | Coopération, bienveillance | Concilier, apaiser | Être direct, compétitif |
 | **Stabilité émotionnelle** | Réaction au stress | Rester calme sous pression | Ressentir vivement l'anxiété ou le doute |
 

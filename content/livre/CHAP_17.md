@@ -24,8 +24,8 @@ Dieu prend soin du corps de son prophète avant de reprendre la conversation spi
 
 **Le corps : le temple.** « Ne savez-vous pas que votre corps est le temple du Saint-Esprit qui est en vous ? » (1 Corinthiens 6:19). Prendre soin de ton corps est un acte d'intendance, pas de vanité.
 
-- **Le sommeil** : 7 à 8 heures par nuit pour la plupart des adultes. Ce n'est pas de la paresse, c'est de la sagesse.
-- **L'activité physique** : les recommandations santé parlent d'environ 150 minutes d'activité modérée par semaine.
+- **Le sommeil** : au moins 7 heures par nuit pour la plupart des adultes. Ce n'est pas de la paresse, c'est de la sagesse.
+- **L'activité physique** : l'Organisation mondiale de la santé recommande aux adultes 150 à 300 minutes d'activité modérée par semaine.
 - **L'alimentation** : ton énergie dépend directement de ce que tu consommes.
 - **La prévention** : ne consulte pas seulement quand tu es malade.
 

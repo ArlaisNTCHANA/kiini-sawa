@@ -114,3 +114,32 @@ Ce parcours de treize rencontres convient aux cellules, aux groupes de jeunes, a
 - Valorise les petits progrès autant que les grandes découvertes.
 - Si quelqu'un traverse une souffrance profonde, oriente-le avec délicatesse vers un pasteur, un prêtre, un accompagnateur spirituel ou un professionnel.
 - À la dernière rencontre, invite chacun à lire son Équation du But et sa phrase de vision, puis prenez le temps de prier les uns pour les autres.
+
+### Annexe D : Sources
+
+Les citations bibliques sont tirées de la Bible Louis Segond 1910, sauf mention contraire.
+
+**Partie II. Le Plan de Vie**
+
+- William Wilberforce : Eric Metaxas, *Amazing Grace: William Wilberforce and the Heroic Campaign to End Slavery*, HarperSanFrancisco, 2007. La traite est abolie par le *Slave Trade Act* de 1807, l'esclavage dans l'Empire britannique par le *Slavery Abolition Act* de 1833.
+- Les cinq grands traits : Robert R. McCrae et Oliver P. John, « An Introduction to the Five-Factor Model and Its Applications », *Journal of Personality*, vol. 60, n° 2, 1992, p. 175-215.
+- Le Cercle d'or : Simon Sinek, *Start With Why: How Great Leaders Inspire Everyone to Take Action*, Portfolio, 2009.
+- Les objectifs SMART : George T. Doran, « There's a S.M.A.R.T. Way to Write Management's Goals and Objectives », *Management Review*, vol. 70, n° 11, 1981, p. 35-36.
+
+**Partie IV. Le Plan de Développement personnel**
+
+- Le chiffre de « 85 % » : on le fait souvent remonter à une enquête menée auprès d'ingénieurs, Charles Riborg Mann, *A Study of Engineering Education*, Carnegie Foundation for the Advancement of Teaching, 1918.
+
+**Partie V. Le Plan d'Hygiène de vie**
+
+- Le sommeil : Nathaniel F. Watson et al., « Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the American Academy of Sleep Medicine and Sleep Research Society », *Sleep*, vol. 38, n° 6, 2015, p. 843-844.
+- L'activité physique : Organisation mondiale de la santé, *Lignes directrices de l'OMS sur l'activité physique et la sédentarité*, 2020.
+
+**Partie VIII. Le Système**
+
+- La volonté comme ressource qui s'épuise : Roy F. Baumeister et al., « Ego Depletion: Is the Active Self a Limited Resource? », *Journal of Personality and Social Psychology*, vol. 74, n° 5, 1998, p. 1252-1265. Cette idée a été remise en question par une vaste réplication : Martin S. Hagger et al., « A Multilab Preregistered Replication of the Ego-Depletion Effect », *Perspectives on Psychological Science*, vol. 11, n° 4, 2016, p. 546-573.
+- L'ancre et les toutes petites habitudes : BJ Fogg, *Tiny Habits: The Small Changes That Change Everything*, Houghton Mifflin Harcourt, 2019.
+- « Ne manque jamais deux fois de suite » : James Clear, *Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones*, Avery, 2018.
+- Le contournement spirituel : John Welwood, « Principles of Inner Work: Psychological and Spiritual », *The Journal of Transpersonal Psychology*, vol. 16, n° 1, 1984, p. 63-73.
+
+Les noms de marques cités dans ce livre appartiennent à leurs titulaires.

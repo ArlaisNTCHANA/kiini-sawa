@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, famille « Faits, sources, juridique »
+
+- **Manuscrit** (sauvegarde `manuscrit.avant-sources-2026-12-03.md`) : nouvelle **annexe D « Sources »** (Wilberforce, cinq grands traits, Sinek, SMART, chiffre « 85 % », sommeil, OMS, volonté, Fogg, Clear, Welwood ; mention des marques) ; crédits à BJ Fogg (fin de « La loi de l'action minimale », ch. 22) et James Clear (« ne manque jamais deux fois », ch. 23) ; « Beaucoup font l'expérience que la volonté ressemble à la batterie… » ; ligne Extraversion du tableau des cinq grands traits (ch. 8) ; santé ch. 17 : « au moins 7 heures », « 150 à 300 minutes (OMS) » ; « Comment lire » : renvoi à l'annexe D et avertissement (médecin, psychologue, juriste, conseiller financier) ; *kiini* = « le noyau, le cœur, le centre » ; page auteur : « Coach certifié Maxwell Leadership », « Distinguished Toastmaster (DTM) » (choix de l'auteur).
+- **Application alignée** : `BookFigures.php` (figure Hygiène, test `testTheTextIsTheBooksText`), `content/academie/de-la-productivite-a-la-fecondite.yaml` (sommeil).
+- **Marque** : recherche TMview indicative, résultat dans `livre-et-ressources/relecture-livre-2026-12-02.md` (pas de KIINI en France ; KIINI dans l'UE pour des bougeoirs en béton ; OAPI à vérifier à part).
+- **Reste** : Aya Gertrude Konan sans source primaire (texte prudent, non cité en annexe) ; familles « Structure », « International et inclusion », puis langue.
+
 ## 03/12/2026 — Livre, paquet D (exemples bibliques, ouverture, versets de tête) : famille « Bible et théologie » terminée
 
 - Saül (ch. 1) : il était déjà rejeté pour désobéissance (1 S 15:23) ; la comparaison « achève de le détruire ». Samson (ch. 13 et Académie, Plan de Croissance) : « ce manque a un nom dans l'Écriture : il a méprisé sa consécration ».

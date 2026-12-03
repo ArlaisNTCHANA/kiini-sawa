@@ -25,7 +25,7 @@ Dans la revue hebdomadaire, apprends à lire tes signaux. Ta semaine était-elle
 
 L'oubli est humain. L'échec aussi. Il y aura des jours sans prière, des semaines sans sport, des revues sautées. Le danger n'est pas de manquer une fois. Le danger est de conclure « j'ai raté, donc j'abandonne ».
 
-La règle est simple : **ne manque jamais deux fois de suite.** Quand tu chutes, reprends le lendemain, sans te flageller. Ta valeur ne dépend pas de ta régularité : « Il n'y a donc maintenant aucune condamnation pour ceux qui sont en Jésus-Christ » (Romains 8:1). La culpabilité est le poison de la croissance ; la responsabilité en est le remède. « Les bontés de l'Éternel ne sont pas épuisées \[…\] ; elles se renouvellent chaque matin » (Lamentations 3:22-23).
+La règle est simple, et James Clear l'a rendue célèbre : **ne manque jamais deux fois de suite.** Quand tu chutes, reprends le lendemain, sans te flageller. Ta valeur ne dépend pas de ta régularité : « Il n'y a donc maintenant aucune condamnation pour ceux qui sont en Jésus-Christ » (Romains 8:1). La culpabilité est le poison de la croissance ; la responsabilité en est le remède. « Les bontés de l'Éternel ne sont pas épuisées \[…\] ; elles se renouvellent chaque matin » (Lamentations 3:22-23).
 
 ### Le regard : le feedback nourricier
 
