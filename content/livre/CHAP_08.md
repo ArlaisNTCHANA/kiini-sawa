@@ -74,7 +74,7 @@ Dans la section **Personnalité** :
 
 ### À retenir
 
-**Dieu n'a pas besoin que tu sois quelqu'un d'autre. Il a besoin que tu sois pleinement toi-même, au service de son dessein.**
+**Dieu ne te demande pas d'être quelqu'un d'autre. Il t'appelle à être pleinement toi-même, au service de son dessein.**
 
 ### Pour les groupes
 

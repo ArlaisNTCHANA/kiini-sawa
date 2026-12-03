@@ -9,6 +9,14 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, relecture « Bible et théologie » : points 5 et 6
+
+- Chapitre 4 : « Dieu ne change pas ce que tu es » devient « Dieu ne change pas la fonction qu'il a mise en toi ; il change ce que tu en fais » (2 Corinthiens 5:17 : la nouvelle naissance change la personne ; c'est la fonction qui demeure).
+- Chapitre 8, encadré « À retenir », également dans l'Académie (`content/academie/parcours-plan-de-vie.yaml`) : « Dieu ne te demande pas d'être quelqu'un d'autre. Il t'appelle à être pleinement toi-même… » (Actes 17:25 : Dieu n'a besoin de rien).
+- Décision de l'auteur : **garder « ton but ne change pas » et « immuable »** tels quels ; ne pas les reproposer.
+- Accords écrits de Laprincesse et du Dr Tchidje obtenus (03/12/2026). Son titre et son rôle restent à confirmer.
+- Le reste de la famille Bible et théologie (paquets A, C, D du rapport) n'est pas encore tranché. Sauvegarde : `manuscrit.avant-theologie-5-6-2026-12-03.md`.
+
 ## 03/12/2026 — Livre, chapitre 5 : l'étape « Retrouver l'origine » complétée ; les autres histoires abandonnées
 
 - La consigne « d'où vient cette phrase dans ton histoire ? » s'affichait en ligne au milieu de l'exemple du fondateur. Elle est remplacée par sa réponse honnête : il ne sait pas d'où vient la phrase, et on ne retrouve pas toujours ce point de départ. Sauvegarde : `manuscrit.avant-ch5-origine-2026-12-03.md`.
