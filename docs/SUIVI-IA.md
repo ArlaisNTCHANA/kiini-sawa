@@ -9,6 +9,11 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, chapitre 5 : l'étape « Retrouver l'origine » complétée ; les autres histoires abandonnées
+
+- La consigne « d'où vient cette phrase dans ton histoire ? » s'affichait en ligne au milieu de l'exemple du fondateur. Elle est remplacée par sa réponse honnête : il ne sait pas d'où vient la phrase, et on ne retrouve pas toujours ce point de départ. Sauvegarde : `manuscrit.avant-ch5-origine-2026-12-03.md`.
+- Décision du fondateur : **pas d'autres histoires personnelles pour le moment**. Les marqueurs « [HISTOIRE PERSONNELLE] » restants sont retirés par `app:livre:sync` et ne laissent pas de trou. Avant toute impression, il faudra les supprimer du manuscrit.
+
 ## 03/12/2026 — Livre, histoires personnelles : chapitre 12 (la bagarre et les lentilles de la petite sœur)
 
 - Histoire tirée d'un discours du fondateur (seule l'histoire est reprise, pas le reste du discours). Placée au chapitre 12, juste après « Pour grandir, nous avons besoin de miroirs », avant « Demander conseil » ; l'ancien marqueur facultatif de fin de chapitre est retiré.

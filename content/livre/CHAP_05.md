@@ -75,7 +75,7 @@ Cette phrase avait une part de vérité : celui qui conduit les autres est obser
 Appliquons-lui les quatre temps du recadrage :
 
 1. **Nommer** : « Tout le monde regarde mes moindres faux pas, et on en parlera pendant des mois. »
-2. **Retrouver l'origine** : d'où vient cette phrase dans ton histoire ?
+2. **Retrouver l'origine** : je ne saurais pas dire d'où elle vient exactement. Ce n'est pas grave : on ne retrouve pas toujours le point de départ d'une phrase. Elle peut quand même être nommée et confrontée.
 3. **Confronter** : Pierre a renié Jésus trois fois, publiquement. Tout le monde l'a su. Et pourtant, Jésus l'a restauré et lui a confié ses brebis (Jean 21:15-17). Son erreur a été vue ; elle n'a pas eu le dernier mot.
 4. **Écrire la nouvelle phrase** : « Mes erreurs se voient peut-être, mais elles ne me définissent pas. Je peux tomber, apprendre et me relever. »
 
