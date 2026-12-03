@@ -22,7 +22,7 @@ La Bible raconte l'une des comparaisons les plus destructrices de l'histoire. Da
 
 Saül est roi. Il a l'autorité, le palais, l'armée. Mais à partir de ce jour, il ne voit plus ce qu'il a. Il ne voit que ce que David semble avoir de plus. Le texte dit simplement : « Et Saül regarda David d'un mauvais œil, à partir de ce jour et dans la suite » (1 Samuel 18:9).
 
-La suite est tragique. La comparaison devient jalousie, la jalousie devient obsession, et l'obsession consume le règne de Saül. Il passera des années à poursuivre David au lieu de gouverner son peuple. Il a perdu sa propre mission en regardant celle d'un autre.
+La suite est tragique. Saül était déjà rejeté par Dieu pour sa désobéissance (1 Samuel 15:23). La comparaison va achever de le détruire : elle devient jalousie, la jalousie devient obsession, et l'obsession consume son règne. Il passera des années à poursuivre David au lieu de gouverner son peuple. Il a perdu sa propre mission en regardant celle d'un autre.
 
 ### « Et celui-ci, Seigneur ? »
 

@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, paquet D (exemples bibliques, ouverture, versets de tête) : famille « Bible et théologie » terminée
+
+- Saül (ch. 1) : il était déjà rejeté pour désobéissance (1 S 15:23) ; la comparaison « achève de le détruire ». Samson (ch. 13 et Académie, Plan de Croissance) : « ce manque a un nom dans l'Écriture : il a méprisé sa consécration ».
+- Ouverture : « catholiques » ajouté (ch. 3) ; « Toute parole reçue se mesure à l'Écriture » (ch. 4) ; « un pasteur, un prêtre ou un accompagnateur spirituel » (ch. 17, guide pour groupes, schéma `fig_hygiene` de `BookFigures`).
+- Versets : ch. 17, 3 Jean 2 devient 1 Corinthiens 6:19-20 (également dans l'Académie, Plan d'Hygiène de vie ; le rapport d'auto-évaluation garde 3 Jean 2, hors du livre). Ch. 20, 1 Pierre 1:23 : la semence est la Parole. Ch. 3, Romains 11:29 : « Paul le dit d'abord d'Israël… il ne reprend pas ce qu'il donne. »
+- Vérification des citations : 0 écart sur 101. Sauvegarde : `manuscrit.avant-paquetD-2026-12-03.md`.
+
 ## 03/12/2026 — Livre, paquet C (la grâce et l'effort humain)
 
 - Chapitre 22 : « n'a aucune valeur si… dans les prochaines vingt-quatre heures » devient « ne portera pas de fruit s'il ne descend pas dans tes journées, par des gestes concrets ». Le fondateur a jugé le délai de 24 h arbitraire.

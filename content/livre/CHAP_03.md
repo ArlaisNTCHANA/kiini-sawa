@@ -8,7 +8,7 @@ Ce livre emploie plusieurs mots qui se ressemblent et que beaucoup confondent : 
 
 Celui qui confond son but et sa vision croit avoir perdu son but le jour où sa vision change. Celui qui confond son appel et le plan de Dieu se croit en échec quand le calendrier ne suit pas. Celui qui confond ses dons et ses compétences pense qu'il n'a rien reçu parce qu'il n'a pas encore tout appris.
 
-Prenons donc le temps de poser des repères clairs. Ils ne prétendent pas trancher les débats que des traditions chrétiennes sérieuses continuent d'avoir entre elles : réformés, pentecôtistes, charismatiques et d'autres n'emploient pas toujours « appel » ou « don spirituel » de la même façon. L'objectif est plus modeste : te donner des repères pratiques, assez larges pour respecter ces sensibilités, et qui éclaireront tout le reste du livre.
+Prenons donc le temps de poser des repères clairs. Ils ne prétendent pas trancher les débats que des traditions chrétiennes sérieuses continuent d'avoir entre elles : réformés, pentecôtistes, charismatiques, catholiques et d'autres n'emploient pas toujours « appel » ou « don spirituel » de la même façon. L'objectif est plus modeste : te donner des repères pratiques, assez larges pour respecter ces sensibilités, et qui éclaireront tout le reste du livre.
 
 ### 1. Le but de Dieu
 
@@ -25,7 +25,7 @@ L'appel, ou vocation, est la manière dont ce but se traduit en mission. On dist
 - **l'appel général**, que tout croyant reçoit : suivre Christ, aimer Dieu et son prochain ;
 - **l'appel spécifique**, propre à chacun : telle personne appelée à enseigner, telle autre à entreprendre, à soigner, à diriger, à créer.
 
-Paul rappelle que Dieu ne se repent pas de son appel (Romains 11:29). C'est une donnée stable de ton identité, même si sa pleine expression peut prendre des années à se révéler.
+Paul rappelle que Dieu ne se repent pas de son appel (Romains 11:29). Paul le dit d'abord d'Israël ; mais il révèle un trait du caractère de Dieu : il ne reprend pas ce qu'il donne. C'est une donnée stable de ton identité, même si sa pleine expression peut prendre des années à se révéler.
 
 ### 3. Les dons et les talents
 

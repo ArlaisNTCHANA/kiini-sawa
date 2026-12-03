@@ -4,7 +4,7 @@
 
 *Le Plan d'Hygiène de vie*
 
-> « Bien-aimé, je souhaite que tu prospères à tous égards et sois en bonne santé, comme prospère l'état de ton âme. » 3 Jean 2
+> « Ne savez-vous pas que votre corps est le temple du Saint-Esprit qui est en vous, que vous avez reçu de Dieu, et que vous ne vous appartenez point à vous-mêmes ? Car vous avez été rachetés à un grand prix. Glorifiez donc Dieu dans votre corps et dans votre esprit, qui appartiennent à Dieu. » 1 Corinthiens 6:19-20
 
 Tu peux avoir la plus belle vision du monde, les objectifs les plus précis, le réseau le plus solide, et tout voir s'effondrer parce que tu as négligé l'instrument avec lequel tu joues la partition de ta vie : ton corps, ton âme et ton esprit.
 
@@ -35,7 +35,7 @@ Dieu prend soin du corps de son prophète avant de reprendre la conversation spi
 - Médite la Parole et prends des temps de silence.
 - Entretiens des relations qui te nourrissent, et prends de la distance avec celles qui t'épuisent.
 - Accorde-toi du vrai repos, sans culpabilité.
-- Et si tu traverses une période sombre qui dure, parle-en à un pasteur de confiance et consulte un professionnel de santé. Demander de l'aide fait partie de la sagesse.
+- Et si tu traverses une période sombre qui dure, parle-en à un pasteur, un prêtre ou un accompagnateur spirituel de confiance et consulte un professionnel de santé. Demander de l'aide fait partie de la sagesse.
 
 **L'esprit : la source.** Pour le croyant, la santé spirituelle n'est pas une pratique parmi d'autres : c'est la source dont tout le reste s'alimente.
 

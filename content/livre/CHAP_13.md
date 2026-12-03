@@ -24,7 +24,7 @@ Et pourtant, sa vie est une suite de détours. Ses décisions sont dictées par 
 
 Deux forces coexistaient en Samson : un but immuable et une vision floue. **Quand la vision personnelle s'oppose au but, la croissance s'arrête et la douleur commence.**
 
-Samson n'a pas échoué par manque de puissance. Il a échoué par manque d'intentionnalité. Sa force était immense ; son caractère n'était pas assez solide pour la porter.
+Samson n'a pas échoué par manque de puissance. Il a échoué par manque d'intentionnalité, et ce manque a un nom dans l'Écriture : il a méprisé sa consécration. Sa force était immense ; son caractère n'était pas assez solide pour la porter.
 
 > **La puissance sans intentionnalité mène à la captivité.**
 

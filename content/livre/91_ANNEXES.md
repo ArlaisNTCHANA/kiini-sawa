@@ -112,5 +112,5 @@ Ce parcours de treize rencontres convient aux cellules, aux groupes de jeunes, a
 - Crée un climat de confiance : ce qui se dit dans le groupe reste dans le groupe.
 - Ne force personne à partager ses réponses les plus personnelles.
 - Valorise les petits progrès autant que les grandes découvertes.
-- Si quelqu'un traverse une souffrance profonde, oriente-le avec délicatesse vers un pasteur ou un professionnel.
+- Si quelqu'un traverse une souffrance profonde, oriente-le avec délicatesse vers un pasteur, un prêtre, un accompagnateur spirituel ou un professionnel.
 - À la dernière rencontre, invite chacun à lire son Équation du But et sa phrase de vision, puis prenez le temps de prier les uns pour les autres.

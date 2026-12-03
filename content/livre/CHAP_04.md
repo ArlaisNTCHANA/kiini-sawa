@@ -91,7 +91,7 @@ Une précision essentielle : dire que la nature était la même ne veut pas dire
 
 Comment discerner ta fonction ? En regardant derrière toi plutôt que loin devant. Ton passé se lit comme une carte, et il contient au moins six indices.
 
-**1. Ce que Dieu t'a déjà dit.** Un songe marquant, une parole prophétique, une conviction profonde qui revient depuis des années. Un signe de Dieu se reconnaît à sa persistance, à sa cohérence avec ta nature et à la paix qu'il apporte, même quand il dérange. Note-les, et soumets-les à des personnes mûres dans la foi.
+**1. Ce que Dieu t'a déjà dit.** Un songe marquant, une parole prophétique, une conviction profonde qui revient depuis des années. Un signe de Dieu se reconnaît à sa persistance, à sa cohérence avec ta nature et à la paix qu'il apporte, même quand il dérange. Note-les, et soumets-les à des personnes mûres dans la foi. Toute parole reçue se mesure à l'Écriture.
 
 **2. Ce que les autres voient en toi.** Tu es souvent le dernier à percevoir ce qui te caractérise. « Quand tu es là, les choses deviennent plus claires. » « On vient toujours te voir pour apaiser les tensions. » Ces phrases répétées sont l'écho de ta nature. Barnabas s'appelait Joseph ; les apôtres l'ont surnommé « fils d'exhortation » (Actes 4:36), c'est-à-dire d'encouragement, parce que c'est ce qu'ils voyaient en lui.
 
