@@ -2,7 +2,7 @@
 
 **Partie II. Le Plan de Vie : qui je suis, où je vais**
 
-*Découvrir ta raison d'être profonde*
+*Découvrir ta raison d'être*
 
 Enfant, je savais exactement ce que je voulais faire de ma vie : **changer le monde**.
 
@@ -18,13 +18,13 @@ Puis j'ai rencontré Laprincesse, et pendant un moment je me suis dit que le mon
 
 Alors j'ai cherché encore. Je me suis dit que le monde changerait si l'on avait de bons managers. Puis de bons communicateurs : je suis devenu Toastmaster, j'ai gravi les niveaux, présidé un club, accompagné des clubs en difficulté. Ce n'était toujours pas ça.
 
-Un jour, à Campus pour Christ, j'ai rencontré le Dr François Tchidje. Lui ne parlait pas de changer le monde : il travaillait à le changer. Il m'a fait comprendre que pour changer le monde, il faut des leaders qui ont la pensée de Christ.
+Un jour, à Campus pour Christ, j'ai rencontré le Dr François Tchidje. Lui ne parlait pas de changer le monde : il travaillait à le changer. Il m'a fait comprendre que, pour cela, il faut des leaders qui ont la pensée de Christ.
 
 C'est là que j'ai compris quelque chose sur moi-même. Président, Bruce Lee, meneur de protestation, secouriste, comédien, orateur, manager, communicateur : les rôles changeaient à chaque saison, la matière changeait, mais la même impulsion revenait toujours. C'est elle qui, une nuit, m'a fait suivre un « parrain » jusqu'au marché Sandaga pour faire entendre raison à mon voleur (je te raconterai cette nuit au chapitre 14). Je ne pouvais pas m'empêcher de vouloir transformer ce qui m'entourait. Ma méthode était souvent maladroite, parfois dangereuse. Mais la fonction était là, bien avant que je sache la nommer.
 
-C'est de cela que parle ce chapitre. Voici la question la plus importante que tu poseras jamais. Pas « quel métier vais-je choisir ? », ni « combien vais-je gagner ? », mais : **pour quoi ai-je été créé ?**
+C'est de cela que parle ce chapitre. Voici la question la plus importante que tu te poseras jamais. Pas « quel métier vais-je choisir ? », ni « combien vais-je gagner ? », mais : **pour quoi ai-je été créé ?**
 
-Tout le reste de ton plan de vie découle de cette réponse. Sans elle, tu peux bâtir une vie brillante mais vide, comme une cathédrale magnifique sans autel.
+Tout le reste de tes plans découle de cette réponse. Sans elle, tu peux bâtir une vie brillante mais vide, comme une cathédrale magnifique sans autel.
 
 > « Car nous sommes son ouvrage, ayant été créés en Jésus-Christ pour de bonnes œuvres, que Dieu a préparées d'avance, afin que nous les pratiquions. » Éphésiens 2:10
 
@@ -46,7 +46,7 @@ La plupart des gens imaginent leur but comme une destination lointaine : « un j
 
 Peux-tu changer de ville ? Oui. De prénom ? Oui, avec des démarches. De groupe sanguin ? Non, jamais.
 
-Ton but ressemble à ton groupe sanguin. Il ne dépend ni de ton statut social, ni de ton diplôme, ni de tes réussites, ni de tes échecs. « Car Dieu ne se repent pas de ses dons et de son appel » (Romains 11:29).
+Ton but ressemble à ton groupe sanguin. Il ne dépend ni de ton statut social, ni de ton diplôme, ni de tes réussites, ni de tes échecs. Dieu ne reprend pas ce qu'il donne (chapitre 3).
 
 Mais attention à une confusion qui a découragé beaucoup de croyants : **ton but est immuable, ta connaissance de ton but ne l'est pas.** Ne pas connaître son but ne signifie pas ne pas en avoir. Cela signifie simplement que la découverte est en cours.
 
@@ -54,11 +54,11 @@ Mais attention à une confusion qui a découragé beaucoup de croyants : **ton b
 
 Pour comprendre ce principe, regarde Joseph.
 
-**À 17 ans, en Canaan**, Joseph est berger. Aucun titre, aucune formation. Pourtant, la Genèse note qu'il observe ses frères et fait des rapports à son père (Genèse 37:2). On peut y voir le garçon favori qui dénonce ; on peut aussi y voir, déjà, un regard qui repère ce qui dévie et veut le corriger. La suite de sa vie penche pour la seconde lecture.
+**À dix-sept ans, en Canaan**, Joseph est berger. Aucun titre, aucune formation. Pourtant, la Genèse note qu'il observe ses frères et fait des rapports à son père (Genèse 37:2). On peut y voir le garçon favori qui dénonce ; on peut aussi y voir, déjà, un regard qui repère ce qui dévie et veut le corriger. La suite de sa vie plaide pour la seconde lecture.
 
-**Esclave chez Potiphar**, en quelques années, on lui confie les clés de toute la maison.
+**Esclave chez Potiphar**, il se voit confier en quelques années les clés de toute la maison.
 
-**En prison**, sur une fausse accusation, le chef de la prison finit par lui remettre l'administration de tous les détenus.
+**En prison**, où l'a jeté une fausse accusation, il reçoit du chef de la prison l'administration de tous les détenus.
 
 **Premier ministre d'Égypte**, il administre les réserves de blé de tout un empire pour traverser une famine.
 
@@ -69,7 +69,7 @@ Pour comprendre ce principe, regarde Joseph.
 | Détenu en prison | Les prisonniers et la logistique | Évaluer, structurer, préserver |
 | Premier ministre | L'économie d'un empire | Évaluer, structurer, préserver |
 
-Quatre vies, une seule nature. La matière a changé à chaque fois ; la fonction, jamais. À la fin, Joseph met enfin des mots sur ce qu'il a toujours été : « Dieu m'a envoyé devant vous pour vous faire subsister dans le pays, et pour vous faire vivre par une grande délivrance » (Genèse 45:7).
+Quatre vies, une seule nature. La matière a changé à chaque fois ; la fonction, jamais. Joseph finit par mettre des mots sur ce qu'il a toujours été : « Dieu m'a envoyé devant vous pour vous faire subsister dans le pays, et pour vous faire vivre par une grande délivrance » (Genèse 45:7).
 
 L'Égypte n'était pas son but. C'était la matière parfaite pour que sa fonction s'exerce à sa pleine mesure.
 
@@ -81,9 +81,9 @@ Si tu ne sais pas encore clairement ce pour quoi tu existes, rassure-toi : la pl
 
 **2. L'erreur de trajectoire.** D'autres connaissent leur force, mais l'appliquent au mauvais endroit, ou de la mauvaise manière. Saul de Tarse traque déjà tout écart de doctrine avant sa conversion ; après Damas, la même rigueur bâtit l'Église qu'elle combattait. Moïse porte déjà le fardeau des opprimés quand il tue un Égyptien (Exode 2:11-12) ; il faudra le désert pour que cette nature soit purifiée et portée à l'échelle d'un peuple.
 
-Une précision essentielle : dire que la nature était la même ne veut pas dire que l'usage était juste. Paul ne minimise rien : « moi qui étais auparavant un blasphémateur, un persécuteur, un homme violent. Mais j'ai obtenu miséricorde » (1 Timothée 1:13). Une fonction mal orientée reste un péché qui demande repentance. Dieu ne change pas la fonction qu'il a mise en toi ; il change ce que tu en fais.
+Une précision essentielle : dire que la nature était la même ne veut pas dire que l'usage était juste. Paul ne minimise rien : « moi qui étais auparavant un blasphémateur, un persécuteur, un homme violent. Mais j'ai obtenu miséricorde » (1 Timothée 1:13). Mettre sa fonction au service du mal reste un péché qui demande repentance. Dieu ne change pas la fonction qu'il a mise en toi ; il change ce que tu en fais.
 
-**3. Le conflit d'identité.** D'autres encore fuient leur but, sans pouvoir échapper à leur nature. Gédéon se trouve faible et petit, mais quand l'ange le rencontre, il « battait du froment au pressoir, pour le mettre à l'abri de Madian » (Juges 6:11). Il protégeait déjà les ressources de son peuple. L'ange l'appelle « vaillant héros » avant qu'il le croie. Jonas, lui, fuit Ninive ; mais sur le bateau, au cœur de la tempête, sa nature le rattrape et c'est lui qui donne aux marins la solution qui les sauve (Jonas 1:12).
+**3. Le conflit d'identité.** D'autres encore fuient leur but, sans pouvoir échapper à leur nature. Gédéon se trouve faible et petit, mais quand l'ange le rencontre, il « battait du froment au pressoir, pour le mettre à l'abri de Madian » (Juges 6:11). Il protégeait déjà les ressources de son peuple. L'ange l'appelle « vaillant héros » avant qu'il le croie. Jonas, lui, fuit Ninive ; mais sur le bateau, en pleine tempête, sa nature le rattrape et c'est lui qui donne aux marins la solution qui les sauve (Jonas 1:12).
 
 > **La fonction précède toujours la prise de conscience. Dieu n'attend pas que tu comprennes ton but pour commencer à t'utiliser.**
 
@@ -91,7 +91,7 @@ Une précision essentielle : dire que la nature était la même ne veut pas dire
 
 Comment discerner ta fonction ? En regardant derrière toi plutôt que loin devant. Ton passé se lit comme une carte, et il contient au moins six indices.
 
-**1. Ce que Dieu t'a déjà dit.** Un songe marquant, une parole prophétique, une conviction profonde qui revient depuis des années. Un signe de Dieu se reconnaît à sa persistance, à sa cohérence avec ta nature et à la paix qu'il apporte, même quand il dérange. Note-les, et soumets-les à des personnes mûres dans la foi. Toute parole reçue se mesure à l'Écriture.
+**1. Ce que Dieu t'a déjà dit.** Un songe marquant, une parole prophétique, une conviction profonde qui revient depuis des années. Un signe de Dieu se reconnaît à sa persistance, à sa cohérence avec ta nature et à la paix qu'il apporte, même quand il dérange. Note ces signes, et soumets-les à des personnes mûres dans la foi. Toute parole reçue se mesure à l'Écriture.
 
 **2. Ce que les autres voient en toi.** Tu es souvent le dernier à percevoir ce qui te caractérise. « Quand tu es là, les choses deviennent plus claires. » « On vient toujours te voir pour apaiser les tensions. » Ces phrases répétées sont l'écho de ta nature. Barnabas s'appelait Joseph ; les apôtres l'ont surnommé « fils d'exhortation » (Actes 4:36), c'est-à-dire d'encouragement, parce que c'est ce qu'ils voyaient en lui.
 
@@ -99,7 +99,7 @@ Comment discerner ta fonction ? En regardant derrière toi plutôt que loin deva
 
 **4. Ce qui te trouble.** Une injustice qui te révolte, un désordre que tu ne supportes pas, une souffrance qui te touche plus que les autres. Quand Néhémie apprend que les murailles de Jérusalem sont en ruine, il pleure et jeûne pendant des jours (Néhémie 1:4). Ce qui t'indigne pointe souvent vers l'endroit où ta fonction est appelée à s'exercer.
 
-**5. Ce qui te rend inutile.** Dans quelles situations te sens-tu déplacé, sans valeur ajoutée, comme un outil dans le mauvais tiroir ? Ce sentiment te montre ce que tu n'es pas, et donc, par contraste, ce que tu es.
+**5. Là où tu te sens inutile.** Dans quelles situations n'es-tu pas à ta place, sans valeur ajoutée, comme un outil dans le mauvais tiroir ? Ce sentiment te montre ce que tu n'es pas, et donc, par contraste, ce que tu es.
 
 **6. Le changement que tu provoques.** Regarde ce qui se passe avant et après ton passage.
 
@@ -150,7 +150,7 @@ Et former des leaders qui ont la pensée de Christ ? C'est mon appel pour cette 
 
 Peut-être que tu vas faire l'exercice qui suit et que rien de clair ne sortira. Ce n'est ni un retard, ni un échec.
 
-D'abord, tu n'es pas sans direction. Avant d'être individuel, le but de Dieu est commun à tous ses enfants : le glorifier, porter du fruit, aimer et servir avec excellence. Ce but-là n'est pas un lot de consolation. C'est le sol sur lequel tu marches déjà.
+D'abord, tu n'es pas sans direction. Avant d'être individuel, le but de Dieu est commun à tous ses enfants : le glorifier, porter du fruit, refléter son image. Ce but-là n'est pas un lot de consolation. C'est le sol sur lequel tu marches déjà.
 
 Ensuite, souviens-toi de David : oint adolescent, roi bien des années plus tard. Si ton but spécifique reste flou, tu es peut-être simplement **entre l'onction et le trône**. Continue d'exercer fidèlement ce que tu sais être bon. La clarté vient en marchant.
 
@@ -158,11 +158,11 @@ L'Écriture résume la vie de David en une phrase que je te souhaite : « David,
 
 ### Le Sanctuaire : le voyage dans ton passé
 
-Prends ton carnet et accorde-toi une heure, sans téléphone. Commence par une prière simple : *« Seigneur, montre-moi ce pour quoi tu m'as créé. »*
+Prends ton carnet et accorde-toi une heure, sans téléphone. Commence par une prière simple : « Seigneur, montre-moi ce pour quoi tu m'as créé. »
 
 1. Quels songes, paroles ou convictions profondes reviennent dans ta vie depuis des années ?
-2. Que disent spontanément de toi ta famille, tes amis, tes collègues ? Pour quoi viennent-ils te chercher ?
-3. Entre 6 et 15 ans, que faisais-tu naturellement, sans y être poussé ?
+2. Que disent spontanément de toi ta famille, tes amis, tes collègues ? Que viennent-ils te demander ?
+3. Entre six et quinze ans, que faisais-tu naturellement, sans y être poussé ?
 4. Quelle injustice ou quel désordre te trouble plus que les autres ?
 5. Dans quelles situations te sens-tu inutile, comme un outil dans le mauvais tiroir ?
 6. Quel changement observe-t-on chez les autres après ton passage ?
@@ -177,7 +177,7 @@ En haut de la première page de ton Plan de Vie, écris :
 
 **Mon But de Dieu :** À ce jour, je discerne que Dieu m'a fait pour ………… afin que …………
 
-Date-la. Tu la reliras à chaque fin de saison. Elle devient le filtre de tes décisions : *est-ce que cela me permet d'exercer ma fonction, ou est-ce que cela m'en éloigne ?*
+Date cette phrase. Tu la reliras à chaque fin de saison. Elle devient le filtre de tes décisions : *est-ce que cela me permet d'exercer ma fonction, ou est-ce que cela m'en éloigne ?*
 
 ### À retenir
 

@@ -6,7 +6,7 @@ Il y a une question que la plupart des gens évitent. Non parce qu'elle est diff
 
 Elle n'a rien de morbide. Elle libère, parce qu'elle t'oblige à regarder ta vie en face : es-tu l'architecte de ta vie, ou seulement le locataire d'une vie que quelqu'un d'autre a conçue pour toi ?
 
-### Le paradoxe de l'agitation
+### Le paradoxe du Faire sans l'Être
 
 Tu connais peut-être ce sentiment. Ton agenda est plein. Tu es utile à ton église, à ton travail, à ta famille. On te félicite. Et pourtant, le soir, dans le silence, une question revient : *à quoi tout cela sert-il vraiment ?*
 
@@ -22,7 +22,7 @@ Imagine un coureur qui s'entraîne pendant des années. Il devient rapide, endur
 
 C'est ce que j'appelle **le paradoxe du Faire sans l'Être** : beaucoup de mouvement, peu de progrès. Un cheval dans un manège bouge beaucoup, mais il n'arrive nulle part.
 
-Ces pensées ne trahissent aucune faiblesse. Elles signalent plutôt que tu aspires à autre chose : une vie intentionnelle, ancrée dans ce pour quoi Dieu t'a créé.
+Les phrases citées plus haut ne trahissent aucune faiblesse. Elles signalent plutôt que tu aspires à autre chose : une vie intentionnelle, ancrée dans ce pour quoi Dieu t'a créé.
 
 ### Pourquoi ce livre existe
 
@@ -46,7 +46,7 @@ Avant d'entrer dans le vif du sujet, garde avec toi trois mots. Ils t'accompagne
 
 1. **Choix.** Fais le choix de vivre ta vie, et non celle de quelqu'un d'autre.
 2. **Constance.** Ne sois pas un spécialiste des commencements. Va jusqu'au bout.
-3. **Intentionnalité.** Choisis d'être intentionnel dans chaque domaine de ton existence.
+3. **Intentionnalité.** Vis de façon intentionnelle dans chaque domaine de ton existence.
 
 Ni le succès ni la croissance ne viennent par hasard. Tu dois vouloir, puis poser chaque jour les actes qui traduisent ce vouloir.
 

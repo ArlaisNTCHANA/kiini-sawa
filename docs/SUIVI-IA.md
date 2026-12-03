@@ -9,6 +9,12 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, langue tranche 1 (début → chapitre 4)
+
+- **Manuscrit** (sauvegarde `manuscrit.avant-langue-t1-2026-12-03.md`) : fautes (« que tu te poseras », phrases de Joseph chez Potiphar et en prison, points doublés après citation, nombres en lettres, « Dons et talents », « Faire confiance à Dieu ») et une trentaine de corrections de clarté validées (intertitre « Le paradoxe du Faire sans l'Être », « cernes d'un arbre », « le disciple que Jésus aimait », « Mettre sa fonction au service du mal », but commun aligné ch. 3 / ch. 4, troisième Romains 11:29 remplacé par un renvoi). Citations : 0 écart sur 100.
+- **Application** : question du Sanctuaire alignée dans `content/academie/parcours-plan-de-vie.yaml`.
+- **Reste** : tranches 2 (ch. 5 à 12) et 3 (ch. 13 à la fin).
+
 ## 03/12/2026 — Livre, famille « International et inclusion »
 
 - **Manuscrit** (sauvegarde `manuscrit.avant-inclusion-2026-12-03.md`) : Débora dans le tableau de l'Équation du But, « Marie, sœur de Moïse » chez les leaders, Priscille et Aquilas / Ruth dans les cinq réseaux ; exemples moins centrés sur un lecteur marié et salarié ; phrase « lectrice / lecteur » dans « Comment lire » et 22 accords neutralisés (liste pour l'auteur : `livre-et-ressources/accords-neutres-2026-12-03.md`) ; « marché Sandaga », « Douala, au Cameroun ».

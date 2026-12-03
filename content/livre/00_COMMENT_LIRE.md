@@ -2,7 +2,7 @@
 
 **Ce livre ne se lit pas, il se vit.** À la fin, tu ne devrais pas seulement avoir compris des idées. Tu devrais avoir écrit tes six plans.
 
-**KIINI** est un mot swahili. Il signifie le noyau, le cœur, le centre d'une chose. Ce livre t'invite à revenir à ton noyau, à ce pour quoi Dieu t'a créé, puis à organiser toute ta vie autour de lui, comme les cercles d'un arbre autour de son cœur.
+**KIINI** est un mot swahili. Il signifie le noyau, le cœur, le centre d'une chose. Ce livre t'invite à revenir à ton noyau, à ce pour quoi Dieu t'a créé, puis à organiser toute ta vie autour de ce noyau, comme les cernes d'un arbre autour de son cœur.
 
 Pour cela, nous avancerons à travers **six plans**. Le Plan de Vie prend plus de place que les autres : c'est la racine. Les cinq autres plans en découlent et le portent.
 
@@ -23,7 +23,7 @@ Chaque chapitre suit le même chemin :
 - **Ce que j'écris dans mon plan** : la ligne précise à ajouter à l'un de tes six plans.
 - **À retenir**, puis **trois questions pour les groupes**.
 
-Tu peux lire ce livre seul. Mais il porte tout son fruit quand on le vit à plusieurs : en couple, en cellule, en groupe de leaders. Le guide pour groupes, en annexe, te propose une rencontre de lancement, puis treize rencontres.
+Tu peux lire ce livre de ton côté. Mais il porte tout son fruit quand on le vit à plusieurs : en couple, en cellule, en groupe de leaders. Le guide pour groupes, en annexe, te propose une rencontre de lancement, puis treize rencontres.
 
 Quand j'écris *tu*, je m'adresse autant à chaque lectrice qu'à chaque lecteur.
 

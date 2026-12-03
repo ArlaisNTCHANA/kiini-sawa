@@ -60,7 +60,7 @@ Une mise en garde : une passion n'est pas une autorisation à tout abandonner du
 
 1. De quoi pourrais-tu parler pendant des heures sans te lasser ?
 2. Quand as-tu perdu la notion du temps pour la dernière fois ? Que faisais-tu ?
-3. Quels sujets t'attiraient déjà entre 6 et 15 ans ?
+3. Quels sujets t'attiraient déjà entre six et quinze ans ?
 4. Quelle situation dans le monde te touche au point de vouloir agir ?
 5. Si l'argent n'était plus un problème, à quoi consacrerais-tu tes journées pour être utile ?
 6. Entoure les mots qui reviennent. Distingue ce qui relève de la passion et ce qui relève de l'intérêt.

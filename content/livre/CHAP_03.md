@@ -8,13 +8,13 @@ Ce livre emploie plusieurs mots qui se ressemblent et que beaucoup confondent : 
 
 Celui qui confond son but et sa vision croit avoir perdu son but le jour où sa vision change. Celui qui confond son appel et la providence se croit en échec quand le calendrier ne suit pas. Celui qui confond ses dons et ses compétences pense qu'il n'a rien reçu parce qu'il n'a pas encore tout appris.
 
-Prenons donc le temps de poser des repères clairs. Ils ne prétendent pas trancher les débats que des traditions chrétiennes sérieuses continuent d'avoir entre elles : réformés, pentecôtistes, charismatiques, catholiques et d'autres n'emploient pas toujours « appel » ou « don spirituel » de la même façon. L'objectif est plus modeste : te donner des repères pratiques, assez larges pour respecter ces sensibilités, et qui éclaireront tout le reste du livre.
+Prenons donc le temps de poser des repères clairs. Ils ne prétendent pas trancher les débats que des traditions chrétiennes sérieuses continuent d'avoir entre elles : réformés, pentecôtistes, charismatiques, catholiques et d'autres n'emploient pas toujours « appel » ou « don spirituel » de la même façon. L'objectif est plus modeste : te donner des balises pratiques, assez larges pour respecter ces sensibilités, et qui éclaireront tout le reste du livre.
 
 ### 1. Le but de Dieu
 
 Le but est la raison d'être : la réponse à la question **« pour quoi est-ce que j'existe ? »**
 
-Dans l'Écriture, ce but est d'abord commun avant d'être personnel : glorifier Dieu, porter du fruit, refléter son image. Tout croyant partage ce but fondamental, quels que soient sa personnalité, son métier ou son histoire.
+Dans l'Écriture, ce but est commun avant d'être personnel : glorifier Dieu, porter du fruit, refléter son image. Tout croyant partage ce but fondamental, quels que soient sa personnalité, son métier ou son histoire.
 
 Mais ce but commun s'exprime en chacun d'une manière unique, comme une fonction particulière que Dieu a déposée en toi. C'est cette fonction que nous chercherons à discerner au chapitre 4. Elle ne change pas au fil de ta vie. Seule ta compréhension d'elle évolue. C'est pourquoi la phrase qui la résume, au chapitre 4, commence par « à ce jour ».
 
@@ -32,7 +32,7 @@ Paul rappelle que Dieu ne se repent pas de son appel (Romains 11:29). Paul le di
 Les dons et talents sont **les outils** donnés pour accomplir cet appel. On peut distinguer :
 
 - **les talents naturels** : des aptitudes présentes depuis toujours ou développées par l'expérience, comme l'aisance avec les chiffres ou le sens de l'organisation ;
-- **les dons spirituels** : des capacités que l'Écriture associe à la grâce de Dieu pour l'édification de l'Église (Romains 12, 1 Corinthiens 12, Éphésiens 4).
+- **les dons spirituels** : des capacités que l'Écriture associe à la grâce de Dieu pour l'édification de l'Église (Romains 12 ; 1 Corinthiens 12 ; Éphésiens 4).
 
 Les deux ne s'opposent pas. Un talent naturel peut être mis au service de Dieu, et un don spirituel s'appuie souvent sur une aptitude déjà présente. Les compétences, elles, sont différentes : elles se construisent. Nous en parlerons au chapitre 16.
 
@@ -56,11 +56,11 @@ Contrairement au but et à l'appel, la vision peut et doit évoluer. Elle se pr�
 | --- | --- | --- | --- |
 | **But** | Pour quoi est-ce que j'existe ? | Immuable | Le discerner |
 | **Appel** | Pour quoi suis-je fait, spécifiquement ? | Stable | Y répondre |
-| **Dons & talents** | Avec quels outils ? | Stables | Les découvrir et les développer |
-| **Providence (plan de Dieu)** | Selon quel calendrier ? | Hors de ma maîtrise | M'y confier |
+| **Dons et talents** | Avec quels outils ? | Stables | Les découvrir et les développer |
+| **Providence (plan de Dieu)** | Selon quel calendrier ? | Hors de ma maîtrise | Faire confiance à Dieu |
 | **Vision** | Comment est-ce que je choisis d'y marcher aujourd'hui ? | Évolutive | La rédiger et la réviser |
 
-Garde ce tableau sous les yeux. Les trois premières lignes sont relativement stables. La quatrième t'échappe largement. La dernière est entièrement ta responsabilité.
+Garde ce tableau sous les yeux. Les trois premières lignes ne bougent pas, ou très peu. La quatrième t'échappe largement. La dernière est entièrement ta responsabilité.
 
 ### Le Sanctuaire : faire le point
 

@@ -6,7 +6,7 @@
 
 > « Que chacun examine ses propres œuvres, et alors il aura sujet de se glorifier pour lui seul, et non par rapport à autrui. » Galates 6:4
 
-Nous vivons dans une ère où nos vies sont devenues des vitrines. Les réseaux sociaux ont transformé nos vies en galeries d'exposition permanentes, où chacun présente soigneusement sa meilleure version : les vacances de rêve, la promotion, le couple épanoui, la maison parfaite, le ministère qui grandit. Et nous, spectateurs silencieux, absorbons ces images et commençons, presque malgré nous, à comparer.
+Les réseaux sociaux ont fait de nos vies des vitrines permanentes, où chacun présente soigneusement sa meilleure version : les vacances de rêve, la promotion, le couple épanoui, la maison parfaite, le ministère qui grandit. Et nous, spectateurs silencieux, absorbons ces images et commençons, presque malgré nous, à comparer.
 
 La comparaison est peut-être l'un des poisons les plus discrets de notre époque. Elle ne frappe pas d'un coup : elle s'installe lentement, comme un doute qui grandit dans l'ombre. Un matin, tu regardes ta vie et tu ne vois plus ce que tu as accompli. Tu ne vois que ce que les autres semblent avoir de plus.
 
@@ -20,7 +20,7 @@ Tu n'as jamais accès à la réalité d'une vie, seulement à ce qu'on choisit d
 
 ### Quand la comparaison détruit : Saül et David
 
-La Bible raconte l'une des comparaisons les plus destructrices de l'histoire. David revient victorieux du combat contre les Philistins, et les femmes d'Israël chantent en dansant : « Saül a frappé ses mille, et David ses dix mille. » (1 Samuel 18:7).
+La Bible raconte l'une des comparaisons les plus destructrices de l'histoire. David revient victorieux du combat contre les Philistins, et les femmes d'Israël chantent en dansant : « Saül a frappé ses mille, et David ses dix mille » (1 Samuel 18:7).
 
 Saül est roi. Il a l'autorité, le palais, l'armée. Mais à partir de ce jour, il ne voit plus ce qu'il a. Il ne voit que ce que David semble avoir de plus. Le texte dit simplement : « Et Saül regarda David d'un mauvais œil, à partir de ce jour et dans la suite » (1 Samuel 18:9).
 
@@ -28,9 +28,9 @@ La suite est tragique. Saül était déjà rejeté par Dieu pour sa désobéissa
 
 ### « Et celui-ci, Seigneur ? »
 
-Après sa résurrection, Jésus restaure Pierre et lui annonce ce que sera la fin de sa vie. Pierre se retourne aussitôt, voit Jean et demande : « Et celui-ci, Seigneur, que lui arrivera-t-il ? »
+Après sa résurrection, Jésus restaure Pierre et lui annonce ce que sera la fin de sa vie. Pierre se retourne aussitôt, voit le disciple que Jésus aimait et demande : « Et celui-ci, Seigneur, que lui arrivera-t-il ? »
 
-La réponse de Jésus est d'une fermeté bouleversante : « Si je veux qu'il demeure jusqu'à ce que je vienne, que t'importe ? Toi, suis-moi. » (Jean 21:21-22).
+La réponse de Jésus est d'une grande fermeté : « Si je veux qu'il demeure jusqu'à ce que je vienne, que t'importe ? Toi, suis-moi » (Jean 21:21-22).
 
 *Que t'importe ? Toi, suis-moi.* Le chemin de Jean n'est pas le tien, et ton appel ne se mesure pas au sien. Dieu n'a pas fait de toi une copie, mais un original.
 
@@ -54,7 +54,7 @@ Paul a une phrase saisissante sur ceux qui se comparent : « en se mesurant à l
 
 ### Changer de référentiel
 
-Arrêter de comparer ne veut pas dire devenir indifférent aux autres, ni refuser de s'inspirer d'eux. Avoir des modèles est sain ; nous en reparlerons quand nous parlerons de ton réseau. Cela veut dire **changer de référentiel** :
+Arrêter de comparer ne veut pas dire devenir indifférent aux autres, ni refuser de s'inspirer d'eux. Avoir des modèles est sain ; nous y reviendrons au chapitre 15, consacré à ton réseau. Cela veut dire **changer de référentiel** :
 
 - passer de « où en suis-je par rapport aux autres ? » à « est-ce que je progresse par rapport à qui j'étais hier ? » ;
 - passer de « qu'est-ce qu'ils ont que je n'ai pas ? » à « qu'est-ce que Dieu a déposé en moi que je n'exploite pas encore ? ».
@@ -70,8 +70,8 @@ Prends ton carnet et réponds par écrit.
 1. Dans quels domaines as-tu tendance à te comparer aux autres ? (Carrière, ministère, couple, finances, apparence, réseaux sociaux…)
 2. Qui sont les deux ou trois personnes à qui tu te compares le plus souvent ? Que ressens-tu quand tu vois leurs réussites ?
 3. Quand as-tu célébré ta propre progression pour la dernière fois, indépendamment de ce que font les autres ?
-4. Quelle chose as-tu accomplie cette année dont tu es fier, mais que tu n'as pas assez valorisée ?
-5. Quel « objet brillant » t'a détourné de ta route ces derniers mois ?
+4. Quelle chose as-tu accomplie cette année qui te remplit de fierté, mais que tu n'as pas assez valorisée ?
+5. Quel « objet brillant » t'a fait dévier de ta route ces derniers mois ?
 
 ### Ce que j'écris dans mon carnet
 
