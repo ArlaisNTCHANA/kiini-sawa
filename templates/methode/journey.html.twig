@@ -25,7 +25,7 @@
             <p class="journey-status__line"><strong>Semaine {{ current }}</strong> sur 13 · {{ done }} semaine{{ done > 1 ? 's' }} terminée{{ done > 1 ? 's' }}</p>
             <div class="journey-bar"><span style="width: {{ (done / 13 * 100)|round }}%;"></span></div>
             {% if progress.finished %}
-                <p class="journey-celebrate">Accordez-vous une demi-journée pour relire vos six plans d'un trait, puis célébrez. Vous avez fait ce que la plupart des gens ne feront jamais.</p>
+                <p class="journey-celebrate">Accordez-vous une demi-journée pour relire vos six plans d'un trait, puis célébrez, et rendez grâce pour le chemin parcouru.</p>
             {% endif %}
         </div>
     {% endif %}

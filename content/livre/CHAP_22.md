@@ -4,11 +4,13 @@
 
 > « Il est comme un arbre planté près d'un courant d'eau, qui donne son fruit en sa saison, et dont le feuillage ne se flétrit point : tout ce qu'il fait lui réussit. » Psaume 1:3
 
-C'est ici que tout se joue. Tout ce que nous avons conçu jusqu'ici, ton but, ta vision, tes six plans, n'a aucune valeur si cela ne se traduit pas par un changement de comportement dans les prochaines vingt-quatre heures.
+C'est ici que tout se joue. Tout ce que nous avons conçu jusqu'ici, ton but, ta vision, tes six plans, ne portera pas de fruit s'il ne descend pas dans tes journées, par des gestes concrets.
 
 ### La faillite de la volonté
 
 La volonté ressemble à la batterie d'un téléphone : elle se décharge au fil de la journée. Si tu comptes sur ta motivation pour prier, lire ou faire du sport après une journée épuisante, tu échoueras le plus souvent. Ce n'est pas un défaut de foi : la volonté humaine s'épuise.
+
+Mais tu n'es pas seul à vouloir : « c'est Dieu qui produit en vous le vouloir et le faire, selon son bon plaisir » (Philippiens 2:13). Le système ne remplace pas la grâce : il lui fait de la place.
 
 Le **système** est là pour prendre le relais quand la volonté fait défaut. Une habitude, c'est une décision que tu n'as plus besoin de reprendre chaque jour.
 

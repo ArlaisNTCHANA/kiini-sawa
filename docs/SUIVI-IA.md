@@ -9,6 +9,14 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, paquet C (la grâce et l'effort humain)
+
+- Chapitre 22 : « n'a aucune valeur si… dans les prochaines vingt-quatre heures » devient « ne portera pas de fruit s'il ne descend pas dans tes journées, par des gestes concrets ». Le fondateur a jugé le délai de 24 h arbitraire.
+- Chapitre 22 : Philippiens 2:13 ajouté après « la volonté humaine s'épuise » (« Le système ne remplace pas la grâce : il lui fait de la place. »). L'encadré « Le système bat la volonté… vingt-quatre heures… » est **gardé** : là, 24 h désigne une journée.
+- Chapitre 21 : « Tu as maintenant posé tes six plans, au moins en partie. »
+- Annexe A, semaine 13, et parcours de l'application (`JourneyController`, `methode/journey.html.twig`) : « Tu as fait ce que la plupart des gens ne feront jamais » (une comparaison, contraire au chapitre 1) devient « rends grâce pour le chemin parcouru ».
+- Gardé : « architecte de ta vie » (introduction). Sauvegarde : `manuscrit.avant-paquetC-2026-12-03.md`.
+
 ## 03/12/2026 — Livre : citations bibliques vérifiées contre la Segond 1910 (paquet A)
 
 - Les 99 citations suivies d'une référence ont été comparées automatiquement au texte de `content/bible/lsg/*.json` (script de session : normalisation de la ponctuation, fragments coupés par « […] »). 92 étaient exactes ; 7 corrigées : 2 Co 10:12, Actes 4:36 ×2 (« fils d'exhortation », c'est-à-dire d'encouragement), Exode 4:10, Juges 13:5, Juges 16:30, Habacuc 3:17. Galates 5:22 devient 5:22-23. Résultat après correction : 0 écart.

@@ -20,7 +20,7 @@ Une saison suffit pour écrire tes six plans et lancer ton système. Voici un pa
 | 12 | 19, 20 | Ta phrase d'éternité ; ton Plan de Transmission |
 | 13 | 21 à 24, conclusion | Ta Carte stratégique, ta première habitude enracinée, ton calendrier de revues |
 
-À la fin de la semaine 13, accorde-toi une demi-journée pour relire tes six plans d'un trait, puis célèbre. Tu as fait ce que la plupart des gens ne feront jamais.
+À la fin de la semaine 13, accorde-toi une demi-journée pour relire tes six plans d'un trait, puis célèbre, et rends grâce pour le chemin parcouru.
 
 ### Annexe B : Les modèles des six plans
 

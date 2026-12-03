@@ -47,7 +47,7 @@ class JourneyController extends AbstractController
                         $week = $request->request->getInt('week');
                         $progress->toggleWeek($week);
                         if ($progress->isFinished()) {
-                            $this->addFlash('success', 'Treize semaines ! Accordez-vous une demi-journée pour relire vos six plans d\'un trait, puis célébrez. Vous avez fait ce que la plupart des gens ne feront jamais.');
+                            $this->addFlash('success', 'Treize semaines ! Accordez-vous une demi-journée pour relire vos six plans d\'un trait, puis célébrez, et rendez grâce pour le chemin parcouru.');
                         }
                     }
                     break;
