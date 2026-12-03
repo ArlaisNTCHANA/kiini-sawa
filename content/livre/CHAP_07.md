@@ -4,7 +4,7 @@
 
 > « Comme de bons dispensateurs des diverses grâces de Dieu, que chacun de vous mette au service des autres le don qu'il a reçu. » 1 Pierre 4:10
 
-Ce que tu as appris à faire et ce pour quoi tu es fait sont deux choses différentes. Les compétences s'acquièrent. Les dons se découvrent. Les deux sont précieux, mais ce sont tes dons qui révèlent le chemin le plus direct vers ta fonction.
+Ce que tu as appris à faire et ce pour quoi tu existes sont deux choses différentes. Les compétences s'acquièrent. Les dons se découvrent. Les deux sont précieux, mais ce sont tes dons qui révèlent le chemin le plus direct vers ta fonction.
 
 ### Le serviteur qui a eu peur
 
@@ -42,7 +42,7 @@ Le piège, c'est que tes dons te semblent faciles, tellement faciles que tu sous
 
 **3. Ce que tu faisais spontanément dans l'enfance.** L'enfance est le laboratoire du but. Avant que la société te dise ce que tu « devrais » aimer : organiser les autres, raconter des histoires, soigner, réparer, créer de tes mains ?
 
-**4. Les moments où tu étais « dans la zone ».** Ces moments où tout coulait de source, où tu étais pleinement présent et efficace sans te sentir épuisé.
+**4. Les moments où tu étais « dans la zone ».** Ces moments où tout coulait de source, où tu donnais le meilleur de toi sans t'épuiser.
 
 ### Les dons spirituels
 
@@ -57,7 +57,7 @@ Pour le croyant, les dons spirituels décrits en Romains 12, 1 Corinthiens 12 et
 
 Quand tes talents naturels et tes dons spirituels s'alignent, tu entres dans une zone de grâce où l'effort devient joie, et où le service devient adoration.
 
-Une précision : ne cherche pas à t'étiqueter seul. Les dons spirituels se confirment dans la communauté, par le fruit qu'ils portent chez les autres. Demande à tes responsables et à tes frères et sœurs ce qu'ils observent.
+Une précision : ne cherche pas à t'étiqueter sans l'avis des autres. Les dons spirituels se confirment dans la communauté, par le fruit qu'ils portent chez les autres. Demande à tes responsables et à tes frères et sœurs ce qu'ils observent.
 
 Pour moi, ce sont **la gouvernance, la structuration et l'organisation**. Mettre de l'ordre, poser des règles claires, organiser une équipe ou un projet me semblait si naturel que je n'y voyais pas un talent. Ce sont les autres qui me l'ont fait remarquer.
 

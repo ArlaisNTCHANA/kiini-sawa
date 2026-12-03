@@ -29,13 +29,13 @@
 
     <blockquote class="season-verse">« Enseigne-nous à bien compter nos jours, afin que nous appliquions notre cœur à la sagesse. »<cite>Psaume 90:12</cite></blockquote>
     {% set cycleItems = [] %}
-    {% set icons = {SEMIS: 'sprout', CROISSANCE: 'trending-up', RECOLTE: 'wheat', HIVER: 'snowflake'} %}
+    {% set icons = {SEMIS: 'sprout', CROISSANCE: 'trending-up', RECOLTE: 'trophy', HIVER: 'moon'} %}
     {% set colors = {SEMIS: 'var(--success)', CROISSANCE: 'var(--primary)', RECOLTE: 'var(--gold)', HIVER: 'var(--fg-muted)'} %}
     {% for key, k in kinds %}
         {% set cycleItems = cycleItems|merge([{key: key, label: k.label, icon: icons[key], color: colors[key], summary: k.what, lines: [['Ce que je fais', k.work], ['Le piège', k.trap]]}]) %}
     {% endfor %}
-    {% include 'shared/_cycle_figure.html.twig' with {items: cycleItems, active: activeSeason ? activeSeason.kind : null, title: 'Les quatre saisons : semis, croissance, récolte, hiver', hint: 'Touchez une saison pour voir ce qu\'elle demande. Une saison dure environ trois mois.'} only %}
-    {% include 'methode/_figure.html.twig' with {name: 'fig_saisons', alt: 'Les quatre saisons : semis, croissance, récolte, hiver ; une saison dure environ trois mois', caption: 'les saisons', collapsed: true, max: '440px'} only %}
+    {% include 'shared/_cycle_figure.html.twig' with {items: cycleItems, active: activeSeason ? activeSeason.kind : null, title: 'Les quatre saisons : préparation, progression, accomplissement, repos', hint: 'Touchez une saison pour voir ce qu\'elle demande. Une saison dure environ trois mois.'} only %}
+    {% include 'methode/_figure.html.twig' with {name: 'fig_saisons', alt: 'Les quatre saisons : préparation, progression, accomplissement, repos ; une saison dure environ trois mois', caption: 'les saisons', collapsed: true, max: '440px'} only %}
 
     {% if activeSeason %}
         {% set k = kinds[activeSeason.kind] ?? null %}
@@ -64,7 +64,7 @@
     {% if reviewDue %}
         <section class="ks-card ks-card--accent" data-season-review style="margin-top: 1.25rem;">
             <h2 class="season-title">La revue de saison</h2>
-            <p class="season-hint">Une demi-journée pour regarder le thème de la saison, vos jalons, puis choisir la saison suivante. « Tu ne peux pas récolter en saison de semis. Mais tu ne récolteras jamais si tu ne sèmes pas. »</p>
+            <p class="season-hint">Une demi-journée pour regarder le thème de la saison, vos jalons, puis choisir la saison suivante. « L'accomplissement ne vient pas en saison de préparation. Mais il ne vient jamais sans elle. »</p>
             <form method="post" class="season-form">
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('season') }}">
                 <input type="hidden" name="action" value="review">

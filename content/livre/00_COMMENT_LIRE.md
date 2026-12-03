@@ -25,6 +25,8 @@ Chaque chapitre suit le même chemin :
 
 Tu peux lire ce livre seul. Mais il porte tout son fruit quand on le vit à plusieurs : en couple, en cellule, en groupe de leaders. Le guide pour groupes, en annexe, te propose une rencontre de lancement, puis treize rencontres.
 
+Quand j'écris *tu*, je m'adresse autant à chaque lectrice qu'à chaque lecteur.
+
 Les sources des chiffres, des études et des outils cités sont réunies dans l'annexe D. Ce livre ne remplace pas l'avis d'un médecin, d'un psychologue, d'un juriste ou d'un conseiller financier.
 
 Enfin, prends ton temps. Ne cherche pas à tout remplir en une semaine. Une saison, soit environ 90 jours, est un bon rythme. L'annexe A te propose un parcours semaine par semaine.

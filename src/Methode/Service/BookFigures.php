@@ -26,9 +26,9 @@ final class BookFigures
             'title' => 'Les cinq réseaux', 'chapter' => 'CHAP_15',
             'hint' => 'Toucher un réseau pour voir son rôle et son exemple biblique.',
             'items' => [
-                ['ORIENTATION', 'Orientation', 'compass', 'var(--primary)', 'Mentors, guides, ceux qui ont marché avant toi', [['Son rôle', 'Te montrer la route, t\'aider à discerner'], ['Exemple biblique', 'Paul pour Timothée']]],
+                ['ORIENTATION', 'Orientation', 'compass', 'var(--primary)', 'Mentors, guides, ceux qui ont marché avant toi', [['Son rôle', 'Te montrer la route, t\'aider à discerner'], ['Exemple biblique', 'Priscille et Aquilas pour Apollos']]],
                 ['CROISSANCE', 'Croissance', 'users', 'var(--success)', 'Pairs, compagnons de route', [['Son rôle', 'Te stimuler, apprendre ensemble'], ['Exemple biblique', 'Paul et Barnabas']]],
-                ['SOUTIEN', 'Soutien', 'heart-handshake', 'var(--gold)', 'Amis proches, famille, conjoint', [['Son rôle', 'Te porter dans l\'épreuve, te consoler'], ['Exemple biblique', 'Jonathan pour David']]],
+                ['SOUTIEN', 'Soutien', 'heart-handshake', 'var(--gold)', 'Amis proches, famille, conjoint', [['Son rôle', 'Te porter dans l\'épreuve, te consoler'], ['Exemple biblique', 'Ruth pour Naomi']]],
                 ['RESPONSABILITE', 'Responsabilité', 'scale', 'var(--accent)', 'Ceux à qui tu rends des comptes', [['Son rôle', 'Te confronter avec amour, te garder fidèle'], ['Exemple biblique', 'Nathan pour David']]],
                 ['ENVIRONNEMENT', 'Environnement', 'church', 'var(--fg-muted)', 'Ta communauté, ton église, ton cercle social', [['Son rôle', 'Façonner ton climat quotidien'], ['Exemple biblique', 'L\'Église d\'Antioche']]],
             ],
@@ -66,7 +66,7 @@ final class BookFigures
             'items' => [
                 ['CORPS', 'Le corps', 'heart-pulse', 'var(--success)', 'Le temple. Prendre soin de ton corps est un acte d\'intendance, pas de vanité.', [['Le sommeil', 'au moins 7 heures par nuit pour la plupart des adultes. Ce n\'est pas de la paresse, c\'est de la sagesse.'], ['L\'activité physique', 'l\'Organisation mondiale de la santé recommande aux adultes 150 à 300 minutes d\'activité modérée par semaine.'], ['L\'alimentation', 'ton énergie dépend directement de ce que tu consommes.'], ['La prévention', 'ne consulte pas seulement quand tu es malade.']]],
                 ['AME', 'L\'âme', 'brain', 'var(--gold)', 'La santé mentale et émotionnelle. Prendre soin de ton âme est un acte de foi, pas de faiblesse.', [['Se poser quatre questions', 'Identifie tes sources de stress chronique. Médite la Parole et prends des temps de silence. Entretiens des relations qui te nourrissent. Accorde-toi du vrai repos, sans culpabilité.'], ['Si la période sombre dure', 'parle-en à un pasteur, un prêtre ou un accompagnateur spirituel de confiance et consulte un professionnel de santé. Demander de l\'aide fait partie de la sagesse.']]],
-                ['ESPRIT', 'L\'esprit', 'flame', 'var(--primary)', 'La source. La santé spirituelle n\'est pas une pratique parmi d\'autres : c\'est la source dont tout le reste s\'alimente.', [['La prière quotidienne', 'une conversation régulière avec Celui qui t\'a créé.'], ['La méditation de la Parole', 'laisser la vérité de Dieu renouveler ta pensée.'], ['La communauté', 'tu n\'es pas fait pour l\'isolement spirituel.']]],
+                ['ESPRIT', 'L\'esprit', 'flame', 'var(--primary)', 'La source. La santé spirituelle n\'est pas une pratique parmi d\'autres : c\'est la source dont tout le reste s\'alimente.', [['La prière quotidienne', 'une conversation régulière avec Celui qui t\'a créé.'], ['La méditation de la Parole', 'laisser la vérité de Dieu renouveler ta pensée.'], ['La communauté', 'l\'isolement spirituel n\'est pas fait pour toi.']]],
             ],
         ],
         'fig_equation' => [

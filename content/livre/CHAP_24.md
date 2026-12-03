@@ -52,7 +52,7 @@ Ce qu'il peut faire, en revanche, est réel et précieux : te donner un cadre de
 Si c'est ton cas en ce moment, voici ce que je t'invite à faire :
 
 1. **Continue d'être fidèle** dans ce qui dépend de toi, sans transformer chaque silence de Dieu en preuve de ton échec personnel.
-2. **Ne reste pas seul.** Cherche le soutien de ta communauté de foi, de ton réseau de soutien.
+2. **Ne t'isole pas.** Cherche le soutien de ta communauté de foi, de ton réseau de soutien.
 3. **Prends soin de toi.** Si la souffrance est profonde ou dure longtemps, consulte un professionnel de santé. La sagesse biblique et le bon sens médical ne s'opposent pas ; ils se complètent.
 4. **Souviens-toi de Joseph.** Celui dont l'histoire a ouvert la première partie de ce livre a passé l'essentiel de sa vie sans savoir comment elle finirait.
 

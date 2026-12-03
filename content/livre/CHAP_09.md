@@ -64,7 +64,7 @@ Rappelle-toi le chapitre 2 : la vision t'appartient, le calendrier appartient à
 
 Installe-toi au calme. Imagine-toi dans dix ans, après une décennie fidèle à ton But de Dieu.
 
-1. Qui es-tu devenu ? Quel genre de personne ?
+1. Quelle personne es-tu devenue ?
 2. Que fais-tu de tes journées ?
 3. Qui est autour de toi ? Comment est ta famille, ton foyer ?
 4. Quelles vies ont été transformées parce que tu as vécu ta fonction ?

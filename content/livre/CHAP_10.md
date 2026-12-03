@@ -48,7 +48,7 @@ Un plan de vie équilibré ne se limite pas à la carrière. L'erreur la plus co
 | Domaine | Exemples d'objectifs |
 | --- | --- |
 | **Foi et vie spirituelle** | Prier 20 minutes chaque matin pendant 30 jours ; lire toute la Bible en 12 mois |
-| **Famille et relations** | Une sortie en famille par mois, sans téléphone ; une lettre à mon épouse chaque trimestre |
+| **Famille et relations** | Une sortie en famille par mois, sans téléphone ; une lettre à mon conjoint ou à un proche chaque trimestre |
 | **Vocation et carrière** | Obtenir une certification dans les 18 mois ; lancer un mentorat avec deux personnes dans les 6 mois |
 | **Santé** | 150 minutes d'activité physique par semaine ; un bilan médical par an |
 | **Finances** | Un fonds d'urgence de 3 mois de dépenses en 12 mois ; une épargne mensuelle dès ce mois-ci |

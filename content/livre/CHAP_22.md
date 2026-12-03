@@ -10,7 +10,7 @@ C'est ici que tout se joue. Tout ce que nous avons conçu jusqu'ici, ton but, ta
 
 Beaucoup font l'expérience que la volonté ressemble à la batterie d'un téléphone : elle se décharge au fil de la journée. Si tu comptes sur ta motivation pour prier, lire ou faire du sport après une journée épuisante, tu échoueras le plus souvent. Ce n'est pas un défaut de foi : la volonté humaine s'épuise.
 
-Mais tu n'es pas seul à vouloir : « c'est Dieu qui produit en vous le vouloir et le faire, selon son bon plaisir » (Philippiens 2:13). Le système ne remplace pas la grâce : il lui fait de la place.
+Mais vouloir ne dépend pas que de toi : « c'est Dieu qui produit en vous le vouloir et le faire, selon son bon plaisir » (Philippiens 2:13). Le système ne remplace pas la grâce : il lui fait de la place.
 
 Le **système** est là pour prendre le relais quand la volonté fait défaut. Une habitude, c'est une décision que tu n'as plus besoin de reprendre chaque jour.
 

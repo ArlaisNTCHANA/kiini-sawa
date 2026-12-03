@@ -4,7 +4,7 @@
 
 Au début de ce livre, je t'ai invité à te poser une question : *si je mourais demain, aurais-je vécu ma vie, ou la vie que les autres attendaient de moi ?* Tu as maintenant de quoi y répondre autrement que par un regret.
 
-Tu es arrivé à la fin de ce livre, mais pour toi, tout commence maintenant. Un plan de vie ne se lit pas : il se vit.
+Te voici à la fin de ce livre, mais pour toi, tout commence maintenant. Un plan de vie ne se lit pas : il se vit.
 
 Tu as désarmé la comparaison. Tu as accepté que le plan soit ta part et la providence celle de Dieu. Tu as cherché ton But de Dieu, non comme un projet lointain, mais comme une fonction qui s'exerce déjà. Tu as clarifié tes valeurs, nommé tes passions et tes dons, accueilli ta personnalité, écrit ta vision et tes objectifs. Tu as ouvert les cinq autres plans : ta croissance, ton développement, ton hygiène de vie, ton intendance, ta transmission. Et tu as relié le tout dans un système capable de tenir dans la durée.
 
@@ -16,7 +16,7 @@ Tu as entre les mains toutes les pièces du puzzle. Le vrai travail commence mai
 
 **2. La constance vaut plus que l'intensité.** Ce ne sont pas les grandes résolutions du premier janvier qui transforment une vie. Ce sont les petits gestes quotidiens, répétés avec fidélité. Une minute de prière tenue vaut mieux qu'une heure promise. Une habitude enracinée vaut mieux que dix intentions.
 
-**3. Tu n'es pas seul.** Entoure-toi de personnes qui croient en toi, qui te stimulent, qui te rappellent qui tu es quand tu l'oublies. Et surtout, souviens-toi que Dieu, qui a déposé ce but en toi, est aussi celui qui t'équipe pour l'accomplir. « Celui qui a commencé en vous cette bonne œuvre la rendra parfaite. »
+**3. Tu n'avances pas sans appui.** Entoure-toi de personnes qui croient en toi, qui te stimulent, qui te rappellent qui tu es quand tu l'oublies. Et surtout, souviens-toi que Dieu, qui a déposé ce but en toi, est aussi celui qui t'équipe pour l'accomplir. « Celui qui a commencé en vous cette bonne œuvre la rendra parfaite. »
 
 ### Le monde a besoin de toi
 

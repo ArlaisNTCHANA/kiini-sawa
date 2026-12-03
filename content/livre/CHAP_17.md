@@ -41,7 +41,7 @@ Dieu prend soin du corps de son prophète avant de reprendre la conversation spi
 
 - **La prière quotidienne** : une conversation régulière avec Celui qui t'a créé.
 - **La méditation de la Parole** : laisser la vérité de Dieu renouveler ta pensée.
-- **La communauté** : tu n'es pas fait pour l'isolement spirituel.
+- **La communauté** : l'isolement spirituel n'est pas fait pour toi.
 - **Le sabbat** : Dieu lui-même a posé un rythme de repos. Il n'est pas dépassé.
 
 ### Les domaines de ton hygiène
@@ -77,7 +77,7 @@ Au bout de quelques semaines, des tendances apparaissent. Tu découvres ce qui t
 1. Note de 1 à 10 l'état actuel de ton corps, de ton âme et de ton esprit.
 2. Combien d'heures dors-tu en moyenne ? Comment te sens-tu au réveil ?
 3. Quelle est ta principale source de stress en ce moment ?
-4. Quand t'es-tu vraiment reposé pour la dernière fois, sans culpabilité ?
+4. Quand as-tu pris un vrai repos pour la dernière fois, sans culpabilité ?
 5. Si un ange te disait aujourd'hui « lève-toi, mange, car le chemin est trop long pour toi », à quoi penserais-tu ?
 6. Choisis trois domaines et une pratique mesurable pour chacun, pour les 30 prochains jours.
 

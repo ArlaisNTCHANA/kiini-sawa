@@ -19,7 +19,7 @@ Le psalmiste demande à Dieu de le sonder. Le prophète invite le peuple : « Re
 | **De saison** | Tous les trois mois | Une demi-journée | Le thème de la saison, tes jalons, le choix de la saison suivante |
 | **Annuelle** | Une fois par an | Une journée de retraite | Ton But de Dieu, ta vision, tes six plans ; célébrer, apprendre, réviser |
 
-Dans la revue hebdomadaire, apprends à lire tes signaux. Ta semaine était-elle une semaine de **fluidité**, où tout avançait sans friction ? De **résilience**, où c'était dur mais où tu as tenu ? Ou de **semis**, où tu ne vois pas encore de fruit mais où la racine s'enfonce ? Les trois sont des progrès.
+Dans la revue hebdomadaire, apprends à lire tes signaux. Ta semaine était-elle une semaine de **fluidité**, où tout avançait sans friction ? De **résilience**, où c'était dur mais où tu as tenu ? Ou de **préparation**, où tu ne vois pas encore de résultat mais où le travail se fait en profondeur ? Les trois sont des progrès.
 
 ### Le rattrapage bienveillant
 
@@ -56,7 +56,7 @@ C'est aussi ainsi que ta croissance personnelle commence à influencer les autre
 ### Le Sanctuaire : ton premier rendez-vous avec toi-même
 
 1. Bloque dans ton agenda ta prochaine revue hebdomadaire, ta revue mensuelle et ta prochaine journée de retraite annuelle.
-2. Fais maintenant une première revue : quelle note sur 10 donnes-tu à ton engagement de la semaine ? Quel signal : fluidité, résilience ou semis ?
+2. Fais maintenant une première revue : quelle note sur 10 donnes-tu à ton engagement de la semaine ? Quel signal : fluidité, résilience ou préparation ?
 3. Quel domaine de vie a le plus souffert le mois dernier ? Quelle décision courageuse as-tu repoussée ?
 4. Qui sont les trois personnes à qui tu donnes la permission de te dire la vérité ?
 5. Quelle a été la dernière critique reçue ? Qu'en as-tu fait ?
@@ -70,7 +70,7 @@ C'est aussi ainsi que ta croissance personnelle commence à influencer les autre
 
 ### À retenir
 
-**Ne manque jamais deux fois de suite. Et ne grandis jamais seul.**
+**Ne manque jamais deux fois de suite. Et ne grandis jamais sans les autres.**
 
 ### Pour les groupes
 

@@ -30,7 +30,7 @@ class SeasonAndDailyReviewTest extends WebTestCase
         $this->assertResponseRedirects('/bilan/saison');
         $client->request("GET", "/bilan/saison");
         $this->assertSelectorTextContains('[data-current-season]', 'Fondations');
-        $this->assertSelectorTextContains('[data-current-season]', 'Semer avec fidélité, se former, bâtir les fondations');
+        $this->assertSelectorTextContains('[data-current-season]', 'Travailler avec fidélité, se former, bâtir les fondations');
 
         $this->em()->clear();
         $season = $this->em()->getRepository(Season::class)->findOneBy(['user' => $user->getId()]);

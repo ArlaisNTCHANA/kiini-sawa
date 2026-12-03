@@ -2,13 +2,13 @@
 
 **Partie VIII. Le Système : vivre les 6 plans**
 
-*Relier ton matin de prière à tes mails de l'après-midi*
+*Relier ton matin de prière à ton après-midi de travail*
 
 > « Car, lequel de vous, s'il veut bâtir une tour, ne s'assied d'abord pour calculer la dépense et voir s'il a de quoi la terminer ? » Luc 14:28
 
 Félicitations. Tu as maintenant posé tes six plans, au moins en partie. Tu as un But de Dieu, une vision, des objectifs, un caractère en chantier, un réseau, des compétences à bâtir, une hygiène de vie, des ressources à gérer, un héritage à transmettre.
 
-Mais une question décisive demeure : comment t'assurer que ta méditation du matin sur ton But de Dieu influence réellement la manière dont tu traites tes mails à 14 heures ? La réponse s'appelle la **Carte stratégique**.
+Mais une question décisive demeure : comment t'assurer que ta méditation du matin sur ton But de Dieu influence réellement la manière dont tu traites tes messages et tes tâches à 14 heures ? La réponse s'appelle la **Carte stratégique**.
 
 ### Calculer la dépense
 

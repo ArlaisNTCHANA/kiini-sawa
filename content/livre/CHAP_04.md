@@ -20,7 +20,7 @@ Alors j'ai cherché encore. Je me suis dit que le monde changerait si l'on avait
 
 Un jour, à Campus pour Christ, j'ai rencontré le Dr François Tchidje. Lui ne parlait pas de changer le monde : il travaillait à le changer. Il m'a fait comprendre que pour changer le monde, il faut des leaders qui ont la pensée de Christ.
 
-C'est là que j'ai compris quelque chose sur moi-même. Président, Bruce Lee, meneur de protestation, secouriste, comédien, orateur, manager, communicateur : les rôles changeaient à chaque saison, la matière changeait, mais la même impulsion revenait toujours. C'est elle qui, une nuit, m'a fait suivre un « parrain » jusqu'au marché Sanaga pour faire entendre raison à mon voleur. Je ne pouvais pas m'empêcher de vouloir transformer ce qui m'entourait. Ma méthode était souvent maladroite, parfois dangereuse. Mais la fonction était là, bien avant que je sache la nommer.
+C'est là que j'ai compris quelque chose sur moi-même. Président, Bruce Lee, meneur de protestation, secouriste, comédien, orateur, manager, communicateur : les rôles changeaient à chaque saison, la matière changeait, mais la même impulsion revenait toujours. C'est elle qui, une nuit, m'a fait suivre un « parrain » jusqu'au marché Sandaga pour faire entendre raison à mon voleur (je te raconterai cette nuit au chapitre 14). Je ne pouvais pas m'empêcher de vouloir transformer ce qui m'entourait. Ma méthode était souvent maladroite, parfois dangereuse. Mais la fonction était là, bien avant que je sache la nommer.
 
 C'est de cela que parle ce chapitre. Voici la question la plus importante que tu poseras jamais. Pas « quel métier vais-je choisir ? », ni « combien vais-je gagner ? », mais : **pour quoi ai-je été créé ?**
 
@@ -28,7 +28,7 @@ Tout le reste de ton plan de vie découle de cette réponse. Sans elle, tu peux 
 
 > « Car nous sommes son ouvrage, ayant été créés en Jésus-Christ pour de bonnes œuvres, que Dieu a préparées d'avance, afin que nous les pratiquions. » Éphésiens 2:10
 
-Tu n'es pas un brouillon. Tu es un ouvrage, pensé et voulu. Et les œuvres pour lesquelles tu as été conçu ont été préparées avant même ta naissance. Ton but existe déjà. Tu n'as pas à l'inventer. Tu as à le discerner.
+Tu n'es pas un brouillon. Tu es un ouvrage, pensé et voulu. Et les œuvres que Dieu a prévues pour toi ont été préparées avant même ta naissance. Ton but existe déjà. Tu n'as pas à l'inventer. Tu as à le discerner.
 
 ### Le couteau
 
@@ -75,7 +75,7 @@ L'Égypte n'était pas son but. C'était la matière parfaite pour que sa foncti
 
 ### Trois manières de découvrir son but
 
-Si tu ne sais pas encore clairement ce pour quoi tu es fait, rassure-toi : la plupart des personnages bibliques non plus. Ils ont souvent exercé leur fonction bien avant de la comprendre. On peut distinguer trois parcours.
+Si tu ne sais pas encore clairement ce pour quoi tu existes, rassure-toi : la plupart des personnages bibliques non plus. Ils ont souvent exercé leur fonction bien avant de la comprendre. On peut distinguer trois parcours.
 
 **1. Le constat tardif.** Certains exercent leur fonction pendant des années sans la nommer. David défend ses brebis contre le lion et l'ours par pur réflexe, bien avant le trône. Ce n'est qu'ensuite que « David reconnut que l'Éternel l'affermissait comme roi d'Israël » (2 Samuel 5:12). Joseph, lui, aura mis plus de vingt ans à comprendre ses songes.
 
@@ -128,6 +128,7 @@ Pourquoi « à ce jour » ? Parce que ton but ne change pas, mais ta compréhens
 | Joseph | Dieu l'a fait pour **administrer ce qui lui est confié**, afin que **la vie soit préservée et l'abondance partagée**. Chez Potiphar, en prison, en Égypte : partout la même fonction. |
 | Néhémie | Dieu l'a fait pour **restaurer ce qui est effondré**, afin que **chacun retrouve sécurité et dignité**. |
 | Barnabas | Dieu l'a fait pour **discerner le potentiel des autres et y investir**, afin qu'**ils deviennent ce qu'ils peuvent être**. |
+| Débora | Dieu l'a faite pour **appeler les autres à se lever et à prendre leur place**, afin que **le peuple retrouve la paix**. |
 
 Pour eux, la phrase s'écrit à la troisième personne : personne ne peut dire « je » à leur place. La tienne s'écrira à la première.
 

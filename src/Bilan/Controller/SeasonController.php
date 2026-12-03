@@ -13,8 +13,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * « Ma saison » (livre, chapitre 11) : une saison de trois mois, un thème, une nature (semis, croissance, récolte,
- * hiver), puis la revue de saison et le choix de la suivante (chapitre 23).
+ * « Ma saison » (livre, chapitre 11) : une saison de trois mois, un thème, une nature (préparation, progression, accomplissement,
+ * repos), puis la revue de saison et le choix de la suivante (chapitre 23).
  */
 #[Route('/bilan/saison', name: 'app_season')]
 #[IsGranted('ROLE_USER')]

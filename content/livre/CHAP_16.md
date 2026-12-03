@@ -6,7 +6,7 @@
 
 > « Si tu vois un homme habile dans son ouvrage, il se tient auprès des rois ; il ne se tient pas auprès des gens obscurs. » Proverbes 22:29
 
-Tu as un but, une vision, des objectifs, un caractère en chantier et un réseau. Mais pour accomplir ce à quoi tu es appelé, tu auras besoin d'outils. Ces outils, ce sont tes compétences et tes connaissances : les aptitudes que tu développes délibérément pour devenir la personne capable de porter ta mission.
+Tu as un but, une vision, des objectifs, un caractère en chantier et un réseau. Mais pour accomplir ce à quoi Dieu t'appelle, tu auras besoin d'outils. Ces outils, ce sont tes compétences et tes connaissances : les aptitudes que tu développes délibérément pour devenir la personne capable de porter ta mission.
 
 C'est l'objet de ton troisième plan : le **Plan de Développement personnel**.
 
@@ -56,6 +56,8 @@ Une compétence se bâtit avec des moyens concrets. Pour chacune, choisis tes re
 ### Ta vocation professionnelle
 
 Ton métier n'est pas ton but. Mais il est souvent la matière principale sur laquelle ta fonction s'exerce, comme la maison de Potiphar pour Joseph. Le Plan de Développement t'invite donc à penser ta trajectoire professionnelle en **étapes de carrière** : où en es-tu aujourd'hui ? Quelle est la prochaine étape cohérente avec ton but ? Quelles compétences te faut-il pour y arriver ?
+
+Si tu fais encore tes études ou si tu cherches un emploi, ce chapitre te concerne aussi : tes compétences se construisent avant le premier poste.
 
 Paul fabriquait des tentes (Actes 18:3). Ce métier n'était pas sa mission, mais il la finançait et lui ouvrait des portes. Il n'y a pas de travail honnête qui soit indigne. Il y a seulement des travaux plus ou moins alignés avec la saison que tu traverses.
 

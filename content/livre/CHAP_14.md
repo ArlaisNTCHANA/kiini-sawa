@@ -4,7 +4,7 @@
 
 > « Garde ton cœur plus que toute autre chose, car de lui viennent les sources de la vie. » Proverbes 4:23
 
-J'avais moins de vingt-deux ans. Je rentrais de mes premières missions d'ingénieur, en France et au Tchad, et je traversais le rond-point Deido, à Douala, le sourire aux lèvres. Dans mon sac à dos, un appareil photo contenait tous les souvenirs de ces missions, et le visage d'une personne qui m'était très chère.
+J'avais moins de vingt-deux ans. Je rentrais de mes premières missions d'ingénieur, en France et au Tchad, et je traversais le rond-point Deido, à Douala, au Cameroun, le sourire aux lèvres. Dans mon sac à dos, un appareil photo contenait tous les souvenirs de ces missions, et le visage d'une personne qui m'était très chère.
 
 Arrivé chez moi, le sac était ouvert. L'appareil avait disparu.
 

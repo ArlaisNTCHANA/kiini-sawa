@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 03/12/2026 — Livre, famille « International et inclusion »
+
+- **Manuscrit** (sauvegarde `manuscrit.avant-inclusion-2026-12-03.md`) : Débora dans le tableau de l'Équation du But, « Marie, sœur de Moïse » chez les leaders, Priscille et Aquilas / Ruth dans les cinq réseaux ; exemples moins centrés sur un lecteur marié et salarié ; phrase « lectrice / lecteur » dans « Comment lire » et 22 accords neutralisés (liste pour l'auteur : `livre-et-ressources/accords-neutres-2026-12-03.md`) ; « marché Sandaga », « Douala, au Cameroun ».
+- **Saisons renommées** (choix de l'auteur, la métaphore agricole ne lui parlait pas) : Préparation, Progression, Accomplissement, Repos. Les clés en base restent `SEMIS`, `CROISSANCE`, `RECOLTE`, `HIVER` (aucune migration) ; libellés dans `Bilan/Service/Seasons.php`, `templates/bilan/season.html.twig`, `templates/academie/schemas/saisons.html.twig`, signal « Préparation (patience) » du bilan ; encadré « L'accomplissement ne vient pas en saison de préparation… » ; figure `assets/images/livre/fig_saisons.png` redessinée (source `livre-et-ressources/sources/livre/figs.py` mise à jour ; rendu fait avec Chrome sans interface et les polices Cambria/Calibri, `rsvg-convert` absent du Mac).
+- **Application alignée** : `BookFigures.php` (réseaux, hygiène), Académie (sommeil, Sanctuaire du ch. 17, citation des saisons), test `SeasonAndDailyReviewTest`.
+- **Reste** : l'auteur relit la liste des accords avant mise en ligne ; puis corrections de langue (annexe 2 du rapport).
+
 ## 03/12/2026 — Livre, famille « Structure »
 
 - **Manuscrit** (sauvegarde `manuscrit.avant-structure-2026-12-03.md`) : « Comment lire » dit que le Plan de Vie est la racine et annonce une rencontre de lancement ; le titre « Partie I. Avant de planifier » passe avant le chapitre 1 (la synchronisation le place en tête de `CHAP_01.md`) ; ch. 3, notion 4 renommée « La providence (le plan de Dieu) », sous-titre, liste et tableau alignés ; la conclusion rappelle la question « Si je mourais demain » ; annexe C : même découpage que l'annexe A, rencontre de lancement, tour de table en trios au-delà de six personnes ; « À propos de l'auteur » déplacé avant les annexes (toujours retiré du site par `app:livre:sync`).

@@ -141,7 +141,7 @@ Deux erreurs guettent celui qui découvre l'intendance.
 1. Reprends ton Plan de Vie. Recopie ton Équation du But, tes trois dons principaux et tes deux passions les plus fortes. Pour chacun, écris où il est au travail aujourd'hui. S'il n'est nulle part, écris-le aussi.
 2. Parcours les sept domaines de ton intendance. Pour chacun, note en une ligne ce qui t'est confié.
 3. Donne à chaque élément son verdict : fructifie, dort ou fuit.
-4. Regarde ta semaine passée et ton dernier relevé de compte. Où sont allées tes heures ? Où est allé ton argent ? Lesquelles de ces heures et de ces dépenses servent ton But ?
+4. Regarde ta semaine passée et ton dernier relevé de compte ou de Mobile Money. Où sont allées tes heures ? Où est allé ton argent ? Lesquelles de ces heures et de ces dépenses servent ton But ?
 5. Reprends le talent que tu as choisi de déterrer au chapitre 7. Où en est-il : fructifie-t-il déjà, ou dort-il encore ?
 6. Choisis trois éléments. Pour chacun, prends une décision (affecter, protéger ou libérer) et une action pour les 30 prochains jours.
 

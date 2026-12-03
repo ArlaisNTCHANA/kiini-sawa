@@ -29,7 +29,7 @@ class Season
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $theme = null;
 
-    /** SEMIS, CROISSANCE, RECOLTE, HIVER (livre, chapitre 11) ; voir App\Bilan\Service\Seasons. */
+    /** SEMIS, CROISSANCE, RECOLTE, HIVER : clés techniques ; libellés affichés Préparation, Progression, Accomplissement, Repos (livre, chapitre 11) ; voir App\Bilan\Service\Seasons. */
     #[ORM\Column(length: 12, nullable: true)]
     private ?string $kind = null;
 

@@ -6,7 +6,7 @@
 
 > « Cet enfant sera consacré à Dieu dès le ventre de sa mère ; et ce sera lui qui commencera à délivrer Israël de la main des Philistins. » Juges 13:5
 
-Tu as terminé ton Plan de Vie. Tu as une boussole (ton but), une carte (ta vision), des outils (tes dons) et un itinéraire (tes objectifs). Mais il reste une question décisive : es-tu devenu la personne capable de porter tout cela ?
+Tu as terminé ton Plan de Vie. Tu as une boussole (ton but), une carte (ta vision), des outils (tes dons) et un itinéraire (tes objectifs). Mais il reste une question décisive : es-tu aujourd'hui la personne capable de porter tout cela ?
 
 C'est la question du Plan de Croissance. Et aucune histoire biblique ne la pose avec autant de force que celle de Samson.
 
@@ -44,6 +44,7 @@ Samson n'est pas un cas isolé. Chaque leader biblique porte une nature unique, 
 | **David** | Berger-protecteur | Adoration, repentance | Des désirs mal maîtrisés (Bath-Schéba) |
 | **Samson** | Libérateur | Force surnaturelle | Le manque d'intentionnalité |
 | **Pierre** | Initiateur | Audace, élan | L'impulsivité |
+| **Marie, sœur de Moïse** | Meneuse de louange | Élan, louange (Exode 15:20-21) | La jalousie (Nombres 12) |
 
 Ton Plan de Croissance s'attaque à ce qui pourrait t'empêcher de vivre pleinement ce que ton Plan de Vie a révélé.
 

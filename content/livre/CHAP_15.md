@@ -1,6 +1,6 @@
 # Chapitre 15 : Relation & Réseau
 
-*Tu n'es pas fait pour avancer seul*
+*Personne n'est fait pour avancer seul*
 
 > « Deux valent mieux qu'un, parce qu'ils retirent un bon salaire de leur travail. Car, s'ils tombent, l'un relève son compagnon ; mais malheur à celui qui est seul et qui tombe, sans avoir un second pour le relever ! » Ecclésiaste 4:9-10
 
@@ -24,9 +24,9 @@ Dans la méthode KIINI, ton réseau est bien plus qu'une liste de contacts : ce 
 
 | Réseau | Qui | Son rôle | Exemple biblique |
 | --- | --- | --- | --- |
-| **Réseau d'orientation** | Mentors, guides, ceux qui ont marché avant toi | Te montrer la route, t'aider à discerner | Paul pour Timothée |
+| **Réseau d'orientation** | Mentors, guides, ceux qui ont marché avant toi | Te montrer la route, t'aider à discerner | Priscille et Aquilas pour Apollos |
 | **Réseau de croissance** | Pairs, compagnons de route | Te stimuler, apprendre ensemble | Paul et Barnabas |
-| **Réseau de soutien** | Amis proches, famille, conjoint | Te porter dans l'épreuve, te consoler | Jonathan pour David |
+| **Réseau de soutien** | Amis proches, famille, conjoint | Te porter dans l'épreuve, te consoler | Ruth pour Naomi |
 | **Réseau de redevabilité** | Tes Partenaires de Redevabilité, ceux à qui tu rends des comptes | Te confronter avec amour, te garder fidèle | Nathan pour David |
 | **Réseau d'environnement** | Ta communauté, ton église, ton cercle social | Façonner ton climat quotidien | L'Église d'Antioche |
 
@@ -79,5 +79,5 @@ Dans l'axe **Relation & Réseau** :
 ### Pour les groupes
 
 1. Lequel des cinq réseaux est le plus pauvre dans ta vie ? Pourquoi, à ton avis ?
-2. As-tu déjà reçu un conseil franc qui t'a blessé sur le moment, puis aidé ? Raconte.
+2. As-tu déjà reçu un conseil franc qui t'a fait mal sur le moment, puis t'a aidé ? Raconte.
 3. Comment ce groupe peut-il devenir, pour chacun, un réseau de croissance et de responsabilité ?

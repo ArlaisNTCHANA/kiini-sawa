@@ -20,14 +20,14 @@ Comme la nature, ta vie traverse des saisons. Aucune n'est inférieure aux autre
 
 | Saison | Ce qui s'y passe | Le travail de cette saison | Le piège |
 | --- | --- | --- | --- |
-| **Semis** | Apprentissage, travail dans l'ombre, peu de résultats visibles | Semer avec fidélité, se former, bâtir les fondations | Se décourager de ne rien voir pousser |
-| **Croissance** | Les actions commencent à porter du fruit | Entretenir, protéger, rester constant | Se disperser en voulant tout saisir |
-| **Récolte** | Succès, visibilité, abondance | Célébrer, rendre grâce, partager | S'attribuer la gloire, s'installer |
-| **Hiver** | Bilan, dépouillement, pause apparente | Se reposer, épurer, préparer la suite | Confondre repos et échec |
+| **Préparation** | Apprentissage, travail dans l'ombre, peu de résultats visibles | Travailler avec fidélité, se former, bâtir les fondations | Se décourager de ne rien voir venir |
+| **Progression** | Les actions commencent à porter du fruit | Entretenir, protéger, rester constant | Se disperser en voulant tout saisir |
+| **Accomplissement** | Succès, visibilité, abondance | Célébrer, rendre grâce, partager | S'attribuer la gloire, s'installer |
+| **Repos** | Bilan, dépouillement, pause apparente | Se reposer, épurer, préparer la suite | Confondre repos et échec |
 
-Joseph a connu un long hiver en prison avant la récolte de l'Égypte. David a semé pendant des années dans les champs de Bethléem avant de régner. Moïse a passé de longues années au désert, qui n'étaient pas une punition mais un temps de préparation.
+Joseph a connu de longues années d'attente en prison avant l'accomplissement en Égypte. David s'est préparé pendant des années dans les champs de Bethléem avant de régner. Moïse a passé de longues années au désert, qui n'étaient pas une punition mais un temps de préparation.
 
-> **Tu ne peux pas récolter en saison de semis. Mais tu ne récolteras jamais si tu ne sèmes pas.**
+> **L'accomplissement ne vient pas en saison de préparation. Mais il ne vient jamais sans elle.**
 
 ### Une saison, un thème
 
@@ -63,7 +63,7 @@ C'est ce que la Bible appelle « l'intelligence des temps », à propos des fils
 
 ### Le Sanctuaire : ton temps actuel
 
-1. Dans quelle saison es-tu aujourd'hui : semis, croissance, récolte ou hiver ? Qu'est-ce qui te le fait dire ?
+1. Dans quelle saison es-tu aujourd'hui : préparation, progression, accomplissement ou repos ? Qu'est-ce qui te le fait dire ?
 2. Quel thème veux-tu donner à tes trois prochains mois ?
 3. À quoi vas-tu dire « pas maintenant » pendant cette saison ?
 4. Reprends tes objectifs du chapitre 10 et place-les sur les trois horizons. Une saison est-elle surchargée ?

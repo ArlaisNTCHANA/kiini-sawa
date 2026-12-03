@@ -22,7 +22,7 @@ Imagine un coureur qui s'entraîne pendant des années. Il devient rapide, endur
 
 C'est ce que j'appelle **le paradoxe du Faire sans l'Être** : beaucoup de mouvement, peu de progrès. Un cheval dans un manège bouge beaucoup, mais il n'arrive nulle part.
 
-Ces pensées ne trahissent aucune faiblesse. Elles signalent plutôt que tu es prêt pour autre chose : une vie intentionnelle, ancrée dans ce pour quoi Dieu t'a créé.
+Ces pensées ne trahissent aucune faiblesse. Elles signalent plutôt que tu aspires à autre chose : une vie intentionnelle, ancrée dans ce pour quoi Dieu t'a créé.
 
 ### Pourquoi ce livre existe
 

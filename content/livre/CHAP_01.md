@@ -32,7 +32,7 @@ Après sa résurrection, Jésus restaure Pierre et lui annonce ce que sera la fi
 
 La réponse de Jésus est d'une fermeté bouleversante : « Si je veux qu'il demeure jusqu'à ce que je vienne, que t'importe ? Toi, suis-moi. » (Jean 21:21-22).
 
-*Que t'importe ? Toi, suis-moi.* Le chemin de Jean n'est pas le tien, et ton appel ne se mesure pas au sien. Dieu ne t'a pas créé pour être une copie, mais un original.
+*Que t'importe ? Toi, suis-moi.* Le chemin de Jean n'est pas le tien, et ton appel ne se mesure pas au sien. Dieu n'a pas fait de toi une copie, mais un original.
 
 ### Les symptômes de la comparaison
 
@@ -59,7 +59,7 @@ Arrêter de comparer ne veut pas dire devenir indifférent aux autres, ni refuse
 - passer de « où en suis-je par rapport aux autres ? » à « est-ce que je progresse par rapport à qui j'étais hier ? » ;
 - passer de « qu'est-ce qu'ils ont que je n'ai pas ? » à « qu'est-ce que Dieu a déposé en moi que je n'exploite pas encore ? ».
 
-Chacun a ses propres combats. La vie des autres n'est pas meilleure que la tienne ; elle est différente. Accepte qui tu es, valorise ce que tu as, et investis dans ce que tu es appelé à devenir.
+Chacun a ses propres combats. La vie des autres n'est pas meilleure que la tienne ; elle est différente. Accepte qui tu es, valorise ce que tu as, et investis dans ce que Dieu t'appelle à devenir.
 
 C'est là que commence ce livre : pour arrêter de courir sur la piste des autres, tu as besoin de découvrir la tienne.
 

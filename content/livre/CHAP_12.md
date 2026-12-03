@@ -4,7 +4,7 @@
 
 > « Mais examinez toutes choses ; retenez ce qui est bon. » 1 Thessaloniciens 5:21
 
-Tu as écrit ton But de Dieu, ta balance interne, tes passions, tes dons, ta vision. C'est un travail précieux. Mais une question légitime se pose : et si tu t'étais trompé sur toi-même ?
+Tu as écrit ton But de Dieu, ta balance interne, tes passions, tes dons, ta vision. C'est un travail précieux. Mais une question légitime se pose : et si tu faisais erreur sur toi-même ?
 
 Nous avons tous une capacité remarquable à nous voir plus grands, ou plus petits, que nous ne le sommes. Certains se croient leaders sans que personne ne les suive. D'autres refusent de croire en un don que tout le monde voit. Ce chapitre t'aide à passer de l'impression à la preuve.
 

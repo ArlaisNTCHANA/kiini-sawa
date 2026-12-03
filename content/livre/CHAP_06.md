@@ -20,7 +20,7 @@ Les deux ont leur place. Tes passions orientent ta vocation centrale. Tes intér
 
 Dans une perspective chrétienne, tes passions ne sont pas accidentelles. Ce sont des indices que Dieu a placés dans ta nature pour t'orienter. Néhémie était échanson du roi, mais son amour pour son peuple et pour Jérusalem l'a conduit à rebâtir les murailles. David était berger, mais sa passion pour la présence de Dieu a produit des psaumes qui ont traversé trois mille ans.
 
-La passion fonctionne comme un signal : quand tu exerces ce pour quoi tu es fait, tu en ressors plus vivant qu'avant. C'est le lien avec ton but. Ta fonction te coûte moins d'énergie qu'elle ne t'en donne.
+La passion fonctionne comme un signal : quand tu exerces ce pour quoi tu existes, tu en ressors avec plus de vie qu'avant. C'est le lien avec ton but. Ta fonction te coûte moins d'énergie qu'elle ne t'en donne.
 
 La question n'est donc pas : « Ma passion est-elle assez noble ? » La question est : **« Comment Dieu veut-il que je l'exerce au service des autres ? »**
 
