@@ -9,6 +9,15 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Livre : passe d'harmonisation (« But », nombres en lettres)
+
+- Validation du fondateur : « A, B, C OK ». Le manuscrit a été sauvegardé avant (`manuscrit.avant-harmonisation-2026-12-04.md`).
+- A. Majuscule seulement dans les noms de la méthode, **But de Dieu** et **Équation du But** ; ailleurs « ton but ». 4 majuscules ajoutées (l. 301, 496, 525, 1329) et 5 retirées (l. 1760, 1813, 1837, 1865, 1895).
+- B. Nombres en lettres : « Mes trois principes », « Mes trois compétences », « sept heures », « quatre-vingts ans ». Restent en chiffres : versets, tableaux, échelles, heures, minutage des groupes, ainsi que « 90 jours » et « 30 jours », qui sont les durées de la méthode.
+- C. Le « & » des noms de section (Dons & Talents…) est gardé : c'est le style de tout le livre et les noms de l'application.
+- Application alignée : `BookFigures` (sommeil), Académie (`de-la-productivite-a-la-fecondite.yaml`, `parcours-plan-d-intendance.yaml`), `Stewardship` (« votre but », « mon but ») et le test correspondant.
+- Reste avant impression : poser les espaces insécables à la mise en page.
+
 ## 04/12/2026 — Admin › Utilisation : ce qui est utilisé, jamais par qui
 
 - Décision du fondateur : mesurer l'usage sans surveiller les personnes. Nouvelle page **Admin › Les chiffres › Utilisation** (`/admin/utilisation`, `Media/Controller/Admin/UsageAdminController`, `templates/media/admin/usage.html.twig`).

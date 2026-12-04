@@ -121,7 +121,7 @@ Il est temps de mettre des mots sur ta fonction. Voici la formule :
 - L'**action** décrit ce que tu fais naturellement, partout où tu passes : structurer, éclairer, apaiser, protéger, investir, restaurer. Elle peut tenir en un, deux ou trois verbes, s'ils décrivent une même fonction.
 - Le **changement** est ce qui est différent après ton passage.
 
-Pourquoi « à ce jour » ? Parce que ton but ne change pas, mais ta compréhension du but de Dieu pour ta vie évolue (chapitre 3). La phrase que tu écris aujourd'hui est la plus juste que tu puisses écrire aujourd'hui, pas la dernière.
+Pourquoi « à ce jour » ? Parce que ton but ne change pas, mais ta compréhension du But de Dieu pour ta vie évolue (chapitre 3). La phrase que tu écris aujourd'hui est la plus juste que tu puisses écrire aujourd'hui, pas la dernière.
 
 | Personnage | Son Équation du But |
 | --- | --- |
@@ -150,7 +150,7 @@ Et former des leaders qui ont la pensée de Christ ? C'est mon appel pour cette 
 
 Peut-être que tu vas faire l'exercice qui suit et que rien de clair ne sortira. Ce n'est ni un retard, ni un échec.
 
-D'abord, tu n'es pas sans direction. Avant d'être individuel, le but de Dieu est commun à tous ses enfants : le glorifier, porter du fruit, refléter son image. Ce but-là n'est pas un lot de consolation. C'est le sol sur lequel tu marches déjà.
+D'abord, tu n'es pas sans direction. Avant d'être individuel, le But de Dieu est commun à tous ses enfants : le glorifier, porter du fruit, refléter son image. Ce but-là n'est pas un lot de consolation. C'est le sol sur lequel tu marches déjà.
 
 Ensuite, souviens-toi de David : oint adolescent, roi bien des années plus tard. Si ton but spécifique reste flou, tu es peut-être simplement **entre l'onction et le trône**. Continue d'exercer fidèlement ce que tu sais être bon. La clarté vient en marchant.
 

@@ -6,7 +6,7 @@
 
 > « Son maître lui dit : C'est bien, bon et fidèle serviteur ; tu as été fidèle en peu de chose, je te confierai beaucoup ; entre dans la joie de ton maître. » Matthieu 25:21
 
-Ton Plan de Vie t'a fait découvrir ce que Dieu a déposé en toi : un But, des passions, des dons, une personnalité, une vision. C'est une grande étape. Mais elle appelle aussitôt une autre question, plus simple et plus exigeante : **qu'est-ce que tu en fais ?**
+Ton Plan de Vie t'a fait découvrir ce que Dieu a déposé en toi : un but, des passions, des dons, une personnalité, une vision. C'est une grande étape. Mais elle appelle aussitôt une autre question, plus simple et plus exigeante : **qu'est-ce que tu en fais ?**
 
 Un don identifié qui n'est jamais exercé ressemble à un outil neuf rangé dans sa boîte. Il a de la valeur, mais il ne sert à rien ni à personne. Et ce qui est vrai de tes dons l'est aussi de tout le reste : ton argent, ton temps, ta famille, ce que tu sais, la place que tu occupes, les portes qui s'ouvrent devant toi.
 
@@ -59,7 +59,7 @@ Le Plan de Vie alimente presque tous les autres plans. Le Plan d'Intendance en e
 
 | Ce que ton Plan de Vie a identifié | La question du Plan d'Intendance |
 | --- | --- |
-| Ton But de Dieu | Mes ressources sont-elles mises au service de mon But, ou dispersées ailleurs ? |
+| Ton But de Dieu | Mes ressources sont-elles mises au service de mon but, ou dispersées ailleurs ? |
 | Tes dons et talents | Où sont-ils au travail aujourd'hui ? Lesquels dorment ? Que rapportent-ils ? |
 | Tes passions et intérêts | Le temps et l'argent que j'y mets sont-ils un investissement ou une fuite ? |
 | Ta personnalité | Comment est-ce que je gère, compte tenu de mon tempérament ? |
@@ -83,7 +83,7 @@ Au-delà de tes dons, sept domaines de ta vie relèvent de ta gestion. Certains 
 
 | Domaine | Ce qu'il contient | La question de l'intendant |
 | --- | --- | --- |
-| **Finances et biens** | Tes revenus, ton épargne, tes dettes, ta maison, ton véhicule, tes outils de travail | Mon argent sert-il mon But, ou décide-t-il à ma place ? |
+| **Finances et biens** | Tes revenus, ton épargne, tes dettes, ta maison, ton véhicule, tes outils de travail | Mon argent sert-il mon but, ou décide-t-il à ma place ? |
 | **Temps** | Tes heures, tes semaines, tes saisons | Où vont réellement mes heures ? |
 | **Foyer et enfants** | Ton conjoint, tes enfants, ceux qui vivent sous ton toit | Qui grandit sous ma responsabilité, et comment est-ce que je le nourris ? |
 | **Ressources intellectuelles** | Ton savoir, ton expérience, tes idées, tes contenus | Qu'est-ce que je sais qui ne sert encore à personne ? |
@@ -111,7 +111,7 @@ Gérer ne se fait pas une fois pour toutes. C'est un cycle, que tu reprendras à
 
 1. **L'inventaire : ce qui m'est confié.** « Connais bien chacune de tes brebis, donne tes soins à tes troupeaux » (Proverbes 27:23). On ne gère pas ce qu'on n'a pas compté. Tu pars de ce que ton Plan de Vie a mis en lumière, puis tu parcours les sept domaines.
 2. **L'état : comment je le gère aujourd'hui.** Pour chaque élément, un verdict honnête parmi trois : il **fructifie**, il **dort** ou il **fuit**.
-3. **La décision : ce que j'en fais.** Trois verbes : **affecter** (le mettre au service de ton But et de tes objectifs), **protéger** (le mettre à l'abri de ce qui le menace), **libérer** (lâcher ce qui coûte plus qu'il ne sert, ou le confier à quelqu'un d'autre).
+3. **La décision : ce que j'en fais.** Trois verbes : **affecter** (le mettre au service de ton but et de tes objectifs), **protéger** (le mettre à l'abri de ce qui le menace), **libérer** (lâcher ce qui coûte plus qu'il ne sert, ou le confier à quelqu'un d'autre).
 4. **Le compte rendu : je fais le point.** À intervalles réguliers, tu reviens sur tes décisions et tu en mesures le fruit. Tes revues, présentées au chapitre 23, sont faites pour cela.
 
 ### Un exemple
@@ -141,7 +141,7 @@ Deux erreurs guettent celui qui découvre l'intendance.
 1. Reprends ton Plan de Vie. Recopie ton Équation du But, tes trois dons principaux et tes deux passions les plus fortes. Pour chacun, écris où il est au travail aujourd'hui. S'il n'est nulle part, écris-le aussi.
 2. Parcours les sept domaines de ton intendance. Pour chacun, note en une ligne ce qui t'est confié.
 3. Donne à chaque élément son verdict : fructifie, dort ou fuit.
-4. Regarde ta semaine passée et ton dernier relevé de compte ou de Mobile Money. Où sont allées tes heures ? Où est allé ton argent ? Lesquelles de ces heures et de ces dépenses servent ton But ?
+4. Regarde ta semaine passée et ton dernier relevé de compte ou de Mobile Money. Où sont allées tes heures ? Où est allé ton argent ? Lesquelles de ces heures et de ces dépenses servent ton but ?
 5. Reprends le talent que tu as choisi de déterrer au chapitre 7. Où en est-il : fructifie-t-il déjà, ou dort-il encore ?
 6. Choisis trois éléments. Pour chacun, prends une décision (affecter, protéger ou libérer) et une action pour les 30 prochains jours.
 

@@ -10,7 +10,7 @@ Celui qui confond son but et sa vision croit avoir perdu son but le jour où sa 
 
 Prenons donc le temps de poser des repères clairs. Ils ne prétendent pas trancher les débats que des traditions chrétiennes sérieuses continuent d'avoir entre elles : réformés, pentecôtistes, charismatiques, catholiques et d'autres n'emploient pas toujours « appel » ou « don spirituel » de la même façon. L'objectif est plus modeste : te donner des balises pratiques, assez larges pour respecter ces sensibilités, et qui éclaireront tout le reste du livre.
 
-### 1. Le but de Dieu
+### 1. Le But de Dieu
 
 Le but est la raison d'être : la réponse à la question **« pour quoi est-ce que j'existe ? »**
 

@@ -57,7 +57,7 @@ class PlanDIntendanceControllerTest extends WebTestCase
         foreach (['Finances et biens', 'Temps', 'Foyer et enfants', 'Ressources intellectuelles', 'Influence et position', 'Responsabilités confiées', 'Opportunités et accès', 'Mon But de Dieu', 'Mes dons et talents', 'Mon compte rendu'] as $text) {
             $this->assertSelectorTextContains('main', $text);
         }
-        $this->assertSelectorTextContains('main', 'Mon argent sert-il mon But, ou décide-t-il à ma place ?');
+        $this->assertSelectorTextContains('main', 'Mon argent sert-il mon but, ou décide-t-il à ma place ?');
     }
 
     public function testCycleInventoryStateDecisionReview(): void

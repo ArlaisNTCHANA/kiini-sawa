@@ -32,7 +32,7 @@ Samson n'a pas échoué par manque de puissance. Il a échoué par manque d'inte
 
 Mais l'histoire ne s'arrête pas dans la prison. Aveugle et enchaîné, Samson crie à Dieu une dernière fois. Il demande la force, et l'Écriture conclut : « Ceux qu'il fit périr à sa mort furent plus nombreux que ceux qu'il avait tués pendant sa vie » (Juges 16:30).
 
-Dieu peut utiliser une vie brisée pour accomplir un but intact. Le but de Dieu demeure, même à travers nos échecs. Mais quel gaspillage ! Combien d'années de délivrance perdues, faute d'un caractère à la hauteur du don ?
+Dieu peut utiliser une vie brisée pour accomplir un but intact. Le But de Dieu demeure, même à travers nos échecs. Mais quel gaspillage ! Combien d'années de délivrance perdues, faute d'un caractère à la hauteur du don ?
 
 ### Chaque nature a sa faiblesse
 
@@ -91,7 +91,7 @@ Le troisième axe, **Compétence & Connaissance**, le savoir-faire, a son propre
 En ouverture de ton **Plan de Croissance** :
 
 - **Ma force principale** et **ma faiblesse principale** (mon « radar Samson »).
-- **Mes 3 principes de croissance** pour cette saison.
+- **Mes trois principes de croissance** pour cette saison.
 - **Mes moyens privilégiés** : immersion, imitation, implication.
 
 ### À retenir

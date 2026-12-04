@@ -10,7 +10,7 @@ final class Stewardship
 {
     /** Ce que le Plan de Vie a mis entre mes mains, avec la question du Plan d'Intendance. */
     public const LIFE_PLAN = [
-        'VIE_BUT' => ['label' => 'Mon But de Dieu', 'question' => 'Mes ressources sont-elles mises au service de mon But, ou dispersées ailleurs ?'],
+        'VIE_BUT' => ['label' => 'Mon But de Dieu', 'question' => 'Mes ressources sont-elles mises au service de mon but, ou dispersées ailleurs ?'],
         'VIE_DON' => ['label' => 'Mes dons et talents', 'question' => 'Où sont-ils au travail aujourd\'hui ? Lesquels dorment ? Que rapportent-ils ?'],
         'VIE_PASSION' => ['label' => 'Mes passions et intérêts', 'question' => 'Le temps et l\'argent que j\'y mets sont-ils un investissement ou une fuite ?'],
         'VIE_PERSONNALITE' => ['label' => 'Ma personnalité', 'question' => 'Comment est-ce que je gère, compte tenu de mon tempérament ?'],
@@ -20,7 +20,7 @@ final class Stewardship
 
     /** Les sept domaines de mon intendance. */
     public const DOMAINS = [
-        'FINANCES' => ['label' => 'Finances et biens', 'icon' => 'wallet', 'content' => 'Vos revenus, votre épargne, vos dettes, votre maison, votre véhicule, vos outils de travail', 'question' => 'Mon argent sert-il mon But, ou décide-t-il à ma place ?'],
+        'FINANCES' => ['label' => 'Finances et biens', 'icon' => 'wallet', 'content' => 'Vos revenus, votre épargne, vos dettes, votre maison, votre véhicule, vos outils de travail', 'question' => 'Mon argent sert-il mon but, ou décide-t-il à ma place ?'],
         'TEMPS' => ['label' => 'Temps', 'icon' => 'hourglass', 'content' => 'Vos heures, vos semaines, vos saisons', 'question' => 'Où vont réellement mes heures ?'],
         'FOYER' => ['label' => 'Foyer et enfants', 'icon' => 'home', 'content' => 'Votre conjoint, vos enfants, ceux qui vivent sous votre toit', 'question' => 'Qui grandit sous ma responsabilité, et comment est-ce que je le nourris ?'],
         'SAVOIR' => ['label' => 'Ressources intellectuelles', 'icon' => 'lightbulb', 'content' => 'Votre savoir, votre expérience, vos idées, vos contenus', 'question' => 'Qu\'est-ce que je sais qui ne sert encore à personne ?'],
@@ -38,7 +38,7 @@ final class Stewardship
 
     /** La décision : ce que j'en fais. */
     public const DECISIONS = [
-        'AFFECTER' => ['label' => 'Affecter', 'help' => 'Le mettre au service de votre But et de vos objectifs'],
+        'AFFECTER' => ['label' => 'Affecter', 'help' => 'Le mettre au service de votre but et de vos objectifs'],
         'PROTEGER' => ['label' => 'Protéger', 'help' => 'Le mettre à l\'abri de ce qui le menace'],
         'LIBERER' => ['label' => 'Libérer', 'help' => 'Lâcher ce qui coûte plus qu\'il ne sert, ou le confier à quelqu\'un d\'autre'],
     ];

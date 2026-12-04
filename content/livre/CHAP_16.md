@@ -71,7 +71,7 @@ Paul fabriquait des tentes (Actes 18:3). Ce métier n'était pas sa mission, mai
 
 ### Ce que j'écris dans mon Plan de Développement personnel
 
-- **Mes 3 compétences prioritaires** de l'année, avec leur stratégie (consolider, bâtir, faire levier).
+- **Mes trois compétences prioritaires** de l'année, avec leur stratégie (consolider, bâtir, faire levier).
 - **Mes ressources d'apprentissage** pour chacune, avec des dates.
 - **Ma prochaine étape de carrière**, et ce qu'elle exige.
 

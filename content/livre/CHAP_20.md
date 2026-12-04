@@ -50,7 +50,7 @@ La transmission ne commence pas à la retraite. Elle commence maintenant, à ta 
 
 ### Le Sanctuaire : ton héritage
 
-1. Imagine que tu as 80 ans. Trois personnes prennent la parole pour parler de toi : un membre de ta famille, une personne que tu as formée, un ami. Que veux-tu qu'elles disent ? Écris leurs mots.
+1. Imagine que tu as quatre-vingts ans. Trois personnes prennent la parole pour parler de toi : un membre de ta famille, une personne que tu as formée, un ami. Que veux-tu qu'elles disent ? Écris leurs mots.
 2. Quelles valeurs veux-tu que tes proches retiennent de toi ?
 3. Quelle œuvre veux-tu bâtir qui servira après toi ?
 4. Quels sont tes « Timothée » aujourd'hui ? Si tu n'en as pas, qui pourrait le devenir ?
