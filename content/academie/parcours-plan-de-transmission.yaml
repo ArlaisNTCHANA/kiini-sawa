@@ -55,11 +55,11 @@ modules:
           3. Quelle chose essentielle repousses-tu depuis trop longtemps : une réconciliation, une parole, un engagement ?
           :::
 
-          Écrivez votre phrase d'éternité : ce que vous voulez qui demeure quand vous ne serez plus là.
+          Écrivez votre phrase d'éternité : ce que vous voulez voir demeurer quand vous ne serez plus là.
         practice:
           target: TRANSMISSION
           action: write_eternity
-          prompt: Écrivez votre phrase d'éternité, ce que vous voulez qui demeure quand vous ne serez plus là.
+          prompt: Écrivez votre phrase d'éternité, ce que vous voulez voir demeurer quand vous ne serez plus là.
 
       - title: Votre héritage
         duration: 12

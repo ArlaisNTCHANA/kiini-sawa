@@ -9,6 +9,12 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Livre, langue tranche 3 (chapitre 13 à la fin)
+
+- **Manuscrit** (sauvegarde `manuscrit.avant-langue-t3-2026-12-04.md`) : 9 fautes et typographie (« naziréen », « laquelle », récit du ch. 14 au passé composé avec « marché Sandaga », « À l'Éternel », « six plans », annexe B accordée), une trentaine de corrections de clarté (dont « Corps, âme, esprit : prends soin de l'instrument de ton appel », « ce que je veux voir demeurer », phrases « paresse / sagesse » et « gland » retirées), théologie : David (2 Samuel 11), Daniel 1:17, Proverbes 22:6 comme sagesse et non garantie, Job « intègre et droit » (Job 1:1). Citations : 1 écart sur 102, voulu (« À l'Éternel » accentué, la Segond imprime « A »).
+- **Application** : `BookFigures.php` (sommeil), `parcours-plan-d-hygiene.yaml` (sabbat, encadré), `parcours-plan-de-transmission.yaml` et `wizard.html.twig` (phrase d'éternité), commentaire de `PlanDeTransmission`. 739 tests OK.
+- **Reste** : questions ouvertes au fondateur (titre du Dr Tchidje, second 1 Co 6:19 au ch. 17, 3 Jean 2 du rapport d'auto-évaluation, marqueurs [HISTOIRE PERSONNELLE] avant impression).
+
 ## 04/12/2026 — Livre, langue tranche 2 (chapitres 5 à 12)
 
 - **Manuscrit** (sauvegarde `manuscrit.avant-langue-t2-2026-12-04.md`) : fautes (« héritée », Wilberforce au passé composé, nombres en lettres, « moins que les autres », « d'être venu », « Le peuple d'Israël… lui »), référence Jean 18:10, une quarantaine de corrections de clarté validées (intertitre « Quatre pistes pour repérer ta passion », « Ta valeur vécue », « demandes de conseil », « le Plan de Vie décrit »), Aaron (Exode 4:14-16). Citations : 0 écart sur 100.

@@ -14,7 +14,7 @@ C'est l'objet de ton troisième plan : le **Plan de Développement personnel**.
 
 Il y a une distinction importante. Tes dons et talents sont ce que Dieu a déposé en toi. Tes compétences sont ce que tu construis sur cette fondation. L'un est une grâce reçue ; l'autre est une responsabilité assumée.
 
-La Bible honore les deux. Quand Dieu choisit Betsaleel pour bâtir le tabernacle, il dit : « Je l'ai rempli de l'Esprit de Dieu, de sagesse, d'intelligence, et de savoir pour toutes sortes d'ouvrages » (Exode 31:3). L'Esprit et le savoir-faire, ensemble. Daniel et ses compagnons, eux, ont étudié trois ans la langue et les sciences de Babylone, et le roi les trouva « dix fois supérieurs » à tous les savants de son royaume (Daniel 1:20). Leur fidélité à Dieu n'excluait pas l'excellence intellectuelle.
+La Bible honore les deux. Quand Dieu choisit Betsaleel pour bâtir le tabernacle, il dit : « Je l'ai rempli de l'Esprit de Dieu, de sagesse, d'intelligence, et de savoir pour toutes sortes d'ouvrages » (Exode 31:3). L'Esprit et le savoir-faire vont ensemble. Daniel et ses compagnons, eux, ont étudié trois ans la langue et les sciences de Babylone, et le roi les trouva « dix fois supérieurs » à tous les savants de son royaume (Daniel 1:20). Mais c'est d'abord Dieu qui leur accorda « de la science, de l'intelligence dans toutes les lettres, et de la sagesse » (Daniel 1:17). Leur fidélité à Dieu n'excluait pas l'excellence intellectuelle.
 
 Un don sans compétence reste brut. Un don travaillé devient un instrument de précision.
 
@@ -29,7 +29,7 @@ Un don sans compétence reste brut. Un don travaillé devient un instrument de p
 | **Financières** | Budget, épargne, compréhension de l'investissement | Une mauvaise gestion peut détruire les plus beaux projets |
 | **Spirituelles** | Étude des Écritures, prière, discernement | Pour le croyant, elles sont le fondement de tout le reste |
 
-Une honnêteté au passage : tu as peut-être entendu que « 85 % du succès professionnel vient des compétences humaines ». Ce chiffre circule depuis des décennies sans source rigoureuse. Ce qui reste solide, c'est l'expérience largement partagée des recruteurs et des dirigeants : les compétences techniques ouvrent la porte, les compétences humaines déterminent ce qui se passe ensuite.
+Une précision, par honnêteté : tu as peut-être entendu que « 85 % du succès professionnel vient des compétences humaines ». Ce chiffre circule depuis des décennies sans source rigoureuse. Ce qui reste solide, c'est l'expérience largement partagée des recruteurs et des dirigeants : les compétences techniques ouvrent la porte, les compétences humaines déterminent ce qui se passe ensuite.
 
 ### Consolider, bâtir, faire levier
 

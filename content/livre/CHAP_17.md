@@ -8,7 +8,7 @@
 
 Tu peux avoir la plus belle vision du monde, les objectifs les plus précis, le réseau le plus solide, et tout voir s'effondrer parce que tu as négligé l'instrument avec lequel tu joues la partition de ta vie : ton corps, ton âme et ton esprit.
 
-L'hygiène de vie porte toutes les autres composantes de ton plan : sans elle, elles finissent par s'écrouler. C'est pourquoi elle a son propre plan : le **Plan d'Hygiène de vie**.
+L'hygiène de vie porte toutes les autres composantes de ton plan : sans elle, tout le reste finit par s'écrouler. C'est pourquoi elle a son propre plan : le **Plan d'Hygiène de vie**.
 
 ### Élie sous le genêt
 
@@ -24,7 +24,7 @@ Dieu prend soin du corps de son prophète avant de reprendre la conversation spi
 
 **Le corps : le temple.** « Ne savez-vous pas que votre corps est le temple du Saint-Esprit qui est en vous ? » (1 Corinthiens 6:19). Prendre soin de ton corps est un acte d'intendance, pas de vanité.
 
-- **Le sommeil** : au moins 7 heures par nuit pour la plupart des adultes. Ce n'est pas de la paresse, c'est de la sagesse.
+- **Le sommeil** : au moins 7 heures par nuit pour la plupart des adultes.
 - **L'activité physique** : l'Organisation mondiale de la santé recommande aux adultes 150 à 300 minutes d'activité modérée par semaine.
 - **L'alimentation** : ton énergie dépend directement de ce que tu consommes.
 - **La prévention** : ne consulte pas seulement quand tu es malade.
@@ -42,7 +42,7 @@ Dieu prend soin du corps de son prophète avant de reprendre la conversation spi
 - **La prière quotidienne** : une conversation régulière avec Celui qui t'a créé.
 - **La méditation de la Parole** : laisser la vérité de Dieu renouveler ta pensée.
 - **La communauté** : l'isolement spirituel n'est pas fait pour toi.
-- **Le sabbat** : Dieu lui-même a posé un rythme de repos. Il n'est pas dépassé.
+- **Le sabbat** : Dieu lui-même a posé un rythme de repos. Ce rythme n'est pas dépassé.
 
 ### Les domaines de ton hygiène
 
@@ -89,7 +89,7 @@ Au bout de quelques semaines, des tendances apparaissent. Tu découvres ce qui t
 
 ### À retenir
 
-**Ton corps est le véhicule de ton appel. Prends-en soin.**
+**Corps, âme, esprit : prends soin de l'instrument de ton appel.**
 
 ### Pour les groupes
 

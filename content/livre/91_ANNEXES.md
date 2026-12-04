@@ -29,7 +29,7 @@ Recopie ces trames dans ton carnet, ou retrouve-les dans l'application KIINI.
 **Plan de Vie**
 
 - [ ] Mon But de Dieu : *À ce jour, je discerne que Dieu m'a fait pour… afin que…*
-- [ ] Ma balance interne : convictions (profonde, raisonnée, circonstancielle), valeurs (vécues, déclarées, contre-valeurs), croyances recadrées
+- [ ] Ma balance interne : convictions (profondes, raisonnées, circonstancielles), valeurs (vécues, déclarées, contre-valeurs), croyances recadrées
 - [ ] Mes passions et intérêts
 - [ ] Mes dons et talents
 - [ ] Ma personnalité et mes compléments
@@ -111,7 +111,7 @@ Avant la première semaine, prenez une rencontre pour faire connaissance, prése
 | 12 | 19 et 20 |
 | 13 | 21 à 24 et conclusion, puis célébration |
 
-**Conseils pour l'animateur**
+**Conseils pour l'animation**
 
 - Crée un climat de confiance : ce qui se dit dans le groupe reste dans le groupe.
 - Ne force personne à partager ses réponses les plus personnelles.

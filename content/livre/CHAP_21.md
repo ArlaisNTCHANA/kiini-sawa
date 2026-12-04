@@ -1,6 +1,6 @@
 # Chapitre 21 : La Carte stratégique
 
-**Partie VIII. Le Système : vivre les 6 plans**
+**Partie VIII. Le Système : vivre les six plans**
 
 *Relier ton matin de prière à ton après-midi de travail*
 
@@ -18,7 +18,7 @@ Néhémie a fait exactement cela. Avant d'annoncer son projet, il inspecte les m
 
 ### La cascade de l'alignement
 
-La Carte stratégique est la représentation de la cohérence de ta vie. Elle montre le fil qui relie, de haut en bas :
+La Carte stratégique rend visible la cohérence de ta vie. Elle montre le fil qui relie, de haut en bas :
 
 1. **Ton But de Dieu** : pour quoi tu existes.
 2. **Ta vision** : l'image de ton avenir.
@@ -51,7 +51,7 @@ Regarde comment l'heure du samedi matin, apparemment banale, porte toute la visi
 
 En regardant ta carte, pose-toi trois questions :
 
-- **Ai-je un objectif majeur soutenu par aucun plan ni aucune habitude ?** Tu manques de moyens. Cet objectif restera un vœu.
+- **Ai-je un objectif majeur qu'aucun plan ni aucune habitude ne soutient ?** Tu manques de moyens. Cet objectif restera un vœu.
 - **Ai-je une habitude isolée, sans lien avec un but ?** C'est peut-être une routine vide de sens, ou une distraction déguisée.
 - **Un de mes six plans est-il absent de la carte ?** Souvent, c'est l'Hygiène, l'Intendance ou la Transmission. C'est un signal d'alerte.
 

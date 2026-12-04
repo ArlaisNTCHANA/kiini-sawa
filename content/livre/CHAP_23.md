@@ -4,7 +4,7 @@
 
 > « Sonde-moi, ô Dieu, et connais mon cœur ! Éprouve-moi, et connais mes pensées ! Regarde si je suis sur une mauvaise voie, et conduis-moi sur la voie de l'éternité ! » Psaume 139:23-24
 
-Un plan sans évaluation est une voiture sans tableau de bord. Tu avances, mais tu ne sais ni à quelle vitesse, ni combien d'essence il te reste, ni si le moteur surchauffe. Même les meilleurs navigateurs dérivent ; l'important est de corriger le cap à temps.
+Un plan sans évaluation est une voiture sans tableau de bord. Tu avances, mais tu ne sais ni à quelle vitesse, ni combien d'essence il te reste, ni si le moteur surchauffe. Même les meilleurs conducteurs doivent corriger leur trajectoire ; l'important est de le faire à temps.
 
 Ce chapitre te donne trois outils pour rester aligné dans la durée : le **miroir** des revues, le **regard** des autres, et la **force** du collectif.
 
@@ -35,7 +35,7 @@ Nous avons souvent peur du retour des autres, parce que nous le recevons comme u
 
 - **Apprends à recevoir** : ne te justifie pas. Dis simplement merci.
 - **Apprends à filtrer** : retiens ce qui nourrit ton but, laisse tomber le reste.
-- **Apprends à demander** : sois précis, comme au chapitre 12.
+- **Apprends à demander** : formule des demandes précises, comme au chapitre 12.
 
 Garde aussi une trace de ce que tu découvres sur toi : résultats de tests, paroles reçues dans la prière, retours marquants, intuitions. C'est ta **banque de découvertes**. Ne laisse plus ces trésors dormir dans des fichiers oubliés : relis-les à chaque revue annuelle.
 
@@ -51,7 +51,7 @@ Pourquoi les défis fonctionnent-ils ?
 - **La redevabilité** : savoir que ton Partenaire de Redevabilité suit ta progression te pousse à ne pas lâcher.
 - **La célébration** : une victoire partagée en vaut deux.
 
-C'est aussi ainsi que ta croissance personnelle commence à influencer les autres. En vivant aligné, tu deviens sans le chercher une source d'inspiration pour ceux qui t'entourent.
+C'est aussi ainsi que ta croissance personnelle commence à influencer les autres. En vivant dans l'alignement, tu deviens sans le chercher une source d'inspiration pour ceux qui t'entourent.
 
 ### Le Sanctuaire : ton premier rendez-vous avec toi-même
 

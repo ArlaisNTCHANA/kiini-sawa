@@ -8,7 +8,7 @@ Un jour, tu ne seras plus là. Cette réalité pose la question qui donne son se
 
 ### Chaque graine porte une forêt
 
-Regarde une graine d'arachide. Elle est minuscule. Et pourtant, plantée, elle produit une plante, qui produit des dizaines de graines, qui produiront chacune leurs plantes. Une seule graine, mise en terre, porte en elle le potentiel d'un champ entier. Un seul gland porte en lui le potentiel d'une forêt.
+Regarde une graine d'arachide. Elle est minuscule. Et pourtant, plantée, elle produit une plante, qui produit des dizaines de graines, qui produiront chacune leurs plantes. Une seule graine, mise en terre, porte en elle le potentiel d'un champ entier.
 
 Pierre dit que les croyants ont été régénérés « par une semence incorruptible, par la parole vivante et permanente de Dieu » (1 Pierre 1:23). Et toute semence est faite pour se multiplier : ce que Dieu a semé en toi n'est pas destiné à rester en toi.
 
@@ -22,7 +22,7 @@ Pierre dit que les croyants ont été régénérés « par une semence incorrupt
 | **L'héritage des œuvres** | Les réalisations concrètes qui subsistent : un livre, une organisation, un programme, une maison | Qu'est-ce que je bâtis qui servira encore après moi ? |
 | **L'héritage des personnes** | Ceux que tu as formés, encouragés, envoyés | Qui porte déjà mon influence dans des lieux que je n'atteindrai jamais ? |
 
-Les valeurs que tu vis, pas seulement celles que tu prêches, s'impriment dans ceux qui t'observent. Les œuvres continuent de servir longtemps après que tu as passé le témoin. Mais l'héritage des personnes est peut-être le plus précieux et le plus durable. Ton héritage se mesure à la qualité des gens que tu as aidés à devenir.
+Les valeurs que tu vis, pas seulement celles que tu prêches, s'impriment dans ceux qui t'observent. Les œuvres continuent de servir longtemps après que tu as passé le témoin. Mais l'héritage des personnes est peut-être le plus précieux et le plus durable. Ton héritage se mesure à la qualité des gens que tu as aidés à se construire.
 
 ### Quatre générations en une phrase
 
@@ -46,7 +46,7 @@ Dans la méthode KIINI, le Plan de Transmission se construit en trois éléments
 2. **Les dons que tu transmets** : parmi tes talents et tes compétences, lesquels veux-tu enseigner à d'autres ?
 3. **Tes actions de transmission** : concrètement, qui vas-tu former, comment et quand ? Mentorat, enseignement, écriture, création d'une structure, éducation de tes enfants.
 
-La transmission ne commence pas à la retraite. Elle commence maintenant, à ta mesure. Tu n'as pas besoin d'être un expert pour transmettre : il suffit d'avoir un pas d'avance sur quelqu'un.
+La transmission ne commence pas à la retraite. Elle commence maintenant, à ta mesure. Nul besoin d'être expert pour transmettre : il suffit d'avoir un pas d'avance sur quelqu'un.
 
 ### Le Sanctuaire : ton héritage
 

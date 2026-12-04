@@ -18,13 +18,13 @@ Ce livre ne veut pas mettre ce poids-là sur tes épaules. Si tu as rempli chaqu
 
 ### Job : la limite de l'explication
 
-Le livre de Job met en scène un homme intègre, qui n'a rien à se reprocher, et qui perd pourtant tout : ses biens, ses enfants, sa santé. Ses amis tentent d'expliquer sa souffrance en cherchant une faute cachée. C'est le réflexe que ce chapitre veut désamorcer.
+Le livre de Job met en scène un homme « intègre et droit » (Job 1:1), qui perd pourtant tout : ses biens, ses enfants, sa santé. Ses amis tentent d'expliquer sa souffrance en cherchant une faute cachée. C'est le réflexe que ce chapitre veut désamorcer.
 
-À la fin du livre, Dieu se révèle à Job. Mais il ne lui donne jamais le détail de ce qui s'est passé dans les coulisses. Et il reprend les amis de Job : « vous n'avez pas parlé de moi avec droiture comme l'a fait mon serviteur Job » (Job 42:7). Si même Job, modèle d'intégrité, n'obtient pas de justification à ce qu'il traverse, il serait présomptueux d'affirmer que chaque échec a toujours une cause identifiable et corrigible.
+À la fin du livre, Dieu se révèle à Job. Mais il ne lui donne jamais le détail de ce qui s'est passé dans les coulisses. Et il reprend les amis de Job : « vous n'avez pas parlé de moi avec droiture comme l'a fait mon serviteur Job » (Job 42:7). Si même Job, modèle d'intégrité, n'obtient pas d'explication à ce qu'il traverse, il serait présomptueux d'affirmer que chaque échec a toujours une cause identifiable et corrigible.
 
 ### Habacuc : la joie sans le résultat
 
-Le prophète Habacuc va plus loin encore. Il décrit une situation où absolument rien ne fonctionne : les récoltes échouent, le bétail disparaît, l'économie s'effondre. Et il choisit malgré tout de se réjouir en Dieu.
+Le prophète Habacuc va plus loin encore. Il décrit une situation où absolument rien ne fonctionne : les récoltes sont perdues, le bétail disparaît, l'économie s'effondre. Et il choisit malgré tout de se réjouir en Dieu.
 
 Remarque ce que le texte ne dit pas. Il ne dit pas que les récoltes finiront par réussir si Habacuc prie davantage. Il accepte que la situation reste mauvaise, et il place sa joie ailleurs que dans le résultat.
 
@@ -34,7 +34,7 @@ C'est peut-être la maturité la plus difficile à atteindre dans un plan de vie
 
 Il y a un cas plus inconfortable encore : Jonas. Il connaît sa mission et choisit de la fuir. Pourtant, nous l'avons vu, sa nature le rattrape sur le bateau, et c'est par lui que les marins sont sauvés. Puis il va à Ninive, et la ville tout entière se repent.
 
-Et pourtant, après Ninive sauvée, Jonas est en colère. Il aurait préféré que la ville soit détruite (Jonas 4:1-3). Sa fonction s'est exercée ; son cœur, lui, n'a pas consenti pleinement à ce que Dieu accomplissait. C'est un rappel nécessaire : exercer sa fonction, même avec un résultat spectaculaire, n'implique pas d'être en paix avec tout ce vers quoi elle conduit. Le livre se termine d'ailleurs sur une question de Dieu, sans réponse de Jonas. Certaines tensions restent ouvertes.
+Mais après Ninive sauvée, Jonas est en colère. Il aurait préféré que la ville soit détruite (Jonas 4:1-3). Sa fonction s'est exercée ; son cœur, lui, n'a pas consenti pleinement à ce que Dieu accomplissait. C'est un rappel nécessaire : exercer sa fonction, même avec un résultat spectaculaire, n'implique pas d'être en paix avec tout ce vers quoi elle conduit. Le livre se termine d'ailleurs sur une question de Dieu, sans réponse de Jonas. Certaines tensions restent ouvertes.
 
 ### Ce que ce livre ne peut pas garantir
 
@@ -54,7 +54,7 @@ Si c'est ton cas en ce moment, voici ce que je t'invite à faire :
 1. **Continue d'être fidèle** dans ce qui dépend de toi, sans transformer chaque silence de Dieu en preuve de ton échec personnel.
 2. **Ne t'isole pas.** Cherche le soutien de ta communauté de foi, de ton réseau de soutien.
 3. **Prends soin de toi.** Si la souffrance est profonde ou dure longtemps, consulte un professionnel de santé. La sagesse biblique et le bon sens médical ne s'opposent pas ; ils se complètent.
-4. **Souviens-toi de Joseph.** Celui dont l'histoire a ouvert la première partie de ce livre a passé l'essentiel de sa vie sans savoir comment elle finirait.
+4. **Souviens-toi de Joseph.** Celui dont l'histoire a ouvert la première partie de ce livre a passé plus de vingt ans sans savoir comment son histoire finirait.
 
 ### Le Sanctuaire : la joie indépendante
 

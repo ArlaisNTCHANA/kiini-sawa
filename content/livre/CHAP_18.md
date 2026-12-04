@@ -14,11 +14,11 @@ Ce chapitre ouvre le **Plan d'Intendance**, consacré à ce que tu as déjà ent
 
 ### Propriétaire ou intendant
 
-« A l'Éternel la terre et ce qu'elle renferme, le monde et ceux qui l'habitent ! » (Psaume 24:1). Si tout appartient à Dieu, alors rien de ce que tu as ne t'appartient vraiment. Tout t'est confié.
+« À l'Éternel la terre et ce qu'elle renferme, le monde et ceux qui l'habitent ! » (Psaume 24:1). Si tout appartient à Dieu, alors rien de ce que tu as ne t'appartient vraiment. Tout t'est confié.
 
 Un intendant, c'est quelqu'un qui gère le bien d'un autre. Il en a la charge, il en a l'usage, il en a même la responsabilité entière. Mais il sait qu'un jour, il en rendra compte. Paul le résume en une phrase : « ce qu'on demande des dispensateurs, c'est que chacun soit trouvé fidèle » (1 Corinthiens 4:2).
 
-Ce changement de regard change tout dans ta manière de gérer.
+Ce nouveau regard transforme ta manière de gérer.
 
 | Le propriétaire se demande | L'intendant se demande |
 | --- | --- |
@@ -41,7 +41,7 @@ Le texte ne rapporte aucune consigne : le maître confie ses biens, puis il s'en
 
 Deux détails du récit éclairent ton Plan d'Intendance.
 
-**Le maître ne compare pas les montants.** Celui qui a rapporté cinq talents et celui qui en a rapporté deux reçoivent mot pour mot la même parole : « C'est bien, bon et fidèle serviteur. » Le maître mesure la fidélité à ce qui a été reçu, quel qu'en soit le volume. Tu ne seras jamais jugé sur les talents de ton voisin ; souviens-toi du chapitre 1.
+**Le maître ne compare pas les montants.** Celui qui a rapporté cinq talents et celui qui en a rapporté deux reçoivent mot pour mot la même parole : « C'est bien, bon et fidèle serviteur. » Le maître mesure la fidélité à ce qui a été reçu, quel qu'en soit le volume. Dieu ne te jugera jamais sur les talents de ton voisin ; souviens-toi du chapitre 1.
 
 **La fidélité ouvre sur davantage.** « Tu as été fidèle en peu de chose, je te confierai beaucoup. » L'intendant fidèle reçoit en récompense une responsabilité plus grande, et une joie partagée avec son maître.
 
@@ -49,7 +49,7 @@ Deux détails du récit éclairent ton Plan d'Intendance.
 
 ### Joseph, fidèle dans le peu
 
-Au chapitre 4, Joseph t'a montré qu'une même fonction traverse des matières différentes. Son parcours enseigne aussi une loi de l'intendance : à chaque étape, on lui confie davantage parce qu'il a bien géré ce qu'il avait. Potiphar finit par lui remettre toute sa maison (Genèse 39:4-6). Le chef de la prison lui remet tous les détenus (Genèse 39:22-23). Pharaon lui confie les réserves de tout un pays pendant les sept années d'abondance, pour préserver la vie pendant les sept années de famine (Genèse 41).
+Au chapitre 4, Joseph t'a montré qu'une même fonction traverse des matières différentes. Son parcours enseigne aussi une loi de l'intendance : à chaque étape, on lui confie davantage parce qu'il a bien géré ce qu'il avait. Potiphar finit par lui remettre toute sa maison (Genèse 39:4-6). Le chef de la prison lui remet tous les détenus (Genèse 39:22-23). Pharaon lui confie les réserves de tout un pays pendant les sept années d'abondance, pour préserver la vie en vue des sept années de famine (Genèse 41).
 
 Joseph n'a jamais attendu d'avoir beaucoup pour bien gérer. Jésus formule la même loi : « Celui qui est fidèle dans les moindres choses l'est aussi dans les grandes » (Luc 16:10).
 
@@ -93,9 +93,9 @@ Au-delà de tes dons, sept domaines de ta vie relèvent de ta gestion. Certains 
 
 **Les finances et les biens.** L'argent est le domaine où l'intendance se voit le plus vite. « De précieux trésors et de l'huile sont dans la demeure du sage ; mais l'homme insensé les engloutit » (Proverbes 21:20). Le sage n'est pas forcément celui qui gagne le plus. C'est celui qui sait où va ce qu'il gagne. L'Écriture met aussi en garde contre la dette : « celui qui emprunte est l'esclave de celui qui prête » (Proverbes 22:7). Une dette mal maîtrisée ne pèse pas seulement sur ton budget ; elle réduit ta liberté de répondre à l'appel de Dieu.
 
-**Le temps.** C'est la seule ressource que tout le monde reçoit en quantité égale, et la seule qu'on ne récupère jamais. « Rachetez le temps, car les jours sont mauvais » (Éphésiens 5:16). Au chapitre 11, le psalmiste t'a appris à compter tes jours ; l'intendant apprend en plus à savoir où ils passent. Le Plan d'Intendance décide de la répartition de ton temps ; l'Organisateur, que tu découvriras au chapitre 22, t'aidera à l'exécuter au quotidien.
+**Le temps.** C'est la seule ressource que tout le monde reçoit en quantité égale, et la seule qu'on ne récupère jamais. « Rachetez le temps, car les jours sont mauvais » (Éphésiens 5:16). Au chapitre 11, le psalmiste t'a appris à compter tes jours ; l'intendant cherche en plus à savoir où ils passent. Le Plan d'Intendance décide de la répartition de ton temps ; l'Organisateur, que tu découvriras au chapitre 22, t'aidera à l'exécuter au quotidien.
 
-**Le foyer et les enfants.** « Voici, des fils sont un héritage de l'Éternel » (Psaume 127:3). Tes enfants ne t'appartiennent pas : ils te sont confiés pour une saison. « Instruis l'enfant selon la voie qu'il doit suivre ; et quand il sera vieux, il ne s'en détournera pas » (Proverbes 22:6). Le Plan de Transmission te demandera ce que tu veux leur laisser. Le Plan d'Intendance te demande comment tu prends soin d'eux aujourd'hui : ton temps avec chacun, ta présence, leur éducation, l'atmosphère de ta maison.
+**Le foyer et les enfants.** « Voici, des fils sont un héritage de l'Éternel » (Psaume 127:3). Tes enfants ne t'appartiennent pas : ils te sont confiés pour une saison. « Instruis l'enfant selon la voie qu'il doit suivre ; et quand il sera vieux, il ne s'en détournera pas » (Proverbes 22:6). C'est un proverbe : il énonce une sagesse, pas une garantie. Mais ta part y est claire. Le Plan de Transmission te demandera ce que tu veux leur laisser. Le Plan d'Intendance te demande comment tu prends soin d'eux aujourd'hui : ton temps avec chacun, ta présence, leur éducation, l'atmosphère de ta maison.
 
 **Les ressources intellectuelles.** Ce que tu as appris au fil des années est un capital. Une expérience jamais partagée, une idée jamais écrite, une compétence jamais mise au service des autres, ce sont des talents enterrés. Le Plan de Développement personnel t'aide à acquérir de nouvelles compétences. Le Plan d'Intendance te demande de faire fructifier celles que tu as déjà.
 

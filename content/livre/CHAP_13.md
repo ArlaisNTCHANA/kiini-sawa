@@ -12,7 +12,7 @@ C'est la question du Plan de Croissance. Et aucune histoire biblique ne la pose 
 
 ### Un but annoncé avant la naissance
 
-Pour Samson, le but est défini avant même sa conception. Un ange l'annonce à ses parents : il sera naziren, consacré à Dieu, et il commencera à délivrer Israël de l'oppression des Philistins (Juges 13:5). Contrairement à David, Samson n'est pas appelé à régner. Il est une force de confrontation, destinée à briser l'oppression.
+Pour Samson, le but est défini avant même sa conception. Un ange l'annonce à ses parents : il sera naziréen, consacré à Dieu, et il commencera à délivrer Israël de l'oppression des Philistins (Juges 13:5). Contrairement à David, Samson n'est pas appelé à régner. Il est une force de confrontation, destinée à briser l'oppression.
 
 Et sa fonction s'exprime sans effort, comme chez David avec l'ours. La première fois qu'un lion rugit contre lui, « l'esprit de l'Éternel saisit Samson ; et, sans avoir rien à la main, Samson déchira le lion » (Juges 14:6). Plus tard, il frappe mille hommes avec une mâchoire d'âne (Juges 15:15). Il juge Israël pendant vingt ans (Juges 15:20).
 
@@ -38,10 +38,10 @@ Dieu peut utiliser une vie brisée pour accomplir un but intact. Le but de Dieu 
 
 Samson n'est pas un cas isolé. Chaque leader biblique porte une nature unique, mais aussi une faiblesse. Et c'est précisément cette faiblesse qui dessine son Plan de Croissance.
 
-| Leader | Sa nature (son but) | Sa force | Sa faiblesse (son plan de croissance) |
+| Leader | Sa nature (son but) | Sa force | Sa faiblesse (son Plan de Croissance) |
 | --- | --- | --- | --- |
 | **Néhémie** | Bâtisseur | Organisation, planification | Une rigueur qui peut devenir dureté |
-| **David** | Berger-protecteur | Adoration, repentance | Des désirs mal maîtrisés (Bath-Schéba) |
+| **David** | Berger-protecteur | Adoration, repentance | Des désirs mal maîtrisés, jusqu'à l'adultère et au meurtre (2 Samuel 11) |
 | **Samson** | Libérateur | Force surnaturelle | Le manque d'intentionnalité |
 | **Pierre** | Initiateur | Audace, élan | L'impulsivité |
 | **Marie, sœur de Moïse** | Meneuse de louange | Élan, louange (Exode 15:20-21) | La jalousie (Nombres 12) |
@@ -84,7 +84,7 @@ Le troisième axe, **Compétence & Connaissance**, le savoir-faire, a son propre
 3. Quel est ton « objet brillant », la distraction qui t'éloigne de ta mission ?
 4. Dans quel domaine as-tu le plus progressé l'an dernier ? Était-ce par accident ou par décision ?
 5. Écris trois principes de croissance pour les 90 prochains jours.
-6. Parmi l'immersion, l'imitation et l'implication, lequel négliges-tu ?
+6. Parmi l'immersion, l'imitation et l'implication, laquelle négliges-tu ?
 
 ### Ce que j'écris dans mon Plan de Croissance
 

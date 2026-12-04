@@ -33,7 +33,7 @@ class PlanDeTransmission
     #[ORM\OneToMany(mappedBy: 'planDeTransmission', targetEntity: TalentDon::class, cascade: ['persist', 'remove'])]
     private Collection $talentDons;
 
-    /** Livre, chapitre 19 : « ce que je veux qui demeure quand je ne serai plus là ». */
+    /** Livre, chapitre 19 : « ce que je veux voir demeurer quand je ne serai plus là ». */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $eternityPhrase = null;
 

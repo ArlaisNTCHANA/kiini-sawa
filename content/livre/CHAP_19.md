@@ -66,9 +66,9 @@ Voici un diagnostic honnête, qui rejoint celui du chapitre 5. Si quelqu'un obse
 
 ### Ton travail n'est pas vain
 
-Il y a une bonne nouvelle dans tout cela. « Soyez fermes, inébranlables, travaillant de mieux en mieux à l'œuvre du Seigneur, sachant que votre travail ne sera pas vain dans le Seigneur » (1 Corinthiens 15:58). Ce verset arrive à la fin d'un chapitre entier sur la résurrection. Parce que la mort n'a pas le dernier mot, ce que tu fais pour Dieu non plus ne disparaît pas.
+Il y a une bonne nouvelle dans tout cela. « Soyez fermes, inébranlables, travaillant de mieux en mieux à l'œuvre du Seigneur, sachant que votre travail ne sera pas vain dans le Seigneur » (1 Corinthiens 15:58). Ce verset arrive à la fin d'un chapitre entier sur la résurrection. Parce que la mort n'a pas le dernier mot, ce que tu fais pour Dieu ne disparaît pas non plus.
 
-Et Dieu voit ce que les autres ne voient pas : le service caché, la prière secrète, la fidélité quotidienne, le sacrifice silencieux, l'intégrité quand personne ne regarde. La vraie question n'est pas seulement « est-ce que je fais beaucoup ? », mais « est-ce enraciné dans l'obéissance et l'amour ? »
+Et Dieu voit ce que les autres ne voient pas : le service caché, la prière secrète, la fidélité quotidienne, le sacrifice silencieux, l'intégrité quand personne ne regarde. La vraie question n'est pas seulement « est-ce que je fais beaucoup ? », mais « ce que je fais est-il enraciné dans l'obéissance et l'amour ? »
 
 ### Le Sanctuaire : le regard de l'éternité
 
@@ -82,7 +82,7 @@ Et Dieu voit ce que les autres ne voient pas : le service caché, la prière sec
 
 En ouverture de ton **Plan de Transmission** :
 
-- **Ma phrase d'éternité** : ce que je veux qui demeure quand je ne serai plus là.
+- **Ma phrase d'éternité** : ce que je veux voir demeurer quand je ne serai plus là.
 - **Un déplacement de trésor** : une chose temporaire à laquelle je donne moins, une chose éternelle à laquelle je donne plus.
 
 ### À retenir

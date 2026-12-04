@@ -8,7 +8,7 @@ Te voici à la fin de ce livre, mais pour toi, tout commence maintenant. Un plan
 
 Tu as désarmé la comparaison. Tu as accepté que le plan soit ta part et la providence celle de Dieu. Tu as cherché ton But de Dieu, non comme un projet lointain, mais comme une fonction qui s'exerce déjà. Tu as clarifié tes valeurs, nommé tes passions et tes dons, accueilli ta personnalité, écrit ta vision et tes objectifs. Tu as ouvert les cinq autres plans : ta croissance, ton développement, ton hygiène de vie, ton intendance, ta transmission. Et tu as relié le tout dans un système capable de tenir dans la durée.
 
-Tu as entre les mains toutes les pièces du puzzle. Le vrai travail commence maintenant : l'assembler, jour après jour, avec patience, foi et persévérance.
+Tu as entre les mains toutes les pièces du puzzle. Le vrai travail est devant toi : l'assembler, jour après jour, avec patience, foi et persévérance.
 
 ### Trois vérités pour la route
 
@@ -22,7 +22,7 @@ Tu as entre les mains toutes les pièces du puzzle. Le vrai travail commence mai
 
 Tu te souviens de l'enfant du chapitre 4 : je voulais changer le monde, et j'ai tour à tour voulu être président, Bruce Lee, meneur de protestation, secouriste, comédien, orateur. Rien de tout cela n'a marché, tant que je cherchais à changer le monde par mes propres forces et sans savoir qui j'étais.
 
-Aujourd'hui, je sais ceci : le monde ne changera pas grâce à quelques héros isolés. Il changera grâce à une génération de femmes et d'hommes qui savent qui ils sont, pourquoi ils sont là et ce que Dieu a déposé en eux. Des leaders qui ont la pensée de Christ. Des leaders qui portent cette lumière dans leur famille, leur entreprise, leur école, leur église, leur ville et leur nation.
+Aujourd'hui, je sais ceci : le monde ne changera pas grâce à quelques héros isolés. Il changera grâce à une génération de femmes et d'hommes qui savent qui ils sont, pourquoi ils sont là et ce que Dieu a déposé en eux. Des leaders qui ont la pensée de Christ. Des leaders qui portent la lumière de Christ dans leur famille, leur entreprise, leur école, leur église, leur ville et leur nation.
 
 Jésus le dit à ses disciples : « Vous êtes la lumière du monde. \[…\] Que votre lumière luise ainsi devant les hommes, afin qu'ils voient vos bonnes œuvres, et qu'ils glorifient votre Père qui est dans les cieux » (Matthieu 5:14-16). Autour de toi, des gens ont besoin que tu deviennes pleinement ce que Dieu a pensé pour toi.
 

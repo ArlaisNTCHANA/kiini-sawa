@@ -10,7 +10,7 @@ Arrivé chez moi, le sac était ouvert. L'appareil avait disparu.
 
 J'aurais pu faire mon deuil. J'ai décidé autre chose : retourner au rond-point, trouver le voleur, lui expliquer que son geste n'était pas bien, l'amener à changer de vie, et récupérer mon bien. J'étais sincèrement convaincu que j'allais changer le monde, en commençant par lui.
 
-Pendant une heure, j'ai interrogé tout le monde. Un jeune homme très aimable a fini par me proposer de me conduire chez « le grand frère », celui qu'on appelait le Parrain de Deido. Lui allait régler mon problème. Après une longue attente, le Parrain m'annonça que mon voleur était identifié, et m'invita à le suivre au marché Sanaga.
+Pendant une heure, j'ai interrogé tout le monde. Un jeune homme très aimable a fini par me proposer de me conduire chez « le grand frère », celui qu'on appelait le Parrain de Deido. Lui allait régler mon problème. Après une longue attente, le Parrain m'a annoncé que mon voleur était identifié, et m'a invité à le suivre au marché Sandaga.
 
 Il était une heure du matin. Au milieu du marché plongé dans le noir, j'ai compris. Des visages s'étaient durcis autour de moi. Le Parrain avait disparu dans l'obscurité, en emportant tout ce qui me restait de valeur. J'étais seul, et je découvrais un sentiment nouveau : la peur. Un homme m'a attrapé, m'a fouillé, m'a trouvé « louche ». Quand je lui ai raconté mon histoire, il est parti à la poursuite du Parrain. Je n'ai pas attendu la suite : mes jambes couraient déjà. Je suis arrivé chez moi vers trois heures du matin. Transpirant, mais vivant.
 
@@ -40,11 +40,11 @@ Un conseil : ne travaille pas dix traits à la fois. Choisis-en un par direction
 
 ### Daniel : le caractère inébranlable
 
-Peu de personnages bibliques illustrent la force du caractère avec autant d'éclat que Daniel. Arraché à son pays dans sa jeunesse, déporté à Babylone, plongé dans une culture qui voulait le remodeler de l'intérieur jusqu'à son nom, il fait un choix dès le début : « Daniel résolut de ne pas se souiller par les mets du roi » (Daniel 1:8).
+Peu de personnages bibliques illustrent la force du caractère avec autant d'éclat que Daniel. Arraché à son pays dans sa jeunesse, déporté à Babylone, plongé dans une culture qui voulait le remodeler de l'intérieur jusque dans son nom, il fait un choix dès le début : « Daniel résolut de ne pas se souiller par les mets du roi » (Daniel 1:8).
 
-Sa formation, d'autres déportés l'ont reçue avec lui. Ce qui le distingue, c'est cette décision prise dès le premier jour, que ses trois compagnons partagent. Et ce caractère l'a conduit, sous plusieurs rois et plusieurs empires, à rester l'homme de confiance du pouvoir.
+Sa formation, d'autres déportés l'ont reçue avec lui. Ce qui le distingue, c'est une décision prise dès le premier jour, que seuls ses trois compagnons partagent. Et ce caractère l'a conduit, sous plusieurs rois et plusieurs empires, à rester l'homme de confiance du pouvoir.
 
-Le caractère ne garantit pas que tu échapperas à la fosse aux lions. Daniel n'avait aucune certitude d'en sortir au moment d'y être jeté. Mais c'est le caractère qui détermine comment tu t'y trouveras : debout ou effondré, fidèle ou amer.
+Le caractère ne garantit pas que tu échapperas à la fosse aux lions. Daniel n'avait aucune certitude d'en sortir au moment d'y être jeté. Mais c'est le caractère qui détermine comment tu t'y trouveras : debout ou à terre, dans la fidélité ou dans l'amertume.
 
 ### Conviction : savoir ce sur quoi tu ne céderas pas
 
@@ -75,6 +75,6 @@ Dans l'axe **Caractère & Conviction** :
 
 ### Pour les groupes
 
-1. As-tu déjà été naïf au point de te mettre en danger ? Qu'en as-tu appris ?
+1. As-tu déjà manqué de prudence au point de te mettre en danger ? Qu'en as-tu appris ?
 2. Quel petit compromis risque, pour toi, de devenir une grande chute ?
 3. Choisissez chacun un trait à travailler, et convenez de vous en demander des nouvelles dans un mois.
