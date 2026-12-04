@@ -33,7 +33,7 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - Production testée en lecture seule. Code relu en entier. Attaques réelles sur la copie locale. Application mobile relue.
 - Aucune correction faite : 4 points ouverts, en attente de l'accord du fondateur.
   - `TRUSTED_PROXIES` derrière le CDN Hostinger, à vérifier.
-  - ~~Limite de taille des images en pixels~~ : faite. Au-delà de 30 mégapixels, une image est refusée avant d'être décodée, dans `PaymentProofs` et `AcademyImages`. Test : `tests/Abonnement/ImageBombTest.php`. Commitée, pas encore déployée.
+  - ~~Limite de taille des images en pixels~~ : faite. Au-delà de 30 mégapixels, une image est refusée avant d'être décodée, dans `PaymentProofs` et `AcademyImages`. Test : `tests/Abonnement/ImageBombTest.php`. Déployée le 04/12/2026.
   - CSP encore permissive.
   - Contrôle du code administrateur en production.
 
