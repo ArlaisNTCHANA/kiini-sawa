@@ -16,6 +16,8 @@ final class AcademyImages
 {
     public const MAX_BYTES = 10 * 1024 * 1024;
     public const MAX_WIDTH = 1600;
+    /** 30 mégapixels : au-delà, le décodage demanderait plus de 150 Mo de mémoire. */
+    public const MAX_PIXELS = 30_000_000;
     private const PATH = '#^/academie/images/(\d+)/([a-f0-9]{16})\.webp$#';
 
     public function __construct(#[Autowire('%kernel.project_dir%/var/academie-images')] private readonly string $dir)
@@ -46,6 +48,10 @@ final class AcademyImages
             throw new \InvalidArgumentException('Image trop lourde ou envoi interrompu : 10 Mo au plus.');
         }
         $info = @getimagesize($file->getPathname());
+        // Une image légère peut être immense en pixels et épuiser la mémoire au décodage (« bombe ») : refusée avant (04/12/2026)
+        if (\is_array($info) && $info[0] * $info[1] > self::MAX_PIXELS) {
+            throw new \InvalidArgumentException('Image trop grande : 30 millions de pixels au plus (par exemple 6 000 × 5 000). Réduisez-la puis renvoyez-la.');
+        }
         $type = $info[2] ?? null;
         $source = match ($type) {
             \IMAGETYPE_JPEG => @imagecreatefromjpeg($file->getPathname()),
