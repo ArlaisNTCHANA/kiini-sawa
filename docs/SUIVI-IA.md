@@ -9,6 +9,15 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Paiement manuel : preuve jointe
+
+- Décision du fondateur : paiement manuel par Orange Money (+237 699 44 46 15, au nom de OUNTCHA ; consignes à coller par lui dans Admin › Réglages de l'application, champ Mobile Money), preuve chargée dans le système.
+- `Abonnement/Service/PaymentProofs` : capture ou reçu (JPEG, PNG, WebP réenregistrés en WebP ; PDF gardé s'il commence par « %PDF », ouvert en téléchargement), 5 Mo, rangés dans `var/preuves-paiement/<membre>/` (hors du dossier public ; le déploiement exclut `var/`). Colonne `transaction.proof_file` (`Version20261204101107`).
+- Déclaration (`/abonnement/declarer`) : preuve **obligatoire en Mobile Money**, facultative sinon ; référence toujours demandée. Admin › Paiements : lien « Voir la preuve » (`admin_payments_proof`, administrateurs seulement).
+- Suppression du compte : `AccountDeleter` efface aussi les fichiers. Politique de confidentialité **v3** (`legal.confidentialite_v3`, date « 4 décembre 2026 » propre à cette page) : preuve conservée tant que le compte existe, vue seulement par les administrateurs.
+- Tests : `SubscriptionTest` (sans preuve refusé, faux fichier refusé, capture acceptée, preuve visible par l'administrateur seulement, effacée avec le compte). 743 tests OK (suite complète avec `-d memory_limit=-1` : la base de test a grossi).
+- **Reste** : le fondateur colle les consignes ; décision ouverte pour les paiements en euros.
+
 ## 04/12/2026 — Essai d'une lettre d'Arlais : même expéditeur que la vraie lettre
 
 - Essai du fondateur : il arrivait de « KIINI SAWA <bonjour@kiinisawa.com> » (adresse générale `MAILER_FROM` du serveur), alors que la vraie lettre part de « Arlais NTCHANA <contact@kiinisawa.com> » (`app.founder_from`, vérifié en production). `testAutomation` prend désormais l'expéditeur de la lettre. Réponses : contact@ dans les deux cas (`mailer.yaml`).

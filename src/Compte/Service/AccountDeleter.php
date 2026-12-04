@@ -22,6 +22,7 @@ final class AccountDeleter
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly LoggerInterface $logger,
+        private readonly \App\Abonnement\Service\PaymentProofs $proofs,
     ) {
     }
 
@@ -32,6 +33,7 @@ final class AccountDeleter
             fn ($connection) => $connection->delete('`user`', ['id' => $id])
         );
         $this->em->clear();
+        $this->proofs->deleteAll((int) $id); // preuves de paiement (fichiers, hors base)
         $this->logger->info('Compte supprimé à la demande de l\'utilisateur', ['userId' => $id]);
     }
 }

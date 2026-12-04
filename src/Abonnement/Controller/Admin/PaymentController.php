@@ -43,6 +43,21 @@ class PaymentController extends AbstractController
         ]);
     }
 
+    /** Preuve jointe par le client (04/12/2026) : image affichée, PDF téléchargé. Administrateurs seulement. */
+    #[Route('/{id}/preuve', name: '_proof', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function proof(Transaction $transaction, \App\Abonnement\Service\PaymentProofs $proofs): Response
+    {
+        $path = $proofs->path((int) $transaction->getSubscription()?->getUser()?->getId(), $transaction->getProofFile());
+        if (null === $path) {
+            throw $this->createNotFoundException();
+        }
+        $pdf = str_ends_with($path, '.pdf');
+        $response = new \Symfony\Component\HttpFoundation\BinaryFileResponse($path, 200, ['Content-Type' => $pdf ? 'application/pdf' : 'image/webp', 'X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store']);
+        $response->setContentDisposition($pdf ? 'attachment' : 'inline', 'preuve-paiement-'.$transaction->getId().($pdf ? '.pdf' : '.webp'));
+
+        return $response;
+    }
+
     #[Route('/{id}/valider', name: '_validate', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function validate(Transaction $transaction, Request $request, SubscriptionManager $manager): Response
     {

@@ -46,6 +46,10 @@ class Transaction
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $reference = null;
 
+    /** Preuve jointe par le client (capture du SMS, reçu), dans var/preuves-paiement/<membre>/ : voir PaymentProofs. */
+    #[ORM\Column(length: 40, nullable: true)]
+    private ?string $proofFile = null;
+
     /** Date du paiement déclarée par le client. */
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $paidAt = null;
@@ -183,6 +187,8 @@ class Transaction
     public function setPeriod(string $period): static { $this->period = $period; return $this; }
     public function getReference(): ?string { return $this->reference; }
     public function setReference(?string $reference): static { $this->reference = $reference; return $this; }
+    public function getProofFile(): ?string { return $this->proofFile; }
+    public function setProofFile(?string $proofFile): static { $this->proofFile = $proofFile; return $this; }
     public function getPaidAt(): ?\DateTimeImmutable { return $this->paidAt; }
     public function setPaidAt(?\DateTimeImmutable $paidAt): static { $this->paidAt = $paidAt; return $this; }
     public function getReceiptNumber(): ?string { return $this->receiptNumber; }

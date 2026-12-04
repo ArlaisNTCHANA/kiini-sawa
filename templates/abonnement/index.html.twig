@@ -149,13 +149,19 @@
             {% endfor %}
 
             {% if not pending %}
-                <form method="post" action="{{ path('app_subscription_declare') }}">
+                <form method="post" action="{{ path('app_subscription_declare') }}" enctype="multipart/form-data">
                     <input type="hidden" name="period" :value="period">
                     <input type="hidden" name="currency" :value="currency">
                     <input type="hidden" name="method" :value="method">
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 1rem;">
                         <div class="ab-field"><label for="reference">Référence du paiement</label><input id="reference" name="reference" maxlength="255" required placeholder="N° de transaction, libellé du virement…"></div>
                         <div class="ab-field"><label for="paidAt">Date du paiement</label><input type="date" id="paidAt" name="paidAt" value="{{ 'now'|date('Y-m-d') }}" max="{{ 'now'|date('Y-m-d') }}"></div>
+                    </div>
+                    {# Preuve du paiement (04/12/2026) : obligatoire en Mobile Money #}
+                    <div class="ab-field">
+                        <label for="proof">Preuve du paiement <span x-show="method !== 'MOBILE_MONEY'" style="font-weight: 400;">(facultatif)</span></label>
+                        <input type="file" id="proof" name="proof" accept="image/jpeg,image/png,image/webp,application/pdf" :required="method === 'MOBILE_MONEY'">
+                        <small style="color: var(--fg-muted);">{{ t('abonnement.preuve.aide', 'Une capture du SMS de confirmation, ou une photo du reçu (image ou PDF, 5 Mo au plus). Seule l\'équipe qui vérifie les paiements la voit.') }}</small>
                     </div>
                     <div class="ab-field"><label for="note">Message (facultatif)</label><textarea id="note" name="note" rows="2" maxlength="500" placeholder="Nom du titulaire du compte, numéro d'envoi…"></textarea></div>
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token('subscription_declare') }}">

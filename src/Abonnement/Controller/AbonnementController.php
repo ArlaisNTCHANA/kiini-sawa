@@ -4,6 +4,7 @@ namespace App\Abonnement\Controller;
 
 use App\Abonnement\Entity\Transaction;
 use App\Abonnement\Service\Entitlements;
+use App\Abonnement\Service\PaymentProofs;
 use App\Abonnement\Service\SubscriptionManager;
 use App\Compte\Entity\User;
 use App\Shared\Service\PdfFactory;
@@ -60,7 +61,7 @@ class AbonnementController extends AbstractController
     }
 
     #[Route('/declarer', name: '_declare', methods: ['POST'])]
-    public function declare(Request $request): Response
+    public function declare(Request $request, PaymentProofs $proofs, \Doctrine\ORM\EntityManagerInterface $em): Response
     {
         $payload = $request->getPayload();
         if (!$this->isCsrfTokenValid('subscription_declare', $payload->getString('_csrf_token'))) {
@@ -80,8 +81,27 @@ class AbonnementController extends AbstractController
 
             return $this->redirectToRoute('app_subscription');
         }
+        // Preuve du paiement (04/12/2026) : obligatoire en Mobile Money, facultative sinon
+        $file = $request->files->get('proof');
+        $file = $file instanceof \Symfony\Component\HttpFoundation\File\UploadedFile ? $file : null;
+        if (null === $file && 'MOBILE_MONEY' === $payload->getString('method')) {
+            $this->addFlash('error', 'Joignez la preuve de votre paiement : une capture du SMS de confirmation, ou une photo du reçu.');
+
+            return $this->redirectToRoute('app_subscription');
+        }
+        $proof = null;
+        if (null !== $file) {
+            try {
+                $proof = $proofs->store((int) $user->getId(), $file);
+            } catch (\InvalidArgumentException $e) {
+                $this->addFlash('error', $e->getMessage());
+
+                return $this->redirectToRoute('app_subscription');
+            }
+        }
         $paidAt = \DateTimeImmutable::createFromFormat('!Y-m-d', $payload->getString('paidAt')) ?: null;
         if ('DUO' === $payload->getString('period') && !$this->couples->findFor($user)?->isActive()) {
+            $proofs->delete((int) $user->getId(), $proof);
             $this->addFlash('error', 'L\'abonnement Duo nécessite un espace couple : invitez d\'abord votre conjoint depuis « Notre couple ».');
 
             return $this->redirectToRoute('app_subscription');
@@ -90,9 +110,14 @@ class AbonnementController extends AbstractController
         try {
             $t = $this->manager->declare($user, $payload->getString('period'), $payload->getString('currency'), $payload->getString('method'), $reference, $paidAt, trim($payload->getString('note')) ?: null);
         } catch (\InvalidArgumentException) {
+            $proofs->delete((int) $user->getId(), $proof);
             $this->addFlash('error', 'Formule ou moyen de paiement invalide.');
 
             return $this->redirectToRoute('app_subscription');
+        }
+        if (null !== $proof) {
+            $t->setProofFile($proof);
+            $em->flush();
         }
         $this->addFlash('success', sprintf('Merci ! Votre paiement de %s est enregistré. Il sera vérifié sous 24 à 48 h ouvrées, et vous serez prévenu dès l\'activation de PRO.',
             SubscriptionManager::formatAmount($t->getAmount(), $t->getCurrency())));

@@ -27,7 +27,7 @@ class LegalController extends AbstractController
      */
     public const DOCS = [
         'mentions-legales' => 'legal.mentions_legales_v2',
-        'confidentialite' => 'legal.confidentialite_v2',
+        'confidentialite' => 'legal.confidentialite_v3', // v3 (04/12/2026) : preuves de paiement
         'cgu' => 'legal.cgu_v2',
         'cgv' => 'legal.cgv_v2',
     ];

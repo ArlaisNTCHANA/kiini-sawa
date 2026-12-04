@@ -84,6 +84,29 @@ class SubscriptionTest extends WebTestCase
         $this->assertTrue($this->entitlements()->can($user, 'croissance'));
     }
 
+    private function upload(string $name, string $content): \Symfony\Component\HttpFoundation\File\UploadedFile
+    {
+        $path = tempnam(sys_get_temp_dir(), 'preuve');
+        file_put_contents($path, $content);
+
+        return new \Symfony\Component\HttpFoundation\File\UploadedFile($path, $name, null, null, true);
+    }
+
+    /** Droit à l'effacement : les preuves de paiement (fichiers) partent avec le compte. */
+    public function testProofsAreDeletedWithTheAccount(): void
+    {
+        $user = $this->createUser();
+        $proofs = static::getContainer()->get(\App\Abonnement\Service\PaymentProofs::class);
+        $name = $proofs->store((int) $user->getId(), $this->upload('recu.pdf', "%PDF-1.4\n%%EOF"));
+        $this->assertStringEndsWith('.pdf', $name);
+        $this->assertNotNull($proofs->path((int) $user->getId(), $name));
+        $this->assertNull($proofs->path((int) $user->getId(), '../../.env'), 'Nom de fichier contrôlé');
+
+        $id = (int) $user->getId();
+        static::getContainer()->get(\App\Compte\Service\AccountDeleter::class)->delete($user);
+        $this->assertNull($proofs->path($id, $name));
+    }
+
     public function testManualPaymentValidatedByAdmin(): void
     {
         $user = $this->createUser();
@@ -94,12 +117,36 @@ class SubscriptionTest extends WebTestCase
         $crawler = $this->client->request('GET', '/abonnement?devise=XAF');
         $this->assertSelectorTextContains('#payer', 'IBAN FR76');
         $token = $crawler->filter('form[action="/abonnement/declarer"] input[name=_csrf_token]')->attr('value');
-        $this->client->request('POST', '/abonnement/declarer', ['period' => 'YEARLY', 'currency' => 'XAF', 'method' => 'MOBILE_MONEY', 'reference' => $ref, 'paidAt' => date('Y-m-d'), '_csrf_token' => $token]);
+        $fields = ['period' => 'YEARLY', 'currency' => 'XAF', 'method' => 'MOBILE_MONEY', 'reference' => $ref, 'paidAt' => date('Y-m-d'), '_csrf_token' => $token];
+
+        // Mobile Money sans preuve : refusé (04/12/2026)
+        $this->client->request('POST', '/abonnement/declarer', $fields);
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('body', 'Joignez la preuve de votre paiement');
+        $this->assertNull($this->em()->getRepository(Transaction::class)->findOneBy(['reference' => $ref]));
+
+        // Un fichier qui n'est ni une image ni un PDF : refusé
+        $this->client->request('POST', '/abonnement/declarer', $fields, ['proof' => $this->upload('faux.png', 'pas une image')]);
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('body', 'image (JPEG, PNG, WebP) ou un PDF');
+
+        // Avec une capture : enregistré, image réenregistrée en WebP
+        $png = imagecreatetruecolor(40, 20);
+        ob_start();
+        imagepng($png);
+        $this->client->request('POST', '/abonnement/declarer', $fields, ['proof' => $this->upload('capture.png', (string) ob_get_clean())]);
         $this->assertResponseRedirects('/abonnement');
         $this->client->followRedirect();
         $this->assertSelectorTextContains('main', 'Paiement en cours de vérification');
 
         $t = $this->em()->getRepository(Transaction::class)->findOneBy(['reference' => $ref]);
+        $this->assertMatchesRegularExpression('/^[a-f0-9]{16}\.webp$/', (string) $t->getProofFile());
+        $proofs = static::getContainer()->get(\App\Abonnement\Service\PaymentProofs::class);
+        $this->assertNotNull($proofs->path((int) $user->getId(), $t->getProofFile()), 'Fichier rangé hors du dossier public');
+
+        // Le membre ne peut pas ouvrir la page de la preuve (administrateurs seulement)
+        $this->client->request('GET', '/admin/paiements/'.$t->getId().'/preuve');
+        $this->assertNotSame(200, $this->client->getResponse()->getStatusCode());
         $this->assertSame(52500.0, $t->getAmount());
         $this->assertSame('XAF', $t->getCurrency());
         $this->assertFalse($this->entitlements()->isPro($this->findUser($user->getEmail())), 'Pas de PRO avant validation');
@@ -112,6 +159,11 @@ class SubscriptionTest extends WebTestCase
         $this->client->loginUser($admin);
         $crawler = $this->client->request('GET', '/admin/paiements');
         $this->assertSelectorTextContains('body', $ref);
+        $this->assertSelectorExists('a[href="/admin/paiements/'.$t->getId().'/preuve"]');
+        $this->client->request('GET', '/admin/paiements/'.$t->getId().'/preuve');
+        $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('content-type', 'image/webp');
+        $crawler = $this->client->request('GET', '/admin/paiements');
         $this->client->submit($crawler->filter('form[action="/admin/paiements/'.$t->getId().'/valider"]')->form());
         $this->assertResponseRedirects('/admin/paiements');
 

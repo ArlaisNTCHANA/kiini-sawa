@@ -25,7 +25,7 @@
                     <tr>
                         <td><strong>{{ t.subscription.user.displayName }}</strong><br><span class="ks-small">{{ t.subscription.user.email }}</span></td>
                         <td data-label="Montant"><span><strong>{{ t.amount|money(t.currency) }}</strong><br><span class="ks-small">{{ t.description }}</span></span></td>
-                        <td data-label="Moyen"><span>{{ t.methodLabel }}<br><span class="ks-small">réf. <strong>{{ t.reference ?: '—' }}</strong>{{ t.paidAt ? ' · payé le ' ~ t.paidAt|date('d/m/Y') }}</span></span></td>
+                        <td data-label="Moyen"><span>{{ t.methodLabel }}<br><span class="ks-small">réf. <strong>{{ t.reference ?: '—' }}</strong>{{ t.paidAt ? ' · payé le ' ~ t.paidAt|date('d/m/Y') }}</span>{% if t.proofFile %}<br><a href="{{ path('admin_payments_proof', {id: t.id}) }}" target="_blank" rel="noopener" data-turbo="false" class="ks-small"><i data-lucide="paperclip" style="width: 14px; height: 14px;"></i> Voir la preuve</a>{% endif %}</span></td>
                         <td data-label="">
                             <div class="ks-stack" style="gap: .5rem;">
                                 <form method="post" action="{{ path('admin_payments_validate', {id: t.id}) }}">
