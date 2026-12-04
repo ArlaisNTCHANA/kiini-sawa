@@ -9,7 +9,7 @@ namespace App\Personnalite\Service;
 final class SelfAssessmentProfiles
 {
     public const EQUILIBRE = [
-        'sante' => ['label' => 'Santé et vitalité', 'color' => '#E11D48', 'light' => '#FFE4E6', 'dark' => '#881337', 'plan' => 'Plan d\'Hygiène de vie', 'read' => '1 Corinthiens 6.19–20 ; 3 Jean 2',
+        'sante' => ['label' => 'Santé et vitalité', 'color' => '#E11D48', 'light' => '#FFE4E6', 'dark' => '#881337', 'plan' => 'Plan d\'Hygiène de vie', 'read' => '1 Corinthiens 6.19–20 ; 1 Thessaloniciens 5.23',
             'what' => 'Votre corps, votre énergie, votre sommeil, votre alimentation.',
             'low' => ['Votre corps vous envoie peut-être des signaux de fatigue. Ce n\'est pas un luxe d\'en prendre soin : c\'est la base de tout le reste.', ['Consulter un médecin si la fatigue dure', 'Fixer une heure de coucher régulière']],
             'mid' => ['Votre santé tient, mais certaines habitudes pourraient vous donner plus d\'énergie.', ['Marcher 30 minutes trois fois par semaine', 'Boire de l\'eau à chaque repas']],

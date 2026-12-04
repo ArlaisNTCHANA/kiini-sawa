@@ -22,7 +22,7 @@ Dieu prend soin du corps de son prophète avant de reprendre la conversation spi
 
 ### Trois dimensions d'une même vie
 
-**Le corps : le temple.** « Ne savez-vous pas que votre corps est le temple du Saint-Esprit qui est en vous ? » (1 Corinthiens 6:19). Prendre soin de ton corps est un acte d'intendance, pas de vanité.
+**Le corps : le temple.** Tu l'as lu en ouvrant ce chapitre : ton corps est le temple du Saint-Esprit. Prendre soin de ton corps est un acte d'intendance, pas de vanité.
 
 - **Le sommeil** : au moins 7 heures par nuit pour la plupart des adultes.
 - **L'activité physique** : l'Organisation mondiale de la santé recommande aux adultes 150 à 300 minutes d'activité modérée par semaine.

@@ -18,7 +18,7 @@ Puis j'ai rencontré Laprincesse, et pendant un moment je me suis dit que le mon
 
 Alors j'ai cherché encore. Je me suis dit que le monde changerait si l'on avait de bons managers. Puis de bons communicateurs : je suis devenu Toastmaster, j'ai gravi les niveaux, présidé un club, accompagné des clubs en difficulté. Ce n'était toujours pas ça.
 
-Un jour, à Campus pour Christ, j'ai rencontré le Dr François Tchidje. Lui ne parlait pas de changer le monde : il travaillait à le changer. Il m'a fait comprendre que, pour cela, il faut des leaders qui ont la pensée de Christ.
+Un jour, j'ai rencontré le Dr François Tchidje, équipier à Campus pour Christ. Lui ne parlait pas de changer le monde : il travaillait à le changer. Il m'a fait comprendre que, pour cela, il faut des leaders qui ont la pensée de Christ.
 
 C'est là que j'ai compris quelque chose sur moi-même. Président, Bruce Lee, meneur de protestation, secouriste, comédien, orateur, manager, communicateur : les rôles changeaient à chaque saison, la matière changeait, mais la même impulsion revenait toujours. C'est elle qui, une nuit, m'a fait suivre un « parrain » jusqu'au marché Sandaga pour faire entendre raison à mon voleur (je te raconterai cette nuit au chapitre 14). Je ne pouvais pas m'empêcher de vouloir transformer ce qui m'entourait. Ma méthode était souvent maladroite, parfois dangereuse. Mais la fonction était là, bien avant que je sache la nommer.
 

@@ -9,11 +9,16 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Livre, questions ouvertes tranchées
+
+- **Manuscrit** (sauvegarde `manuscrit.avant-marqueurs-2026-12-04.md`) : 9 marqueurs « [HISTOIRE PERSONNELLE] » supprimés (le livre est prêt pour l'impression sur ce point ; reste un « [À COMPLÉTER] » au ch. 5, sans décision) ; ch. 4 « le Dr François Tchidje, équipier à Campus pour Christ » ; ch. 17, la seconde citation de 1 Corinthiens 6:19 devient un rappel de l'exergue.
+- **Application** : rapport d'auto-évaluation, 3 Jean 2 remplacé par 1 Thessaloniciens 5.23 (`templates/personnalite/assessment/report/self.html.twig`, lectures de `SelfAssessmentProfiles`).
+
 ## 04/12/2026 — Livre, langue tranche 3 (chapitre 13 à la fin)
 
 - **Manuscrit** (sauvegarde `manuscrit.avant-langue-t3-2026-12-04.md`) : 9 fautes et typographie (« naziréen », « laquelle », récit du ch. 14 au passé composé avec « marché Sandaga », « À l'Éternel », « six plans », annexe B accordée), une trentaine de corrections de clarté (dont « Corps, âme, esprit : prends soin de l'instrument de ton appel », « ce que je veux voir demeurer », phrases « paresse / sagesse » et « gland » retirées), théologie : David (2 Samuel 11), Daniel 1:17, Proverbes 22:6 comme sagesse et non garantie, Job « intègre et droit » (Job 1:1). Citations : 1 écart sur 102, voulu (« À l'Éternel » accentué, la Segond imprime « A »).
 - **Application** : `BookFigures.php` (sommeil), `parcours-plan-d-hygiene.yaml` (sabbat, encadré), `parcours-plan-de-transmission.yaml` et `wizard.html.twig` (phrase d'éternité), commentaire de `PlanDeTransmission`. 739 tests OK.
-- **Reste** : questions ouvertes au fondateur (titre du Dr Tchidje, second 1 Co 6:19 au ch. 17, 3 Jean 2 du rapport d'auto-évaluation, marqueurs [HISTOIRE PERSONNELLE] avant impression).
+- **Reste** : questions ouvertes (tranchées le même jour, entrée ci-dessus).
 
 ## 04/12/2026 — Livre, langue tranche 2 (chapitres 5 à 12)
 
