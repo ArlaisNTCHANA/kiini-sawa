@@ -9,6 +9,16 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Lettres d'Arlais : vœu d'anniversaire, phrase PRO ; expéditeur par défaut bonjour@
+
+- Choix du fondateur : « 1A, 2 et 4 OK ».
+- Migration `Version20261204180000` :
+  - **anniversaire** : le vœu d'Arlais remplace le passage « [À ÉCRIRE… » (Philippiens 1.6, Segond vérifié mot pour mot dans `content/bible/lsg`), et la lettre est activée à partir d'aujourd'hui (pas sur la base `_test`) ;
+  - **bienvenue** : la phrase « Le Plan de Vie est gratuit. D'autres outils font partie de l'offre PRO : l'application vous le signale quand vous y arrivez. » est ajoutée après la liste des fonctionnalités.
+  - Seuls les textes encore intacts changent. Si le fondateur avait déjà retouché ces lettres dans l'admin, rien ne bouge : il faut alors vérifier dans Admin › E-mails.
+- Expéditeur par défaut de l'équipe : `bonjour@` au lieu de `noreply@` (`.env`, `config/services.yaml`, page Admin › E-mails, test). Rien ne change en production, où `.env.prod.local` disait déjà bonjour@.
+- Le paiement en euros reste ouvert : le fondateur collera lui-même les coordonnées d'un compte en euros dans Admin › Réglages › Virement bancaire, s'il en a un.
+
 ## 04/12/2026 — Livre : passe d'harmonisation (« But », nombres en lettres)
 
 - Validation du fondateur : « A, B, C OK ». Le manuscrit a été sauvegardé avant (`manuscrit.avant-harmonisation-2026-12-04.md`).

@@ -31,7 +31,7 @@ class EmailAutomation
         'BIRTHDAY' => ['label' => 'Jours après son anniversaire (0 = le jour même)', 'when' => '{jours} jour(s) après son anniversaire, chaque année'],
     ];
 
-    /** Qui signe : l'équipe (noreply@) ou le fondateur (lettre personnelle, réponses possibles). */
+    /** Qui signe : l'équipe (bonjour@) ou le fondateur (lettre personnelle, réponses possibles). */
     public const SENDERS = [
         'equipe' => 'L\'équipe KIINI SAWA (sans réponse possible)',
         'fondateur' => 'Lettre d\'Arlais NTCHANA (contact@kiinisawa.com, on peut lui répondre)',

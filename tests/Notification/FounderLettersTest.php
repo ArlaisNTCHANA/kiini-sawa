@@ -72,7 +72,10 @@ class FounderLettersTest extends WebTestCase
         $this->assertStringContainsString("si vous n'avez pas encore commencé, il n'est pas trop tard", $body('45 jours sans visite'));
         $this->assertStringContainsString('Que vous ayez beaucoup avancé ou seulement fait quelques pas', $body('un an sur KIINI SAWA'));
         $this->assertStringContainsString('Laprincesse', $body('un an sur KIINI SAWA'));
-        $this->assertStringContainsString('[À ÉCRIRE', $body('anniversaire'), "La lettre d'anniversaire attend le vœu d'Arlais : elle ne doit pas partir");
+        // Version20261204180000 : le vœu d'Arlais (Philippiens 1.6) remplace le passage à écrire ; phrase PRO dans la bienvenue
+        $this->assertStringNotContainsString('[À ÉCRIRE', $body('anniversaire'));
+        $this->assertStringContainsString('« Je suis persuadé que celui qui a commencé en vous cette bonne œuvre la rendra parfaite pour le jour de Jésus-Christ » (Philippiens 1.6)', $body('anniversaire'));
+        $this->assertStringContainsString("et bien d'autres choses encore.\n\nLe Plan de Vie est gratuit. D'autres outils font partie de l'offre PRO", $body('bienvenue (je me présente)'));
         // Version20261204150000 : rien que ce que l'application sait
         $this->assertStringContainsString('Vous avez suivi le parcours jusqu\'au bout', $body('parcours de 90 jours terminé'));
         $this->assertStringContainsString('Trois réponses sont arrivées', $body('trois regards reçus'));
@@ -144,12 +147,12 @@ class FounderLettersTest extends WebTestCase
         $this->assertStringContainsString('Arlais NTCHANA<br>Co-fondateur de KIINI SAWA', $html);
         $this->assertStringContainsString('Vous pouvez y répondre directement', $html);
 
-        // Un e-mail de l'équipe garde noreply@
+        // Un e-mail de l'équipe part de bonjour@
         $team = $this->letter('SIGNUP')->setSender('equipe');
         $this->em()->flush();
         $other = $this->createUser();
         $sender->send($team, $other, $sender->key($team, 'x'));
-        $this->assertSame('noreply@kiinisawa.com', $this->sentTo($other)[0]->getFrom()[0]->getAddress());
+        $this->assertSame('bonjour@kiinisawa.com', $this->sentTo($other)[0]->getFrom()[0]->getAddress());
         $this->assertNotSame('Arlais NTCHANA', $this->sentTo($other)[0]->getFrom()[0]->getName());
     }
 
