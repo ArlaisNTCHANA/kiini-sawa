@@ -9,6 +9,24 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Le livre, source unique (étape 2) : les parcours de plan citent le livre
+
+- **38 passages** recopiés mot pour mot dans les 6 parcours de plan (plus l'Équation du But) sont devenus des extraits
+  nommés du manuscrit (`<!-- extrait: c04-prends-un-couteau-pour-quoi -->`…, clé = chapitre + premiers mots) et, dans
+  les leçons, une ligne `[[livre:cle]]`. Le texte lu par les membres est identique (vérifié leçon par leçon).
+- Retenus : paragraphes entiers identiques au manuscrit, hors versets bibliques (Segond), hors encadrés. Les passages
+  qui mêlent livre et texte propre au cours restent recopiés. Liste pour le fondateur :
+  `../livre-et-ressources/academie-passages-du-livre.md`. Sauvegarde : `manuscrit.avant-extraits-academie-2026-12-04.md`.
+- **Rendu** : `BookExcerpts::expand` dans `LessonRenderer` (pages, application mobile, aperçu du studio) et
+  `CourseExporter` (PDF, Word). L'export YAML garde la ligne `[[livre:cle]]`.
+- **Studio** : bloc « Passage du livre » (`LessonBlocks` type `livre`), aperçu, chapitre, bouton « Reprendre ce texte pour
+  l'adapter » (le passage devient un texte avancé, qui ne suit plus le livre).
+- **Base** : migration `Version20261204200000`. Elle ne remplace qu'un passage encore intact (paragraphes entiers, mot
+  pour mot) ; une leçon retouchée dans le studio garde son texte. En local : 36 renvois sur 39.
+- **Garde-fou** : `app:livre:sync` s'arrête si un passage cité par `content/academie/*.yaml` disparaît.
+- Tests : `tests/Academie/AcademyBookPassagesTest.php`. Suite : 758 tests OK.
+- **À suivre** : étape 3 (chiffres de `BookFigures` et autres phrases).
+
 ## 04/12/2026 — Le livre, source unique (étape 1) : l'Équation du But vient du livre
 
 - **Principe** : un passage du manuscrit entouré de `<!-- extrait: cle -->` … `<!-- /extrait -->` devient un extrait

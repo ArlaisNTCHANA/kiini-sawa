@@ -72,6 +72,10 @@ sans HTML brut, proposés en un clic dans l'éditeur de leçon (panneau « Rendr
 - **Schémas dessinés** : `[[schema:code]]`, liste fermée dans `LessonRenderer::DIAGRAMS`, gabarits
   `templates/academie/schemas/<code>.html.twig` (HTML et SVG aux couleurs du site, lisibles sur téléphone). Un code
   inconnu disparaît. Onze schémas, faits pour le parcours « De la productivité à la fécondité ».
+- **Passages du livre** (source unique, 04/12/2026) : une ligne seule `[[livre:cle]]` affiche le passage nommé du livre
+  KIINI (`content/livre/extraits.json`, relevé par `app:livre:sync` ; `App\Methode\Service\BookExcerpts::expand`). Le
+  studio le montre en aperçu (bloc « Passage du livre ») avec « Reprendre ce texte pour l'adapter ». Un passage absent
+  du livre n'affiche rien ; la synchronisation refuse de perdre un passage cité par `content/academie/*.yaml`.
 - **Images** : rubrique « Images du parcours » sur la page du parcours dans le studio (JPEG, PNG, WebP, 10 Mo au plus).
   `AcademyImages` réenregistre chaque image en WebP, 1600 pixels de large au plus (métadonnées et contenu caché
   supprimés), sous un nom aléatoire, dans `var/academie-images/<parcours>/` (hors de `public/`, que le déploiement

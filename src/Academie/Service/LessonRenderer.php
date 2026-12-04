@@ -7,7 +7,8 @@ use Twig\Environment;
 
 /**
  * Rend le texte d'une leçon (LessonMarkdown) avec ses schémas dessinés (gabarits `academie/schemas/<code>.html.twig`).
- * Pour l'application mobile, les adresses des images deviennent absolues.
+ * Pour l'application mobile, les adresses des images deviennent absolues. Les lignes `[[livre:cle]]` affichent le passage
+ * du livre KIINI (BookExcerpts).
  */
 final class LessonRenderer
 {
@@ -33,6 +34,7 @@ final class LessonRenderer
         private readonly Environment $twig,
         private readonly UrlGeneratorInterface $urls,
         private readonly \App\Academie\Repository\LessonDiagramRepository $diagrams,
+        private readonly \App\Methode\Service\BookExcerpts $book,
     ) {
     }
 
@@ -40,7 +42,8 @@ final class LessonRenderer
     {
         $base = $absolute ? rtrim($this->urls->generate('app_home', [], UrlGeneratorInterface::ABSOLUTE_URL), '/') : '';
 
-        return LessonMarkdown::toHtml($markdown, $this->diagram(...), $base);
+        // Passages du livre cités par `[[livre:cle]]` : le texte vient du livre (source unique, 04/12/2026)
+        return LessonMarkdown::toHtml($this->book->expand((string) $markdown), $this->diagram(...), $base);
     }
 
     public function diagram(string $code): ?string

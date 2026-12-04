@@ -83,8 +83,8 @@
                 link(ev) { const url = prompt('Adresse du lien (https://… ou /methode/…)'); if (url) this.wrap(ev, '[', '](' + url + ')'); },
                 async toTexte() { this.busy = true; try { const r = await this.post(init.convertUrl, 'blocks', this.json()); document.getElementById('content').value = (await r.json()).content; this.mode = 'texte'; } catch (e) { alert('Passage au mode avancé impossible : rechargez la page.'); } this.busy = false; this.icons(); },
                 async toBlocs() { this.busy = true; try { const r = await this.post(init.convertUrl, 'content', document.getElementById('content').value); this.blocks = (await r.json()).blocks.map((b) => prep(b, ++uid)); this.mode = 'blocs'; } catch (e) { alert('Passage aux blocs impossible : rechargez la page.'); } this.busy = false; this.icons(); },
-                label(type) { return { paragraphe: 'Paragraphe', titre: 'Titre', liste: 'Liste', citation: 'Citation', encadre: 'Encadré', schema: 'Schéma', image: 'Image', avance: 'Texte avancé (tableau…)' }[type]; },
-                icon(type) { return { paragraphe: 'pilcrow', titre: 'heading', liste: 'list', citation: 'quote', encadre: 'square-dashed', schema: 'shapes', image: 'image', avance: 'code' }[type]; },
+                label(type) { return { paragraphe: 'Paragraphe', titre: 'Titre', liste: 'Liste', citation: 'Citation', encadre: 'Encadré', schema: 'Schéma', image: 'Image', avance: 'Texte avancé (tableau…)', livre: 'Passage du livre' }[type]; },
+                icon(type) { return { paragraphe: 'pilcrow', titre: 'heading', liste: 'list', citation: 'quote', encadre: 'square-dashed', schema: 'shapes', image: 'image', avance: 'code', livre: 'book-open' }[type]; },
             }; });
         });
         </script>
@@ -239,6 +239,16 @@
                                             <template x-for="src in images" :key="src"><button type="button" class="ac-insert__image" :class="b.src === src && 'is-chosen'" @click="b.src = src" :aria-pressed="(b.src === src).toString()"><img :src="src" alt="" loading="lazy"></button></template>
                                         </div>
                                         <input class="ks-input" x-model="b.alt" maxlength="160" aria-label="Description de l'image" placeholder="Décrivez l'image en quelques mots (pour les personnes malvoyantes)">
+                                    </div>
+                                </template>
+                                <template x-if="b.type === 'livre'">
+                                    <div class="ks-stack">
+                                        <p class="ks-help"><i data-lucide="book-open"></i> Passage du livre KIINI<span x-show="b.chapitre" x-text="', ' + b.chapitre"></span>. Il s'affiche tel qu'il est écrit dans le livre : pour le corriger, corrigez le livre, et la leçon suit.</p>
+                                        <div class="ac-livre academie-texte" x-show="b.apercu" x-html="b.apercu"></div>
+                                        <p class="ks-alert ks-alert--warning" x-show="!b.apercu">Ce passage n'existe plus dans le livre : il n'apparaît pas dans la leçon. Retirez ce bloc ou remettez le passage dans le livre.</p>
+                                        <div class="ks-toolbar" x-show="b.markdown">
+                                            <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" @click="if (confirm('Le texte sera copié dans la leçon : il ne suivra plus les corrections du livre. Continuer ?')) { b.type = 'avance'; b.text = b.markdown; window.__ksLessonDirty = true; schedule(); }"><i data-lucide="pencil"></i> Reprendre ce texte pour l'adapter</button>
+                                        </div>
                                     </div>
                                 </template>
                                 <template x-if="b.type === 'avance'">

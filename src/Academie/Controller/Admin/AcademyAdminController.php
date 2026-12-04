@@ -34,7 +34,7 @@ class AcademyAdminController extends AbstractController
 {
     private const CSRF = 'admin_academie';
 
-    public function __construct(private readonly EntityManagerInterface $em, private readonly CourseRepository $courses, private readonly AcademyImages $images)
+    public function __construct(private readonly EntityManagerInterface $em, private readonly CourseRepository $courses, private readonly AcademyImages $images, private readonly \App\Methode\Service\BookExcerpts $book)
     {
     }
 
@@ -482,7 +482,7 @@ class AcademyAdminController extends AbstractController
             return $this->json(['content' => \App\Academie\Service\LessonBlocks::toMarkdown(\App\Academie\Service\LessonBlocks::sanitize(json_decode($request->request->getString('blocks'), true)))]);
         }
 
-        return $this->json(['blocks' => \App\Academie\Service\LessonBlocks::fromMarkdown(mb_substr(str_replace("\r\n", "\n", $request->request->getString('content')), 0, 100000))]);
+        return $this->json(['blocks' => $this->withBook(\App\Academie\Service\LessonBlocks::fromMarkdown(mb_substr(str_replace("\r\n", "\n", $request->request->getString('content')), 0, 100000)))]);
     }
 
     // ── Questions de discernement ─────────────────────────────────────────
@@ -642,11 +642,33 @@ class AcademyAdminController extends AbstractController
     private function blockEditor(Course $course, string $content): array
     {
         return [
-            'blocks' => \App\Academie\Service\LessonBlocks::fromMarkdown($content),
+            'blocks' => $this->withBook(\App\Academie\Service\LessonBlocks::fromMarkdown($content)),
             'callouts' => array_map(fn (string $code, array $c) => ['code' => $code, 'icon' => $c[0], 'label' => $c[1]], array_keys(\App\Academie\Service\LessonMarkdown::CALLOUTS), \App\Academie\Service\LessonMarkdown::CALLOUTS),
             'diagrams' => $this->diagramOptions(),
             'images' => array_column($this->images->list($course->getId()), 'path'),
         ];
+    }
+
+    /**
+     * Passages du livre (source unique) : le studio les montre tels que les membres les lisent, avec leur chapitre,
+     * et garde leur Markdown pour « Reprendre ce texte pour l'adapter ». Rien de cela n'est enregistré avec la leçon.
+     *
+     * @param list<array<string, mixed>> $blocks
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function withBook(array $blocks): array
+    {
+        foreach ($blocks as &$b) {
+            if ('livre' === $b['type']) {
+                $markdown = $this->book->markdown($b['code']);
+                $b['markdown'] = $markdown ?? '';
+                $b['chapitre'] = $this->book->chapter($b['code']) ?? '';
+                $b['apercu'] = null !== $markdown ? \App\Academie\Service\LessonMarkdown::toHtml($markdown) : '';
+            }
+        }
+
+        return $blocks;
     }
 
     private function find(string $class, int $id): object

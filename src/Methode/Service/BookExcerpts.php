@@ -26,7 +26,10 @@ final class BookExcerpts
     ];
     public const FILE = 'extraits.json';
 
-    /** @var array<string, array{text: string, chapter: string}>|null */
+    /** Directive d'une leçon de l'Académie : une ligne seule `[[livre:cle]]` affiche le passage du livre (étape 2, 04/12/2026). */
+    public const DIRECTIVE = '/^[ \t]*\[\[livre:([a-z0-9-]+)\]\][ \t]*$/mu';
+
+    /** @var array<string, array{text: string, markdown?: string, chapter: string}>|null */
     private ?array $all = null;
 
     public function __construct(#[Autowire('%kernel.project_dir%/content/livre')] private readonly string $dir)
@@ -42,6 +45,43 @@ final class BookExcerpts
         }
 
         return $this->all[$key]['text'];
+    }
+
+    /** Passage tel qu'il est écrit dans le livre (Markdown), ou null s'il n'existe pas (ou plus). */
+    public function markdown(string $key): ?string
+    {
+        $this->all ??= self::read($this->dir.'/'.self::FILE);
+
+        return $this->all[$key]['markdown'] ?? null;
+    }
+
+    /** Chapitre d'où vient le passage (« Chapitre 4 : … »), ou null. */
+    public function chapter(string $key): ?string
+    {
+        $this->all ??= self::read($this->dir.'/'.self::FILE);
+
+        return $this->all[$key]['chapter'] ?? null;
+    }
+
+    /**
+     * Remplace chaque ligne `[[livre:cle]]` d'un texte de leçon par le passage du livre. Un passage introuvable
+     * (livre modifié sans synchronisation) laisse la ligne vide plutôt que d'afficher un code.
+     */
+    public function expand(string $markdown): string
+    {
+        if (!str_contains($markdown, '[[livre:')) {
+            return $markdown;
+        }
+
+        return (string) preg_replace_callback(self::DIRECTIVE, fn (array $m): string => $this->markdown($m[1]) ?? '', $markdown);
+    }
+
+    /** @return list<string> clés citées par des textes (leçons) */
+    public static function keysIn(string $text): array
+    {
+        preg_match_all(self::DIRECTIVE, $text, $m);
+
+        return array_values(array_unique($m[1]));
     }
 
     /**
@@ -110,7 +150,7 @@ final class BookExcerpts
                 if (null === $open) {
                     throw new \UnexpectedValueException(sprintf('Fin d\'extrait sans début (ligne %d).', $n + 1));
                 }
-                $out[$open] = ['text' => self::plain(implode("\n", $buffer)), 'chapter' => $chapter];
+                $out[$open] = ['text' => self::plain(implode("\n", $buffer)), 'markdown' => trim(implode("\n", array_map('rtrim', $buffer))), 'chapter' => $chapter];
                 $open = null;
                 continue;
             }
@@ -125,11 +165,15 @@ final class BookExcerpts
         return $out;
     }
 
-    /** @return list<string> problèmes des extraits utilisés par l'application (vide si tout va bien) */
-    public static function problems(array $excerpts): array
+    /**
+     * @param array<string, string> $usedBy autres extraits utilisés : clé => où (leçons de l'Académie)
+     *
+     * @return list<string> problèmes des extraits utilisés par l'application (vide si tout va bien)
+     */
+    public static function problems(array $excerpts, array $usedBy = []): array
     {
         $problems = [];
-        foreach (self::REQUIRED as $key => $where) {
+        foreach (self::REQUIRED + $usedBy as $key => $where) {
             if (!isset($excerpts[$key]) || '' === $excerpts[$key]['text']) {
                 $problems[] = "Extrait « $key » absent du livre ; l'application s'en sert : $where.";
             }

@@ -22,7 +22,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *
  * - Les extraits nommés (<!-- extrait: cle --> … <!-- /extrait -->) sont relevés dans content/livre/extraits.json :
  *   l'application les affiche au lieu de recopier le livre (BookExcerpts). Si un extrait dont elle se sert manque,
- *   rien n'est écrit et la commande dit lequel.
+ *   rien n'est écrit et la commande dit lequel. Les leçons de l'Académie les citent par une ligne `[[livre:cle]]`.
  *
  * Le texte lui-même n'est pas modifié : c'est celui de l'auteur.
  */
@@ -59,7 +59,7 @@ class SyncBookCommand extends Command
 
             return Command::FAILURE;
         }
-        if ($problems = BookExcerpts::problems($excerpts)) {
+        if ($problems = BookExcerpts::problems($excerpts, $this->usedByAcademy())) {
             $io->error(array_merge(['Rien n\'a été mis à jour : l\'application a besoin de ces extraits du livre.'], $problems));
 
             return Command::FAILURE;
@@ -90,6 +90,23 @@ class SyncBookCommand extends Command
         $io->success(\count($written).' chapitre(s) et '.\count($excerpts).' extrait(s) mis à jour.');
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * Extraits cités par les parcours de l'Académie (`[[livre:cle]]` dans content/academie/*.yaml).
+     *
+     * @return array<string, string> clé => où
+     */
+    private function usedByAcademy(): array
+    {
+        $used = [];
+        foreach (glob($this->projectDir.'/content/academie/*.yaml') ?: [] as $file) {
+            foreach (BookExcerpts::keysIn((string) file_get_contents($file)) as $key) {
+                $used[$key] = isset($used[$key]) ? $used[$key].', '.basename($file) : 'Académie, '.basename($file);
+            }
+        }
+
+        return $used;
     }
 
     /** @return array<string, string> fichier => Markdown du chapitre */

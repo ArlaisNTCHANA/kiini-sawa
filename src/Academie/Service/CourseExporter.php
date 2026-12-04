@@ -33,6 +33,7 @@ final class CourseExporter
         private readonly PdfFactory $pdf,
         private readonly Environment $twig,
         private readonly LessonDiagramRepository $diagrams,
+        private readonly \App\Methode\Service\BookExcerpts $book,
     ) {
     }
 
@@ -266,7 +267,7 @@ final class CourseExporter
      */
     private function lessonHtml(Lesson $lesson, callable $image): string
     {
-        $html = LessonMarkdown::toHtml($lesson->getContentMarkdown(), fn (string $code) => '<p class="export-schema"><em>Schéma : '.htmlspecialchars($this->diagramLabel($code), \ENT_QUOTES).' (à voir dans l\'application)</em></p>');
+        $html = LessonMarkdown::toHtml($this->book->expand($lesson->getContentMarkdown()), fn (string $code) => '<p class="export-schema"><em>Schéma : '.htmlspecialchars($this->diagramLabel($code), \ENT_QUOTES).' (à voir dans l\'application)</em></p>');
 
         return preg_replace_callback('#<img src="/academie/images/(\d+)/([a-f0-9]{16})\.webp" alt="([^"]*)"[^>]*>#', function (array $m) use ($image): string {
             $png = $this->png((int) $m[1], $m[2]);

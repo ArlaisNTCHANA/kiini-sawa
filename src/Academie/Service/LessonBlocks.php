@@ -8,12 +8,13 @@ namespace App\Academie\Service;
  * et chargement de fichiers continuent de fonctionner sans rien savoir des blocs.
  *
  * Blocs : paragraphe, titre (niveau 2 ou 3), liste (à puces ou numérotée, un point par ligne), citation (une ligne par
- * ligne), encadré (LessonMarkdown::CALLOUTS), schéma (code), image (du studio) et « avancé » (Markdown libre : tableaux…).
+ * ligne), encadré (LessonMarkdown::CALLOUTS), schéma (code), image (du studio), « avancé » (Markdown libre : tableaux…) et
+ * passage du livre (`[[livre:cle]]`, affiché depuis le livre KIINI).
  * Tout ce qui n'est pas reconnu devient un bloc avancé : rien ne se perd.
  */
 final class LessonBlocks
 {
-    public const TYPES = ['paragraphe', 'titre', 'liste', 'citation', 'encadre', 'schema', 'image', 'avance'];
+    public const TYPES = ['paragraphe', 'titre', 'liste', 'citation', 'encadre', 'schema', 'image', 'avance', 'livre'];
     public const MAX_BLOCKS = 200;
     public const MAX_TEXT = 20000;
 
@@ -43,6 +44,12 @@ final class LessonBlocks
                     $i = $j + 1;
                     continue;
                 }
+            }
+            // Passage du livre KIINI (source unique) : affiché depuis le livre, non modifiable ici
+            if (preg_match('/^\[\[livre:([a-z0-9-]+)\]\]$/', $trim, $m)) {
+                $blocks[] = ['type' => 'livre', 'code' => $m[1]];
+                ++$i;
+                continue;
             }
             if (preg_match('/^\[\[schema:([a-z0-9-]+)\]\]$/', $trim, $m)) {
                 $blocks[] = ['type' => 'schema', 'code' => $m[1]];
@@ -127,6 +134,7 @@ final class LessonBlocks
                 'citation' => implode("\n", array_map(fn (string $l) => '> '.$l, array_values(array_filter(array_map('trim', explode("\n", $text)), 'strlen')))),
                 'encadre' => ':::'.$b['kind'].('' !== $b['title'] ? ' '.$b['title'] : '')."\n".$text."\n:::",
                 'schema' => '[[schema:'.$b['code'].']]',
+                'livre' => '[[livre:'.$b['code'].']]',
                 'image' => '!['.$b['alt'].']('.$b['src'].')',
                 default => $text,
             };
@@ -156,6 +164,7 @@ final class LessonBlocks
                 'encadre' => isset(LessonMarkdown::CALLOUTS[$raw['kind'] ?? '']) && '' !== trim($text)
                     ? ['type' => 'encadre', 'kind' => $raw['kind'], 'title' => trim(preg_replace('/\s+/u', ' ', mb_substr((string) ($raw['title'] ?? ''), 0, 80))), 'text' => trim(str_replace(':::', '::', $text))] : null,
                 'schema' => preg_match('/^[a-z0-9-]{1,80}$/', (string) ($raw['code'] ?? '')) ? ['type' => 'schema', 'code' => $raw['code']] : null,
+                'livre' => preg_match('/^[a-z0-9-]{1,80}$/', (string) ($raw['code'] ?? '')) ? ['type' => 'livre', 'code' => $raw['code']] : null,
                 'image' => AcademyImages::isPublicPath((string) ($raw['src'] ?? ''))
                     ? ['type' => 'image', 'src' => $raw['src'], 'alt' => trim(str_replace([']', '[', "\n"], ['', '', ' '], mb_substr((string) ($raw['alt'] ?? ''), 0, 160)))] : null,
                 default => null,
@@ -170,7 +179,7 @@ final class LessonBlocks
 
     private static function startsBlock(string $trim): bool
     {
-        return 1 === preg_match('/^(#{2,3}\s|>|(-|\*|\d+\.)\s|\||:::|\[\[schema:|!\[)/u', $trim);
+        return 1 === preg_match('/^(#{2,3}\s|>|(-|\*|\d+\.)\s|\||:::|\[\[schema:|\[\[livre:|!\[)/u', $trim);
     }
 
     private static function text(mixed $value): string
