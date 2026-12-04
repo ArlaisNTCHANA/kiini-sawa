@@ -16,7 +16,8 @@ Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mention
 - Déclaration (`/abonnement/declarer`) : preuve **obligatoire en Mobile Money**, facultative sinon ; référence toujours demandée. Admin › Paiements : lien « Voir la preuve » (`admin_payments_proof`, administrateurs seulement).
 - Suppression du compte : `AccountDeleter` efface aussi les fichiers. Politique de confidentialité **v3** (`legal.confidentialite_v3`, date « 4 décembre 2026 » propre à cette page) : preuve conservée tant que le compte existe, vue seulement par les administrateurs.
 - Tests : `SubscriptionTest` (sans preuve refusé, faux fichier refusé, capture acceptée, preuve visible par l'administrateur seulement, effacée avec le compte). 743 tests OK (suite complète avec `-d memory_limit=-1` : la base de test a grossi).
-- **Reste** : le fondateur colle les consignes ; décision ouverte pour les paiements en euros.
+- Consignes Orange Money écrites par `Version20261204160000` (demande du fondateur, seulement si le champ était vide ; pas sur la base de test). Elles ouvrent le paiement Mobile Money sur `/abonnement`.
+- **Reste** : un essai réel de paiement avec preuve ; décision ouverte pour les paiements en euros.
 
 ## 04/12/2026 — Essai d'une lettre d'Arlais : même expéditeur que la vraie lettre
 
