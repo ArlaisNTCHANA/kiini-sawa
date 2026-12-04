@@ -950,10 +950,15 @@
                         <div class="purpose-quote">
                             "{{ planDeVie.purpose.statement }}"
                         </div>
+                        {% if but_attente(planDeVie.purpose.statement) %}
+                            {# But d'attente (04/12/2026) : une invitation douce à y revenir #}
+                            <p class="ks-small" style="margin-top: .6rem; color: var(--fg-muted);">{{ t('plan_de_vie.but_attente_rappel', 'C\'est un but d\'attente. Avez-vous discerné davantage ? Reprenez-le quand vous verrez plus clair : la clarté vient en marchant.') }} <a href="{{ path('app_plan_wizard', { step: 1, single: 1 }) }}">{{ t('plan_de_vie.but_attente_reprendre', 'Reprendre mon But') }}</a></p>
+                        {% endif %}
                     {% else %}
                         <div class="purpose-quote" style="opacity: 0.85; font-style: italic;">
-                            "{{ defaultPurposeStatement }}"
+                            {{ t('plan_de_vie.but_vide', 'Pas encore écrit. Prenez le temps de le discerner : l\'assistant vous accompagne, pas à pas.') }}
                         </div>
+                        <a href="{{ path('app_plan_wizard', { step: 1, single: 1 }) }}" class="ks-small">{{ t('plan_de_vie.but_vide_lien', 'Écrire mon But de Dieu') }}</a>
                     {% endif %}
                 </div>
             </div>

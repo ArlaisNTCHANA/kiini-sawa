@@ -93,7 +93,8 @@ class UserPlanControllerTest extends WebTestCase
         $this->assertSelectorTextContains('body', 'Continuer');
     }
 
-    public function testLifePlanShowsDefaultPurposeStatementWhenEmpty(): void
+    /** Depuis le 04/12/2026, un But vide affiche une invitation : la phrase d'attente n'est jamais mise à la place du membre. */
+    public function testLifePlanInvitesToWriteThePurposeWhenEmpty(): void
     {
         $client = static::createClient();
         $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
@@ -117,7 +118,8 @@ class UserPlanControllerTest extends WebTestCase
             $config = $em->getRepository(\App\Admin\Entity\AppConfig::class)->find('default');
             $defaultText = $config->getDefaultPurposeStatement();
             
-            $this->assertSelectorTextContains('body', $defaultText);
+            $this->assertSelectorTextContains('body', 'Pas encore écrit');
+            $this->assertStringNotContainsString($defaultText, $client->getCrawler()->filter('body')->text());
         } finally {
             if ($planDeVie && $planDeVie->getPurpose() && $originalStatement !== null) {
                 $planDeVie->getPurpose()->setStatement($originalStatement);

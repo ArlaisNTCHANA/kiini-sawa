@@ -292,7 +292,13 @@
 
                     <div style="display: flex; flex-direction: column; gap: 0.5rem;">
                         <label style="font-size: 0.75rem; font-weight: 700; color: var(--fg-light); letter-spacing: 0.05em; text-transform: uppercase;">Mon But de Dieu</label>
-                        <textarea name="purpose_statement" class="wiz-textarea" rows="5" placeholder="{{ eq.avant }} … {{ eq.milieu }} …">{% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% else %}{{ defaultPurposeStatement }}{% endif %}</textarea>
+                        <textarea name="purpose_statement" class="wiz-textarea" rows="5" placeholder="{{ eq.avant }} … {{ eq.milieu }} …">{% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% endif %}</textarea>
+                    </div>
+                    {# But d'attente (04/12/2026) : proposé au choix, jamais écrit à la place du membre #}
+                    <div class="wiz-equation" style="margin-top: 1rem;">
+                        <p class="wiz-equation__example">{{ t('plan_de_vie.but_attente_intro', 'Rien de clair ne vient encore ? Ce n\'est ni un retard, ni un échec. Vous pouvez partir de cette phrase, la garder ou la modifier, et y revenir quand vous verrez plus clair :') }}</p>
+                        <p class="wiz-equation__formula">« {{ but_attente_phrase() }} »</p>
+                        <button type="button" class="wiz-chip" data-phrase="{{ but_attente_phrase() }}" onclick="useWaitingPurpose(this)">{{ t('plan_de_vie.but_attente_bouton', 'Je ne vois pas encore clair : partir de cette phrase') }}</button>
                     </div>
                 </div>
                 {% endif %}
@@ -1725,6 +1731,18 @@
             milieu += ' ';
         }
         textarea.value = box.dataset.eqAvant + ' ' + val('action') + ' ' + milieu + change + box.dataset.eqFin;
+        textarea.focus();
+    }
+
+    // But d'attente : la phrase est placée dans le texte du membre, seulement s'il le choisit
+    function useWaitingPurpose(button) {
+        const textarea = button.closest('[data-step-number]').querySelector('textarea[name="purpose_statement"]');
+        const current = textarea.value.trim();
+        if (current && current !== button.dataset.phrase && !confirm('Remplacer ce que vous avez écrit par cette phrase ?')) {
+            return;
+        }
+        textarea.value = button.dataset.phrase;
+        textarea.dispatchEvent(new Event('input', { bubbles: true }));
         textarea.focus();
     }
 

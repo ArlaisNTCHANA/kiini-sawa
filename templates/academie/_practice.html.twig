@@ -23,6 +23,14 @@
                 <label class="ks-label" for="seance-texte">{{ r.label }}</label>
                 <textarea class="ks-input" id="seance-texte" name="text" rows="4" maxlength="{{ practice.action == 'write_vision' ? 5000 : 2000 }}" required placeholder="{{ r.example }}">{{ draft.text ?? r.text }}</textarea>
                 {% if r.text %}<p class="ks-small" style="margin-top: .4rem;">{{ t('academie.seance.texte_existant', 'C\'est le texte déjà écrit dans votre plan : vous pouvez le reprendre ici.') }}</p>{% endif %}
+                {% if practice.action == 'write_purpose' %}
+                    {# But d'attente (04/12/2026) : proposé au choix, jamais écrit à la place du membre #}
+                    <div class="ks-alert ks-alert--info" style="margin-top: .7rem;">
+                        <p style="margin: 0 0 .4rem;">{{ t('plan_de_vie.but_attente_intro', 'Rien de clair ne vient encore ? Ce n\'est ni un retard, ni un échec. Vous pouvez partir de cette phrase, la garder ou la modifier, et y revenir quand vous verrez plus clair :') }}</p>
+                        <p style="margin: 0 0 .5rem;"><em>« {{ but_attente_phrase() }} »</em></p>
+                        <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" data-phrase="{{ but_attente_phrase() }}" onclick="const t = document.getElementById('seance-texte'); if (!t.value.trim() || t.value.trim() === this.dataset.phrase || confirm('Remplacer ce que vous avez écrit par cette phrase ?')) { t.value = this.dataset.phrase; t.dispatchEvent(new Event('input', { bubbles: true })); t.focus(); }">{{ t('plan_de_vie.but_attente_bouton', 'Je ne vois pas encore clair : partir de cette phrase') }}</button>
+                    </div>
+                {% endif %}
                 {% if practice.action == 'write_vision' %}
                     <label class="ks-label" for="seance-horizon" style="margin-top: .7rem;">{{ t('academie.seance.horizon', 'À quel horizon ?') }}</label>
                     <input class="ks-input" id="seance-horizon" name="horizon" maxlength="50" value="{{ draft.horizon ?? r.horizon }}" placeholder="5 ans">

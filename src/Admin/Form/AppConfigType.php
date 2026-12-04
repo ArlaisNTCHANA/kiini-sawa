@@ -19,8 +19,8 @@ class AppConfigType extends AbstractType
     {
         $builder
             ->add('defaultPurposeStatement', TextareaType::class, [
-                'label' => 'But de Dieu par défaut',
-                'help' => 'Texte proposé par défaut aux utilisateurs n\'ayant pas encore défini leur raison d\'être.',
+                'label' => 'But d\'attente proposé',
+                'help' => 'Proposé au choix à qui ne discerne pas encore clairement le But de Dieu pour sa vie (bouton « Partir de cette phrase »). Il n\'est jamais écrit à la place du membre. Gardez le début « En attendant de discerner » : c\'est à lui que l\'application reconnaît un but d\'attente.',
                 'required' => true,
                 'attr' => ['rows' => 4, 'placeholder' => 'En attendant de discerner...'],
             ])

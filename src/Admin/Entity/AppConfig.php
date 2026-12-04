@@ -159,7 +159,7 @@ class AppConfig
     private ?string $paymentNotificationEmail = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $defaultPurposeStatement = 'En attendant de discerner plus clairement le but de Dieu pour ma vie, je choisis de faire fructifier fidèlement les capacités qu’Il m’a déjà confiées afin d’apporter soutien, valeur et impact positif aux personnes placées sur mon chemin';
+    private ?string $defaultPurposeStatement = \App\PlanDeVie\Service\WaitingPurpose::DEFAULT;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $resendFromEmail = null;
@@ -628,7 +628,7 @@ class AppConfig
 
     public function getDefaultPurposeStatement(): ?string
     {
-        return $this->defaultPurposeStatement ?? 'En attendant de discerner plus clairement le but de Dieu pour ma vie, je choisis de faire fructifier fidèlement les capacités qu’Il m’a déjà confiées afin d’apporter soutien, valeur et impact positif aux personnes placées sur mon chemin';
+        return $this->defaultPurposeStatement ?? \App\PlanDeVie\Service\WaitingPurpose::DEFAULT;
     }
 
     public function setDefaultPurposeStatement(?string $defaultPurposeStatement): static

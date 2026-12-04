@@ -9,6 +9,22 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — But d'attente : proposé au choix, plus jamais pré-rempli
+
+- **Décision du fondateur** (« On suit tes reco ») : la phrase « En attendant de discerner plus clairement le But de
+  Dieu pour ma vie… » n'est plus pré-remplie ni affichée à la place du But d'un membre. Elle est **proposée** par un
+  bouton « Je ne vois pas encore clair : partir de cette phrase » (assistant étape 1, séance « Le But de Dieu » des
+  parcours), que le membre garde ou modifie. Fidèle au livre, chapitre 4 (« La clarté vient en marchant »).
+- Nouvelle formulation (« But de Dieu », « soutien et valeur », « qu'Il place sur mon chemin ») :
+  `WaitingPurpose::DEFAULT`, migration `Version20261204220000` (texte d'origine seulement). Toujours réglable dans
+  Admin › Réglages (« But d'attente proposé »).
+- **But d'attente reconnu** à son début (« En attendant de discerner », ou les 4 premiers mots de la phrase réglée) :
+  `App\PlanDeVie\Service\WaitingPurpose`, Twig `but_attente()` / `but_attente_phrase()`. Rappel doux sur la carte
+  du Plan de Vie et dans la revue du mois (PRO). Les membres qui avaient enregistré l'ancienne phrase pré-remplie sont
+  reconnus aussi.
+- But vide : « Pas encore écrit » + lien vers l'assistant (Plan de Vie, documents des 5 plans).
+- Tests : `tests/PlanDeVie/WaitingPurposeTest.php` ; `UserPlanControllerTest` adapté. Suite : 762 tests OK.
+
 ## 04/12/2026 — Le livre, source unique (étape 3) : chantier clos
 
 - **Surveillance** : `tests/Methode/BookFiguresTest.php` (constante `COPIED`) vérifie aussi 5 phrases du livre recopiées

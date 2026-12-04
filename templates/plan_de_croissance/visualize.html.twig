@@ -292,7 +292,7 @@
         <div class="section-header">1. Intention & Raison d'être</div>
         <div style="font-size: 0.72rem; font-weight: 800; color: #66706A; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">But de Dieu / Mission de vie</div>
         <div class="statement-box">
-            « {% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% else %}{{ defaultPurposeStatement }}{% endif %} »
+            {% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}« {{ planDeVie.purpose.statement }} »{% else %}{{ t('plan_de_vie.but_vide_document', 'Pas encore écrit.') }}{% endif %}
         </div>
         <div style="font-size: 0.72rem; font-weight: 800; color: #66706A; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Mon intention : ce que je veux devenir</div>
         <div style="padding: 20px; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 12px; line-height: 1.6; font-size: 1.05rem; color: #44403c; margin-bottom: 25px;">

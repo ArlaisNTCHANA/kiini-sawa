@@ -395,7 +395,7 @@
     <section class="no-break">
         <div class="section-header">1. But de Dieu pour ma vie</div>
         <div class="statement-box">
-            « {% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% else %}{{ defaultPurposeStatement }}{% endif %} »
+            {% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}« {{ planDeVie.purpose.statement }} »{% else %}{{ t('plan_de_vie.but_vide_document', 'Pas encore écrit.') }}{% endif %}
         </div>
     </section>
 
