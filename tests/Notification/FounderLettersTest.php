@@ -112,6 +112,12 @@ class FounderLettersTest extends WebTestCase
         $this->assertSelectorTextContains('body', $user->getEmail());
         $this->assertSelectorTextContains('body', 'Essai SIGNUP');
 
+        // L'essai part avec l'expéditeur de la vraie lettre
+        $client->request('POST', '/admin/emails/automatiques/'.$a->getId().'/essai', ['_csrf_token' => \App\Tests\Support\FixedCsrfTokenManager::VALUE]);
+        $essai = array_values(array_filter($this->getMailerMessages(), fn ($m) => str_starts_with((string) $m->getSubject(), '[Essai]')))[0];
+        $this->assertSame('Arlais NTCHANA', $essai->getFrom()[0]->getName());
+        $this->assertSame('contact@kiinisawa.com', $essai->getFrom()[0]->getAddress());
+
         $client->request('GET', '/admin/emails/automatiques/'.$a->getId());
         $this->assertSelectorTextContains('body', 'Derniers envois');
         $this->assertSelectorTextContains('body', $user->getEmail());

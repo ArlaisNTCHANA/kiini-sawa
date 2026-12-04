@@ -305,12 +305,13 @@ class EmailPreviewAdminController extends AbstractController
     }
 
     #[Route('/automatiques/{id}/essai', name: '_auto_test', requirements: ['id' => '\d+'], methods: ['POST'], priority: 10)]
-    public function testAutomation(EmailAutomation $a, Request $request, MailerInterface $mailer, #[Autowire('%app.mailer_from%')] string $from): Response
+    public function testAutomation(EmailAutomation $a, Request $request, MailerInterface $mailer, #[Autowire('%app.mailer_from%')] string $from, #[Autowire('%app.founder_from%')] string $founderFrom): Response
     {
         $me = $this->getUser();
         if (!$this->badToken($request) && $me instanceof User) {
             $context = $this->automations->context($a, $me);
-            $mail = (new TemplatedEmail())->from(Address::create($from))->to((string) $me->getEmail())
+            // L'essai part comme la vraie lettre : une lettre d'Arlais vient de « Arlais NTCHANA <contact@…> » (04/12/2026)
+            $mail = (new TemplatedEmail())->from(Address::create($a->isFounderLetter() ? $founderFrom : $from))->to((string) $me->getEmail())
                 ->subject('[Essai] '.EmailText::subject($a->getKey(), $a->getSubject(), $context))
                 ->htmlTemplate(EmailText::TEMPLATE)->context($this->automations->templateContext($a, $context) + ['unsubscribeUrl' => null]);
             $mail->getHeaders()->addTextHeader('X-KS-Essai', '1');

@@ -9,6 +9,11 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Essai d'une lettre d'Arlais : même expéditeur que la vraie lettre
+
+- Essai du fondateur : il arrivait de « KIINI SAWA <bonjour@kiinisawa.com> » (adresse générale `MAILER_FROM` du serveur), alors que la vraie lettre part de « Arlais NTCHANA <contact@kiinisawa.com> » (`app.founder_from`, vérifié en production). `testAutomation` prend désormais l'expéditeur de la lettre. Réponses : contact@ dans les deux cas (`mailer.yaml`).
+- Adresses en production (lues le 04/12/2026, paramètres seuls) : lettres d'Arlais contact@, autres e-mails bonjour@ (pas noreply@, valeur par défaut du code).
+
 ## 04/12/2026 — Admin : voir ce qui part à qui
 
 - Demande du fondateur. **Envois récents** (`/admin/emails/envois`, bouton sur Admin › Réglages › Les e-mails) : les 100 derniers e-mails partis (table `email_send`, gardée 90 jours), avec le nom du membre et un lien vers sa fiche. **Derniers envois** (20) sur la fiche de chaque e-mail automatique. Gabarits `notification/admin/sends.html.twig`, `_sends_table.html.twig`.
