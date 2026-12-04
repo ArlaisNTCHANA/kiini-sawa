@@ -9,6 +9,25 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Le livre, source unique (étape 3) : chantier clos
+
+- **Surveillance** : `tests/Methode/BookFiguresTest.php` (constante `COPIED`) vérifie aussi 5 phrases du livre recopiées
+  ailleurs (bilan de saison, feedback, Plan d'Intendance, « De la productivité à la fécondité »), trop courtes pour être
+  des extraits nommés : si le livre change, le test dit où reporter la correction. Les schémas interactifs
+  (`BookFigures`) l'étaient déjà.
+- **Alignement** : trois phrases de « Mon Plan de Vie » reprennent le livre relu (« Quand tu t'y plonges », « ce pour
+  quoi tu existes », « sans l'avis des autres ») : YAML + migration `Version20261204210000` (texte intact seulement).
+- **Mode d'emploi** (à garder) :
+  1. Corriger le livre : modifier le manuscrit, puis `php bin/console app:livre:sync`. Vitrine, assistant, feedback,
+     schéma de l'Équation et parcours de plan suivent ; la commande s'arrête si un passage cité disparaît.
+  2. Citer un nouveau passage : l'entourer dans le manuscrit de `<!-- extrait: cle -->` / `<!-- /extrait -->`
+     (paragraphes entiers, sur leurs propres lignes), synchroniser, puis écrire `[[livre:cle]]` seul sur sa ligne
+     dans la leçon (YAML ; dans la base, par migration). Ailleurs : Twig `livre_extrait('cle')`.
+  3. Hors du mécanisme, volontairement : textes de l'application au vouvoiement (réécrits, modifiables dans
+     Admin › Textes du site), versets bibliques (Segond), passages dans un encadré ou mêlés au texte d'un cours,
+     image `fig_equation.png` et ses textes alternatifs (à refaire à la main si la formule change).
+- Suite : 759 tests OK.
+
 ## 04/12/2026 — Le livre, source unique (étape 2) : les parcours de plan citent le livre
 
 - **38 passages** recopiés mot pour mot dans les 6 parcours de plan (plus l'Équation du But) sont devenus des extraits
