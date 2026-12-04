@@ -1,0 +1,73 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Utilisation{% endblock %}
+{% block page_title %}Utilisation{% endblock %}
+{% block page_lead %}Ce qui est utilisé dans l'application, jamais par qui : des totaux par jour, sans nom ni suivi des personnes. Les administrateurs ne sont pas comptés.{% endblock %}
+{% macro change(v) %}{% if v is null %}<span class="ks-small">—</span>{% else %}<span class="{{ v > 0 ? 'ks-text-success' : (v < 0 ? 'ks-text-danger' : '') }}">{{ v > 0 ? '↑ ' : (v < 0 ? '↓ ' : '') }}{{ v|abs }} %</span>{% endif %}{% endmacro %}
+{% block content %}
+{% import _self as m %}
+<div class="ks-stack">
+    <div class="ks-stat-grid">
+        <div class="ks-stat"><div class="ks-stat__value">{{ headline.today }}</div><div class="ks-stat__label">membres venus aujourd'hui</div></div>
+        <div class="ks-stat"><div class="ks-stat__value">{{ headline.week }}</div><div class="ks-stat__label">venus ces 7 derniers jours</div></div>
+        <div class="ks-stat"><div class="ks-stat__value">{{ headline.month }}</div><div class="ks-stat__label">venus ces 30 derniers jours</div></div>
+        <div class="ks-stat"><div class="ks-stat__value">{{ headline.loyalty is null ? '—' : headline.loyalty ~ ' %' }}</div><div class="ks-stat__label">fidélité : venus du mois aussi venus cette semaine</div></div>
+    </div>
+
+    {% if since is null %}
+        <p class="ks-alert ks-alert--info">Les rubriques et les chapitres sont comptés depuis la mise en ligne de cette page : les premiers chiffres apparaîtront après les premières visites des membres.</p>
+    {% else %}
+        <p class="ks-muted">Rubriques et chapitres comptés depuis le {{ since|date('d/m/Y') }}. Une ouverture n'est pas une lecture complète : une page ouverte puis fermée compte aussi.</p>
+    {% endif %}
+
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="users"></i> Membres venus chaque jour (90 jours)</h2>
+        <div style="position: relative; height: 240px;">
+            <canvas data-controller="chart" data-chart-type-value="line" data-chart-data-value='{{ chart|json_safe }}' aria-label="Membres venus chaque jour sur 90 jours"></canvas>
+        </div>
+    </section>
+
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="layout-grid"></i> Les rubriques les plus utilisées (30 derniers jours)</h2>
+        <div class="ks-table-wrap">
+            <table class="ks-table ks-table--cards">
+                <thead><tr><th>Rubrique</th><th class="is-num">Ouvertures</th><th class="is-num">Par rapport aux 30 jours d'avant</th></tr></thead>
+                <tbody>{% for s in sections %}<tr><td>{{ s.label }}</td><td data-label="Ouvertures" class="is-num">{{ s.hits }}</td><td data-label="Évolution" class="is-num">{{ m.change(s.change) }}</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="book-open"></i> Les chapitres du livre KIINI (30 derniers jours)</h2>
+        <div class="ks-table-wrap">
+            <table class="ks-table ks-table--cards">
+                <thead><tr><th>Chapitre</th><th class="is-num">Ouvertures</th><th class="is-num">Par rapport aux 30 jours d'avant</th></tr></thead>
+                <tbody>{% for c in chapters %}<tr><td>{{ c.label }}</td><td data-label="Ouvertures" class="is-num">{{ c.hits }}</td><td data-label="Évolution" class="is-num">{{ m.change(c.change) }}</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </section>
+
+    {% if since is not null and rare is not empty %}
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="eye-off"></i> Les rubriques peu visitées</h2>
+        <p class="ks-muted" style="margin-bottom: .75rem;">Ouvertes moins de 10 fois en 30 jours : peut-être difficiles à trouver, ou peu utiles.</p>
+        <p>{% for s in rare %}<span class="ks-badge">{{ s.label }} · {{ s.hits }}</span> {% endfor %}</p>
+    </section>
+    {% endif %}
+
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="clock"></i> Dernières visites</h2>
+        <p class="ks-muted" style="margin-bottom: .75rem;">Les 20 membres venus le plus récemment. Seule la date de leur dernière visite est connue, jamais ce qu'ils ont fait.</p>
+        {% if lastVisits is empty %}<p class="ks-muted">Aucune visite pour l'instant.</p>{% else %}
+        <div class="ks-table-wrap">
+            <table class="ks-table ks-table--cards">
+                <thead><tr><th>Membre</th><th>Dernière visite</th></tr></thead>
+                <tbody>{% for v in lastVisits %}<tr>
+                    <td><a href="{{ path('admin_users_show', {id: v.id}) }}">{{ v.firstName ?: v.email }}</a>{% if v.firstName %} <span class="ks-small">{{ v.email }}</span>{% endif %}</td>
+                    <td data-label="Dernière visite">{{ v.lastActiveAt|date('d/m/Y à H\\hi') }}</td>
+                </tr>{% endfor %}</tbody>
+            </table>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -119,7 +119,9 @@ class AcademyAdminController extends AbstractController
     public function export(CourseExporter $exporter, int $id, string $format): Response
     {
         $course = $this->find(Course::class, $id);
-        set_time_limit(120);
+        if ('cli' !== \PHP_SAPI) {
+            set_time_limit(120); // pages web seulement : en ligne de commande (tests), la limite valait pour toute la suite
+        }
 
         return new Response($exporter->export($course, $format), 200, [
             'Content-Type' => $exporter->contentType($format),

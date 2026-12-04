@@ -9,6 +9,24 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Admin › Utilisation : ce qui est utilisé, jamais par qui
+
+- Décision du fondateur : mesurer l'usage sans surveiller les personnes. Nouvelle page **Admin › Les chiffres › Utilisation** (`/admin/utilisation`, `Media/Controller/Admin/UsageAdminController`, `templates/media/admin/usage.html.twig`).
+- Deux totaux par jour, sans aucun identifiant (migration `Version20261204170000`) :
+  - `usage_count(day, section, hits)` : rubriques ouvertes par les membres, et chapitres du livre KIINI (`livre:<slug>`, seulement les vrais chapitres de `BookLibrary::CHAPTERS`). Le comptage est fait par `Media/EventSubscriber/UsageSubscriber`, après l'envoi de la page. Ne sont pas comptés : les administrateurs, les pré-chargements (`Sec-Purpose`, `Purpose`), les cadres Turbo, ce qui n'est pas du HTML et ce qui ne renvoie pas un code 200.
+  - `daily_active(day, members)` : +1 à la première visite du jour d'un membre (hors administrateurs), dans `Compte/Security/LastActivitySubscriber`.
+- La correspondance entre pages et rubriques est dans `UsageReport::SECTIONS` (préfixes de noms de routes). **Une nouvelle rubrique doit y être ajoutée**, sinon elle n'est pas comptée.
+- La page affiche :
+  - les membres venus aujourd'hui, sur 7 jours et sur 30 jours, et la fidélité (venus sur 7 jours ÷ venus sur 30 jours), calculés depuis `user.last_active_at` ;
+  - une courbe sur 90 jours ;
+  - les rubriques et les chapitres sur 30 jours, avec l'évolution par rapport aux 30 jours précédents ;
+  - les rubriques ouvertes moins de 10 fois ;
+  - les 20 dernières visites (prénom, date) : rien de plus que la date de dernière visite, déjà affichée dans Admin › Utilisateurs.
+- Ce qui n'est **pas** fait, volontairement : pas d'historique des connexions par personne, pas de parcours individuel, pas d'outil extérieur. L'entité `UserSession` reste dormante.
+- Politique de confidentialité **v4** (`legal.confidentialite_v4`) : nouvelle section « Mesure de l'utilisation » et nouvelle durée de conservation (totaux sans limite).
+- Correction au passage : `AcademyAdminController::export` appelait `set_time_limit(120)`, ce qui coupait toute la suite de tests en ligne de commande. L'appel est maintenant réservé aux pages web.
+- Tests : `tests/Media/UsageTest.php` (6). La suite complète passe (749).
+
 ## 04/12/2026 — Brevo : contact@ validé comme expéditeur
 
 - L'essai de la lettre « Un an » n'arrivait pas : Brevo refusait l'envoi (« the sender you used contact@kiinisawa.com is not valid »). Le site, lui, n'enregistrait aucune erreur, car Brevo accepte d'abord le message et le refuse ensuite ; seul le journal Brevo (Transactionnel › Journaux) le montre.
