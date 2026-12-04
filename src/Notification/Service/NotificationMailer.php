@@ -52,6 +52,9 @@ final class NotificationMailer
             if (null !== $emailKey) {
                 $email->getHeaders()->addTextHeader('X-KS-Email', $emailKey);
             }
+            if (null !== $from) {
+                $email->getHeaders()->addTextHeader('X-KS-Lettre', '1'); // lettre d'Arlais : jamais retenue par la limite du jour
+            }
             if (!\in_array($type, [NotificationType::PAYMENT_VALIDATED, NotificationType::PAYMENT_REJECTED, NotificationType::PAYMENT_REFUNDED], true)) {
                 $email->getHeaders()->addTextHeader('List-Unsubscribe', '<'.$unsubscribe.'>');
             }

@@ -1,0 +1,14 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Envois récents · Les e-mails{% endblock %}
+{% block page_title %}Envois récents{% endblock %}
+{% block page_lead %}Les 100 derniers e-mails partis, tous confondus : lettres d'Arlais, e-mails automatiques, rappels et e-mails demandés par les membres. L'historique est gardé 90 jours{{ since ? ' (depuis le ' ~ since ~ ')' }}.{% endblock %}
+
+{% block content %}
+<div class="ks-stack">
+    <p><a href="{{ path('admin_emails') }}" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="arrow-left"></i> Tous les e-mails</a></p>
+    <section class="ks-card">
+        {% include 'notification/admin/_sends_table.html.twig' with {sends: sends, showLabel: true} only %}
+    </section>
+</div>
+{% endblock %}

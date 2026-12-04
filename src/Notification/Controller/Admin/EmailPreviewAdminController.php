@@ -267,6 +267,13 @@ class EmailPreviewAdminController extends AbstractController
         return $this->redirectToRoute('admin_emails_show', ['key' => $key, 'version' => $draft ? 'brouillon' : null]);
     }
 
+    /** Envois récents (04/12/2026, demande du fondateur : « voir ce qui part à qui ») : les 100 derniers, tous e-mails confondus. */
+    #[Route('/envois', name: '_sends', methods: ['GET'], priority: 10)]
+    public function sends(): Response
+    {
+        return $this->render('notification/admin/sends.html.twig', ['sends' => $this->recentSends(null, 100), 'since' => $this->countingSince()]);
+    }
+
     // ── E-mails automatiques ──────────────────────────────────────────────────────────────────────────────────────
 
     #[Route('/automatiques/nouveau', name: '_auto_new', methods: ['GET', 'POST'], priority: 10)]
@@ -359,6 +366,8 @@ class EmailPreviewAdminController extends AbstractController
             'triggers' => EmailAutomation::TRIGGERS, 'audiences' => EmailAutomation::AUDIENCES, 'senders' => EmailAutomation::SENDERS,
             'preview' => null !== $a->getId() ? $this->automations->preview($a, new \DateTimeImmutable('today')) : null,
             'sent' => null !== $a->getId() ? $this->stats()[$a->getKey()] ?? ['week' => 0, 'month' => 0] : null,
+            'sends' => null !== $a->getId() ? $this->recentSends($a->getKey(), 20) : [],
+            'isDraft' => AutomationSender::isDraft($a),
             'fields' => array_keys(EmailText::fields('auto_0')),
         ]);
     }
@@ -404,6 +413,35 @@ class EmailPreviewAdminController extends AbstractController
         }
 
         return ['subject' => (string) $mail->getSubject(), 'html' => $this->renderView((string) $mail->getHtmlTemplate(), $mail->getContext())];
+    }
+
+    /**
+     * Derniers envois (table email_send, gardée 90 jours) : date, e-mail, destinataire et sa fiche s'il a un compte.
+     *
+     * @return list<array{at: string, label: string, recipient: string, userId: ?int, name: ?string}>
+     */
+    private function recentSends(?string $key, int $limit): array
+    {
+        try {
+            $rows = $this->db->fetchAllAssociative(
+                'SELECT s.sent_at, s.email_key, s.recipient, u.id AS uid, p.first_name FROM email_send s LEFT JOIN `user` u ON u.email = s.recipient LEFT JOIN user_profile p ON p.user_id = u.id'
+                .(null !== $key ? ' WHERE s.email_key = :k' : '').' ORDER BY s.sent_at DESC, s.id DESC LIMIT '.max(1, $limit),
+                null !== $key ? ['k' => $key] : [],
+            );
+        } catch (\Throwable) {
+            return [];
+        }
+        $labels = array_map(fn (array $e) => $e['label'], $this->catalog->all());
+        foreach ($this->em->getRepository(EmailAutomation::class)->findAll() as $a) {
+            $labels[$a->getKey()] = $a->getName();
+        }
+        $out = [];
+        foreach ($rows as $r) {
+            $out[] = ['at' => (string) $r['sent_at'], 'label' => $labels[$r['email_key']] ?? (string) $r['email_key'], 'recipient' => (string) $r['recipient'],
+                'userId' => null !== $r['uid'] ? (int) $r['uid'] : null, 'name' => null !== $r['first_name'] && '' !== $r['first_name'] ? (string) $r['first_name'] : null];
+        }
+
+        return $out;
     }
 
     /** @return array<string, array{week: int, month: int}> envois par e-mail, 7 et 30 derniers jours */

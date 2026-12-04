@@ -201,6 +201,18 @@ class EmailControlTest extends WebTestCase
         $this->assertCount(1, $this->sentTo($user), 'Le deuxième e-mail automatique du jour est retenu');
         static::getContainer()->get(\App\Compte\Service\AccountMailer::class)->sendVerificationCode($user, '654321');
         $this->assertCount(2, $this->sentTo($user), 'Un e-mail demandé par le membre n\'est jamais retenu');
+
+        // Lettre d'Arlais (04/12/2026) : enregistrée dans les envois, mais jamais retenue par la limite du jour
+        $letter = (new \App\Notification\Entity\EmailAutomation())->setName('Essai lettre limite')->setSender('fondateur')->setTrigger('SIGNUP')->setDays(0)->setAudience('ALL')
+            ->setSubject('Bonjour {prénom}')->setBody("Bonjour {prénom},\n\nUn mot.\n\nDonnez du poids à ce qui compte vraiment,");
+        $this->em()->persist($letter);
+        $this->em()->flush();
+        $sender = static::getContainer()->get(\App\Notification\Service\AutomationSender::class);
+        $this->assertTrue($sender->send($letter, $user, $sender->key($letter, 'x')));
+        $this->assertCount(3, $this->sentTo($user), 'Une lettre d\'Arlais part même au-delà de la limite');
+        $this->assertSame(1, (int) $this->em()->getConnection()->fetchOne('SELECT COUNT(*) FROM email_send WHERE email_key = ? AND recipient = ?', [$letter->getKey(), mb_strtolower((string) $user->getEmail())]));
+        $this->em()->remove($letter);
+        $this->em()->flush();
     }
 
     public function testAutomationsReachOnlyNewTriggersOnceAndRespectTheAudience(): void

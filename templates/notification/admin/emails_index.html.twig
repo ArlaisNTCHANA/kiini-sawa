@@ -3,7 +3,7 @@
 {% block title %}Les e-mails{% endblock %}
 {% block page_title %}Les e-mails{% endblock %}
 {% block page_lead %}Tous les e-mails que KIINI SAWA envoie : quand ils partent et combien sont partis. Ouvrez-en un pour le couper, réécrire son texte ou régler son délai. Vous pouvez aussi créer vos propres e-mails automatiques.{% endblock %}
-{% block page_actions %}<a href="{{ path('admin_emails_auto_new') }}" class="ks-btn ks-btn--primary"><i data-lucide="mail-plus"></i> Créer un e-mail automatique</a>{% endblock %}
+{% block page_actions %}<a href="{{ path('admin_emails_sends') }}" class="ks-btn ks-btn--secondary"><i data-lucide="send"></i> Envois récents</a> <a href="{{ path('admin_emails_auto_new') }}" class="ks-btn ks-btn--primary"><i data-lucide="mail-plus"></i> Créer un e-mail automatique</a>{% endblock %}
 
 {% block content %}
 {% set token = csrf_token('admin_emails') %}
@@ -36,7 +36,7 @@
                         <tr>
                             <td><a href="{{ path('admin_emails_auto', {id: a.id}) }}"><strong>{{ a.name }}</strong></a><br><span class="ks-small">{{ a.subject }}</span></td>
                             <td data-label="Quand">{{ a.when }} · {{ constant('App\\Notification\\Entity\\EmailAutomation::AUDIENCES')[a.audience] }}</td>
-                            <td data-label="État">{% if a.enabled %}<span class="ks-badge ks-badge--success">activé</span>{% else %}<span class="ks-badge ks-badge--muted">en pause</span>{% endif %}</td>
+                            <td data-label="État">{% if a.enabled %}<span class="ks-badge ks-badge--success">activé</span>{% else %}<span class="ks-badge ks-badge--muted">en pause</span>{% endif %}{% if '[À ÉCRIRE' in (a.subject ~ ' ' ~ a.body) %} <span class="ks-badge ks-badge--gold">à écrire : ne part pas</span>{% endif %}</td>
                             <td data-label="Envoyés">{{ s.week }} · {{ s.month }}</td>
                         </tr>
                     {% endfor %}

@@ -97,6 +97,33 @@ class FounderLettersTest extends WebTestCase
         $this->assertTrue($sender->send($a, $this->createUser(), 'lettre-pret'), 'Sans passage à écrire, la même lettre part');
     }
 
+    /** Admin (04/12/2026) : voir ce qui part à qui, et pourquoi une lettre « à écrire » ne part pas. */
+    public function testTheAdminSeesWhatWentToWhom(): void
+    {
+        $client = static::getClient();
+        $user = $this->createUser();
+        $a = $this->letter('SIGNUP');
+        $sender = static::getContainer()->get(AutomationSender::class);
+        $this->assertTrue($sender->send($a, $user, $sender->key($a, 'x')));
+
+        $client->loginUser($this->em()->getRepository(User::class)->findOneBy(['email' => 'admin@kiinisawa.com']));
+        $client->request('GET', '/admin/emails/envois');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('body', $user->getEmail());
+        $this->assertSelectorTextContains('body', 'Essai SIGNUP');
+
+        $client->request('GET', '/admin/emails/automatiques/'.$a->getId());
+        $this->assertSelectorTextContains('body', 'Derniers envois');
+        $this->assertSelectorTextContains('body', $user->getEmail());
+        $this->assertSelectorNotExists('.ks-alert--warning');
+
+        $db = $this->em()->getConnection();
+        $db->executeStatement('UPDATE email_automation SET body = ? WHERE id = ?', ["Bonjour {prénom},\n\n[À ÉCRIRE PAR ARLAIS : un vœu.]\n\nDonnez du poids à ce qui compte vraiment,", $a->getId()]);
+        $client->request('GET', '/admin/emails/automatiques/'.$a->getId());
+        $this->assertSelectorTextContains('.ks-alert--warning', 'ne partira pas');
+        $db->executeStatement('UPDATE email_automation SET body = ? WHERE id = ?', ["Bonjour {prénom},\n\nUn mot.\n\nDonnez du poids à ce qui compte vraiment,", $a->getId()]);
+    }
+
     public function testALetterComesFromArlaisCanBeAnsweredAndIsSigned(): void
     {
         $user = $this->createUser();

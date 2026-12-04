@@ -9,6 +9,14 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Admin : voir ce qui part à qui
+
+- Demande du fondateur. **Envois récents** (`/admin/emails/envois`, bouton sur Admin › Réglages › Les e-mails) : les 100 derniers e-mails partis (table `email_send`, gardée 90 jours), avec le nom du membre et un lien vers sa fiche. **Derniers envois** (20) sur la fiche de chaque e-mail automatique. Gabarits `notification/admin/sends.html.twig`, `_sends_table.html.twig`.
+- **Avertissement** sur une lettre qui garde « [À ÉCRIRE » (fiche : « ne partira pas… » ; liste : badge « à écrire : ne part pas »).
+- **Défaut corrigé** : les lettres d'Arlais (clé `lettre-<id>-…`) n'étaient pas enregistrées dans `email_send` (compteurs « Envoyés » à zéro). `EmailRules::keyForNotification` les rattache à `auto_<id>`. En-tête `X-KS-Lettre` : comme avant, une lettre d'Arlais n'est jamais retenue par la limite d'e-mails par jour. Les lettres déjà parties (une bienvenue, ce matin) restent absentes de l'historique.
+- Lecture de production autorisée par le fondateur (04/12/2026, une fois, sans rien modifier) : table `email_automation`, puis un comptage des lettres parties depuis le 03/12 dans `notification` (une bienvenue ; l'anniversaire n'est jamais parti).
+- Tests : `FounderLettersTest::testTheAdminSeesWhatWentToWhom`, `EmailControlTest::testTheDailyCapHoldsBackAutomaticEmailsOnly` (complété). 742 tests OK.
+
 ## 04/12/2026 — Lettres d'Arlais : relecture « tout doit être vrai »
 
 - Le fondateur a activé les lettres lui-même. **Garde-fou** : `AutomationSender::isDraft()`, une lettre dont l'objet ou le texte contient « [À ÉCRIRE » ne part jamais, même activée (la lettre d'anniversaire attend encore le vœu d'Arlais). Test `testADraftNeverLeavesEvenWhenActivated`.

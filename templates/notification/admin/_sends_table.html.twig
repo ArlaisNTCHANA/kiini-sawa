@@ -1,0 +1,22 @@
+{# Derniers envois (04/12/2026) : date, e-mail (si showLabel), destinataire. #}
+{% if sends is empty %}
+    <p class="ks-muted" style="margin: 0;">Aucun envoi enregistré pour l'instant.</p>
+{% else %}
+    <div class="ks-table-wrap">
+        <table class="ks-table ks-table--cards">
+            <thead><tr><th>Date</th>{% if showLabel %}<th>E-mail</th>{% endif %}<th>Destinataire</th></tr></thead>
+            <tbody>
+            {% for s in sends %}
+                <tr>
+                    <td data-label="Date">{{ s.at|date('d/m/Y à H:i') }}</td>
+                    {% if showLabel %}<td data-label="E-mail">{{ s.label }}</td>{% endif %}
+                    <td data-label="Destinataire">
+                        {% if s.userId %}<a href="{{ path('admin_users_show', {id: s.userId}) }}">{{ s.name ?? s.recipient }}</a>{% else %}{{ s.name ?? s.recipient }}{% endif %}
+                        {% if s.name %}<br><span class="ks-small ks-muted">{{ s.recipient }}</span>{% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}

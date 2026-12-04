@@ -58,7 +58,7 @@ final class EmailControlSubscriber
                 return;
             }
             $cap = $this->settings->dailyCap();
-            if ($cap > 0 && ($rules['automatic'] ?? false) && '' !== $recipient && $this->sentToday($recipient) >= $cap) {
+            if ($cap > 0 && ($rules['automatic'] ?? false) && !$headers->has('X-KS-Lettre') && '' !== $recipient && $this->sentToday($recipient) >= $cap) {
                 $this->logger->info('E-mail automatique retenu : limite du jour atteinte', ['email' => $key]);
                 $event->reject();
 

@@ -34,6 +34,18 @@
         </section>
     {% endif %}
 
+    {% if a.id and isDraft %}
+        <div class="ks-alert ks-alert--warning" role="alert">{% if a.enabled %}Cet e-mail est activé, mais{% else %}Cet e-mail{% endif %} ne partira pas tant que le passage « [À ÉCRIRE… ] » reste dans l'objet ou le texte. Remplacez-le par vos mots, puis enregistrez.</div>
+    {% endif %}
+
+    {% if a.id %}
+        <section class="ks-card">
+            <h2 class="ks-card__title"><i data-lucide="send"></i> Derniers envois</h2>
+            {% include 'notification/admin/_sends_table.html.twig' with {sends: sends, showLabel: false} only %}
+            <p class="ks-help" style="margin-bottom: 0;"><a href="{{ path('admin_emails_sends') }}">Voir tous les envois récents</a>.</p>
+        </section>
+    {% endif %}
+
     {% if errors is not empty %}
         <div class="ks-alert ks-alert--danger" role="alert"><ul style="margin: 0;">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
     {% endif %}

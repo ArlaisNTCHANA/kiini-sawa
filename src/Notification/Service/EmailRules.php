@@ -159,6 +159,10 @@ final class EmailRules
         if (null !== $notificationKey && str_starts_with($notificationKey, 'auto-')) {
             return 'auto_'.(int) substr($notificationKey, 5);
         }
+        // Lettre d'Arlais (clé « lettre-<id>-… ») : même e-mail automatique, compté et visible dans les envois (04/12/2026)
+        if (null !== $notificationKey && str_starts_with($notificationKey, 'lettre-')) {
+            return 'auto_'.(int) substr($notificationKey, 7);
+        }
 
         return match ($type) {
             NotificationType::WEEKLY_REVIEW_REMINDER => 'weekly',
