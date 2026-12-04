@@ -27,6 +27,16 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 04/12/2026 — Test d'intrusion web et mobile : aucune faille exploitable
+
+- Rapport : `docs/securite-pentest-2026-12-04.md`.
+- Production testée en lecture seule. Code relu en entier. Attaques réelles sur la copie locale. Application mobile relue.
+- Aucune correction faite : 4 points ouverts, en attente de l'accord du fondateur.
+  - `TRUSTED_PROXIES` derrière le CDN Hostinger, à vérifier.
+  - Limite de taille des images en pixels.
+  - CSP encore permissive.
+  - Contrôle du code administrateur en production.
+
 ## 04/12/2026 — Passation : guides à jour, mobile aligné, consigne de relecture du livre
 
 - **Guides** : `AGENTS.md` § 7 (le livre, source unique : balises d'extraits à garder) et § 8 (ce qui reste ouvert,
