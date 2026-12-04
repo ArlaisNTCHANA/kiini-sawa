@@ -18,17 +18,17 @@ Ignorer ta personnalité dans ton plan de vie, c'est essayer de jouer la partiti
 
 ### Pierre et Paul : deux tempéraments, un seul Évangile
 
-Pierre était impulsif, passionné, prompt à agir avant de réfléchir. Quand Jésus marche sur l'eau et que les disciples restent figés dans la barque, un seul s'élance : Pierre (Matthieu 14:28-29). Quand on vient arrêter Jésus, c'est encore lui qui tire l'épée.
+Pierre était impulsif, passionné, prompt à agir avant de réfléchir. Quand Jésus marche sur l'eau et que les disciples restent figés dans la barque, un seul s'élance : Pierre (Matthieu 14:28-29). Quand on vient arrêter Jésus, c'est encore lui qui tire l'épée (Jean 18:10).
 
 Paul était analytique, rigoureux, théologien dans l'âme. Ses lettres construisent des raisonnements serrés, argument après argument.
 
-Deux manières de penser et de décider qui n'avaient presque rien en commun. Et pourtant, le même Évangile s'est déployé à travers ces deux personnalités, chacune dans son registre. Aucun n'avait besoin de ressembler à l'autre pour être pleinement utile.
+Deux manières de penser et de décider qui n'avaient presque rien en commun. Et pourtant, le même Évangile s'est déployé à travers ces deux personnalités, chacune dans son registre. Aucun des deux n'avait besoin de ressembler à l'autre pour être pleinement utile.
 
 ### Moïse : la faiblesse qui fait partie de l'appel
 
 Moïse manquait cruellement de confiance en ses capacités oratoires. Il le dit lui-même à Dieu, comme une objection, devant le buisson ardent (Exode 4:10). Et pourtant, Dieu l'appelle à affronter Pharaon et à conduire un peuple entier.
 
-Sa personnalité n'était pas un obstacle à son appel ; elle en faisait partie. Parce qu'il ne pouvait pas s'appuyer sur son éloquence, il a appris à s'appuyer sur Dieu, et Dieu lui a donné Aaron comme complément. Ta personnalité te dit aussi de qui tu as besoin autour de toi.
+Sa personnalité n'était pas un obstacle à son appel ; elle en faisait partie. Parce qu'il ne pouvait pas s'appuyer sur son éloquence, il a appris à s'appuyer sur Dieu, et Dieu, non sans colère devant ses refus, lui a donné Aaron comme porte-parole (Exode 4:14-16). Ta personnalité te dit aussi de qui tu as besoin autour de toi.
 
 ### Les cinq grands traits
 
@@ -50,7 +50,7 @@ Ces traits sont assez stables à l'âge adulte, ce qui en fait un point d'appui 
 
 Tu as peut-être entendu parler des quatre tempéraments, très populaires dans les milieux chrétiens : le sanguin enthousiaste et sociable, le colérique déterminé, le mélancolique réfléchi et perfectionniste, le flegmatique calme et conciliant. Ce vocabulaire reste utile pour décrire rapidement des tendances.
 
-Mais il faut savoir que cette théorie remonte à la médecine grecque antique, fondée sur l'idée que quatre liquides du corps gouvernaient le caractère. La médecine l'a abandonnée depuis longtemps, et la psychologie moderne ne l'a jamais validée. Garde-la comme un langage familier de conversation, pas comme un modèle scientifique.
+Sache toutefois que cette théorie remonte à la médecine grecque antique, fondée sur l'idée que quatre « humeurs », des liquides du corps, gouvernaient le caractère. La médecine l'a abandonnée depuis longtemps, et la psychologie moderne ne l'a jamais validée. Garde-la comme un langage familier de conversation, pas comme un modèle scientifique.
 
 ### Personnalité et caractère : ne pas confondre
 

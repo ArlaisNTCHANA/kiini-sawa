@@ -12,7 +12,7 @@ Jésus raconte l'histoire d'un maître qui, avant de partir en voyage, confie se
 
 À son retour, le maître demande des comptes. Et la justification du troisième serviteur est révélatrice : « j'ai eu peur, et je suis allé cacher ton talent dans la terre » (Matthieu 25:25).
 
-Remarque trois choses. D'abord, chacun a reçu quelque chose : personne n'a les mains vides. Ensuite, les quantités sont différentes, et le maître ne reproche à personne d'avoir moins que l'autre. Enfin, ce qui est condamné n'est pas la petite quantité, c'est la peur qui enterre. Le problème n'est jamais d'avoir peu. Le problème est de ne rien en faire.
+Remarque trois choses. D'abord, chacun a reçu quelque chose : personne n'a les mains vides. Ensuite, les quantités sont différentes, et le maître ne reproche à personne d'avoir moins que les autres. Enfin, le maître ne condamne pas la petite quantité, mais la peur qui enterre.
 
 ### Dons, talents, compétences
 
@@ -26,9 +26,9 @@ Dans ton plan de vie, tu peux considérer talents et dons ensemble : tout don et
 
 ### Le principe de la nature manifeste
 
-Ton meilleur atout, c'est ce que tu fais naturellement, sans effort conscient. Ce n'est pas forcément ce pour quoi tu as été formé. C'est ce qui se manifeste même quand tu ne l'as pas prévu.
+Ton meilleur atout, c'est ce que tu fais naturellement, sans effort conscient. Il ne vient pas forcément de ta formation : il se manifeste même quand tu ne l'as pas prévu.
 
-Reprends Joseph. À dix-sept ans, personne ne lui avait appris la gestion. Mais face à n'importe quelle situation désordonnée, son intelligence organisationnelle s'activait. C'était sa nature, et c'était son talent.
+Reprends l'exemple de Joseph. À dix-sept ans, personne ne lui avait appris la gestion. Mais face à n'importe quelle situation désordonnée, son intelligence organisationnelle s'activait. C'était sa nature, et c'était son talent.
 
 Le piège, c'est que tes dons te semblent faciles, tellement faciles que tu sous-estimes leur valeur. Tu penses : « Tout le monde peut faire ça. » Non. Ce qui est naturel pour toi est souvent une montagne pour les autres.
 
@@ -40,13 +40,13 @@ Le piège, c'est que tes dons te semblent faciles, tellement faciles que tu sous
 
 **2. Ce qui te coûte peu mais rapporte beaucoup.** Les tâches que tu accomplis vite et bien, pendant que d'autres peinent.
 
-**3. Ce que tu faisais spontanément dans l'enfance.** L'enfance est le laboratoire du but. Avant que la société te dise ce que tu « devrais » aimer : organiser les autres, raconter des histoires, soigner, réparer, créer de tes mains ?
+**3. Ce que tu faisais spontanément dans l'enfance.** L'enfance est le laboratoire du but. Avant que la société te dise ce que tu « devrais » aimer, que faisais-tu spontanément : organiser les autres, raconter des histoires, soigner, réparer, créer de tes mains ?
 
 **4. Les moments où tu étais « dans la zone ».** Ces moments où tout coulait de source, où tu donnais le meilleur de toi sans t'épuiser.
 
 ### Les dons spirituels
 
-Pour le croyant, les dons spirituels décrits en Romains 12, 1 Corinthiens 12 et Éphésiens 4 sont une dimension essentielle. Ils ne remplacent pas les talents naturels. Ils les sanctifient et les orientent vers le Royaume. En voici quelques-uns, à titre d'exemples :
+Pour le croyant, les dons spirituels décrits en Romains 12, 1 Corinthiens 12 et Éphésiens 4 sont une dimension essentielle. Ils ne remplacent pas les talents naturels. Ils les sanctifient et les orientent vers le Royaume. En voici quelques-uns :
 
 - **Prophétie** : discerner ce que Dieu dit dans une situation et le communiquer pour édifier.
 - **Service** : trouver sa joie dans le soutien pratique des autres.
@@ -59,14 +59,14 @@ Quand tes talents naturels et tes dons spirituels s'alignent, tu entres dans une
 
 Une précision : ne cherche pas à t'étiqueter sans l'avis des autres. Les dons spirituels se confirment dans la communauté, par le fruit qu'ils portent chez les autres. Demande à tes responsables et à tes frères et sœurs ce qu'ils observent.
 
-Pour moi, ce sont **la gouvernance, la structuration et l'organisation**. Mettre de l'ordre, poser des règles claires, organiser une équipe ou un projet me semblait si naturel que je n'y voyais pas un talent. Ce sont les autres qui me l'ont fait remarquer.
+Mes talents à moi, ce sont **la gouvernance, la structuration et l'organisation**. Mettre de l'ordre, poser des règles claires, organiser une équipe ou un projet me semblait si naturel que je n'y voyais pas un talent. Ce sont les autres qui me l'ont fait remarquer.
 
 C'est ce que nous avons vu avec Joseph et Néhémie : ce qui coule de source chez toi est souvent la trace de ta fonction.
 
 ### Le Sanctuaire : l'inventaire de tes dons
 
 1. Qu'est-ce que les gens te demandent le plus souvent de faire ou d'expliquer ?
-2. Pour quoi as-tu été félicité plusieurs fois sans l'avoir cherché ?
+2. Quelles qualités t'a-t-on souvent reconnues, sans que tu les cherches ?
 3. Quelle tâche fais-tu vite et bien, alors qu'elle épuise les autres ?
 4. Quels moments « dans la zone » te reviennent ?
 5. Parmi les dons spirituels cités, lesquels reconnais-tu en toi ? Lesquels les autres reconnaissent-ils ?
@@ -78,7 +78,7 @@ Envoie ensuite ce message à trois personnes qui te connaissent bien : *« Selon
 
 Dans la section **Dons & Talents** :
 
-- **Mes 3 talents naturels principaux**, avec une situation où chacun s'est manifesté.
+- **Mes trois talents naturels principaux**, avec une situation où chacun s'est manifesté.
 - **Mes dons spirituels**, confirmés par la communauté.
 - **Le talent que je déterre cette saison**, et ce que je vais en faire.
 

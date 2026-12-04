@@ -6,7 +6,7 @@
 
 J'avais pris ma décision. Après d'innombrables questionnements, j'étais convaincu que c'était avec Laprincesse que je voulais passer le reste de ma vie. Il ne restait plus qu'à lui demander sa main. Le problème, c'est que je n'avais aucune expérience en la matière, et que j'avais très peur d'essuyer un refus.
 
-Je suis d'abord allé voir mon père. « Mon fils, c'est simple : tu parles à ta mère, elle ira voir sa mère ; ensuite j'irai voir son père, et tu pourras l'épouser. » Mes parents s'étaient mariés à l'époque où la télévision était en noir et blanc. Je me suis tourné vers des amis déjà mariés. Tous m'ont félicité de venir prendre conseil. Leurs conseils, je les attends encore.
+Je suis d'abord allé voir mon père. « Mon fils, c'est simple : tu parles à ta mère, elle ira voir sa mère ; ensuite j'irai voir son père, et tu pourras l'épouser. » Mes parents s'étaient mariés à l'époque où la télévision était en noir et blanc. Je me suis tourné vers des amis déjà mariés. Tous m'ont félicité d'être venu prendre conseil. Leurs conseils, je les attends encore.
 
 Alors j'ai élaboré un plan. **Première tentative** : un concert. Je m'étais imaginé les projecteurs braqués sur nous, les chanteurs s'arrêtant pour annoncer que j'avais une question importante à poser. En réalité, j'ai passé la soirée à me dire « après cette chanson, je me lance ». Le concert s'est terminé, et elle m'a remercié pour cette agréable soirée.
 
@@ -28,7 +28,7 @@ Une vision sans objectifs est un beau tableau accroché dans une maison que tu n
 
 ### Les quatre dimensions : Être, Faire, Avoir, Donner
 
-La plupart des gens commencent par ce qu'ils veulent *avoir*. La méthode KIINI propose l'ordre inverse, qui suit le chemin d'une vie alignée :
+La plupart des gens commencent par ce qu'ils veulent *avoir*. La méthode KIINI propose un autre ordre, qui suit le chemin d'une vie alignée :
 
 | Dimension | La question | Exemple |
 | --- | --- | --- |

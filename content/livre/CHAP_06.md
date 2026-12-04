@@ -4,13 +4,13 @@
 
 > « Fais de l'Éternel tes délices, et il te donnera ce que ton cœur désire. » Psaume 37:4
 
-Une vie productive n'est pas forcément une vie vivante. On peut être productif dans une prison : produire, livrer, cocher des cases, sans jamais ressentir la joie de travailler pour ce qui nous passionne. Les passions et les intérêts sont le carburant qui transforme une existence correcte en une vie rayonnante.
+Une vie productive n'est pas forcément une vie pleine. On peut être productif dans une prison : produire, livrer, cocher des cases, sans jamais ressentir la joie de travailler pour ce qui nous passionne. Les passions et les intérêts sont le carburant qui transforme une existence correcte en une vie rayonnante.
 
 Beaucoup de croyants se méfient de leurs passions. On leur a appris que ce qui est agréable est suspect, et que la volonté de Dieu est forcément pénible. Pourtant, le psalmiste relie le désir du cœur et la joie trouvée en Dieu. Quand Dieu est au centre, nos désirs ne sont plus des ennemis : ils deviennent des indices.
 
 ### Passion et intérêt : deux forces complémentaires
 
-Une **passion** est une inclination profonde, presque irrépressible. C'est ce dont tu parles spontanément, ce sur quoi tu as des opinions, de l'énergie, des idées. Quand tu y es plongé, tu perds la notion du temps.
+Une **passion** est une inclination profonde, presque irrépressible. C'est ce dont tu parles spontanément, ce sur quoi tu as des opinions, de l'énergie, des idées. Quand tu t'y plonges, tu perds la notion du temps.
 
 Un **intérêt** est une curiosité durable, moins intense mais tout aussi précieuse. Tu aimes apprendre sur ce sujet, tu y reviens régulièrement, il nourrit ta réflexion sans forcément allumer un feu.
 
@@ -26,9 +26,9 @@ La question n'est donc pas : « Ma passion est-elle assez noble ? » La question
 
 ### Une passion qui traverse les obstacles : William Wilberforce
 
-William Wilberforce aurait pu mener la vie confortable d'un parlementaire britannique du XVIIIe siècle. Mais après sa conversion, une passion l'a consumé : abolir la traite et l'esclavage. Pendant des décennies, il s'est battu au Parlement, moqué, critiqué, épuisé, sans jamais s'éteindre. La traite fut abolie en 1807. Et en juillet 1833, quelques jours avant sa mort, il apprit que la loi abolissant l'esclavage dans l'Empire britannique allait être adoptée.
+William Wilberforce aurait pu mener la vie confortable d'un parlementaire britannique du XVIIIᵉ siècle. Mais après sa conversion, une passion l'a consumé : abolir la traite et l'esclavage. Pendant des décennies, il s'est battu au Parlement, moqué, critiqué, épuisé, sans jamais s'éteindre. La traite a été abolie en 1807. Et en juillet 1833, quelques jours avant sa mort, il a appris que la loi abolissant l'esclavage dans l'Empire britannique allait être adoptée.
 
-Sa passion était plus forte que ses obstacles, parce qu'elle était reliée à un but plus grand que lui.
+Sa passion était plus forte que les obstacles, parce qu'elle était reliée à un but plus grand que lui.
 
 ### Une passion qui se révèle par paliers : Aya Gertrude Konan
 
@@ -36,14 +36,14 @@ La passion n'est pas toujours claire dès le départ. Aya Gertrude Konan a comme
 
 Son parcours ne suit pas une ligne droite. Il avance par paliers, chaque étape ouvrant la porte suivante, sans que la dernière soit visible au départ. C'est souvent ainsi que la passion se révèle : au fil des occasions saisies.
 
-### Les quatre questions de la passion
+### Quatre pistes pour repérer ta passion
 
 Pour identifier tes passions, regarde :
 
 1. **Ce dont tu parles sans t'arrêter.** Le sujet qui te fait oublier l'heure dans une conversation.
 2. **Ce que tu fais quand personne ne te le demande.** Ce que tu lis, regardes, cherches pendant ton temps libre.
 3. **Ce qui te met en colère ou te touche profondément.** Une passion a souvent un revers : ce qui t'indigne. Néhémie a pleuré avant de bâtir.
-4. **Ce que tu ferais même sans être payé.** Non pas parce que l'argent n'a pas d'importance, mais parce que la joie de le faire te suffirait.
+4. **Ce que tu ferais même sans salaire.** Non pas parce que l'argent n'a pas d'importance, mais parce que la joie de le faire te suffirait.
 
 ### Intégrer tes passions dans ton plan
 
@@ -69,13 +69,13 @@ Une mise en garde : une passion n'est pas une autorisation à tout abandonner du
 
 Dans la section **Passions & Intérêts** :
 
-- **Mes 2 ou 3 passions centrales**, et pour chacune : *comment elle peut servir les autres*.
+- **Mes deux ou trois passions centrales**, et pour chacune : *comment elle peut servir les autres*.
 - **Mes intérêts durables**.
 - **Le temps que je leur protège** chaque semaine.
 
 ### À retenir
 
-**La joie est le signal que tu fonctionnes selon ta conception.**
+**La joie est le signal que tu fonctionnes selon ta nature.**
 
 ### Pour les groupes
 

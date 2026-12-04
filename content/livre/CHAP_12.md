@@ -10,7 +10,7 @@ Nous avons tous une capacité remarquable à nous voir plus grands, ou plus peti
 
 ### Une affirmation sans preuve n'est qu'une pensée
 
-Tu peux te répéter chaque matin « je suis courageux » ou « je suis organisé ». Sans preuves, ton esprit continuera de douter. Une affirmation sans preuve reste une pensée positive.
+Tu peux te répéter chaque matin « j'ai du courage » ou « je sais m'organiser ». Sans preuves, ton esprit continuera de douter. Une affirmation sans preuve reste une pensée positive.
 
 La Bible pose un principe simple pour établir la vérité : « Toute affaire se réglera sur la déclaration de deux ou de trois témoins » (2 Corinthiens 13:1). Ce principe s'applique aussi à ce que tu crois de toi-même. Une conviction devient une certitude quand plusieurs témoins concordent.
 
@@ -48,7 +48,7 @@ Même bagarre, mêmes coups, deux récits. Moi, je n'avais vu que les coups reç
 
 Nous interprétons les événements que nous vivons à la lumière des lentilles que nous portons. Parfois, il faut que quelqu'un d'autre nous prête les siennes.
 
-Mais beaucoup de demandes de retour sont trop vagues : « Qu'est-ce que tu penses de moi ? » On reçoit alors des réponses polies, et inutiles.
+Mais beaucoup de demandes de conseil sont trop vagues : « Qu'est-ce que tu penses de moi ? » On reçoit alors des réponses polies, et inutiles.
 
 Une bonne demande de conseil est précise, et porte sur un comportement observable :
 
@@ -60,7 +60,7 @@ Choisis des personnes qui t'aiment assez pour te dire la vérité, et qui t'ont 
 
 Parfois, tu chercheras une preuve et tu n'en trouveras pas. Cette absence est elle-même une information.
 
-Si tu veux être organisé mais qu'aucun fait des trente derniers jours ne le montre, ce trait n'est pas encore une confirmation : c'est un **objectif de croissance**. Il passe alors dans ton Plan de Croissance, que nous ouvrirons au chapitre suivant. C'est ainsi que les deux plans se relient : le Plan de Vie dit qui tu es, le Plan de Croissance travaille l'écart entre ce que tu es et ce que tu veux devenir.
+Si tu veux gagner en organisation mais qu'aucun fait des trente derniers jours ne le montre, ce trait n'est pas encore une confirmation : c'est un **objectif de croissance**. Il passe alors dans ton Plan de Croissance, que nous ouvrirons au chapitre suivant. C'est ainsi que les deux plans se relient : le Plan de Vie décrit qui tu es, le Plan de Croissance travaille l'écart entre ce que tu es et ce que tu veux devenir.
 
 ### Le Sanctuaire : l'avocat du diable
 

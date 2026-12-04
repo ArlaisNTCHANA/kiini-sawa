@@ -6,7 +6,7 @@
 
 Voir et avoir une vision sont deux choses distinctes. Tout le monde voit : nos yeux perçoivent le présent. Mais avoir une vision, c'est voir ce qui n'existe pas encore. C'est tenir dans son esprit une image de l'avenir assez nette pour guider les décisions d'aujourd'hui.
 
-Le livre des Proverbes l'exprime avec force : « Quand il n'y a pas de révélation, le peuple est sans frein » (Proverbes 29:18). Sans image de l'avenir, on se disperse. Chaque sollicitation devient prioritaire, chaque opportunité brillante devient une direction.
+Le livre des Proverbes l'exprime avec force : « Quand il n'y a pas de révélation, le peuple est sans frein » (Proverbes 29:18). Sans image de l'avenir, on se disperse. Chaque sollicitation devient prioritaire, chaque occasion brillante devient une direction.
 
 ### Le but reste, la vision grandit : David
 
@@ -17,12 +17,12 @@ Le but de David, c'est d'être un berger-protecteur. Enfant, il protège les bre
 | Époque | Le but (la nature) | La vision (l'image de l'avenir) | Les actions | L'impact |
 | --- | --- | --- | --- | --- |
 | Bethléem | Protéger et paître | Garder le troupeau d'Isaï | Combattre le lion, l'ours, puis Goliath | Familial |
-| Adullam | Protéger et paître | Conduire une troupe d'hommes en détresse | Les organiser, les protéger | Une communauté |
+| Adullam | Protéger et paître | Conduire une troupe d'hommes en détresse | Les organiser, les protéger | Communautaire |
 | Jérusalem | Protéger et paître | Gouverner la nation d'Israël | Vaincre les Philistins, unifier le royaume | National et générationnel |
 
 Dieu ne change pas le but de David : il change l'échelle de son impact. Le berger qui veillait sur quelques brebis devient le berger d'un peuple entier. Et David comprend que cette élévation n'est pas pour lui : « David reconnut que l'Éternel l'affermissait comme roi d'Israël, et qu'il élevait son royaume à cause de son peuple d'Israël » (2 Samuel 5:12).
 
-C'est une vérité libératrice. Si ta vision change, tu n'as pas perdu ton but. Elle grandit peut-être simplement à la mesure de ta préparation.
+Si ta vision change, tu n'as pas perdu ton but. Elle grandit peut-être simplement à la mesure de ta préparation.
 
 ### Vision personnelle et vision reçue : Néhémie
 
@@ -34,9 +34,9 @@ Remarque l'ordre : le fardeau, la prière, puis la vision. Une vision qui naît 
 
 ### Commencer par le pourquoi
 
-Le consultant Simon Sinek a popularisé une idée que l'on appelle le Cercle d'or : les gens ne s'engagent pas d'abord pour ce que tu fais, mais pour la raison pour laquelle tu le fais. *Pourquoi*, puis *comment*, puis *quoi*.
+Le consultant Simon Sinek a popularisé une idée que l'on appelle le Cercle d'or : les gens ne s'engagent pas d'abord pour ce que tu fais, mais pour le pourquoi de ce que tu fais. *Pourquoi*, puis *comment*, puis *quoi*.
 
-Ta vision, c'est ton pourquoi incarné dans une image de l'avenir. Elle répond à ces questions : quelle différence veux-je faire ? À quoi ressemblera ma vie quand j'aurai pleinement déployé ma fonction ? Qui sera transformé parce que j'aurai vécu ?
+Ta vision, c'est ton pourquoi incarné dans une image de l'avenir. Elle répond à ces questions : quelle différence est-ce que je veux faire ? À quoi ressemblera ma vie quand j'aurai pleinement déployé ma fonction ? Qui sera transformé parce que j'aurai vécu ?
 
 ### Les cinq qualités d'une bonne vision
 
@@ -50,7 +50,7 @@ Ta vision, c'est ton pourquoi incarné dans une image de l'avenir. Elle répond 
 
 Voici un exemple de vision personnelle :
 
-> « Je vois une vie où, à travers mon engagement professionnel, je contribue activement à transformer des vies, tout en bâtissant un mariage équilibré et harmonieux. Mon impact dépasse le cadre professionnel : mon épouse et moi portons ensemble des initiatives qui changent notre communauté. Notre foyer est un lieu de complicité, de croissance mutuelle et d'hospitalité. »
+> « Je me vois, à travers mon engagement professionnel, contribuer activement à transformer des vies, tout en bâtissant un mariage équilibré et harmonieux. Mon impact dépasse le cadre professionnel : mon épouse et moi portons ensemble des initiatives qui changent notre communauté. Notre foyer est un lieu de complicité, de croissance mutuelle et d'hospitalité. »
 
 ### Quand ta vision semble impossible
 

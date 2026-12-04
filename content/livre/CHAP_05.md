@@ -30,27 +30,27 @@ Tes valeurs ne se résument pas à ce que tu cites spontanément en entretien. P
 
 **1. La valeur vécue.** C'est celle qui se manifeste dans tes choix répétés, semaine après semaine, même quand personne ne regarde. Elle ne se proclame pas : elle s'observe dans ton agenda, tes dépenses, tes réactions sous pression.
 
-**2. La valeur déclarée.** C'est celle que tu nommes volontiers, que tu admires chez les autres, mais qui n'a pas encore pris racine dans tes habitudes. Citer l'intégrité, l'admirer chez un mentor, même l'enseigner, ne signifie pas encore la vivre. Il y a une différence immense entre admirer l'intégrité et habiter dans l'intégrité. Cette différence n'est ni un échec ni un mensonge : c'est le point de départ honnête d'un travail à venir.
+**2. La valeur déclarée.** C'est celle que tu nommes volontiers, que tu admires chez les autres, mais qui n'a pas encore pris racine dans tes habitudes. Citer l'intégrité, l'admirer chez un mentor, même l'enseigner, ne signifie pas encore la vivre. Il y a une différence immense entre admirer l'intégrité et vivre l'intégrité au quotidien. Cette différence n'est ni un échec ni un mensonge : c'est le point de départ honnête d'un travail à venir.
 
 **3. La contre-valeur.** C'est la plus inconfortable, et la plus précieuse à identifier : ce qui guide réellement tes comportements sans que tu l'aies jamais choisi. La procrastination. L'évitement du conflit. La comparaison. La peur du regard des autres. Ces forces opèrent dans l'ombre, justement parce que personne ne les revendique.
 
-Un exemple simple : tu déclares « La famille est ma priorité ». Mais ton agenda montre 14 heures de travail par jour et un dimanche sur deux en réunion. Ta valeur vécue, cette saison, c'est le travail. La reconnaître n'est pas une condamnation. C'est la première étape de l'alignement.
+Un exemple simple : tu déclares « La famille est ma priorité ». Mais ton agenda montre quatorze heures de travail par jour et un dimanche sur deux en réunion. Ta valeur vécue, cette saison, c'est le travail. La reconnaître est la première étape de l'alignement, pas une condamnation.
 
 > **L'alignement commence au moment où tu réduis l'écart entre la valeur que tu déclares et la valeur que tu vis.**
 
 ### Les croyances limitantes
 
-Il existe un troisième obstacle intérieur, distinct des contre-valeurs. Une contre-valeur se voit dans un comportement. Une croyance limitante se cache dans une **phrase intérieure**, souvent ancienne, que tu tiens pour un fait alors qu'elle n'est qu'une interprétation figée d'une expérience passée.
+Il existe un autre obstacle intérieur, distinct des contre-valeurs. Une contre-valeur se voit dans un comportement. Une croyance limitante se cache dans une **phrase intérieure**, souvent ancienne, que tu tiens pour un fait alors qu'elle n'est qu'une interprétation figée d'une expérience passée.
 
 - « Je ne suis pas fait pour diriger », après un seul échec mal digéré.
-- « Je ne mérite pas la réussite », hérité d'un environnement familial ou culturel.
+- « Je ne mérite pas la réussite », héritée d'un environnement familial ou culturel.
 - « C'est trop tard pour moi. »
 - « Les gens comme moi ne réussissent pas dans ce domaine. »
 - « L'argent est sale. »
 
-La Bible est pleine de croyances limitantes. Quand Dieu appelle Gédéon, il répond : « Ah ! mon seigneur, avec quoi délivrerai-je Israël ? Voici, ma famille est la plus pauvre en Manassé, et je suis le plus petit dans la maison de mon père » (Juges 6:15). Quand Dieu appelle Moïse, il objecte : « je ne suis pas un homme qui ait la parole facile » (Exode 4:10). Dans les deux cas, Dieu ne nie pas la réalité de leur faiblesse. Il refuse qu'elle ait le dernier mot.
+La Bible montre bien des croyances limitantes. Appelé par Dieu, Gédéon répond : « Ah ! mon seigneur, avec quoi délivrerai-je Israël ? Voici, ma famille est la plus pauvre en Manassé, et je suis le plus petit dans la maison de mon père » (Juges 6:15). Quand Dieu appelle Moïse, il objecte : « je ne suis pas un homme qui ait la parole facile » (Exode 4:10). Dans les deux cas, Dieu ne nie pas la réalité de leur faiblesse. Il refuse qu'elle ait le dernier mot.
 
-Ces croyances ont souvent une part de vérité à leur origine : un échec réel, une parole blessante réellement prononcée. Mais elles se sont figées en verdict permanent sur ce que tu es, alors qu'elles ne décrivaient qu'un moment.
+Ces croyances ont souvent une part de vérité à leur origine : un échec réel, une parole blessante bel et bien prononcée. Mais elles se sont figées en verdict permanent sur ce que tu es, alors qu'elles ne décrivaient qu'un moment.
 
 ### Le recadrage
 
@@ -70,7 +70,7 @@ Repérer une croyance ne suffit pas à la démonter. Ce travail profond se pours
 
 Je connais bien ce mécanisme. Une phrase m'a longtemps accompagné : **« Tout le monde regarde mes moindres faux pas. »** Quand je commettais une erreur, j'avais l'impression qu'on en parlerait pendant des mois.
 
-Cette phrase avait une part de vérité : celui qui conduit les autres est observé, et ses erreurs se remarquent davantage. Mais une telle phrase finit par devenir un verdict. Elle pousse à vouloir tout faire parfaitement avant d'oser, et transforme chaque faux pas en catastrophe.
+Cette phrase avait une part de vérité : celui qui conduit les autres est observé, et ses erreurs se remarquent davantage. Mais, à force d'être répétée, elle finit par devenir un verdict. Elle pousse à vouloir tout faire parfaitement avant d'oser, et transforme chaque faux pas en catastrophe.
 
 Appliquons-lui les quatre temps du recadrage :
 
@@ -97,7 +97,7 @@ Dans la section **Balance interne** :
 
 ### À retenir
 
-**Ta valeur véritable ne se proclame pas. Elle se lit dans ton agenda.**
+**Ta valeur vécue ne se proclame pas. Elle se lit dans ton agenda.**
 
 ### Pour les groupes
 
