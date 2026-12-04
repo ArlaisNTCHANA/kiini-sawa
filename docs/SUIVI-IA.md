@@ -9,6 +9,23 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Le livre, source unique (étape 1) : l'Équation du But vient du livre
+
+- **Principe** : un passage du manuscrit entouré de `<!-- extrait: cle -->` … `<!-- /extrait -->` devient un extrait
+  nommé. `app:livre:sync` les relève dans `content/livre/extraits.json` (texte sans mise en forme) et retire les balises
+  des chapitres publiés. Service `App\Methode\Service\BookExcerpts` ; Twig `livre_extrait('cle')`, `livre_equation()` ;
+  `[[livre:cle]]` dans les indications des schémas (`BookFigures`).
+- **Garde-fou** : la synchronisation s'arrête sans rien écrire si un extrait utilisé (`BookExcerpts::REQUIRED`) manque,
+  si une balise est mal fermée ou en double, ou si l'Équation perd [ACTION] / [CHANGEMENT].
+- **Étape 1** : extrait `equation-du-but` (chapitre 4). Repris à la vitrine, dans l'assistant du Plan de Vie (formule,
+  libellés, exemple, phrase composée en JS via `data-eq-*`), dans le feedback nourricier et dans l'indication du schéma
+  « L'Équation du But ». Le livre garde le tutoiement, l'application le vouvoiement autour.
+- **Reste manuel** : l'image `fig_equation.png` et ses textes alternatifs (vitrine, assistant) décrivent la formule ;
+  à reprendre à la main si elle change. Sauvegarde du manuscrit : `manuscrit.avant-extraits-2026-12-04.md`.
+- Tests : `tests/Methode/BookExcerptsTest.php`. Suite : 754 tests OK.
+- **À suivre** : étape 2 (cours de l'Académie, directive `[[livre:cle]]` dans `LessonMarkdown`, liste des passages à
+  montrer au fondateur avant remplacement), étape 3 (chiffres et autres phrases).
+
 ## 04/12/2026 — Paiement Mobile Money : essai complet, et francs CFA obligatoires
 
 - Champ Mobile Money de production vérifié (lecture autorisée par le fondateur, ce seul champ) : les consignes Orange Money sont en place.

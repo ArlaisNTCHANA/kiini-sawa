@@ -71,7 +71,7 @@ final class BookFigures
         ],
         'fig_equation' => [
             'title' => 'L\'Équation du But, trois exemples du livre', 'chapter' => 'CHAP_04',
-            'hint' => 'La formule : À ce jour, je discerne que Dieu m\'a fait pour [action] afin que [changement]. Ces phrases sont des interprétations utiles, pas des révélations.',
+            'hint' => 'La formule : [[livre:equation-du-but]] Ces phrases sont des interprétations utiles, pas des révélations.',
             'items' => [
                 ['JOSEPH', 'Joseph', 'wheat', 'var(--gold)', 'Dieu l\'a fait pour administrer ce qui lui est confié, afin que la vie soit préservée et l\'abondance partagée.', [['Action', 'administrer ce qui lui est confié'], ['Changement', 'la vie soit préservée et l\'abondance partagée'], ['Partout', 'chez Potiphar, en prison, en Égypte']]],
                 ['NEHEMIE', 'Néhémie', 'brick-wall', 'var(--primary)', 'Dieu l\'a fait pour restaurer ce qui est effondré, afin que chacun retrouve sécurité et dignité.', [['Action', 'restaurer ce qui est effondré'], ['Changement', 'chacun retrouve sécurité et dignité']]],

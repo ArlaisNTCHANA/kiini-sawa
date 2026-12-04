@@ -2,6 +2,7 @@
 
 namespace App\Methode\Command;
 
+use App\Methode\Service\BookExcerpts;
 use App\Methode\Service\BookLibrary;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -18,6 +19,10 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * - Une section « ## » = un fichier (voir BookLibrary::CHAPTERS) ; la dédicace et la page auteur ne sont pas publiées.
  * - Le titre de partie (« # Partie … ») est repris en tête du premier chapitre de la partie.
  * - Les marqueurs de travail de l'auteur ([HISTOIRE PERSONNELLE], [À COMPLÉTER]) ne sont jamais montrés aux lecteurs.
+ *
+ * - Les extraits nommés (<!-- extrait: cle --> … <!-- /extrait -->) sont relevés dans content/livre/extraits.json :
+ *   l'application les affiche au lieu de recopier le livre (BookExcerpts). Si un extrait dont elle se sert manque,
+ *   rien n'est écrit et la commande dit lequel.
  *
  * Le texte lui-même n'est pas modifié : c'est celui de l'auteur.
  */
@@ -46,8 +51,24 @@ class SyncBookCommand extends Command
             return Command::FAILURE;
         }
 
-        $sections = self::split((string) file_get_contents($source));
+        $manuscript = (string) file_get_contents($source);
+        try {
+            $excerpts = BookExcerpts::extract($manuscript);
+        } catch (\UnexpectedValueException $e) {
+            $io->error('Extraits du livre : '.$e->getMessage());
+
+            return Command::FAILURE;
+        }
+        if ($problems = BookExcerpts::problems($excerpts)) {
+            $io->error(array_merge(['Rien n\'a été mis à jour : l\'application a besoin de ces extraits du livre.'], $problems));
+
+            return Command::FAILURE;
+        }
+
+        $sections = self::split($manuscript);
         $target = $this->projectDir.'/content/livre';
+        ksort($excerpts);
+        file_put_contents("$target/".BookExcerpts::FILE, json_encode($excerpts, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES)."\n");
         $expected = array_keys(BookLibrary::CHAPTERS);
         $written = [];
         foreach ($sections as $file => $markdown) {
@@ -66,7 +87,7 @@ class SyncBookCommand extends Command
         if ($missing = array_diff($expected, $written)) {
             $io->warning('Chapitres absents du manuscrit : '.implode(', ', $missing));
         }
-        $io->success(\count($written).' chapitre(s) mis à jour.');
+        $io->success(\count($written).' chapitre(s) et '.\count($excerpts).' extrait(s) mis à jour.');
 
         return Command::SUCCESS;
     }
@@ -142,6 +163,7 @@ class SyncBookCommand extends Command
     /** Retire les notes de travail de l'auteur, jamais destinées aux lecteurs. */
     private static function clean(string $markdown): string
     {
+        $markdown = BookExcerpts::stripMarkers($markdown);
         // Encadrés entiers dont le titre est un marqueur en capitales : > **\[HISTOIRE PERSONNELLE\]** …,
         // > **\[À COMPLÉTER\]** …, > **\[TON ÉQUATION DU BUT, À CONFIRMER\]** …
         $markdown = preg_replace("/^>\\s*\\*\\*\\\\?\\[[\\p{Lu}\\s,'’:-]{6,}\\\\?\\]\\*\\*[^\\n]*\\n?/mu", '', $markdown);

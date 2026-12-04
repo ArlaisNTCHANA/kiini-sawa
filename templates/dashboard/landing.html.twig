@@ -178,7 +178,8 @@
         <h2 style="text-align: center;">{{ t('vitrine.s2.01', 'Votre vie tient en une phrase') }}</h2>
         <p class="sub" style="text-align: center; margin-left: auto; margin-right: auto;">{{ t('vitrine.s2.02', 'Le But de Dieu pour votre vie est une fonction, une nature, pas un projet : ce que vous êtes fait pour accomplir, quel que soit le lieu. KIINI SAWA vous aide à le formuler avec l\'Équation du But.') }}</p>
         <div class="eq">
-            <p class="eq-line">À ce jour, je discerne que Dieu m'a fait pour <em>{{ t('vitrine.s2.action', '[action]') }}</em> afin que <em>{{ t('vitrine.s2.changement', '[changement]') }}</em>.</p>
+            {% set eq = livre_equation() %}{# formule prise dans le livre (source unique, 04/12/2026) #}
+            <p class="eq-line">{{ eq.avant }} <em>{{ t('vitrine.s2.action', '[action]') }}</em> {{ eq.milieu }} <em>{{ t('vitrine.s2.changement', '[changement]') }}</em>{{ eq.fin }}</p>
             <div class="figure" style="box-shadow: none; padding: 0;"><img src="{{ asset('images/livre/fig_equation.png') }}" alt="L'Équation du But : à ce jour, je discerne que Dieu m'a fait pour une action, afin qu'un changement se produise" loading="lazy" style="max-width: 620px;"></div>
         </div>
     </div>

@@ -278,20 +278,21 @@
                     {{ book_panel('wizard.1') }}
                     {% include 'methode/_figure.html.twig' with {name: 'fig_equation', alt: 'L\'Équation du But : à ce jour, je discerne que Dieu m\'a fait pour une action, afin qu\'un changement se produise', caption: 'l\'Équation du But', collapsed: true, max: '560px'} only %}
 
-                    <div class="wiz-equation" data-purpose-equation>
-                        <p class="wiz-equation__formula">À ce jour, je discerne que Dieu m'a fait pour <em>[action]</em> afin que <em>[changement]</em>.</p>
+                    {% set eq = livre_equation() %}{# formule prise dans le livre (source unique, 04/12/2026) #}
+                    <div class="wiz-equation" data-purpose-equation data-eq-avant="{{ eq.avant }}" data-eq-milieu="{{ eq.milieu }}" data-eq-fin="{{ eq.fin }}">
+                        <p class="wiz-equation__formula">{{ eq.avant }} <em>[action]</em> {{ eq.milieu }} <em>[changement]</em>{{ eq.fin }}</p>
                         <div class="wiz-equation__fields">
-                            <label>À ce jour, je discerne que Dieu m'a fait pour<input type="text" class="wiz-input" data-eq="action" placeholder="restaurer ce qui est effondré, éclairer, apaiser…"></label>
-                            <label>afin que<input type="text" class="wiz-input" data-eq="change" placeholder="chacun retrouve sécurité et dignité…"></label>
+                            <label>{{ eq.avant }}<input type="text" class="wiz-input" data-eq="action" placeholder="restaurer ce qui est effondré, éclairer, apaiser…"></label>
+                            <label>{{ eq.milieu }}<input type="text" class="wiz-input" data-eq="change" placeholder="chacun retrouve sécurité et dignité…"></label>
                         </div>
-                        <p class="wiz-equation__example">« À ce jour » : votre but ne change pas, mais votre compréhension du but de Dieu pour votre vie évolue. Vérifiez votre phrase : était-elle déjà vraie dans votre enfance ? Se vérifie-t-elle dans tous les domaines de votre vie ?</p>
+                        <p class="wiz-equation__example">« À ce jour » : votre but ne change pas, mais votre compréhension du But de Dieu pour votre vie évolue. Vérifiez votre phrase : était-elle déjà vraie dans votre enfance ? Se vérifie-t-elle dans tous les domaines de votre vie ?</p>
                         <button type="button" class="wiz-chip" onclick="composePurposeEquation(this)">Écrire mon But avec cette équation</button>
                         <p class="wiz-equation__example">Joseph : Dieu l'a fait pour administrer ce qui lui est confié, afin que la vie soit préservée et l'abondance partagée.</p>
                     </div>
 
                     <div style="display: flex; flex-direction: column; gap: 0.5rem;">
                         <label style="font-size: 0.75rem; font-weight: 700; color: var(--fg-light); letter-spacing: 0.05em; text-transform: uppercase;">Mon But de Dieu</label>
-                        <textarea name="purpose_statement" class="wiz-textarea" rows="5" placeholder="À ce jour, je discerne que Dieu m'a fait pour … afin que …">{% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% else %}{{ defaultPurposeStatement }}{% endif %}</textarea>
+                        <textarea name="purpose_statement" class="wiz-textarea" rows="5" placeholder="{{ eq.avant }} … {{ eq.milieu }} …">{% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% else %}{{ defaultPurposeStatement }}{% endif %}</textarea>
                     </div>
                 </div>
                 {% endif %}
@@ -1716,7 +1717,14 @@
         }
         const textarea = box.parentElement.querySelector('textarea[name="purpose_statement"]');
         const change = val('change').replace(/[.\s]+$/, '');
-        textarea.value = 'À ce jour, je discerne que Dieu m\'a fait pour ' + val('action') + (/^[aeiouhéèêàâîôû]/i.test(change) ? ' afin qu\'' : ' afin que ') + change + '.';
+        // Formule du livre (data-eq-*) ; « que » s'élide devant une voyelle : « afin qu'ils »
+        let milieu = box.dataset.eqMilieu;
+        if (/que$/.test(milieu) && /^[aeiouhéèêàâîôû]/i.test(change)) {
+            milieu = milieu.slice(0, -1) + '\'';
+        } else {
+            milieu += ' ';
+        }
+        textarea.value = box.dataset.eqAvant + ' ' + val('action') + ' ' + milieu + change + box.dataset.eqFin;
         textarea.focus();
     }
 
