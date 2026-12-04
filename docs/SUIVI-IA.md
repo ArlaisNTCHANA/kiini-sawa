@@ -9,6 +9,14 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Lettres d'Arlais corrigées et publiées
+
+- Décision du fondateur : « Corriger les lettres du fondateur ; et publier ». `migrations/Version20261204120000.php` :
+  lettre « 30 jours » (« Cela fait maintenant trente jours que vous cochez vos rituels »), lettres « 45 jours » et « Un an » justes aussi pour qui n'a rien écrit (la phrase sur Laprincesse est gardée). Seuls les textes intacts changent.
+- **Publication** : la migration active toutes les lettres en pause, sauf celles qui gardent un « [À ÉCRIRE… » (l'anniversaire attend le vœu d'Arlais). L'activation repart du jour du déploiement : rien n'est envoyé pour le passé. Rien n'est activé sur la base de test (suffixe `_test`).
+- Test : `FounderLettersTest::testTheLettersSayTheRightThingToEveryone`.
+- **Reste** : le vœu de la lettre d'anniversaire, puis l'activer dans Admin › Réglages › Les e-mails.
+
 ## 04/12/2026 — Livre, questions ouvertes tranchées
 
 - **Manuscrit** (sauvegarde `manuscrit.avant-marqueurs-2026-12-04.md`) : 9 marqueurs « [HISTOIRE PERSONNELLE] » et le « [À COMPLÉTER] » du ch. 5 supprimés (plus aucun marqueur de travail : prêt pour l'impression sur ce point) ; ch. 4 « le Dr François Tchidje, équipier à Campus pour Christ » ; ch. 17, la seconde citation de 1 Corinthiens 6:19 devient un rappel de l'exergue.

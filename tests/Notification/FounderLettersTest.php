@@ -63,6 +63,18 @@ class FounderLettersTest extends WebTestCase
         }
     }
 
+    /** Version20261204120000 : textes justes pour tout le monde, et la base de test garde ses brouillons en pause. */
+    public function testTheLettersSayTheRightThingToEveryone(): void
+    {
+        $repo = $this->em()->getRepository(EmailAutomation::class);
+        $body = fn (string $name) => $repo->findOneBy(['sender' => 'fondateur', 'name' => "Lettre d'Arlais : ".$name])->getBody();
+        $this->assertStringContainsString('trente jours que vous cochez vos rituels', $body('30 jours de rituels'));
+        $this->assertStringContainsString("si vous n'avez pas encore commencé, il n'est pas trop tard", $body('45 jours sans visite'));
+        $this->assertStringContainsString('Que vous ayez beaucoup avancé ou seulement fait quelques pas', $body('un an sur KIINI SAWA'));
+        $this->assertStringContainsString('Laprincesse', $body('un an sur KIINI SAWA'));
+        $this->assertStringContainsString('[À ÉCRIRE', $body('anniversaire'), "La lettre d'anniversaire attend le vœu d'Arlais : elle ne doit pas partir");
+    }
+
     public function testALetterComesFromArlaisCanBeAnsweredAndIsSigned(): void
     {
         $user = $this->createUser();
