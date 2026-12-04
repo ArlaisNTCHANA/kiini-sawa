@@ -46,6 +46,7 @@ final class MobileAcademyController extends AbstractController
         private readonly EntityManagerInterface $em,
         private readonly \App\Academie\Service\LessonRenderer $renderer,
         private readonly \App\Academie\Service\AcademyImages $images,
+        private readonly \App\PlanDeVie\Service\WaitingPurpose $waitingPurpose,
     ) {
     }
 
@@ -303,6 +304,8 @@ final class MobileAcademyController extends AbstractController
                     'genre' => ['text' => 'texte', 'list' => 'liste', 'goals' => 'objectifs'][$r['kind']],
                     'libelle' => $r['label'],
                     'exemple' => $r['example'] ?? null,
+                    // But d'attente (04/12/2026) : phrase proposée au choix dans la séance « Le But de Dieu »
+                    'butAttente' => 'write_purpose' === ($p['action'] ?? null) ? $this->waitingPurpose->phrase() : null,
                     'texte' => $r['text'] ?? null,
                     'horizon' => $r['horizon'] ?? null,
                     'elements' => $r['items'] ?? null,

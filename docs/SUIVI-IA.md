@@ -4,10 +4,48 @@
 reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail technique de chaque module est dans
 `docs/modules/*.md`.
 
-**Règles de travail avec le fondateur** : il écrit en français, valide chaque chantier (« Yes, do it ») ; on livre,
-teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), vérifie la prod (page d'accueil 200,
-journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
-Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
+**Règles de travail avec le fondateur** (à jour au 04/12/2026) :
+- Il écrit en français, n'est pas développeur : expliquer simplement, proposer avant d'écrire, attendre son accord
+  (« Oui », « A, B OK »…) pour chaque chantier.
+- On livre, teste (`php -d memory_limit=-1 bin/phpunit`), complète ce journal (le plus récent en haut), commit
+  (`Co-Authored-By` en fin de message). **Déploiement seulement sur « Oui, déploie »** (`bin/ops/envoyer-hostinger.sh`),
+  puis vérification : page d'accueil 200, `var/log/prod-AAAA-MM-JJ.log` sans nouvelle ligne. **`git push` seulement
+  quand il l'écrit.**
+- **Pas d'accès de l'IA à la base de production** (sauf lecture précise qu'il autorise explicitement, à chaque fois) ;
+  les données de production ne changent que par des migrations jouées au déploiement, qui ne touchent qu'un texte
+  encore intact. Lire les journaux par SSH est permis.
+- Jamais de mot de passe, code ou coordonnée bancaire demandé, affiché ou saisi ; secrets dans `.env.prod.local`
+  (jamais lu). Pas de compte créé ni de connexion sur kiinisawa.com ; comptes d'essai locaux seulement.
+- Son nom n'apparaît jamais sur le site public ; il est permis dans les lettres du fondateur (signées « Arlais NTCHANA,
+  Co-fondateur de KIINI SAWA », envoyées de contact@) et dans le livre. Ne jamais inventer son histoire personnelle.
+- Écriture : formulations neutres (pas d'accord au masculin par défaut) ; « Partenaire de Redevabilité » toujours en
+  entier ; la Bible « dit », le livre est « le livre KIINI » ; versets mot pour mot (Segond, `content/bible/lsg`) ; une
+  correction doit être plus claire que l'original ; textes visibles par `t()` / `doc()`.
+- Sauvegarder le manuscrit avant toute passe (il n'est pas sous git).
+
+**Où en est le projet (passation du 04/12/2026)** : tout ce qui suit est en production sur kiinisawa.com, sauf mention
+contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
+à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
+
+## 04/12/2026 — Passation : guides à jour, mobile aligné, consigne de relecture du livre
+
+- **Guides** : `AGENTS.md` § 7 (le livre, source unique : balises d'extraits à garder) et § 8 (ce qui reste ouvert,
+  état au 04/12/2026) ; règles de travail en tête de ce journal.
+- **Mobile** : l'API ajoute `rubrique.butAttente` (phrase proposée dans la séance « Le But de Dieu ») ;
+  `../mobile-v1` l'affiche avec un bouton (commit `876b857` du dépôt `kiini-mobile`, non poussé, pas encore dans une
+  version publiée). Le reste de ce qui a été fait le 04/12 ne demandait rien au mobile : textes des leçons rendus par le
+  serveur (passages du livre compris), pas de formule ni de phrase d'attente codée en dur dans l'application.
+  Le rappel du but d'attente (carte du Plan de Vie, revue du mois) n'existe que sur le site.
+- **Relecture du livre par une autre IA** : consigne prête, `../livre-et-ressources/CONSIGNE-RELECTURE-IA.md` (liste de
+  propositions plutôt que livre réécrit ; balises `<!-- extrait -->`, versets, Équation du But, termes de la méthode
+  intouchables). À l'application des corrections : sauvegarder le manuscrit, appliquer, `app:livre:sync` (il s'arrête si
+  une balise a sauté), relancer les tests (`BookFiguresTest` signale les phrases recopiées à reporter).
+- **Reste ouvert (non validé par le fondateur)** : 5 phrases des parcours de plan, dans des paragraphes mêlant livre et
+  cours, ont gardé l'ancienne version du livre (passe des accords neutres du 03/12) : « es-tu devenu la personne… »
+  (Croissance), « Tu n'as pas besoin d'être un expert » (Transmission), « les œuvres pour lesquelles tu as été conçu »,
+  « Qui es-tu devenu ? Quel genre de personne ? », « écris un objectif pour les 12 prochains mois » (Plan de Vie).
+  Liste à jour : `../livre-et-ressources/accords-neutres-2026-12-03.md` ; même méthode que l'étape 3 (YAML + migration
+  sur texte intact).
 
 ## 04/12/2026 — But d'attente : proposé au choix, plus jamais pré-rempli
 

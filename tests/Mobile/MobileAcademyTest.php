@@ -97,6 +97,21 @@ final class MobileAcademyTest extends WebTestCase
         $this->assertSame(404, $this->api('GET', '/api/mobile/v1/academie/inconnu-'.uniqid(), bearer: $token)['status']);
     }
 
+    /** But d'attente (04/12/2026) : la séance « Le But de Dieu » propose la phrase, au choix, comme sur le site. */
+    public function testThePurposeSessionOffersTheWaitingPhrase(): void
+    {
+        [$user, $token] = $this->login();
+        $course = $this->makeCourse('VIE', true, true, [['Votre But', 'VIE', 'write_purpose'], ['Vos passions', 'VIE', 'list_passions']]);
+        $course->setKind(\App\Academie\Entity\Course::KIND_PLAN);
+        $this->em()->flush();
+        $base = '/api/mobile/v1/academie/'.$course->getSlug();
+        $this->api('POST', $base.'/inscription', [], $token);
+
+        $rubrique = $this->api('GET', $base.'/lecon-1', bearer: $token)['json']['lecon']['pratique']['rubrique'];
+        $this->assertSame(static::getContainer()->get(\App\PlanDeVie\Service\WaitingPurpose::class)->phrase(), $rubrique['butAttente']);
+        $this->assertNull($this->api('GET', $base.'/lecon-2', bearer: $token)['json']['lecon']['pratique']['rubrique']['butAttente']);
+    }
+
     public function testPracticeNotesAndPaceFollowTheSameRulesAsTheWebsite(): void
     {
         [$user, $token] = $this->login();

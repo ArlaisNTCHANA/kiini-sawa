@@ -128,9 +128,31 @@ en chapitres dans `content/livre/` (versionné, c'est ce qui part en production)
 signature et marqueurs de travail (« [HISTOIRE PERSONNELLE] »…). Les 3 premiers chapitres sont publics
 (`BookLibrary::PUBLIC_CHAPTERS`). `docs/livre/` est l'ancienne version (5 plans), conservée mais plus utilisée.
 
+**Le livre, source unique (04/12/2026)** : l'application ne recopie plus les passages du livre, elle les cite.
+- Dans le manuscrit, un passage cité est entouré de deux lignes invisibles `<!-- extrait: cle -->` … `<!-- /extrait -->`
+  (39 aujourd'hui). `app:livre:sync` les relève dans `content/livre/extraits.json` et **s'arrête sans rien écrire** si
+  un passage cité manque, est mal balisé ou si l'Équation du But perd [ACTION] / [CHANGEMENT].
+- Les leçons de l'Académie le citent par une ligne seule `[[livre:cle]]` (`BookExcerpts::expand`, dans `LessonRenderer`
+  et `CourseExporter`) ; les gabarits par `livre_extrait('cle')` / `livre_equation()`.
+- **Toute relecture du manuscrit (humaine ou par une autre IA) doit garder ces lignes `<!-- … -->` intactes**, au même
+  endroit, et garder [ACTION] / [CHANGEMENT] dans l'Équation du But. Consigne prête à donner :
+  `../livre-et-ressources/CONSIGNE-RELECTURE-IA.md`.
+- Phrases du livre encore recopiées (trop courtes pour être citées) : surveillées par `tests/Methode/BookFiguresTest.php`.
+- Le livre dit « tu », l'application « vous » : les textes de l'application réécrits au vouvoiement restent à part.
+
 ## 8. Ce qui reste ouvert
 
-- Structure juridique à créer : les passages « [À COMPLÉTER] » des pages légales et des reçus en dépendent
-  (`app:launch:check` les compte). Ne pas les inventer.
-- Paiement en ligne (carte, Mobile Money automatique) : après l'immatriculation.
-- API de synchronisation pour l'application mobile (dépôt séparé `kiini-mobile`).
+État au 04/12/2026 (passation) : tout ce qui est fait est en production et décrit dans `docs/SUIVI-IA.md`.
+
+- **Structure juridique** : il n'y en a pas pour l'instant. Le site se présente comme « un projet indépendant, en cours
+  de création » (mentions légales), sans raison sociale ni numéro inventés ; les reçus sont des « reçus de paiement »
+  au nom de KIINI SAWA. Ne rien inventer. Le jour venu : mentions légales, reçus, puis paiement en ligne.
+- **Paiements** : manuels seulement. Mobile Money (Orange Money, en francs CFA, preuve obligatoire) actif ; paiement en
+  euros en pause (décision du fondateur). Paiement en ligne : après la structure juridique.
+- **Livre imprimé** : mise en page et espaces insécables, à faire.
+- **Modifier le livre en ligne** : non prévu ; une option « notes de correction depuis les chapitres » a été proposée
+  au fondateur, sans décision.
+- **Application mobile** (`../mobile-v1`, dépôt `kiini-mobile`, API `/api/mobile/v1`) : publication sur les magasins
+  d'applications à faire.
+- Contrôle des pages légales en ligne : `app:launch:check` compte les « [À COMPLÉTER] » restants (les textes publiés
+  sont dans la base, modifiables dans Admin › Textes du site).
