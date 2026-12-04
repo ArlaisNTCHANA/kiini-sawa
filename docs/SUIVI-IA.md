@@ -11,7 +11,7 @@ Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mention
 
 ## 04/12/2026 — Livre, questions ouvertes tranchées
 
-- **Manuscrit** (sauvegarde `manuscrit.avant-marqueurs-2026-12-04.md`) : 9 marqueurs « [HISTOIRE PERSONNELLE] » supprimés (le livre est prêt pour l'impression sur ce point ; reste un « [À COMPLÉTER] » au ch. 5, sans décision) ; ch. 4 « le Dr François Tchidje, équipier à Campus pour Christ » ; ch. 17, la seconde citation de 1 Corinthiens 6:19 devient un rappel de l'exergue.
+- **Manuscrit** (sauvegarde `manuscrit.avant-marqueurs-2026-12-04.md`) : 9 marqueurs « [HISTOIRE PERSONNELLE] » et le « [À COMPLÉTER] » du ch. 5 supprimés (plus aucun marqueur de travail : prêt pour l'impression sur ce point) ; ch. 4 « le Dr François Tchidje, équipier à Campus pour Christ » ; ch. 17, la seconde citation de 1 Corinthiens 6:19 devient un rappel de l'exergue.
 - **Application** : rapport d'auto-évaluation, 3 Jean 2 remplacé par 1 Thessaloniciens 5.23 (`templates/personnalite/assessment/report/self.html.twig`, lectures de `SelfAssessmentProfiles`).
 
 ## 04/12/2026 — Livre, langue tranche 3 (chapitre 13 à la fin)
