@@ -9,6 +9,16 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Paiement Mobile Money : essai complet, et francs CFA obligatoires
+
+- Champ Mobile Money de production vérifié (lecture autorisée par le fondateur, ce seul champ) : les consignes Orange Money sont en place.
+- Essai complet en local, avec deux comptes d'essai (`essai-paiement@exemple.test`, `essai-admin@exemple.test` ; mots de passe dans `var/dev-essai-paiement.txt`, non versionné) : déclaration en FCFA avec capture, « Voir la preuve », « Reçu, valider ». PRO a été activé et le reçu KS-2026-00001 émis. Tout a fonctionné.
+- Constat : qui voit les prix en euros (pays du profil ou langue du navigateur hors zone CFA) se voyait proposer Orange Money avec un montant en euros. Deux corrections :
+  - la page Abonnement affiche « Le paiement par Mobile Money se fait en francs CFA. » avec un bouton « Voir les prix en francs CFA » (textes `abonnement.mobile_money_fcfa` et `abonnement.mobile_money_fcfa_bouton`) ;
+  - le serveur refuse une déclaration Mobile Money qui n'est pas en XAF et renvoie vers `/abonnement?devise=XAF`.
+- Test : `SubscriptionTest::testManualPaymentValidatedByAdmin`.
+- Le paiement en euros reste en attente (décision du fondateur : « non pour l'instant »).
+
 ## 04/12/2026 — Lettres d'Arlais : vœu d'anniversaire, phrase PRO ; expéditeur par défaut bonjour@
 
 - Choix du fondateur : « 1A, 2 et 4 OK ».

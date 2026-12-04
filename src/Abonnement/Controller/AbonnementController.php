@@ -81,6 +81,12 @@ class AbonnementController extends AbstractController
 
             return $this->redirectToRoute('app_subscription');
         }
+        // Mobile Money (Orange Money) se paie en francs CFA (04/12/2026)
+        if ('MOBILE_MONEY' === $payload->getString('method') && 'XAF' !== $payload->getString('currency')) {
+            $this->addFlash('error', 'Le paiement par Mobile Money se fait en francs CFA : choisissez « Francs CFA », puis déclarez votre paiement.');
+
+            return $this->redirectToRoute('app_subscription', ['devise' => 'XAF']);
+        }
         // Preuve du paiement (04/12/2026) : obligatoire en Mobile Money, facultative sinon
         $file = $request->files->get('proof');
         $file = $file instanceof \Symfony\Component\HttpFoundation\File\UploadedFile ? $file : null;

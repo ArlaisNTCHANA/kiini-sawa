@@ -119,6 +119,15 @@ class SubscriptionTest extends WebTestCase
         $token = $crawler->filter('form[action="/abonnement/declarer"] input[name=_csrf_token]')->attr('value');
         $fields = ['period' => 'YEARLY', 'currency' => 'XAF', 'method' => 'MOBILE_MONEY', 'reference' => $ref, 'paidAt' => date('Y-m-d'), '_csrf_token' => $token];
 
+        // Mobile Money en euros : refusé, retour à la page en francs CFA (04/12/2026)
+        $this->client->request('POST', '/abonnement/declarer', ['currency' => 'EUR'] + $fields);
+        $this->assertResponseRedirects('/abonnement?devise=XAF');
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('body', 'Le paiement par Mobile Money se fait en francs CFA');
+        $this->assertNull($this->em()->getRepository(Transaction::class)->findOneBy(['reference' => $ref]));
+        $page = $this->client->request('GET', '/abonnement?devise=EUR');
+        $this->assertStringContainsString('Voir les prix en francs CFA', $page->html(), 'qui voit les euros est guidé vers les francs CFA');
+
         // Mobile Money sans preuve : refusé (04/12/2026)
         $this->client->request('POST', '/abonnement/declarer', $fields);
         $this->client->followRedirect();

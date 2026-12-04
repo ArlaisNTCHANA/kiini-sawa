@@ -147,6 +147,13 @@
             {% for m in methods %}
                 <div class="ab-instructions" x-show="method === '{{ m.key }}'" {{ not loop.first ? 'x-cloak' }}>{{ m.text }}</div>
             {% endfor %}
+            {# 04/12/2026 : Mobile Money se paie en francs CFA ; qui voit les prix en euros est guidé vers les francs CFA #}
+            {% if mobileMoneyInstructions %}
+                <p class="ks-alert ks-alert--info" x-show="currency === 'EUR' && method === 'MOBILE_MONEY'" {{ defaultCurrency != 'EUR' ? 'x-cloak' }} style="margin-top: .75rem;">
+                    {{ t('abonnement.mobile_money_fcfa', 'Le paiement par Mobile Money se fait en francs CFA.') }}
+                    <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" @click="currency = 'XAF'">{{ t('abonnement.mobile_money_fcfa_bouton', 'Voir les prix en francs CFA') }}</button>
+                </p>
+            {% endif %}
 
             {% if not pending %}
                 <form method="post" action="{{ path('app_subscription_declare') }}" enctype="multipart/form-data">
