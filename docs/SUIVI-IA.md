@@ -9,6 +9,13 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Brevo : contact@ validé comme expéditeur
+
+- L'essai de la lettre « Un an » n'arrivait pas : Brevo refusait l'envoi (« the sender you used contact@kiinisawa.com is not valid »). Le site, lui, n'enregistrait aucune erreur, car Brevo accepte d'abord le message et le refuse ensuite ; seul le journal Brevo (Transactionnel › Journaux) le montre.
+- Le fondateur a ajouté contact@kiinisawa.com dans Brevo › Expéditeurs (validation par code) : les lettres d'Arlais partent.
+- Les lettres d'Arlais envoyées avant la validation (le 04/12 au matin) ont été refusées par Brevo, mais elles figurent quand même dans `email_send`. Le fondateur a choisi de ne pas les renvoyer.
+- Le domaine n'est pas entièrement authentifié chez Brevo : le DKIM (brevo1/brevo2) est en place, mais le SPF ne mentionne qu'Hostinger. Toute nouvelle adresse d'expéditeur doit d'abord être validée dans Brevo.
+
 ## 04/12/2026 — Paiement manuel : preuve jointe
 
 - Décision du fondateur : paiement manuel par Orange Money (+237 699 44 46 15, au nom de OUNTCHA ; consignes à coller par lui dans Admin › Réglages de l'application, champ Mobile Money), preuve chargée dans le système.
