@@ -9,6 +9,12 @@ teste (`php bin/phpunit`), commit, déploie (`bin/ops/envoyer-hostinger.sh`), v�
 journal `var/log/prod-AAAA-MM-JJ.log` sans erreur) ; **le fondateur fait lui-même `git push`** (refusé à l'IA).
 Ne jamais afficher ni demander de mot de passe ; ne pas publier son nom (mentions légales en attente).
 
+## 04/12/2026 — Lettres d'Arlais : relecture « tout doit être vrai »
+
+- Le fondateur a activé les lettres lui-même. **Garde-fou** : `AutomationSender::isDraft()`, une lettre dont l'objet ou le texte contient « [À ÉCRIRE » ne part jamais, même activée (la lettre d'anniversaire attend encore le vœu d'Arlais). Test `testADraftNeverLeavesEvenWhenActivated`.
+- `migrations/Version20261204150000.php` (validé « 1 à 6 OK ») remplace six phrases par ce que l'application sait vraiment : 90 jours (« Vous avez suivi le parcours jusqu'au bout »), trois regards (réponses parfois anonymes : « Trois réponses sont arrivées », objet « Trois réponses à votre demande de feedback »), plan de lecture (« Passage après passage »), 45 jours (« sauf si vous revenez sur KIINI SAWA »), anniversaire (« ce pour quoi vous existez »), un an (« bénissez-le aussi pour mon épouse, Laprincesse »). Remplacement de la phrase seule : une lettre retouchée garde le reste.
+- **Reste** : le vœu d'anniversaire ; une précision « certaines avec l'offre PRO » dans la bienvenue, proposée, non décidée.
+
 ## 04/12/2026 — Lettres d'Arlais corrigées et publiées
 
 - Décision du fondateur : « Corriger les lettres du fondateur ; et publier ». `migrations/Version20261204120000.php` :

@@ -73,6 +73,28 @@ class FounderLettersTest extends WebTestCase
         $this->assertStringContainsString('Que vous ayez beaucoup avancé ou seulement fait quelques pas', $body('un an sur KIINI SAWA'));
         $this->assertStringContainsString('Laprincesse', $body('un an sur KIINI SAWA'));
         $this->assertStringContainsString('[À ÉCRIRE', $body('anniversaire'), "La lettre d'anniversaire attend le vœu d'Arlais : elle ne doit pas partir");
+        // Version20261204150000 : rien que ce que l'application sait
+        $this->assertStringContainsString('Vous avez suivi le parcours jusqu\'au bout', $body('parcours de 90 jours terminé'));
+        $this->assertStringContainsString('Trois réponses sont arrivées', $body('trois regards reçus'));
+        $this->assertSame('Trois réponses à votre demande de feedback', $repo->findOneBy(['sender' => 'fondateur', 'name' => "Lettre d'Arlais : trois regards reçus"])->getSubject());
+        $this->assertStringContainsString('Passage après passage', $body('plan de lecture terminé'));
+        $this->assertStringContainsString('sauf si vous revenez sur KIINI SAWA', $body('45 jours sans visite'));
+        $this->assertStringContainsString('ce pour quoi vous existez', $body('anniversaire'));
+        $this->assertStringContainsString('bénissez-le aussi pour mon épouse, Laprincesse', $body('un an sur KIINI SAWA'));
+    }
+
+    /** Une lettre activée avec un passage « [À ÉCRIRE… » ne part pas. */
+    public function testADraftNeverLeavesEvenWhenActivated(): void
+    {
+        $a = $this->letter('SIGNUP', 0);
+        $a->setBody("Bonjour {prénom},\n\nJoyeux anniversaire ! [À ÉCRIRE PAR ARLAIS : un vœu.]\n\nDonnez du poids à ce qui compte vraiment,");
+        $this->em()->flush();
+        $sender = static::getContainer()->get(AutomationSender::class);
+        $this->assertTrue(AutomationSender::isDraft($a));
+        $this->assertFalse($sender->send($a, $this->createUser(), 'lettre-brouillon'));
+        $a->setBody("Bonjour {prénom},\n\nJoyeux anniversaire !\n\nDonnez du poids à ce qui compte vraiment,");
+        $this->em()->flush();
+        $this->assertTrue($sender->send($a, $this->createUser(), 'lettre-pret'), 'Sans passage à écrire, la même lettre part');
     }
 
     public function testALetterComesFromArlaisCanBeAnsweredAndIsSigned(): void

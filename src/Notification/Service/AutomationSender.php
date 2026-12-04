@@ -76,7 +76,7 @@ final class AutomationSender
     /** Envoie à un membre (false : déjà reçu, préférences, public). */
     public function send(EmailAutomation $automation, User $user, string $key): bool
     {
-        if (!$this->matches($automation, $user)) {
+        if (!$this->matches($automation, $user) || self::isDraft($automation)) {
             return false;
         }
         $context = $this->context($automation, $user);
@@ -84,6 +84,12 @@ final class AutomationSender
         return $this->notifier->notify($user, NotificationType::AUTOMATED, EmailText::subject($automation->getKey(), $automation->getSubject(), $context),
             $automation->getName(), $automation->getButtonPath(), $key, ['template' => EmailText::TEMPLATE, 'context' => $this->templateContext($automation, $context)]
             + ($automation->isFounderLetter() ? ['from' => $this->founderFrom] : []));
+    }
+
+    /** Un passage « [À ÉCRIRE… » reste dans l'objet ou le texte : la lettre ne part jamais, même activée (04/12/2026). */
+    public static function isDraft(EmailAutomation $automation): bool
+    {
+        return str_contains($automation->getSubject().' '.$automation->getBody(), '[À ÉCRIRE');
     }
 
     /** Clé anti-doublon : « auto-<id>-… » ; « lettre-<id>-… » pour une lettre du fondateur (repérée par la règle d'une par semaine). */
