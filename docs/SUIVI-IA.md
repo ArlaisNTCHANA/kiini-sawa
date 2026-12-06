@@ -41,7 +41,8 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - Langue : « réseau de redevabilité » (2 questions), tu/vous, sujets ambigus (Moïse, Paul), « Plan de Vie »,
   phrase redondante supprimée, Joseph « traverse tout ce livre », etc.
 - Aucune de ces phrases dans `BookFigures` ni dans les leçons de l'Académie (vérifié en lecture seule).
-- Reste ouvert : trois questions pour l'auteur (sa propre Équation du But sans « afin que », « mon appel pour cette
+- Équation du But de l'auteur gardée telle quelle, avec une phrase qui assume l'écart avec la formule (la formule
+  n'est pas un moule). Reste ouvert : deux questions pour l'auteur (« mon appel pour cette
   saison » au ch. 4, Moïse « puissant en paroles ») ; chantier de cohérence de la méthode (Saison 1 et une seule
   habitude, nombre d'objectifs, deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
   test non présentés, application non présentée, Plan de Transmission absent de l'exemple de Carte stratégique).
