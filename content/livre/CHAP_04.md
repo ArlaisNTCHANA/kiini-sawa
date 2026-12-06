@@ -46,7 +46,7 @@ La plupart des gens imaginent leur but comme une destination lointaine : « un j
 
 Peux-tu changer de ville ? Oui. De prénom ? Oui, avec des démarches. De groupe sanguin ? Non, jamais.
 
-Ton but ressemble à ton groupe sanguin. Il ne dépend ni de ton statut social, ni de ton diplôme, ni de tes réussites, ni de tes échecs. Dieu ne reprend pas ce qu'il donne (chapitre 3).
+Ton but ressemble à ton groupe sanguin. Il ne dépend ni de ton statut social, ni de ton diplôme, ni de tes réussites, ni de tes échecs. Dieu ne revient pas sur son appel (chapitre 3).
 
 Mais attention à une confusion qui a découragé beaucoup de croyants : **ton but est immuable, ta connaissance de ton but ne l'est pas.** Ne pas connaître son but ne signifie pas ne pas en avoir. Cela signifie simplement que la découverte est en cours.
 
@@ -69,7 +69,7 @@ Pour comprendre ce principe, regarde Joseph.
 | Détenu en prison | Les prisonniers et la logistique | Évaluer, structurer, préserver |
 | Premier ministre | L'économie d'un empire | Évaluer, structurer, préserver |
 
-Quatre vies, une seule nature. La matière a changé à chaque fois ; la fonction, jamais. Joseph finit par mettre des mots sur ce qu'il a toujours été : « Dieu m'a envoyé devant vous pour vous faire subsister dans le pays, et pour vous faire vivre par une grande délivrance » (Genèse 45:7).
+Quatre vies, une seule nature. La matière a changé à chaque fois ; la fonction, jamais. Joseph finit par comprendre ce que Dieu faisait à travers lui : « Dieu m'a envoyé devant vous pour vous faire subsister dans le pays, et pour vous faire vivre par une grande délivrance » (Genèse 45:7).
 
 L'Égypte n'était pas son but. C'était la matière parfaite pour que sa fonction s'exerce à sa pleine mesure.
 
@@ -93,7 +93,7 @@ Comment discerner ta fonction ? En regardant derrière toi plutôt que loin deva
 
 **1. Ce que Dieu t'a déjà dit.** Un songe marquant, une parole prophétique, une conviction profonde qui revient depuis des années. Un signe de Dieu se reconnaît à sa persistance, à sa cohérence avec ta nature et à la paix qu'il apporte, même quand il dérange. Note ces signes, et soumets-les à des personnes mûres dans la foi. Toute parole reçue se mesure à l'Écriture.
 
-**2. Ce que les autres voient en toi.** Tu es souvent le dernier à percevoir ce qui te caractérise. « Quand tu es là, les choses deviennent plus claires. » « On vient toujours te voir pour apaiser les tensions. » Ces phrases répétées sont l'écho de ta nature. Barnabas s'appelait Joseph ; les apôtres l'ont surnommé « fils d'exhortation » (Actes 4:36), c'est-à-dire d'encouragement, parce que c'est ce qu'ils voyaient en lui.
+**2. Ce que les autres voient en toi.** Tu es souvent le dernier à percevoir ce qui te caractérise. « Quand tu es là, les choses deviennent plus claires. » « On vient toujours te voir pour apaiser les tensions. » Ces phrases répétées sont l'écho de ta nature. Barnabas s'appelait Joseph ; les apôtres l'ont surnommé Barnabas, « fils d'exhortation » (Actes 4:36), c'est-à-dire d'encouragement. Et la suite du récit le montre exhortant sans cesse (Actes 11:23).
 
 **3. Ce que tu fais sans effort.** À l'école, en famille, au travail, à l'église : qu'est-ce que tu commences à faire sans qu'on te le demande ? Prendre la tête du groupe ? Expliquer aux autres ? Mettre de l'ordre dans le chaos ?
 
@@ -148,7 +148,7 @@ Et former des leaders qui ont la pensée de Christ ? C'est mon appel pour cette 
 
 ### Et si je ne trouve pas ?
 
-Peut-être que tu vas faire l'exercice qui suit et que rien de clair ne sortira. Ce n'est ni un retard, ni un échec.
+Peut-être que tu vas faire l'exercice qui suit et que rien de clair n'en sortira. Ce n'est ni un retard, ni un échec.
 
 D'abord, tu n'es pas sans direction. Avant d'être individuel, le But de Dieu est commun à tous ses enfants : le glorifier, porter du fruit, refléter son image. Ce but-là n'est pas un lot de consolation. C'est le sol sur lequel tu marches déjà.
 

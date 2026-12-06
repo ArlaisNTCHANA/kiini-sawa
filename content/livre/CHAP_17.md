@@ -42,7 +42,7 @@ Dieu prend soin du corps de son prophète avant de reprendre la conversation spi
 - **La prière quotidienne** : une conversation régulière avec Celui qui t'a créé.
 - **La méditation de la Parole** : laisser la vérité de Dieu renouveler ta pensée.
 - **La communauté** : l'isolement spirituel n'est pas fait pour toi.
-- **Le sabbat** : Dieu lui-même a posé un rythme de repos. Ce rythme n'est pas dépassé.
+- **Le repos** : Dieu lui-même a posé un rythme de repos, le sabbat. Ce rythme n'est pas dépassé.
 
 ### Les domaines de ton hygiène
 

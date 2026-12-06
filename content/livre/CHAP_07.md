@@ -12,7 +12,7 @@ Jésus raconte l'histoire d'un maître qui, avant de partir en voyage, confie se
 
 À son retour, le maître demande des comptes. Et la justification du troisième serviteur est révélatrice : « j'ai eu peur, et je suis allé cacher ton talent dans la terre » (Matthieu 25:25).
 
-Remarque trois choses. D'abord, chacun a reçu quelque chose : personne n'a les mains vides. Ensuite, les quantités sont différentes, et le maître ne reproche à personne d'avoir moins que les autres. Enfin, le maître ne condamne pas la petite quantité, mais la peur qui enterre.
+Remarque trois choses. D'abord, chacun a reçu quelque chose : personne n'a les mains vides. Ensuite, les quantités sont différentes, et le maître ne reproche à personne d'avoir moins que les autres. Enfin, le maître ne condamne pas la petite quantité, mais le talent enterré, par peur et par paresse (Matthieu 25:25-26).
 
 ### Dons, talents, compétences
 
@@ -22,7 +22,7 @@ Remarque trois choses. D'abord, chacun a reçu quelque chose : personne n'a les 
 | **Exemples** | Le sens des chiffres, la créativité, l'aisance relationnelle, la pensée systémique | L'enseignement, l'exhortation, la miséricorde, le service, la direction | Maîtriser un logiciel, parler en public, gérer un budget |
 | **Ta responsabilité** | Les reconnaître | Les exercer au service des autres | Les construire (chapitre 16) |
 
-Dans ton plan de vie, tu peux considérer talents et dons ensemble : tout don et tout talent est une grâce, un instrument que Dieu a déposé en toi pour que tu serves les autres avec excellence.
+Dans ton Plan de Vie, tu peux considérer talents et dons ensemble : tout don et tout talent est une grâce, un instrument que Dieu a déposé en toi pour que tu serves les autres avec excellence.
 
 ### Le principe de la nature manifeste
 
@@ -36,7 +36,7 @@ Le piège, c'est que tes dons te semblent faciles, tellement faciles que tu sous
 
 ### Quatre portes pour découvrir tes dons
 
-**1. Ce que les autres remarquent en toi.** Souvent, les autres voient nos dons avant nous. Qu'est-ce que les gens te demandent régulièrement de faire ou d'expliquer ? Pour quoi te félicitent-ils spontanément ?
+**1. Ce que les autres remarquent en toi.** Souvent, les autres voient nos dons avant nous. Qu'est-ce que les gens te demandent régulièrement de faire ou d'expliquer ? Pour quelles choses te félicite-t-on spontanément ?
 
 **2. Ce qui te coûte peu mais rapporte beaucoup.** Les tâches que tu accomplis vite et bien, pendant que d'autres peinent.
 

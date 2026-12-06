@@ -28,7 +28,7 @@ Les phrases citées plus haut ne trahissent aucune faiblesse. Elles signalent pl
 
 Ce livre est né d'une conviction et d'une douleur.
 
-La conviction : chaque être humain est créé avec un but, une fonction unique, un apport irremplaçable pour le monde. « Car nous sommes son ouvrage, ayant été créés en Jésus-Christ pour de bonnes œuvres, que Dieu a préparées d'avance, afin que nous les pratiquions » (Éphésiens 2:10).
+La conviction : chaque être humain est créé avec un but, une fonction unique, un apport irremplaçable pour le monde. Paul l'écrit aux croyants : « Car nous sommes son ouvrage, ayant été créés en Jésus-Christ pour de bonnes œuvres, que Dieu a préparées d'avance, afin que nous les pratiquions » (Éphésiens 2:10).
 
 La douleur : voir tant de personnes intelligentes, talentueuses, sincèrement engagées, traverser leur vie sans jamais découvrir vraiment pour quoi elles sont faites. Elles courent après des objectifs empruntés, vivent selon les attentes des autres, et finissent par se demander un matin : « Mais pourquoi est-ce que je fais tout ça ? »
 

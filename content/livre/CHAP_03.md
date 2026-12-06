@@ -25,7 +25,7 @@ L'appel, ou vocation, est la manière dont ce but se traduit en mission. On dist
 - **l'appel général**, que tout croyant reçoit : suivre Christ, aimer Dieu et son prochain ;
 - **l'appel spécifique**, propre à chacun : telle personne appelée à enseigner, telle autre à entreprendre, à soigner, à diriger, à créer.
 
-Paul rappelle que Dieu ne se repent pas de son appel (Romains 11:29). Paul le dit d'abord à propos d'Israël. Cette affirmation révèle aussi un trait du caractère de Dieu : il ne reprend pas ce qu'il donne. C'est une donnée stable de ton identité, même si sa pleine expression peut prendre des années à se révéler.
+Paul rappelle que Dieu ne se repent pas de son appel (Romains 11:29). Il le dit d'abord à propos d'Israël. Cette affirmation révèle aussi un trait du caractère de Dieu : il ne revient pas sur son appel. C'est une donnée stable de ton identité, même si sa pleine expression peut prendre des années à se révéler.
 
 ### 3. Les dons et les talents
 

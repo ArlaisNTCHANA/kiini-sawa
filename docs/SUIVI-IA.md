@@ -27,6 +27,25 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 06/12/2026 — Relecture du livre par 9 lecteurs (3 professeurs de français, 3 théologiens, 3 lecteurs cibles)
+
+- Neuf relectures indépendantes (sous-agents), croisées ; seules les remarques faites par plusieurs lecteurs d'un même
+  groupe ont été proposées. Le fondateur a validé les lots 1 (Bible) et 2 (langue) : 26 corrections dans le manuscrit
+  (sauvegarde `manuscrit.avant-relecture-9-2026-12-06.md`), puis `app:livre:sync`.
+- Bible : « Dieu ne reprend pas ce qu'il donne » → « ne revient pas sur son appel » (ch. 3 et 4, Job 1:21) ; Samson
+  « a livré le secret de sa consécration (Juges 16:17) » et sa dernière prière de vengeance (Juges 16:28) ; Proverbes
+  29:18 replacé dans son sens premier ; Daniel 1:20 cité mot pour mot (« magiciens et astrologues ») ; Genèse 45:7
+  (ce que Dieu faisait à travers Joseph) ; Barnabas (le surnom, Actes 11:23, ch. 4 et 13) ; Matthieu 25:26 (« par
+  peur et par paresse ») ; Marie, sœur de Moïse et d'Aaron ; Éphésiens 2:10 « écrit aux croyants » ; « Le repos »
+  au lieu de « Le sabbat ».
+- Langue : « réseau de redevabilité » (2 questions), tu/vous, sujets ambigus (Moïse, Paul), « Plan de Vie »,
+  phrase redondante supprimée, Joseph « traverse tout ce livre », etc.
+- Aucune de ces phrases dans `BookFigures` ni dans les leçons de l'Académie (vérifié en lecture seule).
+- Reste ouvert : trois questions pour l'auteur (sa propre Équation du But sans « afin que », « mon appel pour cette
+  saison » au ch. 4, Moïse « puissant en paroles ») ; chantier de cohérence de la méthode (Saison 1 et une seule
+  habitude, nombre d'objectifs, deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
+  test non présentés, application non présentée, Plan de Transmission absent de l'exemple de Carte stratégique).
+
 ## 06/12/2026 — Relecture du livre avec ChatGPT, Parties V à VIII (fin de la relecture)
 
 - 9 corrections validées (sauvegarde `manuscrit.avant-chatgpt-parties5-8-2026-12-06.md`) :

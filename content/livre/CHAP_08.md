@@ -14,7 +14,7 @@ Imagine deux personnes avec le même but : aider les gens à se transformer. L'u
 
 Le but est le même, mais il s'exprime de manière radicalement différente selon la personnalité. Les deux expressions sont valables, et l'Église a besoin des deux.
 
-Ignorer ta personnalité dans ton plan de vie, c'est essayer de jouer la partition de quelqu'un d'autre avec ton propre instrument. Beaucoup de croyants s'épuisent à imiter le style d'un leader admiré, alors que Dieu voulait les utiliser autrement.
+Ignorer ta personnalité dans ton Plan de Vie, c'est essayer de jouer la partition de quelqu'un d'autre avec ton propre instrument. Beaucoup de croyants s'épuisent à imiter le style d'un leader admiré, alors que Dieu voulait les utiliser autrement.
 
 ### Pierre et Paul : deux tempéraments, un seul Évangile
 

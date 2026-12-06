@@ -26,7 +26,7 @@ Quand les trois témoins concordent, ta conviction devient solide. Quand ils se 
 
 ### Barnabas : un nom donné par les autres
 
-Nous l'avons vu au chapitre 4 : Barnabas s'appelait Joseph. Ce sont les apôtres qui lui ont donné ce surnom, « fils d'exhortation » (Actes 4:36), c'est-à-dire d'encouragement. Il ne s'est pas proclamé encourageur. D'autres ont constaté sa fonction, après l'avoir vue à l'œuvre.
+Nous l'avons vu au chapitre 4 : Barnabas s'appelait Joseph. Ce sont les apôtres qui lui ont donné ce surnom, Barnabas, « fils d'exhortation » (Actes 4:36), c'est-à-dire d'encouragement. Il ne s'est pas proclamé encourageur. Et la suite du récit montre qu'il portait bien ce nom (Actes 11:23).
 
 C'est le sommet de la confirmation : quand ce que tu crois être est reconnu, nommé, par ceux qui t'observent.
 

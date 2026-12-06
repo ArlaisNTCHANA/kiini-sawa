@@ -32,7 +32,7 @@ Dans la méthode KIINI, ton réseau est bien plus qu'une liste de contacts : ce 
 
 Regarde David : Jonathan l'a soutenu quand Saül voulait sa mort. Nathan l'a confronté après Bath-Schéba, avec cette phrase terrible : « Tu es cet homme-là ! » (2 Samuel 12:7). Il avait besoin des deux : quelqu'un pour le porter, et quelqu'un pour lui dire la vérité.
 
-Dans ce réseau, choisis au moins une personne : ton Partenaire de Redevabilité. C'est une personne de confiance que tu invites à t'encourager et à t'interpeller sur un objectif ou une habitude. Une même personne peut tenir plusieurs rôles : un ami proche peut aussi être ton Partenaire de Redevabilité.
+Dans ton réseau de redevabilité, choisis au moins une personne : ton Partenaire de Redevabilité. C'est une personne de confiance que tu invites à t'encourager et à t'interpeller sur un objectif ou une habitude. Une même personne peut tenir plusieurs rôles : un ami proche peut aussi être ton Partenaire de Redevabilité.
 
 ### Le réseau d'orientation : trouver un mentor
 
@@ -61,7 +61,7 @@ Ton réseau a une dimension que l'on oublie souvent : la transmission. Un jour, 
 2. Qui, dans ta vie, peut te dire « ce que tu fais n'est pas bien » ? Lui en donnes-tu la permission ?
 3. Quelle relation te tire vers le bas en ce moment ? Que dois-tu changer ?
 4. Qui pourrait devenir ton mentor ? Quelle première démarche peux-tu faire ce mois-ci ?
-5. Pour qui es-tu un réseau d'orientation, de soutien ou de responsabilité ?
+5. Pour qui es-tu un réseau d'orientation, de soutien ou de redevabilité ?
 
 ### Ce que j'écris dans mon Plan de Croissance
 
@@ -80,4 +80,4 @@ Dans l'axe **Relation & Réseau** :
 
 1. Lequel des cinq réseaux est le plus pauvre dans ta vie ? Pourquoi, à ton avis ?
 2. As-tu déjà reçu un conseil franc qui t'a fait mal sur le moment, puis t'a aidé ? Raconte.
-3. Comment ce groupe peut-il devenir, pour chacun, un réseau de croissance et de responsabilité ?
+3. Comment ce groupe peut-il devenir, pour chacun, un réseau de croissance et de redevabilité ?

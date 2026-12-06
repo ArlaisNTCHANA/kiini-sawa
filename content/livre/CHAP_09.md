@@ -6,7 +6,7 @@
 
 Voir et avoir une vision sont deux choses distinctes. Tout le monde voit : nos yeux perçoivent le présent. Mais avoir une vision, c'est voir ce qui n'existe pas encore. C'est tenir dans son esprit une image de l'avenir assez nette pour guider les décisions d'aujourd'hui.
 
-Le livre des Proverbes l'exprime avec force : « Quand il n'y a pas de révélation, le peuple est sans frein » (Proverbes 29:18). Sans image de l'avenir, on se disperse. Chaque sollicitation devient prioritaire, chaque occasion brillante devient une direction.
+On cite souvent ce proverbe : « Quand il n'y a pas de révélation, le peuple est sans frein » (Proverbes 29:18). Il parle d'abord de la parole de Dieu qui guide un peuple. Mais il dit aussi une vérité qu'on observe dans une vie : sans image de l'avenir, on se disperse. Chaque sollicitation devient prioritaire, chaque occasion brillante devient une direction.
 
 ### Le but reste, la vision grandit : David
 

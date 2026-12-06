@@ -117,7 +117,7 @@ Avant la première semaine, prenez une rencontre pour faire connaissance, prése
 - Ne force personne à partager ses réponses les plus personnelles.
 - Valorise les petits progrès autant que les grandes découvertes.
 - Si quelqu'un traverse une souffrance profonde, oriente-le avec délicatesse vers un pasteur, un prêtre, un accompagnateur spirituel ou un professionnel.
-- À la dernière rencontre, invite chacun à lire son Équation du But et sa phrase de vision, puis prenez le temps de prier les uns pour les autres.
+- À la dernière rencontre, invite chacun à lire son Équation du But et sa phrase de vision, puis prends avec eux le temps de prier les uns pour les autres.
 
 ### Annexe D : Sources
 

@@ -24,13 +24,13 @@ Et pourtant, sa vie est une suite de détours. Ses décisions sont dictées par 
 
 Deux forces coexistaient en Samson : un but immuable et des désirs qu'il ne maîtrisait pas. **Quand les désirs du moment l'emportent sur le but, la croissance s'arrête et la douleur commence.**
 
-Samson n'a pas échoué par manque de puissance. Il a échoué par manque d'intentionnalité, et ce manque a un nom dans l'Écriture : il a méprisé sa consécration. Sa force était immense ; son caractère n'était pas assez solide pour la porter.
+Samson n'a pas échoué par manque de puissance. Il a échoué par manque d'intentionnalité, et l'Écriture le montre : il a livré le secret de sa consécration (Juges 16:17). Sa force était immense ; son caractère n'était pas assez solide pour la porter.
 
 > **La puissance sans intentionnalité mène à la captivité.**
 
 ### Le but restauré
 
-Mais l'histoire ne s'arrête pas dans la prison. Aveugle et enchaîné, Samson crie à Dieu une dernière fois. Il demande la force, et l'Écriture conclut : « Ceux qu'il fit périr à sa mort furent plus nombreux que ceux qu'il avait tués pendant sa vie » (Juges 16:30).
+Mais l'histoire ne s'arrête pas dans la prison. Aveugle et enchaîné, Samson crie à Dieu une dernière fois. Il demande la force, pour se venger des Philistins qui lui ont crevé les yeux (Juges 16:28). Même là, Dieu l'exauce. L'Écriture conclut : « Ceux qu'il fit périr à sa mort furent plus nombreux que ceux qu'il avait tués pendant sa vie » (Juges 16:30).
 
 Dieu peut utiliser une vie brisée pour accomplir un but intact. Le But de Dieu demeure, même à travers nos échecs. Mais quel gaspillage ! Combien d'années de délivrance perdues, faute d'un caractère à la hauteur du don ?
 
@@ -44,7 +44,7 @@ Samson n'est pas un cas isolé. Chaque leader biblique porte une nature unique, 
 | **David** | Berger-protecteur | Adoration, repentance | Des désirs mal maîtrisés, jusqu'à l'adultère et au meurtre (2 Samuel 11) |
 | **Samson** | Libérateur | Force surnaturelle | Le manque d'intentionnalité |
 | **Pierre** | Initiateur | Audace, élan | L'impulsivité |
-| **Marie, sœur de Moïse** | Meneuse de louange | Élan, louange (Exode 15:20-21) | La jalousie (Nombres 12) |
+| **Marie, sœur de Moïse et d'Aaron** | Meneuse de louange | Élan, louange (Exode 15:20-21) | La jalousie (Nombres 12) |
 
 Ton Plan de Croissance s'attaque à ce qui pourrait t'empêcher de vivre pleinement ce que ton Plan de Vie a révélé.
 
