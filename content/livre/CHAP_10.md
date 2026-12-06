@@ -71,13 +71,13 @@ Ajoutes-y deux questions que la méthode SMART ne pose pas. **Pourquoi** cet obj
 
 1. Relis ta vision. Pour chacun des sept domaines, note une intention pour les douze prochains mois. Puis entoure les trois domaines sur lesquels tu agiras vraiment cette saison.
 2. Classe-les selon les quatre dimensions : Être, Faire, Avoir, Donner. Quelle dimension est vide ?
-3. Rends chaque objectif SMART.
+3. Pour chacun des trois domaines entourés, écris un objectif SMART.
 4. Pour chacun, écris en une ligne *pourquoi* il compte et *qui* peut t'aider.
 5. Quel objectif attends-tu de réaliser « dans les conditions parfaites » ? Quelle est la première action, même imparfaite, que tu peux poser cette semaine ?
 
 ### Ce que j'écris dans mon Plan de Vie
 
-Dans la section **Objectifs** : un tableau avec, pour chaque domaine de vie, l'objectif SMART, sa dimension (BE, DO, HAVE ou GIVE), son pourquoi, sa date et les personnes qui m'accompagnent.
+Dans la section **Objectifs** : un tableau avec, pour chacun des trois domaines entourés, l'objectif SMART, sa dimension (BE, DO, HAVE ou GIVE), son pourquoi, sa date et les personnes qui m'accompagnent. Pour les quatre autres domaines, garde ton intention : ils viendront aux saisons suivantes.
 
 ### À retenir
 

@@ -45,7 +45,8 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   moule) ; paragraphe « C'est mon appel pour cette saison » retiré (il contredisait l'appel « donnée stable » du ch. 3).
   Moïse « puissant en paroles » (Actes 7:22) : le fondateur garde « appelé avec son handicap » (Exode 4:10).
   Saison 1 : phrase ajoutée après la règle (« écris-les toutes […] mais n'en vis qu'une cette saison »).
-  Reste ouvert : chantier de cohérence de la méthode (nombre d'objectifs, deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
+  Nombre d'objectifs (ch. 10) : un objectif SMART pour chacun des trois domaines entourés, une intention pour les autres.
+  Reste ouvert : chantier de cohérence de la méthode (deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
   test non présentés, application non présentée, Plan de Transmission absent de l'exemple de Carte stratégique).
 
 ## 06/12/2026 — Relecture du livre avec ChatGPT, Parties V à VIII (fin de la relecture)
