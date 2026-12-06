@@ -24,11 +24,11 @@ Paul était analytique, rigoureux, théologien dans l'âme. Ses lettres construi
 
 Deux manières de penser et de décider qui n'avaient presque rien en commun. Et pourtant, le même Évangile s'est déployé à travers ces deux personnalités, chacune dans son registre. Aucun des deux n'avait besoin de ressembler à l'autre pour être pleinement utile.
 
-### Moïse : la faiblesse qui fait partie de l'appel
+### Moïse : appelé avec son handicap
 
 Moïse manquait cruellement de confiance en ses capacités oratoires. Il le dit lui-même à Dieu, comme une objection, devant le buisson ardent (Exode 4:10). Et pourtant, Dieu l'appelle à affronter Pharaon et à conduire un peuple entier.
 
-Son handicap n'était pas un obstacle à son appel ; il en faisait partie. Parce qu'il ne pouvait pas s'appuyer sur son éloquence, il a appris à s'appuyer sur Dieu, et Dieu, non sans colère devant ses refus, lui a donné Aaron comme porte-parole (Exode 4:14-16). Ta personnalité te dit aussi de qui tu as besoin autour de toi.
+Dieu ne l'a pas guéri de son handicap ; il l'a appelé avec. Parce qu'il ne pouvait pas s'appuyer sur son éloquence, il a appris à s'appuyer sur Dieu, et Dieu, non sans colère devant ses refus, lui a donné Aaron comme porte-parole (Exode 4:14-16). Ta personnalité te dit aussi de qui tu as besoin autour de toi.
 
 ### Les cinq grands traits
 

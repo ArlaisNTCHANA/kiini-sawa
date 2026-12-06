@@ -36,8 +36,9 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   donner dès aujourd'hui » ; horizons **1 à 6 mois / 6 mois à 3 ans / 3 à 10 ans** (aussi dans `BookFigures.php`) ;
   récapitulatif + « ta personnalité » ; 2 Co 13:1 « On peut appliquer ce principe » ; « devient solide » (×2, plus
   « certitude »). Le reste des remarques de ChatGPT est refusé (maximes affaiblies, aucun gain).
-- Chapitres 5, 8, 10, 11, 12 régénérés. Titre de section « Moïse : la faiblesse qui fait partie de l'appel » laissé
-  tel quel, en attente de décision.
+- Chapitres 5, 8, 10, 11, 12 régénérés. Puis, après analyse biblique (Exode 4:10-14 ne dit pas que le handicap
+  « faisait partie » de l'appel) : titre « Moïse : appelé avec son handicap » et phrase « Dieu ne l'a pas guéri de son
+  handicap ; il l'a appelé avec. »
 
 ## 06/12/2026 — « Le But de Dieu pour ma vie / ta vie / votre vie » : plus jamais « mon / ton / votre But de Dieu »
 
