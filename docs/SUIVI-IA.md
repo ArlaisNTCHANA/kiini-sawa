@@ -46,6 +46,9 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   Moïse « puissant en paroles » (Actes 7:22) : le fondateur garde « appelé avec son handicap » (Exode 4:10).
   Saison 1 : phrase ajoutée après la règle (« écris-les toutes […] mais n'en vis qu'une cette saison »).
   Nombre d'objectifs (ch. 10) : un objectif SMART pour chacun des trois domaines entourés, une intention pour les autres.
+  Carte stratégique (ch. 21) : ligne Plan de Transmission ajoutée à l'exemple et à `BookFigures`.
+  En attente, à reprendre avec le fondateur : les deux listes de « sept domaines » (il les trouve confuses) et les deux
+  sens de « saison » (le site lie déjà les deux : chaque saison de 3 mois a une nature ; ne pas renommer sans lui).
   Reste ouvert : chantier de cohérence de la méthode (deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
   test non présentés, application non présentée, Plan de Transmission absent de l'exemple de Carte stratégique).
 

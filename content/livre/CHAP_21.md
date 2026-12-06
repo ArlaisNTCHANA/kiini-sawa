@@ -42,6 +42,7 @@ Elle se lit dans les deux sens. De haut en bas, elle répond à la question : *c
 | Plan de Développement personnel | Bâtir une compétence en conception de formation |
 | Plan d'Hygiène de vie | Protéger mon sommeil pour tenir la charge |
 | Plan d'Intendance | Réserver deux soirées par mois et un budget de démarrage pour l'atelier pilote |
+| Plan de Transmission | Former dès le départ deux jeunes capables d'animer la promotion suivante |
 | Stratégie | Commencer par un atelier pilote dans mon église |
 | Habitude | Une heure de préparation chaque samedi matin |
 
