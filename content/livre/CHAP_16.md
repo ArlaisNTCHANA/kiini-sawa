@@ -29,7 +29,7 @@ Un don sans compétence reste brut. Un don travaillé devient un instrument de p
 | **Financières** | Budget, épargne, compréhension de l'investissement | Une mauvaise gestion peut détruire les plus beaux projets |
 | **Spirituelles** | Étude des Écritures, prière, discernement | Pour le croyant, elles sont le fondement de tout le reste |
 
-Une précision, par honnêteté : tu as peut-être entendu que « 85 % du succès professionnel vient des compétences humaines ». Ce chiffre circule depuis des décennies sans source rigoureuse. Ce qui reste solide, c'est l'expérience largement partagée des recruteurs et des dirigeants : les compétences techniques ouvrent la porte, les compétences humaines déterminent ce qui se passe ensuite.
+Une précision, par honnêteté : tu as peut-être entendu que « 85 % du succès professionnel vient des compétences humaines ». Ce chiffre circule depuis des décennies sans source rigoureuse. Ce que rapportent en revanche beaucoup de recruteurs et de dirigeants, c'est que les compétences techniques ouvrent la porte, les compétences humaines déterminent ce qui se passe ensuite.
 
 ### Consolider, bâtir, faire levier
 

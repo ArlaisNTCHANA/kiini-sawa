@@ -27,6 +27,12 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 06/12/2026 — Relecture du livre avec ChatGPT, Partie IV (chapitre 16)
+
+- 1 correction validée (sauvegarde `manuscrit.avant-chatgpt-partie4-2026-12-06.md`) : après avoir écarté le faux
+  « 85 % », « Ce que rapportent en revanche beaucoup de recruteurs et de dirigeants » (plus « Ce qui reste solide »).
+  CHAP_16 régénéré. Pas encore déployé (sera mis en ligne avec la Partie V).
+
 ## 06/12/2026 — Relecture du livre avec ChatGPT, Partie III (chapitres 13 à 15)
 
 - 6 corrections validées (sauvegarde `manuscrit.avant-chatgpt-partie3-2026-12-06.md`) : « C'est aussi cela, le
