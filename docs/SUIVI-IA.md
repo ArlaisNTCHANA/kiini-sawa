@@ -44,8 +44,8 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - Équation du But de l'auteur gardée telle quelle, suivie d'un « N.B. » écrit par le fondateur (l'Équation n'est pas un
   moule) ; paragraphe « C'est mon appel pour cette saison » retiré (il contredisait l'appel « donnée stable » du ch. 3).
   Moïse « puissant en paroles » (Actes 7:22) : le fondateur garde « appelé avec son handicap » (Exode 4:10).
-  Reste ouvert : chantier de cohérence de la méthode (Saison 1 et une seule
-  habitude, nombre d'objectifs, deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
+  Saison 1 : phrase ajoutée après la règle (« écris-les toutes […] mais n'en vis qu'une cette saison »).
+  Reste ouvert : chantier de cohérence de la méthode (nombre d'objectifs, deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
   test non présentés, application non présentée, Plan de Transmission absent de l'exemple de Carte stratégique).
 
 ## 06/12/2026 — Relecture du livre avec ChatGPT, Parties V à VIII (fin de la relecture)

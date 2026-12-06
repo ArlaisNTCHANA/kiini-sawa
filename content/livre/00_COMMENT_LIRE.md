@@ -37,4 +37,6 @@ Enfin, prends ton temps. Ne cherche pas à tout remplir en une semaine. Une sais
 - **Vis**, cette saison, une seule action par plan, une seule habitude nouvelle et une revue chaque semaine.
 - **Garde** le reste pour les saisons suivantes. Rien n'est perdu : c'est écrit.
 
+Les chapitres te proposeront souvent trois choses à la fois : trois traits, trois pratiques, trois objectifs. Écris-les toutes dans ton plan, mais n'en vis qu'une cette saison.
+
 Et si la fatigue te pèse déjà, lis d'abord le chapitre 17 : il parle de prendre soin de toi.
