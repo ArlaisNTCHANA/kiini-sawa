@@ -66,7 +66,7 @@ class UserPlanControllerTest extends WebTestCase
         $this->assertSelectorNotExists('.wizard-body');
         
         // Single editor should have header with Step 1 title
-        $this->assertSelectorTextContains('h1', 'Modifier mon But de Dieu');
+        $this->assertSelectorTextContains('h1', 'Modifier le But de Dieu pour ma vie');
 
         // Check buttons
         $this->assertSelectorTextContains('body', 'Annuler');

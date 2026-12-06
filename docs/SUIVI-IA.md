@@ -27,6 +27,22 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 06/12/2026 — « Le But de Dieu pour ma vie / ta vie / votre vie » : plus jamais « mon / ton / votre But de Dieu »
+
+- **Décision du fondateur** (relecture du livre avec ChatGPT) : « ton But de Dieu, mon But de Dieu, ça sonne faux ».
+  On écrit « le But de Dieu pour ma vie » quand la personne parle, « pour ta vie » (livre) ou « pour votre vie »
+  (application) quand on s'adresse à elle. « Le But de Dieu » seul reste le but **commun** à tous les croyants
+  (chapitre 3) : ne jamais raccourcir la forme personnelle en « le But de Dieu ».
+- **Manuscrit** (hors dépôt, sauvegarde `manuscrit.avant-chatgpt-ouverture-2026-12-06.md`) : toutes les formes
+  remplacées, plus 3 corrections de l'ouverture acceptées par le fondateur. Chapitres du site **pas encore régénérés**
+  (`app:livre:sync` à la fin de la relecture, partie par partie).
+- **Application** : `plan_de_vie/index` et `wizard`, `bilan/monthly_review`, `PlanProgress`, `Journey`,
+  `Stewardship` (libellé), `content/academie/parcours-plan-de-vie.yaml`, et les 3 tests qui citaient l'ancien texte.
+  Appli mobile : aucune forme possessive (seulement le titre « But de Dieu »), rien à changer.
+- **En production** : seule la leçon 36 (« Votre vision ») contient encore « fidèle à ton But de Dieu ». À corriger
+  après déploiement : `app:academie:remplacer-phrase tous "fidèle à ton But de Dieu" "fidèle au But de Dieu pour ta vie"
+  --lecons --enregistrer`. Aucun texte publié de l'administration (`site_text`) ne contient d'ancienne forme.
+
 ## 04/12/2026 — Test d'intrusion web et mobile : aucune faille exploitable
 
 - Rapport : `docs/securite-pentest-2026-12-04.md`.

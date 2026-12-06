@@ -18,7 +18,7 @@ final class Journey
         2 => ['chapters' => ['plan-et-providence', 'clarifier-les-notions'], 'produce' => 'Ta prière de planification ; le tableau des cinq notions',
             'actions' => [['Écrire ma prière dans mon journal', 'app_journal']]],
         3 => ['chapters' => ['but-de-dieu'], 'produce' => 'Ton voyage dans le passé et ta première Équation du But',
-            'actions' => [['Écrire mon But de Dieu', 'app_plan_wizard', ['step' => 1, 'single' => 1]]]],
+            'actions' => [['Écrire le But de Dieu pour ma vie', 'app_plan_wizard', ['step' => 1, 'single' => 1]]]],
         4 => ['chapters' => ['balance-interne'], 'produce' => 'Ta balance interne : convictions, valeurs, croyances recadrées',
             'actions' => [['Remplir ma balance interne', 'app_plan_wizard', ['step' => 2, 'single' => 1]]]],
         5 => ['chapters' => ['passions', 'dons-et-talents'], 'produce' => 'Tes passions, tes intérêts, tes dons confirmés par trois personnes',

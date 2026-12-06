@@ -29,7 +29,7 @@ class PlanProgressTest extends WebTestCase
             $this->assertSame(0, $plan['percent'], $key);
             $this->assertNotNull($plan['next'], $key);
         }
-        $this->assertSame('Écrire mon But de Dieu', $p['VIE']['next']['label']);
+        $this->assertSame('Écrire le But de Dieu pour ma vie', $p['VIE']['next']['label']);
     }
 
     public function testStepsAdvanceAndNextStepMoves(): void

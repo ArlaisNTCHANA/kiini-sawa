@@ -49,7 +49,7 @@
     {% set plan = app.user.planDeVie %}
     {% if plan and plan.purpose and plan.purpose.statement and but_attente(plan.purpose.statement) %}
         <div class="ks-alert ks-alert--info" data-but-attente style="margin-bottom: 1.2rem;">
-            <p style="margin: 0;"><strong>{{ t('bilan.mois.but_attente_titre', 'Votre But de Dieu est encore un but d\'attente.') }}</strong> {{ t('bilan.mois.but_attente_question', 'En regardant ce mois, avez-vous discerné davantage ce pour quoi Dieu vous a fait ? Si oui, reprenez-le ; sinon, continuez d\'exercer fidèlement ce que vous savez être bon.') }}</p>
+            <p style="margin: 0;"><strong>{{ t('bilan.mois.but_attente_titre', 'Votre phrase sur le But de Dieu pour votre vie est encore un but d\'attente.') }}</strong> {{ t('bilan.mois.but_attente_question', 'En regardant ce mois, avez-vous discerné davantage ce pour quoi Dieu vous a fait ? Si oui, reprenez-le ; sinon, continuez d\'exercer fidèlement ce que vous savez être bon.') }}</p>
             <a href="{{ path('app_plan_wizard', { step: 1, single: 1 }) }}" class="ks-btn ks-btn--secondary ks-btn--sm" style="margin-top: .6rem;">{{ t('plan_de_vie.but_attente_reprendre', 'Reprendre mon But') }}</a>
         </div>
     {% endif %}

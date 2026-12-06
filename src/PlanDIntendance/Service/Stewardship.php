@@ -10,7 +10,7 @@ final class Stewardship
 {
     /** Ce que le Plan de Vie a mis entre mes mains, avec la question du Plan d'Intendance. */
     public const LIFE_PLAN = [
-        'VIE_BUT' => ['label' => 'Mon But de Dieu', 'question' => 'Mes ressources sont-elles mises au service de mon but, ou dispersées ailleurs ?'],
+        'VIE_BUT' => ['label' => 'Le But de Dieu pour ma vie', 'question' => 'Mes ressources sont-elles mises au service de mon but, ou dispersées ailleurs ?'],
         'VIE_DON' => ['label' => 'Mes dons et talents', 'question' => 'Où sont-ils au travail aujourd\'hui ? Lesquels dorment ? Que rapportent-ils ?'],
         'VIE_PASSION' => ['label' => 'Mes passions et intérêts', 'question' => 'Le temps et l\'argent que j\'y mets sont-ils un investissement ou une fuite ?'],
         'VIE_PERSONNALITE' => ['label' => 'Ma personnalité', 'question' => 'Comment est-ce que je gère, compte tenu de mon tempérament ?'],

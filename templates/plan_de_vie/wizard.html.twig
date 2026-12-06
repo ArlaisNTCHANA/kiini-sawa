@@ -183,7 +183,7 @@
                     Retour au {{ planLabel }}
                 </a>
                 <h1 style="font-family: var(--font-serif); font-size: 2.25rem; color: var(--primary); margin-top: 0.5rem; font-weight: 700; letter-spacing: -0.02em;">
-                    {% if step == 1 %}Modifier mon But de Dieu
+                    {% if step == 1 %}Modifier le But de Dieu pour ma vie
                     {% elseif step == 2 %}Modifier ma Balance interne
                     {% elseif step == 3 %}Modifier mes Passions & Intérêts
                     {% elseif step == 4 %}Modifier mes Dons & Talents
@@ -291,7 +291,7 @@
                     </div>
 
                     <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                        <label style="font-size: 0.75rem; font-weight: 700; color: var(--fg-light); letter-spacing: 0.05em; text-transform: uppercase;">Mon But de Dieu</label>
+                        <label style="font-size: 0.75rem; font-weight: 700; color: var(--fg-light); letter-spacing: 0.05em; text-transform: uppercase;">Le But de Dieu pour ma vie</label>
                         <textarea name="purpose_statement" class="wiz-textarea" rows="5" placeholder="{{ eq.avant }} … {{ eq.milieu }} …">{% if planDeVie and planDeVie.purpose and planDeVie.purpose.statement %}{{ planDeVie.purpose.statement }}{% endif %}</textarea>
                     </div>
                     {# But d'attente (04/12/2026) : proposé au choix, jamais écrit à la place du membre #}

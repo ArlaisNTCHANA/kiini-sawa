@@ -40,7 +40,7 @@ final class PlanProgress
 
         $plans = [
             'VIE' => [
-                ['Écrire mon But de Dieu', '' !== trim((string) $vie?->getPurpose()?->getStatement()), ...$wizard(1)],
+                ['Écrire le But de Dieu pour ma vie', '' !== trim((string) $vie?->getPurpose()?->getStatement()), ...$wizard(1)],
                 ['Nommer au moins trois valeurs', ($vie?->getValues()->count() ?? 0) >= 3, ...$wizard(2)],
                 ['Écrire ma vision', '' !== trim((string) $vie?->getVision()?->getContent()), ...$wizard(6)],
                 ['Poser mon premier objectif', ($vie?->getLifeGoals()->count() ?? 0) >= 1, ...$wizard(7)],
