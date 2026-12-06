@@ -27,6 +27,18 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 06/12/2026 — Relecture du livre avec ChatGPT, Partie II (chapitres 4 à 12)
+
+- ChatGPT propose, Claude donne son avis, le fondateur tranche. 10 corrections retenues (sauvegarde
+  `manuscrit.avant-chatgpt-partie2-2026-12-06.md`) : balance interne « t'aide à exercer » (plus « garantit ») ;
+  contre-valeur « à la place de tes valeurs » ; Moïse : « **Son handicap** » (choix du fondateur : ni faiblesse, ni
+  personnalité) ; demande en mariage « je leur avais demandé leur avis » ; « Cet ordre n'est pas un calendrier : tu peux
+  donner dès aujourd'hui » ; horizons **1 à 6 mois / 6 mois à 3 ans / 3 à 10 ans** (aussi dans `BookFigures.php`) ;
+  récapitulatif + « ta personnalité » ; 2 Co 13:1 « On peut appliquer ce principe » ; « devient solide » (×2, plus
+  « certitude »). Le reste des remarques de ChatGPT est refusé (maximes affaiblies, aucun gain).
+- Chapitres 5, 8, 10, 11, 12 régénérés. Titre de section « Moïse : la faiblesse qui fait partie de l'appel » laissé
+  tel quel, en attente de décision.
+
 ## 06/12/2026 — « Le But de Dieu pour ma vie / ta vie / votre vie » : plus jamais « mon / ton / votre But de Dieu »
 
 - **Décision du fondateur** (relecture du livre avec ChatGPT) : « ton But de Dieu, mon But de Dieu, ça sonne faux ».

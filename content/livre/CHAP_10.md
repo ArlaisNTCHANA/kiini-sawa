@@ -18,7 +18,7 @@ Alors j'ai élaboré un plan. **Première tentative** : un concert. Je m'étais 
 
 **Cinquième tentative** : de retour à la maison, furieux contre moi-même, j'ai tout lâché : « Laprincesse, épouse-moi ! » Ouf. C'était sorti. Et elle m'a répondu : « Formule bien la question, Arlais. Et pourquoi veux-tu te marier ? Pourquoi moi ? Pourquoi, pourquoi, pourquoi ? »
 
-La réponse est venue en plusieurs temps. Et à la fin, elle a dit oui. Mais ce n'est pas ma déclaration improvisée qui a fait la différence. Entre-temps, j'avais fait ce que je n'avais pas fait au début : j'avais parlé à presque toutes les personnes vers qui elle aurait pu se tourner pour demander conseil, et obtenu, d'une manière ou d'une autre, leur approbation.
+La réponse est venue en plusieurs temps. Et à la fin, elle a dit oui. Mais ce n'est pas ma déclaration improvisée qui a fait la différence. Entre-temps, j'avais fait ce que je n'avais pas fait au début : j'avais parlé à presque toutes les personnes vers qui elle aurait pu se tourner pour demander conseil, je leur avais demandé leur avis, et obtenu, d'une manière ou d'une autre, leur approbation.
 
 Cette histoire me fait encore rire. Elle contient pourtant trois leçons sur les objectifs. Un objectif sans action reste un rêve : j'ai attendu des conditions parfaites qui ne sont jamais venues. Un objectif sans pourquoi clair reste fragile : je savais *quoi* demander, pas encore *pourquoi*. Et un objectif porté seul est plus difficile qu'un objectif porté avec les bons conseillers.
 
@@ -37,7 +37,7 @@ La plupart des gens commencent par ce qu'ils veulent *avoir*. La méthode KIINI 
 | **Avoir** (HAVE) | De quoi ai-je besoin, ou que vais-je obtenir ? | Une certification de coach, une épargne de sécurité |
 | **Donner** (GIVE) | Qu'est-ce que je vais apporter aux autres ? | Former dix jeunes leaders d'ici deux ans |
 
-L'Être vient d'abord parce que c'est lui qui rend le reste possible. Et le Donner vient en dernier parce qu'il est l'aboutissement : une vie alignée finit toujours par se donner.
+L'Être vient d'abord parce que c'est lui qui rend le reste possible. Et le Donner vient en dernier parce qu'il est l'aboutissement : une vie alignée finit toujours par se donner. Cet ordre n'est pas un calendrier : tu peux donner dès aujourd'hui.
 
 Chaque dimension trouve ensuite son plan. L'Être se travaille dans le Plan de Croissance, le Faire dans le Plan de Développement personnel, l'Avoir dans le Plan d'Intendance, qui gère aussi bien ce que tu vas acquérir que ce que tu possèdes déjà, et le Donner dans le Plan de Transmission.
 

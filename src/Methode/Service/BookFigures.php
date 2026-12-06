@@ -55,8 +55,8 @@ final class BookFigures
             'title' => 'Les trois horizons', 'chapter' => 'CHAP_11',
             'hint' => 'Toucher un horizon pour voir sa durée, son rôle et des exemples.',
             'items' => [
-                ['COURT', 'Court terme', 'zap', 'var(--success)', '1 à 3 mois', [['Son rôle', 'Créer de l\'élan, prouver que ton plan est réel'], ['Exemples', 'Contacter deux mentors ce mois-ci ; commencer une routine matinale de 30 minutes']]],
-                ['MOYEN', 'Moyen terme', 'route', 'var(--primary)', '6 mois à 2 ans', [['Son rôle', 'Mesurer ta progression, ajuster le cap'], ['Exemples', 'Terminer une formation clé ; maintenir une habitude de service pendant 6 mois']]],
+                ['COURT', 'Court terme', 'zap', 'var(--success)', '1 à 6 mois', [['Son rôle', 'Créer de l\'élan, prouver que ton plan est réel'], ['Exemples', 'Contacter deux mentors ce mois-ci ; commencer une routine matinale de 30 minutes']]],
+                ['MOYEN', 'Moyen terme', 'route', 'var(--primary)', '6 mois à 3 ans', [['Son rôle', 'Mesurer ta progression, ajuster le cap'], ['Exemples', 'Terminer une formation clé ; maintenir une habitude de service pendant 6 mois']]],
                 ['LONG', 'Long terme', 'telescope', 'var(--gold)', '3 à 10 ans', [['Son rôle', 'Rappeler pourquoi les petits gestes comptent'], ['Exemples', 'Publier un livre, lancer une organisation ; avoir formé et envoyé deux personnes']]],
             ],
         ],

@@ -28,7 +28,7 @@ Deux manières de penser et de décider qui n'avaient presque rien en commun. Et
 
 Moïse manquait cruellement de confiance en ses capacités oratoires. Il le dit lui-même à Dieu, comme une objection, devant le buisson ardent (Exode 4:10). Et pourtant, Dieu l'appelle à affronter Pharaon et à conduire un peuple entier.
 
-Sa personnalité n'était pas un obstacle à son appel ; elle en faisait partie. Parce qu'il ne pouvait pas s'appuyer sur son éloquence, il a appris à s'appuyer sur Dieu, et Dieu, non sans colère devant ses refus, lui a donné Aaron comme porte-parole (Exode 4:14-16). Ta personnalité te dit aussi de qui tu as besoin autour de toi.
+Son handicap n'était pas un obstacle à son appel ; il en faisait partie. Parce qu'il ne pouvait pas s'appuyer sur son éloquence, il a appris à s'appuyer sur Dieu, et Dieu, non sans colère devant ses refus, lui a donné Aaron comme porte-parole (Exode 4:14-16). Ta personnalité te dit aussi de qui tu as besoin autour de toi.
 
 ### Les cinq grands traits
 

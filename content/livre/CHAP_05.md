@@ -4,7 +4,7 @@
 
 > « Que tout ce qui est vrai, tout ce qui est honorable, tout ce qui est juste, tout ce qui est pur, tout ce qui est aimable, tout ce qui mérite l'approbation, ce qui est vertueux et digne de louange, soit l'objet de vos pensées. » Philippiens 4:8
 
-Tu as commencé à discerner ton but. Mais un but sans boussole morale peut devenir dangereux. L'histoire est pleine d'hommes et de femmes qui connaissaient parfaitement leur talent, et s'en sont servis pour dominer plutôt que pour servir. La balance interne, c'est ce qui garantit que ta fonction sera exercée avec intégrité.
+Tu as commencé à discerner ton but. Mais un but sans boussole morale peut devenir dangereux. L'histoire est pleine d'hommes et de femmes qui connaissaient parfaitement leur talent, et s'en sont servis pour dominer plutôt que pour servir. La balance interne, c'est ce qui t'aide à exercer ta fonction avec intégrité.
 
 Imagine ta vie comme un navire. Tes **convictions** sont le lest qui l'empêche de chavirer. Tes **valeurs** sont le cap. Et tes **croyances limitantes** sont des ancres oubliées que tu traînes au fond de l'eau sans le savoir. On peut avoir un excellent moteur et ne pas avancer, simplement parce qu'une ancre racle le fond.
 
@@ -32,7 +32,7 @@ Tes valeurs ne se résument pas à ce que tu cites spontanément en entretien. P
 
 **2. La valeur déclarée.** C'est celle que tu nommes volontiers, que tu admires chez les autres, mais qui n'a pas encore pris racine dans tes habitudes. Citer l'intégrité, l'admirer chez un mentor, même l'enseigner, ne signifie pas encore la vivre. Il y a une différence immense entre admirer l'intégrité et vivre l'intégrité au quotidien. Cette différence n'est ni un échec ni un mensonge : c'est le point de départ honnête d'un travail à venir.
 
-**3. La contre-valeur.** C'est la plus inconfortable, et la plus précieuse à identifier : ce qui guide réellement tes comportements sans que tu l'aies jamais choisi. La procrastination. L'évitement du conflit. La comparaison. La peur du regard des autres. Ces forces opèrent dans l'ombre, justement parce que personne ne les revendique.
+**3. La contre-valeur.** C'est la plus inconfortable, et la plus précieuse à identifier : ce qui guide réellement tes comportements, à la place de tes valeurs, sans que tu l'aies jamais choisi. La procrastination. L'évitement du conflit. La comparaison. La peur du regard des autres. Ces forces opèrent dans l'ombre, justement parce que personne ne les revendique.
 
 Un exemple simple : tu déclares « La famille est ma priorité ». Mais ton agenda montre quatorze heures de travail par jour et un dimanche sur deux en réunion. Ta valeur vécue, cette saison, c'est le travail. La reconnaître est la première étape de l'alignement, pas une condamnation.
 

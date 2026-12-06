@@ -41,8 +41,8 @@ Pour placer tes objectifs dans le temps, pense en trois horizons.
 
 | Horizon | Durée | Rôle | Exemples |
 | --- | --- | --- | --- |
-| **Court terme** | 1 à 3 mois | Créer de l'élan, prouver que ton plan est réel | Contacter deux mentors ce mois-ci ; commencer une routine matinale de 30 minutes |
-| **Moyen terme** | 6 mois à 2 ans | Mesurer ta progression, ajuster le cap | Terminer une formation clé ; maintenir une habitude de service pendant 6 mois |
+| **Court terme** | 1 à 6 mois | Créer de l'élan, prouver que ton plan est réel | Contacter deux mentors ce mois-ci ; commencer une routine matinale de 30 minutes |
+| **Moyen terme** | 6 mois à 3 ans | Mesurer ta progression, ajuster le cap | Terminer une formation clé ; maintenir une habitude de service pendant 6 mois |
 | **Long terme** | 3 à 10 ans | Rappeler pourquoi les petits gestes comptent | Publier un livre, lancer une organisation ; avoir formé et envoyé deux personnes |
 
 Entre ces horizons, place des **jalons** : des victoires intermédiaires. Un objectif à deux ans peut sembler écrasant. Un jalon à trois mois est atteignable, et chaque jalon franchi nourrit ta persévérance.

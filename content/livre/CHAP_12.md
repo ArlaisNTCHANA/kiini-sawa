@@ -4,7 +4,7 @@
 
 > « Mais examinez toutes choses ; retenez ce qui est bon. » 1 Thessaloniciens 5:21
 
-Tu as écrit le But de Dieu pour ta vie, ta balance interne, tes passions, tes dons, ta vision. C'est un travail précieux. Mais une question légitime se pose : et si tu faisais erreur sur toi-même ?
+Tu as écrit le But de Dieu pour ta vie, ta balance interne, tes passions, tes dons, ta personnalité, ta vision. C'est un travail précieux. Mais une question légitime se pose : et si tu faisais erreur sur toi-même ?
 
 Nous avons tous une capacité remarquable à nous voir plus grands, ou plus petits, que nous ne le sommes. Certains se croient leaders sans que personne ne les suive. D'autres refusent de croire en un don que tout le monde voit. Ce chapitre t'aide à passer de l'impression à la preuve.
 
@@ -12,7 +12,7 @@ Nous avons tous une capacité remarquable à nous voir plus grands, ou plus peti
 
 Tu peux te répéter chaque matin « j'ai du courage » ou « je sais m'organiser ». Sans preuves, ton esprit continuera de douter. Une affirmation sans preuve reste une pensée positive.
 
-La Bible pose un principe simple pour établir la vérité : « Toute affaire se réglera sur la déclaration de deux ou de trois témoins » (2 Corinthiens 13:1). Ce principe s'applique aussi à ce que tu crois de toi-même. Une conviction devient une certitude quand plusieurs témoins concordent.
+La Bible pose un principe simple pour établir la vérité : « Toute affaire se réglera sur la déclaration de deux ou de trois témoins » (2 Corinthiens 13:1). On peut appliquer ce principe à ce que tu crois de toi-même. Une conviction devient solide quand plusieurs témoins concordent.
 
 ### Les trois témoins
 
@@ -22,7 +22,7 @@ La Bible pose un principe simple pour établir la vérité : « Toute affaire se
 | **Le résultat d'un outil** | Une donnée issue d'un test ou d'une mesure sérieuse | Mon résultat au test de personnalité montre une agréabilité élevée |
 | **Le témoignage extérieur** | Ce que les autres ont vu et confirmé | Deux collègues m'ont dit qu'ils se sentaient écoutés en réunion |
 
-Quand les trois témoins concordent, ta conviction devient une certitude. Quand ils se contredisent, tu as découvert quelque chose de précieux : un angle mort.
+Quand les trois témoins concordent, ta conviction devient solide. Quand ils se contredisent, tu as découvert quelque chose de précieux : un angle mort.
 
 ### Barnabas : un nom donné par les autres
 
