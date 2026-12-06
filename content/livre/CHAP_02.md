@@ -4,7 +4,7 @@
 
 > « Le cœur de l'homme médite sa voie, mais c'est l'Éternel qui dirige ses pas. » Proverbes 16:9
 
-Avant d'écrire le moindre plan, il faut nommer une tension. Parce qu'un plan de vie honnête commence par la vérité, pas par le confort.
+Avant d'écrire le moindre plan, il faut nommer une tension, parce qu'un plan de vie honnête commence par la vérité, pas par le confort.
 
 Dans beaucoup de livres de développement personnel, on te promet ceci : clarifie ton but, fixe tes objectifs, exécute avec rigueur, et tu obtiendras le résultat. C'est séduisant, mais c'est faux, et pour un croyant, c'est dangereux.
 
@@ -14,7 +14,7 @@ Tout au long de ce livre, l'histoire de Joseph reviendra comme un fil conducteur
 
 À dix-sept ans, Joseph n'a pas de plan de carrière. Il a des songes, au sens propre : des rêves nocturnes où des gerbes et des étoiles se prosternent devant lui. Il n'en comprend ni le sens ni la portée. Il ne se lève pas un matin en se disant : « Je vais administrer les ressources d'un empire pour sauver des vies. »
 
-Entre ses songes et leur accomplissement, aucun plan ne fonctionne. Il est vendu par ses frères. Il est emprisonné sur une fausse accusation. Il reste encore deux ans en prison : l'échanson, dont il a pourtant interprété le rêve, oublie de parler de lui au roi (Genèse 40:23 ; 41:1). À aucun moment, Joseph ne pilote les événements. Il les traverse.
+Entre ses songes et leur accomplissement, rien ne se déroule selon un plan. Il est vendu par ses frères. Il est emprisonné sur une fausse accusation. Il reste encore deux ans en prison : l'échanson, dont il a pourtant interprété le rêve, oublie de parler de lui au roi (Genèse 40:23 ; 41:1). À aucun moment, Joseph ne pilote les événements. Il les traverse.
 
 ### Ce que le texte dit, et ce qu'il ne dit pas
 
@@ -38,7 +38,7 @@ Ce qu'il te propose est à la fois plus modeste et plus solide : **un plan de vi
 
 Joseph n'est pas le seul. L'Écriture offre d'autres parcours qui éclairent cette vérité sous des angles différents.
 
-**David : la vision claire, le calendrier caché.** David est oint roi par le prophète Samuel alors qu'il n'est qu'un adolescent qui garde les troupeaux (1 Samuel 16). L'appel est clair, confirmé publiquement. Et pourtant, de longues années s'écoulent avant qu'il monte sur le trône : des années de fuite, de grottes, de menaces de mort venant du roi en place. Avoir une vision claire ne signifie pas que le calendrier de son accomplissement t'appartient.
+**David : la vision claire, le calendrier caché.** David est oint roi par le prophète Samuel alors qu'il n'est qu'un adolescent qui garde les troupeaux (1 Samuel 16). L'appel est clair, confirmé devant ses frères. Et pourtant, de longues années s'écoulent avant qu'il monte sur le trône : des années de fuite, de grottes, de menaces de mort venant du roi en place. Avoir une vision claire ne signifie pas que le calendrier de son accomplissement t'appartient.
 
 **Néhémie : le plan rigoureux et la dépendance réelle.** Néhémie illustre l'autre versant : celui d'un homme qui planifie activement, avec une méthode remarquable, pour rebâtir les murailles de Jérusalem. Il prie, mais il prépare aussi sa demande au roi, prévoit le bois dont il aura besoin, organise les équipes famille par famille et anticipe les attaques de ses adversaires. Son histoire montre qu'un plan sérieux et une dépendance réelle à Dieu ne s'opposent pas : ils se tiennent ensemble. Nous y reviendrons souvent.
 
@@ -46,7 +46,7 @@ Joseph n'est pas le seul. L'Écriture offre d'autres parcours qui éclairent cet
 
 ### Joseph et Néhémie : deux saisons d'une même vie
 
-Un plan de vie sérieux ressemble souvent à un mélange de Joseph et de Néhémie.
+Un plan de vie sérieux emprunte tantôt à Joseph, tantôt à Néhémie, selon la saison.
 
 | Dans les saisons… | … sois comme | Ce que cela veut dire |
 | --- | --- | --- |

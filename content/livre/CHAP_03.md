@@ -25,7 +25,7 @@ L'appel, ou vocation, est la manière dont ce but se traduit en mission. On dist
 - **l'appel général**, que tout croyant reçoit : suivre Christ, aimer Dieu et son prochain ;
 - **l'appel spécifique**, propre à chacun : telle personne appelée à enseigner, telle autre à entreprendre, à soigner, à diriger, à créer.
 
-Paul rappelle que Dieu ne se repent pas de son appel (Romains 11:29). Paul le dit d'abord d'Israël ; mais il révèle un trait du caractère de Dieu : il ne reprend pas ce qu'il donne. C'est une donnée stable de ton identité, même si sa pleine expression peut prendre des années à se révéler.
+Paul rappelle que Dieu ne se repent pas de son appel (Romains 11:29). Paul le dit d'abord à propos d'Israël. Cette affirmation révèle aussi un trait du caractère de Dieu : il ne reprend pas ce qu'il donne. C'est une donnée stable de ton identité, même si sa pleine expression peut prendre des années à se révéler.
 
 ### 3. Les dons et les talents
 
@@ -40,7 +40,7 @@ Les deux ne s'opposent pas. Un talent naturel peut être mis au service de Dieu,
 
 La providence, ou plan de Dieu, désigne ce que Dieu orchestre dans le temps et les circonstances. C'est une réalité qui dépasse nos plans personnels, et parfois les contredit.
 
-C'est ce que nous avons vu avec Joseph au chapitre précédent. Son but (préserver la vie), son appel (administrer avec intégrité) et ses dons (l'interprétation des rêves, la gestion) sont restés stables tout au long de son parcours. Mais le plan, le calendrier, la trajectoire concrète, lui ont totalement échappé.
+C'est ce que nous avons vu avec Joseph au chapitre précédent. Son but (préserver la vie), son appel (administrer avec intégrité) et ses dons (l'interprétation des rêves, la gestion) sont restés stables tout au long de son parcours. Mais le plan, le calendrier et la trajectoire concrète lui ont totalement échappé.
 
 C'est la différence essentielle à retenir : tu peux avoir une grande clarté sur ton but, ton appel et tes dons, et ignorer complètement comment et quand ils se déploieront.
 
@@ -60,7 +60,7 @@ Contrairement au but et à l'appel, la vision peut et doit évoluer. Elle se pr�
 | **Providence (plan de Dieu)** | Selon quel calendrier ? | Hors de ma maîtrise | Faire confiance à Dieu |
 | **Vision** | Comment est-ce que je choisis d'y marcher aujourd'hui ? | Évolutive | La rédiger et la réviser |
 
-Garde ce tableau sous les yeux. Les trois premières lignes ne bougent pas, ou très peu. La quatrième t'échappe largement. La dernière est entièrement ta responsabilité.
+Garde ce tableau sous les yeux. Les trois premières lignes ne bougent pas, ou très peu. La quatrième t'échappe largement. La dernière, ta vision, est la seule que tu écris toi-même.
 
 ### Le Sanctuaire : faire le point
 
