@@ -27,6 +27,14 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 06/12/2026 — Relecture du livre avec ChatGPT, Partie III (chapitres 13 à 15)
+
+- 6 corrections validées (sauvegarde `manuscrit.avant-chatgpt-partie3-2026-12-06.md`) : « C'est aussi cela, le
+  caractère » (la vraie définition suit) ; Samson : « des désirs qu'il ne maîtrisait pas » au lieu d'« une vision
+  floue » (la vision au sens du chapitre 3 n'apparaît pas dans le récit) ; « sa force vient de Dieu, pas de lui » ;
+  Néhémie 13:25 cité dans le tableau ; le réseau « te protège, te corrige et te fait avancer » ; une même personne peut
+  tenir plusieurs rôles, dont celui de Partenaire de Redevabilité. Chapitres 13 à 15 régénérés.
+
 ## 06/12/2026 — Relecture du livre avec ChatGPT, Partie II (chapitres 4 à 12)
 
 - ChatGPT propose, Claude donne son avis, le fondateur tranche. 10 corrections retenues (sauvegarde

@@ -14,7 +14,7 @@ C'est la question du Plan de Croissance. Et aucune histoire biblique ne la pose 
 
 Pour Samson, le but est défini avant même sa conception. Un ange l'annonce à ses parents : il sera naziréen, consacré à Dieu, et il commencera à délivrer Israël de l'oppression des Philistins (Juges 13:5). Contrairement à David, Samson n'est pas appelé à régner. Il est une force de confrontation, destinée à briser l'oppression.
 
-Et sa fonction s'exprime sans effort, comme chez David avec l'ours. La première fois qu'un lion rugit contre lui, « l'esprit de l'Éternel saisit Samson ; et, sans avoir rien à la main, Samson déchira le lion » (Juges 14:6). Plus tard, il frappe mille hommes avec une mâchoire d'âne (Juges 15:15). Il juge Israël pendant vingt ans (Juges 15:20).
+Et sa fonction se manifeste très tôt, comme chez David avec l'ours. Mais sa force vient de Dieu, pas de lui. La première fois qu'un lion rugit contre lui, « l'esprit de l'Éternel saisit Samson ; et, sans avoir rien à la main, Samson déchira le lion » (Juges 14:6). Plus tard, il frappe mille hommes avec une mâchoire d'âne (Juges 15:15). Il juge Israël pendant vingt ans (Juges 15:20).
 
 Samson ne manquait ni de but, ni de don. Il avait tout.
 
@@ -22,7 +22,7 @@ Samson ne manquait ni de but, ni de don. Il avait tout.
 
 Et pourtant, sa vie est une suite de détours. Ses décisions sont dictées par l'attrait du moment plus que par sa mission. Il voit Delila là où il devrait voir le salut de son peuple. Il joue avec le secret de sa consécration, une fois, deux fois, trois fois, jusqu'au jour où il le livre. Ses cheveux sont rasés, sa force se retire, les Philistins lui crèvent les yeux et l'enferment (Juges 16).
 
-Deux forces coexistaient en Samson : un but immuable et une vision floue. **Quand la vision personnelle s'oppose au but, la croissance s'arrête et la douleur commence.**
+Deux forces coexistaient en Samson : un but immuable et des désirs qu'il ne maîtrisait pas. **Quand les désirs du moment l'emportent sur le but, la croissance s'arrête et la douleur commence.**
 
 Samson n'a pas échoué par manque de puissance. Il a échoué par manque d'intentionnalité, et ce manque a un nom dans l'Écriture : il a méprisé sa consécration. Sa force était immense ; son caractère n'était pas assez solide pour la porter.
 
@@ -40,7 +40,7 @@ Samson n'est pas un cas isolé. Chaque leader biblique porte une nature unique, 
 
 | Leader | Sa nature (son but) | Sa force | Sa faiblesse (son Plan de Croissance) |
 | --- | --- | --- | --- |
-| **Néhémie** | Bâtisseur | Organisation, planification | Une rigueur qui peut devenir dureté |
+| **Néhémie** | Bâtisseur | Organisation, planification | Une rigueur qui peut devenir dureté (Néhémie 13:25) |
 | **David** | Berger-protecteur | Adoration, repentance | Des désirs mal maîtrisés, jusqu'à l'adultère et au meurtre (2 Samuel 11) |
 | **Samson** | Libérateur | Force surnaturelle | Le manque d'intentionnalité |
 | **Pierre** | Initiateur | Audace, élan | L'impulsivité |

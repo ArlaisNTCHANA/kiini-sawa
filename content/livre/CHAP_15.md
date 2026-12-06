@@ -20,7 +20,7 @@ Quand Jéthro voit Moïse juger seul le peuple du matin au soir, il ne le flatte
 
 ### Les cinq réseaux
 
-Dans la méthode KIINI, ton réseau est bien plus qu'une liste de contacts : ce sont des personnes qui te protègent et te font avancer. Il comprend cinq réseaux, et chacun joue un rôle différent.
+Dans la méthode KIINI, ton réseau est bien plus qu'une liste de contacts : ce sont des personnes qui te protègent, te corrigent et te font avancer. Il comprend cinq réseaux, et chacun joue un rôle différent.
 
 | Réseau | Qui | Son rôle | Exemple biblique |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Dans la méthode KIINI, ton réseau est bien plus qu'une liste de contacts : ce 
 
 Regarde David : Jonathan l'a soutenu quand Saül voulait sa mort. Nathan l'a confronté après Bath-Schéba, avec cette phrase terrible : « Tu es cet homme-là ! » (2 Samuel 12:7). Il avait besoin des deux : quelqu'un pour le porter, et quelqu'un pour lui dire la vérité.
 
-Dans ce réseau, choisis au moins une personne : ton Partenaire de Redevabilité. C'est une personne de confiance que tu invites à t'encourager et à t'interpeller sur un objectif ou une habitude.
+Dans ce réseau, choisis au moins une personne : ton Partenaire de Redevabilité. C'est une personne de confiance que tu invites à t'encourager et à t'interpeller sur un objectif ou une habitude. Une même personne peut tenir plusieurs rôles : un ami proche peut aussi être ton Partenaire de Redevabilité.
 
 ### Le réseau d'orientation : trouver un mentor
 
