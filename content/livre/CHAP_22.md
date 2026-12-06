@@ -51,7 +51,7 @@ Tu te souviens de ma demande en mariage ? J'ai attendu le moment parfait pendant
 
 ### L'Organisateur : le gardien de ton temps
 
-Ta vie se passe dans ton agenda, pas dans tes rêves. L'Organisateur force la rencontre entre tes ambitions et la réalité de tes vingt-quatre heures.
+Ta vie se passe dans ton agenda, pas dans tes rêves. L'Organisateur, c'est ton agenda : un agenda papier, celui de ton téléphone, ou l'Agenda de l'application KIINI. Il force la rencontre entre tes ambitions et la réalité de tes vingt-quatre heures.
 
 - Une tâche sans heure de début est une suggestion.
 - Une tâche dans l'agenda est un rendez-vous avec ta mission.

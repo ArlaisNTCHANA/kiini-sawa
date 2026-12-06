@@ -68,7 +68,7 @@ Ta personnalité n'est pas une excuse. « Je suis comme ça » ne justifie ni la
 
 Dans la section **Personnalité** :
 
-- **Mon profil** sur les cinq traits (ou le résultat d'un test sérieux).
+- **Mon profil** sur les cinq traits (le test de personnalité de l'application KIINI te le donne, ou le résultat d'un autre test sérieux).
 - **Mes environnements favorables** et mes environnements épuisants.
 - **Les compléments dont j'ai besoin** autour de moi.
 

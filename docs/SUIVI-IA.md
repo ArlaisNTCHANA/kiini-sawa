@@ -47,6 +47,8 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   Saison 1 : phrase ajoutée après la règle (« écris-les toutes […] mais n'en vis qu'une cette saison »).
   Nombre d'objectifs (ch. 10) : un objectif SMART pour chacun des trois domaines entourés, une intention pour les autres.
   Carte stratégique (ch. 21) : ligne Plan de Transmission ajoutée à l'exemple et à `BookFigures`.
+  Application KIINI présentée dès « Comment lire » ; test de personnalité de l'appli nommé (ch. 8) ; l'Organisateur défini
+  comme l'agenda (papier, téléphone ou Agenda de l'appli, ch. 22).
   En attente, à reprendre avec le fondateur : les deux listes de « sept domaines » (il les trouve confuses) et les deux
   sens de « saison » (le site lie déjà les deux : chaque saison de 3 mois a une nature ; ne pas renommer sans lui).
   Reste ouvert : chantier de cohérence de la méthode (deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
