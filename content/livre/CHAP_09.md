@@ -62,7 +62,7 @@ Rappelle-toi le chapitre 2 : la vision t'appartient, le calendrier appartient à
 
 ### Le Sanctuaire : voir l'avenir
 
-Installe-toi au calme. Imagine-toi dans dix ans, après une décennie fidèle à ton But de Dieu.
+Installe-toi au calme. Imagine-toi dans dix ans, après une décennie fidèle au But de Dieu pour ta vie.
 
 1. Quelle personne es-tu devenue ?
 2. Que fais-tu de tes journées ?

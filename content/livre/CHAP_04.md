@@ -175,7 +175,7 @@ Pour aller plus loin, pose les questions 2 et 6 à trois personnes qui te connai
 
 En haut de la première page de ton Plan de Vie, écris :
 
-**Mon But de Dieu :** À ce jour, je discerne que Dieu m'a fait pour ………… afin que …………
+**Le But de Dieu pour ma vie :** À ce jour, je discerne que Dieu m'a fait pour ………… afin que …………
 
 Date cette phrase. Tu la reliras à chaque fin de saison. Elle devient le filtre de tes décisions : *est-ce que cela me permet d'exercer ma fonction, ou est-ce que cela m'en éloigne ?*
 

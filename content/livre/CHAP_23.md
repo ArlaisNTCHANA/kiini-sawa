@@ -17,7 +17,7 @@ Le psalmiste demande à Dieu de le sonder. Le prophète invite le peuple : « Re
 | **Hebdomadaire** | Le dimanche soir | 15 à 30 minutes | Tes actions de la semaine, ton niveau d'engagement, tes trois priorités de la semaine suivante |
 | **Mensuelle** | Le dernier jour du mois | Une heure | Tes objectifs, tes blocages, les ajustements de stratégie |
 | **De saison** | Tous les trois mois | Une demi-journée | Le thème de la saison, tes jalons, le choix de la saison suivante |
-| **Annuelle** | Une fois par an | Une journée de retraite | Ton But de Dieu, ta vision, tes six plans ; célébrer, apprendre, réviser |
+| **Annuelle** | Une fois par an | Une journée de retraite | Le But de Dieu pour ta vie, ta vision, tes six plans ; célébrer, apprendre, réviser |
 
 Dans la revue hebdomadaire, apprends à lire tes signaux. Ta semaine était-elle une semaine de **fluidité**, où tout avançait sans friction ? De **résilience**, où c'était dur mais où tu as tenu ? Ou de **préparation**, où tu ne vois pas encore de résultat mais où le travail se fait en profondeur ? Les trois sont des progrès.
 

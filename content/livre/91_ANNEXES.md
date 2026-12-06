@@ -28,7 +28,7 @@ Recopie ces trames dans ton carnet, ou retrouve-les dans l'application KIINI.
 
 **Plan de Vie**
 
-- [ ] Mon But de Dieu : *À ce jour, je discerne que Dieu m'a fait pour… afin que…*
+- [ ] Le But de Dieu pour ma vie : *À ce jour, je discerne que Dieu m'a fait pour… afin que…*
 - [ ] Ma balance interne : convictions (profondes, raisonnées, circonstancielles), valeurs (vécues, déclarées, contre-valeurs), croyances recadrées
 - [ ] Mes passions et intérêts
 - [ ] Mes dons et talents

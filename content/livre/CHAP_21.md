@@ -6,9 +6,9 @@
 
 > « Car, lequel de vous, s'il veut bâtir une tour, ne s'assied d'abord pour calculer la dépense et voir s'il a de quoi la terminer ? » Luc 14:28
 
-Félicitations. Tu as maintenant posé tes six plans, au moins en partie. Tu as un But de Dieu, une vision, des objectifs, un caractère en chantier, un réseau, des compétences à bâtir, une hygiène de vie, des ressources à gérer, un héritage à transmettre.
+Félicitations. Tu as maintenant posé tes six plans, au moins en partie. Tu as discerné le But de Dieu pour ta vie. Tu as une vision, des objectifs, un caractère en chantier, un réseau, des compétences à bâtir, une hygiène de vie, des ressources à gérer, un héritage à transmettre.
 
-Mais une question décisive demeure : comment t'assurer que ta méditation du matin sur ton But de Dieu influence réellement la manière dont tu traites tes messages et tes tâches à 14 heures ? La réponse s'appelle la **Carte stratégique**.
+Mais une question décisive demeure : comment t'assurer que ta méditation du matin sur le But de Dieu pour ta vie influence réellement la manière dont tu traites tes messages et tes tâches à 14 heures ? La réponse s'appelle la **Carte stratégique**.
 
 ### Calculer la dépense
 
@@ -20,7 +20,7 @@ Néhémie a fait exactement cela. Avant d'annoncer son projet, il inspecte les m
 
 La Carte stratégique rend visible la cohérence de ta vie. Elle montre le fil qui relie, de haut en bas :
 
-1. **Ton But de Dieu** : pour quoi tu existes.
+1. **Le But de Dieu pour ta vie** : pour quoi tu existes.
 2. **Ta vision** : l'image de ton avenir.
 3. **Tes objectifs** : ce que tu dois accomplir, domaine par domaine.
 4. **Tes plans de soutien** : ce que tes Plans de Croissance, de Développement, d'Hygiène, d'Intendance et de Transmission apportent à chaque objectif.
@@ -35,7 +35,7 @@ Elle se lit dans les deux sens. De haut en bas, elle répond à la question : *c
 
 | Niveau | Exemple |
 | --- | --- |
-| But de Dieu | À ce jour, je discerne que Dieu m'a fait pour équiper les autres afin qu'ils grandissent et transforment leur entourage |
+| Le But de Dieu pour ma vie | À ce jour, je discerne que Dieu m'a fait pour équiper les autres afin qu'ils grandissent et transforment leur entourage |
 | Vision | Dans cinq ans, une école de leadership forme chaque année cinquante jeunes |
 | Objectif | Lancer une première promotion de dix jeunes d'ici 18 mois |
 | Plan de Croissance | Caractère : affermir ma patience ; Réseau : trouver un mentor qui a déjà lancé une école |

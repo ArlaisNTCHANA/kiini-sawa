@@ -59,7 +59,7 @@ Le Plan de Vie alimente presque tous les autres plans. Le Plan d'Intendance en e
 
 | Ce que ton Plan de Vie a identifié | La question du Plan d'Intendance |
 | --- | --- |
-| Ton But de Dieu | Mes ressources sont-elles mises au service de mon but, ou dispersées ailleurs ? |
+| Le But de Dieu pour ta vie | Mes ressources sont-elles mises au service de mon but, ou dispersées ailleurs ? |
 | Tes dons et talents | Où sont-ils au travail aujourd'hui ? Lesquels dorment ? Que rapportent-ils ? |
 | Tes passions et intérêts | Le temps et l'argent que j'y mets sont-ils un investissement ou une fuite ? |
 | Ta personnalité | Comment est-ce que je gère, compte tenu de mon tempérament ? |

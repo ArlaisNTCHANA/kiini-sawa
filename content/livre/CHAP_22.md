@@ -58,7 +58,7 @@ Ta vie se passe dans ton agenda, pas dans tes rêves. L'Organisateur force la re
 
 Chaque soir, choisis **trois actions prioritaires** pour le lendemain. Pas dix, pas vingt. Trois actions qui, si elles sont accomplies, feront de ta journée un succès. Et vérifie que chacune est reliée à ta Carte stratégique.
 
-Si un étranger regardait ton agenda de la semaine, pourrait-il deviner ton But de Dieu ?
+Si un étranger regardait ton agenda de la semaine, pourrait-il deviner le But de Dieu pour ta vie ?
 
 ### Les rituels
 

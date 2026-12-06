@@ -65,7 +65,7 @@ Un objectif bien formulé est **SMART** :
 - **Pertinent** : aligné avec ta vision et ton but. Un objectif brillant mais déconnecté de ton cap est une distraction dorée.
 - **Temporel** : sans date, un objectif est un vœu. Avec une date, c'est un engagement.
 
-Ajoutes-y deux questions que la méthode SMART ne pose pas. **Pourquoi** cet objectif ? Rattache-le à ton But de Dieu. Et **avec qui** ? Comme pour ma demande en mariage, les projets réussissent quand il y a de nombreux conseillers.
+Ajoutes-y deux questions que la méthode SMART ne pose pas. **Pourquoi** cet objectif ? Rattache-le au But de Dieu pour ta vie. Et **avec qui** ? Comme pour ma demande en mariage, les projets réussissent quand il y a de nombreux conseillers.
 
 ### Le Sanctuaire : de la vision aux objectifs
 

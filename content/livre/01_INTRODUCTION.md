@@ -36,7 +36,7 @@ Je connais cette question de l'intérieur. Depuis l'enfance, je voulais changer 
 
 ### Ce que ce livre te propose, et ce qu'il ne te promet pas
 
-Ce livre te propose un chemin : passer d'une vie dispersée à une vie alignée. Tu y découvriras ton But de Dieu, puis tu bâtiras, couche après couche, six plans qui couvrent toute ton existence : qui tu es, qui tu deviens, ce que tu développes, ce qui te soutient, ce que tu gères et ce que tu laisseras.
+Ce livre te propose un chemin : passer d'une vie dispersée à une vie alignée. Tu y découvriras le But de Dieu pour ta vie, puis tu bâtiras, couche après couche, six plans qui couvrent toute ton existence : qui tu es, qui tu deviens, ce que tu développes, ce qui te soutient, ce que tu gères et ce que tu laisseras.
 
 Mais je veux être honnête avec toi dès la première page. Un plan de vie n'est pas un contrat avec Dieu. Ce n'est ni une formule magique ni une garantie contre l'épreuve. Ce n'est pas non plus un moyen de gagner son amour : celui-là t'est déjà donné, par grâce (Éphésiens 2:8-9). C'est un exercice de clarté, de préparation et de fidélité. **Le plan est ta part. La providence reste celle de Dieu.** Nous en parlerons dès le chapitre 2, et nous y reviendrons à la fin, au chapitre 24.
 
@@ -48,7 +48,7 @@ Avant d'entrer dans le vif du sujet, garde avec toi trois mots. Ils t'accompagne
 2. **Constance.** Ne sois pas un spécialiste des commencements. Va jusqu'au bout.
 3. **Intentionnalité.** Vis de façon intentionnelle dans chaque domaine de ton existence.
 
-Ni le succès ni la croissance ne viennent par hasard. Tu dois vouloir, puis poser chaque jour les actes qui traduisent ce vouloir.
+Ni le succès ni la croissance ne viennent par hasard. Tu dois le vouloir, puis poser chaque jour les actes qui traduisent cette volonté.
 
 Ce livre te donnera la boussole. Le voyage, lui, t'appartient.
 
