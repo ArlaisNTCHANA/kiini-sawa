@@ -70,7 +70,7 @@ Une pratique simple change beaucoup de choses : le **bilan du jour**. Chaque soi
 
 Au bout de quelques semaines, des tendances apparaissent. Tu découvres ce qui te vide et ce qui te recharge. Ce n'est plus une impression, c'est une observation.
 
-> **Si tu ne planifies pas ta santé, tu finiras par devoir planifier ta maladie.**
+> **Ta santé ne s'improvise pas : elle se cultive, jour après jour.**
 
 ### Le Sanctuaire : l'état de ton instrument
 

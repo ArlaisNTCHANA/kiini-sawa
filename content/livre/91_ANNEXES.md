@@ -2,7 +2,7 @@
 
 ### Annexe A : Le parcours de 90 jours
 
-Une saison suffit pour écrire tes six plans et lancer ton système. Voici un parcours en treize semaines, à raison d'environ trois heures par semaine : une heure de lecture, une heure de Sanctuaire, une heure de mise en pratique.
+Une saison suffit pour écrire une première version de tes six plans et lancer ton système. Voici un parcours en treize semaines, à raison d'environ trois heures par semaine : une heure de lecture, une heure de Sanctuaire, une heure de mise en pratique.
 
 | Semaine | Chapitres | Ce que tu produis à la fin de la semaine |
 | --- | --- | --- |

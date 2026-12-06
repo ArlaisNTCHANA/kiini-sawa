@@ -6,7 +6,7 @@
 
 > « Il fait toute chose bonne en son temps ; même il a mis dans leur cœur la pensée de l'éternité, bien que l'homme ne puisse pas saisir l'œuvre que Dieu fait, du commencement jusqu'à la fin. » Ecclésiaste 3:11
 
-Le Plan d'Intendance t'a appris à gérer ce qui t'est confié aujourd'hui. Le Plan de Transmission pose la question suivante : qu'en restera-t-il demain ? Or nous vivons le plus souvent avec un horizon très court : la semaine qui vient, le mois prochain, la prochaine échéance. Le Plan de Transmission t'invite à lever les yeux beaucoup plus loin. Avant de parler de ce que tu laisseras, il faut changer de regard.
+Le Plan d'Intendance t'a appris à gérer ce qui t'est confié aujourd'hui. Le Plan de Transmission pose la question suivante : qu'en restera-t-il après toi ? Or nous vivons le plus souvent avec un horizon très court : la semaine qui vient, le mois prochain, la prochaine échéance. Le Plan de Transmission t'invite à lever les yeux beaucoup plus loin. Avant de parler de ce que tu laisseras, il faut changer de regard.
 
 Voici la phrase qui traversera ce chapitre. Relis-la lentement :
 

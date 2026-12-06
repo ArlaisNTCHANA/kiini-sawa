@@ -93,7 +93,7 @@ Au-delà de tes dons, sept domaines de ta vie relèvent de ta gestion. Certains 
 
 **Les finances et les biens.** L'argent est le domaine où l'intendance se voit le plus vite. « De précieux trésors et de l'huile sont dans la demeure du sage ; mais l'homme insensé les engloutit » (Proverbes 21:20). Le sage n'est pas forcément celui qui gagne le plus. C'est celui qui sait où va ce qu'il gagne. L'Écriture met aussi en garde contre la dette : « celui qui emprunte est l'esclave de celui qui prête » (Proverbes 22:7). Une dette mal maîtrisée ne pèse pas seulement sur ton budget ; elle réduit ta liberté de répondre à l'appel de Dieu.
 
-**Le temps.** C'est la seule ressource que tout le monde reçoit en quantité égale, et la seule qu'on ne récupère jamais. « Rachetez le temps, car les jours sont mauvais » (Éphésiens 5:16). Au chapitre 11, le psalmiste t'a appris à compter tes jours ; l'intendant cherche en plus à savoir où ils passent. Le Plan d'Intendance décide de la répartition de ton temps ; l'Organisateur, que tu découvriras au chapitre 22, t'aidera à l'exécuter au quotidien.
+**Le temps.** C'est la seule ressource que tout le monde reçoit chaque jour en quantité égale, et la seule qu'on ne récupère jamais. « Rachetez le temps, car les jours sont mauvais » (Éphésiens 5:16). Au chapitre 11, le psalmiste t'a appris à compter tes jours ; l'intendant cherche en plus à savoir où ils passent. Le Plan d'Intendance décide de la répartition de ton temps ; l'Organisateur, que tu découvriras au chapitre 22, t'aidera à l'exécuter au quotidien.
 
 **Le foyer et les enfants.** « Voici, des fils sont un héritage de l'Éternel » (Psaume 127:3). Tes enfants ne t'appartiennent pas : ils te sont confiés pour une saison. « Instruis l'enfant selon la voie qu'il doit suivre ; et quand il sera vieux, il ne s'en détournera pas » (Proverbes 22:6). C'est un proverbe : il énonce une sagesse, pas une garantie. Mais ta part y est claire. Le Plan de Transmission te demandera ce que tu veux leur laisser. Le Plan d'Intendance te demande comment tu prends soin d'eux aujourd'hui : ton temps avec chacun, ta présence, leur éducation, l'atmosphère de ta maison.
 
@@ -132,7 +132,7 @@ Remarque qu'aucune ligne ne demande d'avoir davantage. Toutes demandent de mieux
 
 Deux erreurs guettent celui qui découvre l'intendance.
 
-**La première est d'en faire une méthode pour s'enrichir.** Dans la parabole, les serviteurs ne gardent pas le fruit de leur travail : tout revient au maître. Le but de l'intendance n'est pas d'accumuler, mais de servir. Si ton Plan d'Intendance ne parle que d'argent, il a perdu son centre. Et souviens-toi de la leçon du chapitre 2 : ta fidélité est ta part, le résultat reste entre les mains de Dieu.
+**La première est d'en faire une méthode pour s'enrichir.** Dans la parabole, l'argent reste celui du maître : les serviteurs le font fructifier pour lui, et lui en rendent compte. Le but de l'intendance n'est pas d'accumuler, mais de servir. Si ton Plan d'Intendance ne parle que d'argent, il a perdu son centre. Et souviens-toi de la leçon du chapitre 2 : ta fidélité est ta part, le résultat reste entre les mains de Dieu.
 
 **La seconde est d'en faire un fardeau.** L'intendant fidèle n'est pas un comptable anxieux qui craint chaque erreur. Le troisième serviteur, justement, a tout perdu par peur. Le maître cherche la fidélité, et sa parole finale est une invitation : « entre dans la joie de ton maître. »
 

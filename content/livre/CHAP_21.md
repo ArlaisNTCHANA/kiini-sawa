@@ -23,7 +23,7 @@ La Carte stratégique rend visible la cohérence de ta vie. Elle montre le fil q
 1. **Le But de Dieu pour ta vie** : pour quoi tu existes.
 2. **Ta vision** : l'image de ton avenir.
 3. **Tes objectifs** : ce que tu dois accomplir, domaine par domaine.
-4. **Tes plans de soutien** : ce que tes Plans de Croissance, de Développement, d'Hygiène, d'Intendance et de Transmission apportent à chaque objectif.
+4. **Tes plans de soutien** : ce que tes Plans de Croissance, de Développement personnel, d'Hygiène de vie, d'Intendance et de Transmission apportent à chaque objectif.
 5. **Tes stratégies** : comment tu vas t'y prendre.
 6. **Tes habitudes et tes actions** : ce que tu fais aujourd'hui.
 
@@ -39,8 +39,8 @@ Elle se lit dans les deux sens. De haut en bas, elle répond à la question : *c
 | Vision | Dans cinq ans, une école de leadership forme chaque année cinquante jeunes |
 | Objectif | Lancer une première promotion de dix jeunes d'ici 18 mois |
 | Plan de Croissance | Caractère : affermir ma patience ; Réseau : trouver un mentor qui a déjà lancé une école |
-| Plan de Développement | Bâtir une compétence en conception de formation |
-| Plan d'Hygiène | Protéger mon sommeil pour tenir la charge |
+| Plan de Développement personnel | Bâtir une compétence en conception de formation |
+| Plan d'Hygiène de vie | Protéger mon sommeil pour tenir la charge |
 | Plan d'Intendance | Réserver deux soirées par mois et un budget de démarrage pour l'atelier pilote |
 | Stratégie | Commencer par un atelier pilote dans mon église |
 | Habitude | Une heure de préparation chaque samedi matin |

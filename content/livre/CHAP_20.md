@@ -10,7 +10,7 @@ Un jour, tu ne seras plus là. Cette réalité pose la question qui donne son se
 
 Regarde une graine d'arachide. Elle est minuscule. Et pourtant, plantée, elle produit une plante, qui produit des dizaines de graines, qui produiront chacune leurs plantes. Une seule graine, mise en terre, porte en elle le potentiel d'un champ entier.
 
-Pierre dit que les croyants ont été régénérés « par une semence incorruptible, par la parole vivante et permanente de Dieu » (1 Pierre 1:23). Et toute semence est faite pour se multiplier : ce que Dieu a semé en toi n'est pas destiné à rester en toi.
+Pierre dit que les croyants ont été régénérés « par une semence incorruptible, par la parole vivante et permanente de Dieu » (1 Pierre 1:23). Or une semence est faite pour se multiplier. De la même manière, ce que Dieu a semé en toi n'est pas destiné à rester en toi.
 
 > **Chaque graine porte en elle le potentiel d'une forêt. Toi aussi.**
 
@@ -22,7 +22,7 @@ Pierre dit que les croyants ont été régénérés « par une semence incorrupt
 | **L'héritage des œuvres** | Les réalisations concrètes qui subsistent : un livre, une organisation, un programme, une maison | Qu'est-ce que je bâtis qui servira encore après moi ? |
 | **L'héritage des personnes** | Ceux que tu as formés, encouragés, envoyés | Qui porte déjà mon influence dans des lieux que je n'atteindrai jamais ? |
 
-Les valeurs que tu vis, pas seulement celles que tu prêches, s'impriment dans ceux qui t'observent. Les œuvres continuent de servir longtemps après que tu as passé le témoin. Mais l'héritage des personnes est peut-être le plus précieux et le plus durable. Ton héritage se mesure à la qualité des gens que tu as aidés à se construire.
+Les valeurs que tu vis, pas seulement celles que tu prêches, s'impriment dans ceux qui t'observent. Les œuvres continuent de servir longtemps après que tu as passé le témoin. Mais l'héritage des personnes est peut-être le plus précieux et le plus durable. Ton héritage se mesure à ce que deviennent les gens que tu as aidés à se construire, et à ce qu'ils transmettent à leur tour.
 
 ### Quatre générations en une phrase
 

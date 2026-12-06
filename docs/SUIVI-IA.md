@@ -27,6 +27,24 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 06/12/2026 — Relecture du livre avec ChatGPT, Parties V à VIII (fin de la relecture)
+
+- 9 corrections validées (sauvegarde `manuscrit.avant-chatgpt-parties5-8-2026-12-06.md`) :
+  - ch. 17 : maxime remplacée (le fondateur ne l'aimait pas) : « Ta santé ne s'improvise pas : elle se cultive, jour
+    après jour. » Aussi dans `templates/bilan/daily_review.html.twig` ;
+  - ch. 18 : le temps, reçu « chaque jour » en quantité égale ; parabole : « l'argent reste celui du maître… et lui en
+    rendent compte » (Mt 25:28 : le premier serviteur garde ce qu'il a gagné) ;
+  - ch. 19 : « qu'en restera-t-il après toi ? » ;
+  - ch. 20 : 1 P 1:23 : « Or une semence est faite pour se multiplier. De la même manière… » ; héritage : « ce que
+    deviennent les gens… et ce qu'ils transmettent à leur tour » ;
+  - ch. 21 : noms complets « Plan de Développement personnel », « Plan d'Hygiène de vie » (aussi dans `BookFigures.php`) ;
+  - ch. 22 : « Ce n'est pas un défaut de foi : c'est la fatigue. » (l'annexe D signale que l'épuisement de la volonté
+    est contesté) ;
+  - annexe A : « une première version de tes six plans » (aussi dans `templates/methode/journey.html.twig`).
+- Refusé : toutes les maximes (« Le meilleur reste à venir », « Ne manque jamais deux fois de suite »…), et deux erreurs
+  de lecture de ChatGPT (le troisième serviteur a bien « tout perdu » ; Esther « fut prise », Est 2:8).
+- La relecture des huit parties est terminée.
+
 ## 06/12/2026 — Relecture du livre avec ChatGPT, Partie IV (chapitre 16)
 
 - 1 correction validée (sauvegarde `manuscrit.avant-chatgpt-partie4-2026-12-06.md`) : après avoir écarté le faux
