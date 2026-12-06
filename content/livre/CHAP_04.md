@@ -144,9 +144,7 @@ Ma propre phrase a changé. J'ai d'abord écrit : « Je suis créé pour former 
 
 Aujourd'hui, je l'écris ainsi : « À ce jour, je discerne que Dieu m'a fait pour aider les personnes et les organisations à voir plus clair, à mieux s'organiser et à développer pleinement ce qu'elles portent en elles. »
 
-Tu remarques qu'elle ne suit pas la formule mot pour mot. L'action et le changement y sont pourtant : aider, pour que d'autres voient plus clair et se développent. La formule t'aide à chercher ; ta phrase peut ensuite trouver sa propre forme.
-
-Et former des leaders qui ont la pensée de Christ ? C'est mon appel pour cette saison : la manière dont ce but se vit aujourd'hui (chapitre 3). Le but reste ; l'appel en est une expression.
+N.B. : Tu remarqueras que je n'ai pas suivi exactement l'Équation du But. Elle n'est pas à suivre à la lettre : ce n'est pas un moule. Elle t'oriente vers les éléments essentiels, mais ta formulation peut prendre sa propre forme.
 
 ### Et si je ne trouve pas ?
 
