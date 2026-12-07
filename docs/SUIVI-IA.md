@@ -36,6 +36,10 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   (ch. 22) ; Luc 14:33, le prix à payer pour suivre Jésus (ch. 21) ; Matthieu 13:23 remplace 1 Pierre 1:23 (ch. 20).
 - Lot 2 validé et appliqué (sauvegarde `manuscrit.avant-plan-lot2-2026-12-07.md`) : « toute ton existence » (début),
   BJ Fogg et James Clear (ch. 22), récit des faux pas au passé (ch. 5), « le Parrain de Deido » (ch. 4).
+- Lot 3, points 12 à 15 appliqués (sauvegarde `manuscrit.avant-plan-lot3-2026-12-07.md`) : Joseph, but = Équation du
+  ch. 4, sans « appel » (ch. 3) ; Être/Faire/Avoir/Donner (ch. 10, annexe B) ; vision concrète + phrase pour les
+  célibataires (ch. 9) ; trios seulement au-delà de six (annexe C). Point 11 (karaté, ch. 4) réécrit à partir du
+  récit du fondateur, en attente de son accord.
 - Reste : lots 3 (cohérence ; points 11 karaté et 14 vision à confirmer par le fondateur, c'est son histoire)
   et 4 (sept domaines → « sept champs », saisons, semaine 13) du même fichier.
 

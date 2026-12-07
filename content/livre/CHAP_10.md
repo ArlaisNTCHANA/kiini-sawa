@@ -77,7 +77,7 @@ Ajoutes-y deux questions que la méthode SMART ne pose pas. **Pourquoi** cet obj
 
 ### Ce que j'écris dans mon Plan de Vie
 
-Dans la section **Objectifs** : un tableau avec, pour chacun des trois domaines entourés, l'objectif SMART, sa dimension (BE, DO, HAVE ou GIVE), son pourquoi, sa date et les personnes qui m'accompagnent. Pour les quatre autres domaines, garde ton intention : ils viendront aux saisons suivantes.
+Dans la section **Objectifs** : un tableau avec, pour chacun des trois domaines entourés, l'objectif SMART, sa dimension (Être, Faire, Avoir ou Donner), son pourquoi, sa date et les personnes qui m'accompagnent. Pour les quatre autres domaines, garde ton intention : ils viendront aux saisons suivantes.
 
 ### À retenir
 

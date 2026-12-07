@@ -40,7 +40,7 @@ Les deux ne s'opposent pas. Un talent naturel peut être mis au service de Dieu,
 
 La providence, ou plan de Dieu, désigne ce que Dieu orchestre dans le temps et les circonstances. C'est une réalité qui dépasse nos plans personnels, et parfois les contredit.
 
-C'est ce que nous avons vu avec Joseph au chapitre précédent. Son but (préserver la vie), son appel (administrer avec intégrité) et ses dons (l'interprétation des rêves, la gestion) sont restés stables tout au long de son parcours. Mais le plan, le calendrier et la trajectoire concrète lui ont totalement échappé.
+C'est ce que nous avons vu avec Joseph au chapitre précédent. Son but (administrer ce qui lui est confié, afin que la vie soit préservée) et ses dons (l'interprétation des rêves, la gestion) sont restés stables tout au long de son parcours. Mais le plan, le calendrier et la trajectoire concrète lui ont totalement échappé.
 
 C'est la différence essentielle à retenir : tu peux avoir une grande clarté sur ton but, ton appel et tes dons, et ignorer complètement comment et quand ils se déploieront.
 

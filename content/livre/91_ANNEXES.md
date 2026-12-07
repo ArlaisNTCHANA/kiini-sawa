@@ -34,7 +34,7 @@ Recopie ces trames dans ton carnet, ou retrouve-les dans l'application KIINI.
 - [ ] Mes dons et talents
 - [ ] Ma personnalité et mes compléments
 - [ ] Ma vision (paragraphe et phrase)
-- [ ] Mes objectifs par domaine (BE, DO, HAVE, GIVE)
+- [ ] Mes objectifs par domaine (Être, Faire, Avoir, Donner)
 - [ ] Mon échéancier : saison, thème, trois horizons, jalons
 - [ ] Mes confirmations
 
@@ -93,7 +93,7 @@ Ce parcours convient aux cellules, aux groupes de jeunes, aux couples et aux éq
 
 **La rencontre de lancement**
 
-Avant la première semaine, prenez une rencontre pour faire connaissance, présenter le parcours et lire ensemble « Comment lire ce livre ». Formez les trios qui se retrouveront pendant toute la saison. Le reste du déroulement type ne s'applique pas encore.
+Avant la première semaine, prenez une rencontre pour faire connaissance, présenter le parcours et lire ensemble « Comment lire ce livre ». Si le groupe dépasse six personnes, formez dès maintenant les trios qui se retrouveront pendant toute la saison. Le reste du déroulement type ne s'applique pas encore.
 
 | Rencontre | Chapitres à lire avant |
 | --- | --- |

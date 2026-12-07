@@ -50,7 +50,9 @@ Ta vision, c'est ton pourquoi incarné dans une image de l'avenir. Elle répond 
 
 Voici un exemple de vision personnelle :
 
-> « Je me vois, à travers mon engagement professionnel, contribuer activement à transformer des vies, tout en bâtissant un mariage équilibré et harmonieux. Mon impact dépasse le cadre professionnel : mon épouse et moi portons ensemble des initiatives qui changent notre communauté. Notre foyer est un lieu de complicité, de croissance mutuelle et d'hospitalité. »
+> « Je me vois, à travers mon métier de formateur, accompagner chaque année une vingtaine de jeunes vers un emploi stable, tout en bâtissant un mariage équilibré et harmonieux. Mon impact dépasse le cadre professionnel : mon épouse et moi portons ensemble des initiatives qui changent notre communauté. Notre foyer est un lieu de complicité, de croissance mutuelle et d'hospitalité. »
+
+Cet exemple est celui d'un homme marié. Ta vision parlera de ta situation à toi, quelle qu'elle soit : ce qui compte, c'est qu'elle soit la tienne.
 
 ### Quand ta vision semble impossible
 
