@@ -50,7 +50,8 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   Application KIINI présentée dès « Comment lire » ; test de personnalité de l'appli nommé (ch. 8) ; l'Organisateur défini
   comme l'agenda (papier, téléphone ou Agenda de l'appli, ch. 22).
   Carnet : page 2 laissée vide au ch. 1 pour la Carte stratégique du ch. 21 (plus de « deux premières pages »).
-  En attente, à reprendre avec le fondateur : les deux listes de « sept domaines » (il les trouve confuses) et les deux
+  En attente, à reprendre avec le fondateur : la semaine 13 de l'annexe A (gardée telle quelle pour l'instant ; la changer
+  touche aussi `Methode/Service/Journey.php` et les parcours en cours) ; les deux listes de « sept domaines » (il les trouve confuses) et les deux
   sens de « saison » (le site lie déjà les deux : chaque saison de 3 mois a une nature ; ne pas renommer sans lui).
   Reste ouvert : chantier de cohérence de la méthode (deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
   test non présentés, application non présentée, Plan de Transmission absent de l'exemple de Carte stratégique).
