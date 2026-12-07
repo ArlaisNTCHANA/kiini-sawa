@@ -6,7 +6,7 @@
 
 Enfant, je savais exactement ce que je voulais faire de ma vie : **changer le monde**.
 
-Pour cela, me semblait-il, il fallait être président. Mais dans ma tête d'enfant, je n'avais pas « la tête d'un président ». Nouveau plan : devenir le nouveau Bruce Lee. Je m'entraînais, je marquais des points chaque jour, j'étais respecté… jusqu'au combat où j'ai compris que je n'étais pas le plus fort. Changer le monde à coups de poing n'était pas la solution.
+Pour cela, me semblait-il, il fallait être président. Or le visage du président apparaissait à la télévision au début de chaque programme, et sa photo était accrochée aux murs de tous les bureaux où j'allais. J'en avais conclu qu'il fallait avoir cette tête-là pour être président. Et mon miroir ne me renvoyait pas ce que je voyais sur ces murs. Nouveau plan : devenir le nouveau Bruce Lee. Dans les films de Bruce Lee ou de Jackie Chan, un seul homme pouvait faire régner la justice à coups de poing. Je ne me débrouillais pas mal au combat, même si mon imagination en rajoutait un peu… jusqu'à un vrai combat, où j'ai mesuré l'écart entre mon imagination et la réalité (je te le raconterai au chapitre 12). Changer le monde à coups de poing n'était pas la solution.
 
 Alors j'ai pris la tête d'un groupe de protestataires. Le problème, c'est que j'étais le seul à protester. La bastonnade qui a suivi m'a laissé des traces. Nouvelle stratégie : entrer à la Croix-Rouge. En soignant les blessés, je pourrais continuer à recruter pour la révolution…
 

@@ -38,8 +38,8 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   BJ Fogg et James Clear (ch. 22), récit des faux pas au passé (ch. 5), « le Parrain de Deido » (ch. 4).
 - Lot 3, points 12 à 15 appliqués (sauvegarde `manuscrit.avant-plan-lot3-2026-12-07.md`) : Joseph, but = Équation du
   ch. 4, sans « appel » (ch. 3) ; Être/Faire/Avoir/Donner (ch. 10, annexe B) ; vision concrète + phrase pour les
-  célibataires (ch. 9) ; trios seulement au-delà de six (annexe C). Point 11 (karaté, ch. 4) réécrit à partir du
-  récit du fondateur, en attente de son accord.
+  célibataires (ch. 9) ; trios seulement au-delà de six (annexe C). Point 11 (karaté, ch. 4) appliqué à partir du
+  récit du fondateur (le président à la télévision, Bruce Lee et Jackie Chan, l'écart imagination/réalité).
 - Reste : lots 3 (cohérence ; points 11 karaté et 14 vision à confirmer par le fondateur, c'est son histoire)
   et 4 (sept domaines → « sept champs », saisons, semaine 13) du même fichier.
 
