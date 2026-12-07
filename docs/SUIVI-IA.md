@@ -34,7 +34,9 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - Lot 1 validé et appliqué : Gédéon et Jonas présentés comme des lectures (ch. 4 et 24, Jonas 1:12 cité) ; « ce disciple,
   que la tradition identifie à Jean » (ch. 1) ; la joie se mesure dans la durée (Jérémie 20:9, ch. 6) ; Psaume 1:2
   (ch. 22) ; Luc 14:33, le prix à payer pour suivre Jésus (ch. 21) ; Matthieu 13:23 remplace 1 Pierre 1:23 (ch. 20).
-- Reste : lots 2 (langue), 3 (cohérence ; points 11 karaté et 14 vision à confirmer par le fondateur, c'est son histoire)
+- Lot 2 validé et appliqué (sauvegarde `manuscrit.avant-plan-lot2-2026-12-07.md`) : « toute ton existence » (début),
+  BJ Fogg et James Clear (ch. 22), récit des faux pas au passé (ch. 5), « le Parrain de Deido » (ch. 4).
+- Reste : lots 3 (cohérence ; points 11 karaté et 14 vision à confirmer par le fondateur, c'est son histoire)
   et 4 (sept domaines → « sept champs », saisons, semaine 13) du même fichier.
 
 ## 06/12/2026 — Relecture du livre par 9 lecteurs (3 professeurs de français, 3 théologiens, 3 lecteurs cibles)

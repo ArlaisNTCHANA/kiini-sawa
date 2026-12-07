@@ -20,7 +20,7 @@ Alors j'ai cherché encore. Je me suis dit que le monde changerait si l'on avait
 
 Un jour, j'ai rencontré le Dr François Tchidje, équipier à Campus pour Christ. Lui ne parlait pas de changer le monde : il travaillait à le changer. Il m'a fait comprendre que, pour cela, il faut des leaders qui ont la pensée de Christ.
 
-C'est là que j'ai compris quelque chose sur moi-même. Président, Bruce Lee, meneur de protestation, secouriste, comédien, orateur, manager, communicateur : les rôles changeaient à chaque saison, la matière changeait, mais la même impulsion revenait toujours. C'est elle qui, une nuit, m'a fait suivre un « parrain » jusqu'au marché Sandaga pour faire entendre raison à mon voleur (je te raconterai cette nuit au chapitre 14). Je ne pouvais pas m'empêcher de vouloir transformer ce qui m'entourait. Ma méthode était souvent maladroite, parfois dangereuse. Mais la fonction était là, bien avant que je sache la nommer.
+C'est là que j'ai compris quelque chose sur moi-même. Président, Bruce Lee, meneur de protestation, secouriste, comédien, orateur, manager, communicateur : les rôles changeaient à chaque saison, la matière changeait, mais la même impulsion revenait toujours. C'est elle qui, une nuit, m'a fait suivre le Parrain de Deido jusqu'au marché Sandaga pour faire entendre raison à mon voleur (je te raconterai cette nuit au chapitre 14). Je ne pouvais pas m'empêcher de vouloir transformer ce qui m'entourait. Ma méthode était souvent maladroite, parfois dangereuse. Mais la fonction était là, bien avant que je sache la nommer.
 
 C'est de cela que parle ce chapitre. Voici la question la plus importante que tu te poseras jamais. Pas « quel métier vais-je choisir ? », ni « combien vais-je gagner ? », mais : **pour quoi ai-je été créé ?**
 

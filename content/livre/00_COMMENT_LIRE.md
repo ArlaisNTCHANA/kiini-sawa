@@ -2,7 +2,7 @@
 
 **Ce livre ne se lit pas, il se vit.** À la fin, tu ne devrais pas seulement avoir compris des idées. Tu devrais avoir écrit tes six plans.
 
-**KIINI** est un mot swahili. Il signifie le noyau, le cœur, le centre d'une chose. Ce livre t'invite à découvrir ce pour quoi Dieu t'a créé, puis à organiser toute ta vie autour du But de Dieu pour ta vie, comme les cernes d'un arbre autour de son cœur.
+**KIINI** est un mot swahili. Il signifie le noyau, le cœur, le centre d'une chose. Ce livre t'invite à découvrir ce pour quoi Dieu t'a créé, puis à organiser toute ton existence autour du But de Dieu pour ta vie, comme les cernes d'un arbre autour de son cœur.
 
 Pour cela, nous avancerons à travers **six plans**. Le Plan de Vie prend plus de place que les autres : c'est la racine. Les cinq autres plans en découlent et le portent.
 

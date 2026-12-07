@@ -70,7 +70,7 @@ Repérer une croyance ne suffit pas à la démonter. Ce travail profond se pours
 
 Je connais bien ce mécanisme. Une phrase m'a longtemps accompagné : **« Tout le monde regarde mes moindres faux pas. »** Quand je commettais une erreur, j'avais l'impression qu'on en parlerait pendant des mois.
 
-Cette phrase avait une part de vérité : celui qui conduit les autres est observé, et ses erreurs se remarquent davantage. Mais, à force d'être répétée, elle finit par devenir un verdict. Elle pousse à vouloir tout faire parfaitement avant d'oser, et transforme chaque faux pas en catastrophe.
+Cette phrase avait une part de vérité : celui qui conduit les autres est observé, et ses erreurs se remarquent davantage. Mais, à force d'être répétée, elle avait fini par devenir un verdict. Elle me poussait à vouloir tout faire parfaitement avant d'oser, et transformait chaque faux pas en catastrophe.
 
 Appliquons-lui les quatre temps du recadrage :
 

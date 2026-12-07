@@ -43,7 +43,7 @@ L'erreur classique est de commencer trop fort : « Je vais courir une heure tous
 
 Commence si petit qu'il serait ridicule de ne pas le faire. Mettre tes chaussures de sport et sortir sur le pas de ta porte. Lire un seul verset. Prier une minute. Si tu fais l'action minimale, tu as gagné la journée. L'élan fera souvent le reste.
 
-Ces outils doivent beaucoup aux travaux du chercheur BJ Fogg (*Tiny Habits*), à qui l'on doit l'idée de l'ancre et des toutes petites habitudes, et à ceux de James Clear (*Atomic Habits*).
+Ces outils s'inspirent des travaux du chercheur BJ Fogg (*Tiny Habits*), à qui l'on doit l'idée de l'ancre et des toutes petites habitudes, ainsi que de ceux de James Clear (*Atomic Habits*).
 
 Tu te souviens de ma demande en mariage ? J'ai attendu le moment parfait pendant des semaines. Une habitude, c'est l'inverse : un petit pas imparfait, répété chaque jour.
 
