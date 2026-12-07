@@ -18,7 +18,7 @@ final class Stewardship
         'VIE_SAISON' => ['label' => 'Ma saison', 'question' => 'Que me demande cette saison : semer, épargner, investir, tenir ?'],
     ];
 
-    /** Les sept domaines de mon intendance. */
+    /** Les sept champs de mon intendance (livre, chapitre 18). */
     public const DOMAINS = [
         'FINANCES' => ['label' => 'Finances et biens', 'icon' => 'wallet', 'content' => 'Vos revenus, votre épargne, vos dettes, votre maison, votre véhicule, vos outils de travail', 'question' => 'Mon argent sert-il mon but, ou décide-t-il à ma place ?'],
         'TEMPS' => ['label' => 'Temps', 'icon' => 'hourglass', 'content' => 'Vos heures, vos semaines, vos saisons', 'question' => 'Où vont réellement mes heures ?'],

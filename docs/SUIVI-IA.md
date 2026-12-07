@@ -40,8 +40,11 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   ch. 4, sans « appel » (ch. 3) ; Être/Faire/Avoir/Donner (ch. 10, annexe B) ; vision concrète + phrase pour les
   célibataires (ch. 9) ; trios seulement au-delà de six (annexe C). Point 11 (karaté, ch. 4) appliqué à partir du
   récit du fondateur (le président à la télévision, Bruce Lee et Jackie Chan, l'écart imagination/réalité).
-- Reste : lots 3 (cohérence ; points 11 karaté et 14 vision à confirmer par le fondateur, c'est son histoire)
-  et 4 (sept domaines → « sept champs », saisons, semaine 13) du même fichier.
+- Lot 4 appliqué (sauvegarde `manuscrit.avant-plan-lot4-2026-12-07.md`) : l'intendance compte « sept champs » (ch. 18,
+  annexe B, titre du Plan d'Intendance sur le site, test `MethodeControllerTest` mis à jour) ; chaque saison de 3 mois
+  a une nature (ch. 11) ; revue de la semaine et rattrapage à lire dès la semaine 2 (annexe A, tableau inchangé).
+- À suivre : le fondateur veut réexaminer la notion de saison (impact d'un retrait) et faire chercher par 7 profils
+  différents les champs d'intendance et les domaines de vie (5 ou 7, à partir de la Bible ou de la vie).
 
 ## 06/12/2026 — Relecture du livre par 9 lecteurs (3 professeurs de français, 3 théologiens, 3 lecteurs cibles)
 

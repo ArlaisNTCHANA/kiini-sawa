@@ -20,6 +20,8 @@ Une saison suffit pour écrire une première version de tes six plans et lancer 
 | 12 | 19, 20 | Ta phrase d'éternité ; ton Plan de Transmission |
 | 13 | 21 à 24, conclusion | Ta Carte stratégique, ta première habitude enracinée, ton calendrier de revues |
 
+Deux passages te serviront dès le début, sans attendre la semaine 13 : la revue de la semaine et le rattrapage bienveillant, au chapitre 23. Lis-les dès la semaine 2 : quinze minutes chaque dimanche soir, et une règle simple quand tu chutes, « ne manque jamais deux fois de suite ».
+
 À la fin de la semaine 13, accorde-toi une demi-journée pour relire tes six plans d'un trait, puis célèbre, et rends grâce pour le chemin parcouru.
 
 ### Annexe B : Les modèles des six plans
@@ -59,7 +61,7 @@ Recopie ces trames dans ton carnet, ou retrouve-les dans l'application KIINI.
 
 **Plan d'Intendance**
 
-- [ ] Mon inventaire : ce que mon Plan de Vie a mis en lumière, puis ce qui m'est confié dans les sept domaines
+- [ ] Mon inventaire : ce que mon Plan de Vie a mis en lumière, puis ce qui m'est confié dans les sept champs
 - [ ] L'état de chaque élément : il fructifie, il dort ou il fuit
 - [ ] Mes décisions : affecter, protéger, libérer, avec une action mesurable
 - [ ] Mon rythme de compte rendu

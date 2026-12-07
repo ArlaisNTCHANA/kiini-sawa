@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 {#
     Plan d'Intendance (livre, partie VI, chapitre 18). Le cycle de l'intendant, dans l'ordre de la page :
-    1. inventaire (Plan de Vie + 7 domaines), 2. état, 3. décision et action (dans chaque élément),
+    1. inventaire (Plan de Vie + 7 champs), 2. état, 3. décision et action (dans chaque élément),
     puis les priorités et 4. le compte rendu. Vocabulaire : App\PlanDIntendance\Service\Stewardship.
 #}
 {% set S = 'App\\PlanDIntendance\\Service\\Stewardship' %}
@@ -158,7 +158,7 @@
     </section>
 
     <section class="stw-section">
-        <h2 class="ks-section-title">Les sept domaines de votre intendance</h2>
+        <h2 class="ks-section-title">Les sept champs de votre intendance</h2>
         <p class="stw-hint">Pour chacun, notez en une ligne ce qui vous est confié. Un regard honnête, sans culpabilité : ce qui dort peut se réveiller.</p>
         <div class="stw-grid">
         {% for origin, meta in constant(S ~ '::DOMAINS') %}

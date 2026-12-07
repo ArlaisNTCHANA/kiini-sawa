@@ -31,7 +31,7 @@ Joseph a connu de longues années d'attente en prison avant l'accomplissement en
 
 ### Une saison, un thème
 
-Dans la méthode KIINI, une saison dure généralement trois mois, et elle porte un **thème** dominant. Par exemple : une saison « Fondations », centrée sur la santé et la remise à plat des finances ; ou une saison « Lancement », consacrée à un projet professionnel.
+Dans la méthode KIINI, une saison dure généralement trois mois, et elle porte un **thème** dominant. Par exemple : une saison « Fondations », centrée sur la santé et la remise à plat des finances ; ou une saison « Lancement », consacrée à un projet professionnel. Chacune a aussi sa nature : préparation, progression, accomplissement ou repos. Une même nature peut durer plusieurs saisons de suite : la prison de Joseph a duré des années.
 
 Vouloir courir un marathon, lancer une entreprise et rénover sa maison dans la même saison est la recette assurée de l'épuisement. Donner un thème à ta saison, c'est te donner la permission de dire « pas maintenant » à certaines priorités pour te consacrer pleinement à une autre.
 

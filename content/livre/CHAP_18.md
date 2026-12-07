@@ -77,11 +77,11 @@ Il est utile de voir comment le même don traverse plusieurs plans, chacun avec 
 | Plan d'Intendance | Je le gère et je le fais fructifier aujourd'hui. |
 | Plan de Transmission | Je le transmets à d'autres et je le fais durer après moi. |
 
-### Les sept domaines de ton intendance
+### Ce qui t'est confié : sept champs
 
-Au-delà de tes dons, sept domaines de ta vie relèvent de ta gestion. Certains te paraîtront évidents, d'autres moins.
+Au-delà de tes dons, Dieu t'a confié sept champs à cultiver. Ce ne sont pas les domaines de vie du chapitre 10 : ceux-là disent où tu veux aller ; ceux-ci, ce que tu as déjà entre les mains. Certains te paraîtront évidents, d'autres moins.
 
-| Domaine | Ce qu'il contient | La question de l'intendant |
+| Champ | Ce qu'il contient | La question de l'intendant |
 | --- | --- | --- |
 | **Finances et biens** | Tes revenus, ton épargne, tes dettes, ta maison, ton véhicule, tes outils de travail | Mon argent sert-il mon but, ou décide-t-il à ma place ? |
 | **Temps** | Tes heures, tes semaines, tes saisons | Où vont réellement mes heures ? |
@@ -109,7 +109,7 @@ Au-delà de tes dons, sept domaines de ta vie relèvent de ta gestion. Certains 
 
 Gérer ne se fait pas une fois pour toutes. C'est un cycle, que tu reprendras à chaque saison :
 
-1. **L'inventaire : ce qui m'est confié.** « Connais bien chacune de tes brebis, donne tes soins à tes troupeaux » (Proverbes 27:23). On ne gère pas ce qu'on n'a pas compté. Tu pars de ce que ton Plan de Vie a mis en lumière, puis tu parcours les sept domaines.
+1. **L'inventaire : ce qui m'est confié.** « Connais bien chacune de tes brebis, donne tes soins à tes troupeaux » (Proverbes 27:23). On ne gère pas ce qu'on n'a pas compté. Tu pars de ce que ton Plan de Vie a mis en lumière, puis tu parcours les sept champs.
 2. **L'état : comment je le gère aujourd'hui.** Pour chaque élément, un verdict honnête parmi trois : il **fructifie**, il **dort** ou il **fuit**.
 3. **La décision : ce que j'en fais.** Trois verbes : **affecter** (le mettre au service de ton but et de tes objectifs), **protéger** (le mettre à l'abri de ce qui le menace), **libérer** (lâcher ce qui coûte plus qu'il ne sert, ou le confier à quelqu'un d'autre).
 4. **Le compte rendu : je fais le point.** À intervalles réguliers, tu reviens sur tes décisions et tu en mesures le fruit. Tes revues, présentées au chapitre 23, sont faites pour cela.
@@ -139,7 +139,7 @@ Deux erreurs guettent celui qui découvre l'intendance.
 ### Le Sanctuaire : l'inventaire de l'intendant
 
 1. Reprends ton Plan de Vie. Recopie ton Équation du But, tes trois dons principaux et tes deux passions les plus fortes. Pour chacun, écris où il est au travail aujourd'hui. S'il n'est nulle part, écris-le aussi.
-2. Parcours les sept domaines de ton intendance. Pour chacun, note en une ligne ce qui t'est confié.
+2. Parcours les sept champs de ton intendance. Pour chacun, note en une ligne ce qui t'est confié.
 3. Donne à chaque élément son verdict : fructifie, dort ou fuit.
 4. Regarde ta semaine passée et ton dernier relevé de compte ou de Mobile Money. Où sont allées tes heures ? Où est allé ton argent ? Lesquelles de ces heures et de ces dépenses servent ton but ?
 5. Reprends le talent que tu as choisi de déterrer au chapitre 7. Où en est-il : fructifie-t-il déjà, ou dort-il encore ?
@@ -147,7 +147,7 @@ Deux erreurs guettent celui qui découvre l'intendance.
 
 ### Ce que j'écris dans mon Plan d'Intendance
 
-- **Mon inventaire** : ce que mon Plan de Vie a mis en lumière, puis ce qui m'est confié dans chacun des sept domaines.
+- **Mon inventaire** : ce que mon Plan de Vie a mis en lumière, puis ce qui m'est confié dans chacun des sept champs.
 - **Mes priorités d'intendance** : pour trois à cinq éléments, leur état (fructifie, dort, fuit), ma décision (affecter, protéger, libérer) et une action mesurable.
 - **Mon rythme de compte rendu** : quand je fais le point sur mes décisions, et avec qui.
 
@@ -158,5 +158,5 @@ Deux erreurs guettent celui qui découvre l'intendance.
 ### Pour les groupes
 
 1. Qu'est-ce qui change concrètement quand on se voit comme intendant plutôt que comme propriétaire ?
-2. Quel domaine de ton intendance as-tu le plus de mal à regarder en face : l'argent, le temps, le foyer, ou un autre ? Pourquoi ?
+2. Quel champ de ton intendance as-tu le plus de mal à regarder en face : l'argent, le temps, le foyer, ou un autre ? Pourquoi ?
 3. Chacun nomme un talent qui dort et une décision pour le réveiller ce mois-ci. Prenez rendez-vous pour en rendre compte à la prochaine rencontre.

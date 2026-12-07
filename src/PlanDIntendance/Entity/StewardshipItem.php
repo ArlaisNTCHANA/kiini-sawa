@@ -27,7 +27,7 @@ class StewardshipItem
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?User $user = null;
 
-    /** Un des 7 domaines ou une sortie du Plan de Vie : voir Stewardship::ORIGINS. */
+    /** Un des 7 champs ou une sortie du Plan de Vie : voir Stewardship::ORIGINS. */
     #[ORM\Column(length: 30)]
     private string $origin = 'FINANCES';
 

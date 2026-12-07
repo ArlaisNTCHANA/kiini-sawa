@@ -69,7 +69,7 @@ class MethodeControllerTest extends WebTestCase
         $client->request('GET', '/methode/intendance');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Gérer ce qui m\'est confié');
-        $this->assertSelectorTextContains('.book-body', 'Les sept domaines de ton intendance');
+        $this->assertSelectorTextContains('.book-body', 'Ce qui t\'est confié : sept champs');
 
         $client->request('GET', '/methode/synthese');
         $this->assertResponseRedirects('/methode/comment-lire', 301);
