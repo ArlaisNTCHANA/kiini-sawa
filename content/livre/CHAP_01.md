@@ -79,6 +79,8 @@ Prends ton carnet et réponds par écrit.
 
 **Ma règle de route :** « Je ne me mesure plus aux autres. Je me mesure à ce que Dieu m'a confié, et à qui j'étais hier. »
 
+Laisse la page suivante vide. Au chapitre 21, tu y dessineras la carte de tes six plans.
+
 ### À retenir
 
 **La vitesse n'a pas d'importance si tu vas dans la mauvaise direction.**

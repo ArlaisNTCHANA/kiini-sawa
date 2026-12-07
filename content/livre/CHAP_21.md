@@ -73,7 +73,7 @@ Sur une grande feuille, dessine ta cascade.
 
 ### Ce que j'écris dans mes plans
 
-La **Carte stratégique** devient la première page de ton carnet, ou l'écran d'accueil de ton application : une vue d'ensemble de tes six plans, reliés.
+La **Carte stratégique** prend place sur la page que tu as laissée vide au début de ton carnet, juste après ta règle de route, ou sur l'écran d'accueil de ton application : une vue d'ensemble de tes six plans, reliés.
 
 ### À retenir
 

@@ -49,6 +49,7 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   Carte stratégique (ch. 21) : ligne Plan de Transmission ajoutée à l'exemple et à `BookFigures`.
   Application KIINI présentée dès « Comment lire » ; test de personnalité de l'appli nommé (ch. 8) ; l'Organisateur défini
   comme l'agenda (papier, téléphone ou Agenda de l'appli, ch. 22).
+  Carnet : page 2 laissée vide au ch. 1 pour la Carte stratégique du ch. 21 (plus de « deux premières pages »).
   En attente, à reprendre avec le fondateur : les deux listes de « sept domaines » (il les trouve confuses) et les deux
   sens de « saison » (le site lie déjà les deux : chaque saison de 3 mois a une nature ; ne pas renommer sans lui).
   Reste ouvert : chantier de cohérence de la méthode (deux listes des sept domaines, double sens de « saison », semaine 13, Organisateur et
