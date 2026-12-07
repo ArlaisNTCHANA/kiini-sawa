@@ -12,7 +12,7 @@ Mais une question décisive demeure : comment t'assurer que ta méditation du ma
 
 ### Calculer la dépense
 
-Jésus parle d'un homme qui veut bâtir une tour. Avant de poser la première pierre, il s'assied et calcule. Non par manque de foi, mais par sagesse : une tour commencée et jamais terminée devient un sujet de moquerie (Luc 14:29-30).
+Jésus parle d'un homme qui veut bâtir une tour. Il évoque ainsi le prix à payer pour le suivre (Luc 14:33). Mais l'image dit aussi une sagesse simple : avant de poser la première pierre, on s'assied et on calcule. Non par manque de foi, mais par sagesse : une tour commencée et jamais terminée devient un sujet de moquerie (Luc 14:29-30).
 
 Néhémie a fait exactement cela. Avant d'annoncer son projet, il inspecte les murailles de nuit, en secret (Néhémie 2:12-15). Il mesure les brèches. Puis il répartit le travail : chaque famille reçoit une section de la muraille, parfois celle qui fait face à sa propre maison (Néhémie 3). Une vision immense, découpée en tâches précises, confiées à des personnes précises. La muraille fut achevée en cinquante-deux jours (Néhémie 6:15), et même les ennemis reconnurent « que l'œuvre s'était accomplie par la volonté de notre Dieu » (Néhémie 6:16). Le plan et la main de Dieu, ensemble.
 

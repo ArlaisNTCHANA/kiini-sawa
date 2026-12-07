@@ -32,7 +32,7 @@ C'est peut-être la maturité la plus difficile à atteindre dans un plan de vie
 
 ### Jonas : fidèle et résistant à la fois
 
-Il y a un cas plus inconfortable encore : Jonas. Il connaît sa mission et choisit de la fuir. Pourtant, nous l'avons vu, sa nature le rattrape sur le bateau, et c'est par lui que les marins sont sauvés. Puis il va à Ninive, et la ville tout entière se repent.
+Il y a un cas plus inconfortable encore : Jonas. Il connaît sa mission et choisit de la fuir. Pourtant, sur le bateau, il finit par reconnaître sa faute, et c'est par lui que les marins sont sauvés. Puis il va à Ninive, et la ville tout entière se repent.
 
 Mais après Ninive sauvée, Jonas est en colère. Il aurait préféré que la ville soit détruite (Jonas 4:1-3). Sa fonction s'est exercée ; son cœur, lui, n'a pas consenti pleinement à ce que Dieu accomplissait. C'est un rappel nécessaire : exercer sa fonction, même avec un résultat spectaculaire, n'implique pas d'être en paix avec tout ce vers quoi elle conduit. Le livre se termine d'ailleurs sur une question de Dieu, sans réponse de Jonas. Certaines tensions restent ouvertes.
 

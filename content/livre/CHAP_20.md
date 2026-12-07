@@ -10,7 +10,7 @@ Un jour, tu ne seras plus là. Cette réalité pose la question qui donne son se
 
 Regarde une graine d'arachide. Elle est minuscule. Et pourtant, plantée, elle produit une plante, qui produit des dizaines de graines, qui produiront chacune leurs plantes. Une seule graine, mise en terre, porte en elle le potentiel d'un champ entier.
 
-Pierre dit que les croyants ont été régénérés « par une semence incorruptible, par la parole vivante et permanente de Dieu » (1 Pierre 1:23). Or une semence est faite pour se multiplier. De la même manière, ce que Dieu a semé en toi n'est pas destiné à rester en toi.
+Jésus compare la parole de Dieu à une semence : celui qui la reçoit dans la bonne terre « porte du fruit, et un grain en donne cent, un autre soixante, un autre trente » (Matthieu 13:23). Une semence est faite pour se multiplier. De la même manière, ce que Dieu a semé en toi n'est pas destiné à rester en toi.
 
 > **Chaque graine porte en elle le potentiel d'une forêt. Toi aussi.**
 

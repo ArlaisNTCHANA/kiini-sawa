@@ -32,7 +32,7 @@ Après sa résurrection, Jésus restaure Pierre et lui annonce ce que sera la fi
 
 La réponse de Jésus est d'une grande fermeté : « Si je veux qu'il demeure jusqu'à ce que je vienne, que t'importe ? Toi, suis-moi » (Jean 21:21-22).
 
-*Que t'importe ? Toi, suis-moi.* Le chemin de Jean n'est pas le tien, et ton appel ne se mesure pas au sien. Dieu n'a pas fait de toi une copie, mais un original.
+*Que t'importe ? Toi, suis-moi.* Le chemin de ce disciple, que la tradition identifie à Jean, n'est pas le tien, et ton appel ne se mesure pas au sien. Dieu n'a pas fait de toi une copie, mais un original.
 
 ### Les symptômes de la comparaison
 

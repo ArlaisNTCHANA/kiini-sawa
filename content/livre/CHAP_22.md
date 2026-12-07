@@ -20,7 +20,7 @@ Quand le décret interdit de prier, Daniel ne prend pas une décision héroïque
 
 Même Jésus avait des habitudes. Luc note qu'à Nazareth, « selon sa coutume, il entra dans la synagogue le jour du sabbat » (Luc 4:16). Et il se retirait régulièrement dans des lieux déserts pour prier (Luc 5:16).
 
-L'arbre du Psaume 1 porte du fruit sans effort spectaculaire, parce qu'il est **enraciné** près d'un courant d'eau. Ses racines travaillent en silence, chaque jour.
+L'arbre du Psaume 1 porte du fruit sans effort spectaculaire, parce qu'il est **enraciné** près d'un courant d'eau. Ce courant, le psalmiste le nomme : c'est la loi de l'Éternel, que le juste « médite jour et nuit » (Psaume 1:2). Ses racines travaillent en silence, chaque jour.
 
 ### L'enracinement : quatre éléments
 
