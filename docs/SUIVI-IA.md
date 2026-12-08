@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 08/12/2026 — « Mes livres », étape 1 : le site et l'API (pas encore déployé)
+## 08/12/2026 — « Mes livres » : le site et l'API (étape 1), puis l'appli (étape 2) — pas encore déployé
 
 - **Décisions du fondateur** (proposition `livre-et-ressources/propositions/module-mes-livres.md`) : nom « Mes livres » ;
   **réservé à PRO** (fonction `livres` d'`Entitlements`, sans interrupteur gratuit) ; site **et** appli ; accès par le
@@ -46,7 +46,12 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - **Pièges** : `DosProtectionTest::testRemindersAreProcessedInBatchesWithoutSkippingAnyone` manque de mémoire tant que
   la base de test n'est pas recréée (elle a grossi, voir `AGENTS.md` § 5) ; pas lié à ce chantier. Les étoiles « ★ »
   comptent comme des émojis (`DesignRulesTest`) : utiliser l'icône Lucide `star`.
-- Reste : étape 2 (appli : caméra, code-barres, lecture du texte sur le téléphone) ; au déploiement, vérifier que le
+- **Étape 2, l'appli** (`../mobile-v1`, commit `38c6f61` sur `main`, pas de version publiée) : écrans `app/livres`
+  (liste, ajout, fiche à quatre onglets), code-barres (`expo-camera`), texte lu sur le téléphone (`expo-text-extractor`,
+  chargé seulement s'il est présent : dans Expo Go, saisie à la main). La photo n'est ni envoyée ni rangée dans la
+  galerie (elle reste dans le cache de l'appli, vidé par le téléphone). Accès : Menu › Mon compte, icône sur Aujourd'hui
+  (PRO). Il faut une nouvelle version construite (dev build ou magasin) pour avoir la caméra et la lecture du texte.
+- Reste : essayer la caméra sur un vrai téléphone (non fait : pas d'appareil ici) ; au déploiement, vérifier que le
   serveur peut joindre openlibrary.org et googleapis.com (sinon la saisie à la main reste possible).
 
 ## 08/12/2026 — Test « Équilibre de Vie » aligné sur les sept cercles ; la saison est gardée
