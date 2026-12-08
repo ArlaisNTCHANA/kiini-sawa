@@ -50,6 +50,7 @@ final class CoupleService
         private readonly Entitlements $entitlements,
         private readonly Notifier $notifier,
         private readonly AssessmentService $assessments,
+        private readonly CouplePhotos $photos,
     ) {
     }
 
@@ -112,6 +113,7 @@ final class CoupleService
     /** Quitter : l'espace commun est supprimé (les espaces personnels ne sont pas touchés). */
     public function dissolve(Couple $couple): void
     {
+        $this->photos->deleteAll($couple); // la photo du couple (fichier, hors base)
         $this->em->remove($couple);
         $this->em->flush();
     }

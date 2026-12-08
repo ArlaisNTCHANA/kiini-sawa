@@ -45,6 +45,8 @@ class LegalPagesTest extends WebTestCase
         // v5 (08/12/2026) : adresses des proches invités
         $this->assertStringContainsString('Si vous invitez un proche', $page);
         $this->assertStringContainsString('8 décembre 2026', $page);
+        // v6 (08/12/2026) : photo du couple
+        $this->assertStringContainsString('La photo du couple', $page);
     }
 
     public function testNoCompanyPlaceholderIsLeft(): void

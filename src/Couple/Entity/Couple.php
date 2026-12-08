@@ -66,6 +66,13 @@ class Couple
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $lastActivityDate = null;
 
+    /** Photo du couple (08/12/2026), facultative : nom du fichier dans var/photos-couple/<id>/ (privé, servi aux deux seulement). */
+    #[ORM\Column(length: 40, nullable: true)]
+    private ?string $photo = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $photoUpdatedAt = null;
+
     /** @var Collection<int, CoupleItem> */
     #[ORM\OneToMany(mappedBy: 'couple', targetEntity: CoupleItem::class, cascade: ['persist'])]
     #[ORM\OrderBy(['sortOrder' => 'ASC', 'id' => 'ASC'])]
@@ -93,6 +100,9 @@ class Couple
     public function getCreatedAt(): \DateTimeImmutable { return $this->createdAt; }
     public function getJoinedAt(): ?\DateTimeImmutable { return $this->joinedAt; }
     public function getStreakDays(): int { return $this->streakDays; }
+    public function getPhoto(): ?string { return $this->photo; }
+    public function getPhotoUpdatedAt(): ?\DateTimeImmutable { return $this->photoUpdatedAt; }
+    public function setPhoto(?string $photo): static { $this->photo = $photo; $this->photoUpdatedAt = null !== $photo ? new \DateTimeImmutable() : null; return $this; }
     public function getLastActivityDate(): ?\DateTimeImmutable { return $this->lastActivityDate; }
 
     /** Enregistre une activité partagée aujourd'hui et met à jour la flamme (streak). */

@@ -77,6 +77,47 @@ class CoupleController extends AbstractController
         ]);
     }
 
+    /** Photo du couple (08/12/2026) : servie seulement aux deux conjoints, jamais depuis le dossier public. */
+    #[Route('/couple/photo', name: 'app_couple_photo', methods: ['GET'])]
+    public function photo(\App\Couple\Service\CouplePhotos $photos): Response
+    {
+        $couple = $this->couples->coupleOf($this->user());
+        $path = $couple && $couple->isActive() ? $photos->path($couple) : null;
+        if (null === $path) {
+            throw $this->createNotFoundException();
+        }
+        $response = new \Symfony\Component\HttpFoundation\BinaryFileResponse($path, 200, ['Content-Type' => 'image/webp']);
+        $response->setPrivate();
+        $response->setMaxAge(86400);
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+
+        return $response;
+    }
+
+    #[Route('/couple/photo', name: 'app_couple_photo_upload', methods: ['POST'])]
+    public function uploadPhoto(Request $request, \App\Couple\Service\CouplePhotos $photos, \App\Shared\Security\RateLimits $limits): Response
+    {
+        $couple = $this->activeCouple($request);
+        $file = $request->files->get('photo');
+        if ('remove' === $request->request->getString('action')) {
+            $photos->remove($couple);
+            $this->addFlash('success', 'La photo de votre couple a été retirée.');
+        } elseif (!$file instanceof \Symfony\Component\HttpFoundation\File\UploadedFile) {
+            $this->addFlash('error', 'Choisissez une photo.');
+        } elseif (!$limits->allow('couple_photo', (string) $this->user()->getId())) {
+            $this->addFlash('error', 'Trop de photos envoyées. Réessayez dans une heure.');
+        } else {
+            try {
+                $photos->replace($couple, $file);
+                $this->addFlash('success', 'La photo de votre couple est en place.');
+            } catch (\InvalidArgumentException $e) {
+                $this->addFlash('error', $e->getMessage());
+            }
+        }
+
+        return $this->redirectToRoute('app_couple', ['_fragment' => 'accueil']);
+    }
+
     /** L'Atelier : vision, verset, valeurs, projets communs, rêves à deux et souvenirs (08/12/2026). */
     #[Route('/couple/atelier', name: 'app_couple_workshop', methods: ['GET'])]
     public function workshop(): Response

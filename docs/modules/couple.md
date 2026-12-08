@@ -17,6 +17,12 @@ communs font partie de **« Nos rêves à deux »** avec les voyages et les exp�
 - **Signaux gardés** (`CoupleSignal`, table `couple_signal`, migration `Version20261208211329`) : chaque signal (site et appli) est enregistré par `CoupleSanctuaryService::sendPing` ; le libellé affiché est relu dans le catalogue, seul le mot libre est gardé.
 - Textes de ces pages par `t()` (codes `couple.accueil.*`, `couple.aujourdhui.*`, `couple.moment.*`, `couple.pieces.*`, `couple.atelier.*`, `couple.salon.*`…). Styles communs : `couple/_styles.html.twig` (variables de la palette, terre cuite du couple et or).
 
+## Un espace à part (08/12/2026, « A, B, C, D OK »)
+
+- **Cadre propre**, comme l'administration : `couple/_layout.html.twig` remplace le menu du site (bloc `app_nav` de `base.html.twig`) par la barre du couple : photo ou monogrammes et prénoms, les pièces (Accueil, L'Autel, Le Jardin des défis, L'Atelier, Le Salon, Notre rapport) et « Quitter l'espace couple » (→ `/dashboard`). Sur téléphone, une barre du bas à cinq pièces. Ambiance crème, terre cuite et or. Les identifiants `ks-top-nav` / `ks-bottom-nav` sont gardés pour profiter du placement de `base.html.twig`. Pages dans ce cadre : accueil, Atelier, Salon, rapport, Autel, Jardin des défis. Les pages d'invitation, d'attente et de verrou gardent le menu du site. L'application mobile ne change pas.
+- **« Bienvenue chez vous »** : voile d'accueil une fois par jour et par appareil (`localStorage` `ks-couple-bienvenue-{id}`), jamais si l'appareil demande moins d'animations.
+- **Photo du couple** (facultative) : `Couple::photo` / `photoUpdatedAt` (migration `Version20261208213735`), service `CouplePhotos` (JPEG, PNG ou WebP, 8 Mo et 40 mégapixels au plus, réenregistrée en WebP 1600 px sans métadonnées, rangée dans `var/photos-couple/<couple>/`). `GET /couple/photo` la sert aux deux seulement (cache privé) ; `POST /couple/photo` la met, la change ou la retire (`action=remove`), limite `couple_photo` (10 par heure). Effacée à la fermeture (`CoupleService::dissolve`) et avec le compte d'un conjoint (`AccountDeleter`). Politique de confidentialité v6. Tests : `tests/Couple/CouplePhotoTest.php`.
+
 ## Règles
 
 - **Accès** : les deux conjoints doivent être PRO. L'abonnement **Duo** (par défaut 119,99 € ou 78 500 FCFA par an) rend les deux PRO en un seul paiement, validé dans `/admin/paiements` (`SubscriptionManager`, période `DUO`).

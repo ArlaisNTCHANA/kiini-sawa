@@ -1,0 +1,133 @@
+{% extends 'base.html.twig' %}
+
+{#
+    Cadre de l'espace couple (08/12/2026, décision du fondateur : « un vrai espace, comme l'administration »).
+    En entrant, le menu du site laisse la place à celui du couple : photo ou initiales, les pièces, « Quitter l'espace
+    couple ». Ambiance crème, terre cuite et or (variables de la palette seulement). Accueil du jour : « Bienvenue chez
+    vous », une fois par jour, sans animation si l'appareil demande de réduire les animations.
+    Variables attendues : couple (actif). Les pages gardent leur bloc body.
+#}
+{% macro face(couple, photoUrl, big) %}
+    {% if photoUrl %}
+        <img src="{{ photoUrl }}" alt="" class="cn-photo">
+    {% else %}
+        <span class="cs-duo" aria-hidden="true">
+            <span class="cs-avatar{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}">{{ couple.partnerA.displayName|first|upper }}</span>
+            <span class="cs-avatar cs-avatar--b{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}" style="{{ big ? '' : 'margin-left: -.55rem;' }}">{{ couple.partnerB ? couple.partnerB.displayName|first|upper }}</span>
+        </span>
+    {% endif %}
+{% endmacro %}
+
+{% block app_nav %}
+{% include 'couple/_styles.html.twig' %}
+{% set route = app.request.attributes.get('_route') %}
+{% set a = couple.partnerA %}
+{% set b = couple.partnerB %}
+{% set names = a.displayName ~ ' & ' ~ (b ? b.displayName : '') %}
+{% set photoUrl = couple.photo ? path('app_couple_photo', {v: couple.photoUpdatedAt ? couple.photoUpdatedAt.timestamp : 0}) : null %}
+{% set rooms = [
+    [t('couple.cadre.accueil', 'Accueil'), 'app_couple', 'home'],
+    ['L\'Autel', 'app_couple_altar', 'book-open'],
+    [t('couple.cadre.defis', 'Le Jardin des défis'), 'app_couple_challenges', 'sprout'],
+    ['L\'Atelier', 'app_couple_workshop', 'hammer'],
+    ['Le Salon', 'app_couple_salon', 'sofa'],
+    [t('couple.cadre.rapport', 'Notre rapport'), 'app_couple_report', 'search'],
+] %}
+<style>
+    body { background: linear-gradient(180deg, var(--couple-soft) 0, var(--gold-soft) 22rem, var(--bg) 60rem) fixed; }
+    .ks-main .ks-btn--primary { background: var(--couple); box-shadow: var(--card-shadow); }
+    .ks-main .ks-btn--primary:hover { background: var(--accent); }
+
+    .cn-who { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: inherit; min-width: 0; }
+    .cn-photo { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--card-bg); box-shadow: var(--card-shadow); flex-shrink: 0; }
+    .cn-names { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+    .cn-names strong { font-family: var(--font-serif); font-size: 1.05rem; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cn-names span { font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--couple); }
+    .cn-links { display: flex; gap: .25rem; align-items: center; }
+    .cn-link { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border-radius: var(--r-full); text-decoration: none; color: var(--fg-light); font-size: .88rem; font-weight: 600; white-space: nowrap; }
+    .cn-link .ks-ico, .cn-link svg { width: 16px; height: 16px; }
+    .cn-link:hover { background: var(--couple-soft); color: var(--couple); }
+    .cn-link.is-active { background: var(--couple); color: var(--card-bg); }
+    .cn-leave { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border-radius: var(--r-full); border: 1.5px solid var(--border); text-decoration: none; color: var(--fg-muted); font-size: .84rem; font-weight: 600; white-space: nowrap; background: var(--card-bg); }
+    .cn-leave:hover { border-color: var(--couple); color: var(--couple); }
+    .cn-leave svg { width: 15px; height: 15px; }
+    #ks-top-nav.cn-top { background: var(--card-bg); border-bottom: 2px solid var(--couple-soft); }
+    @media (max-width: 1240px) { .cn-link-label { display: none; } .cn-link { padding: .55rem; } .cn-link.is-active .cn-link-label { display: inline; } }
+
+    /* Téléphone : bandeau du haut (non fixe) et barre du bas aux couleurs du couple */
+    .cn-mobile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem 1rem; background: var(--card-bg); border-bottom: 2px solid var(--couple-soft); }
+    @media (min-width: 1024px) { .cn-mobile { display: none; } }
+    #ks-bottom-nav.cn-bottom .pill-item.active { background: var(--couple); color: var(--card-bg); }
+    #ks-bottom-nav.cn-bottom .pill-item.active svg { color: var(--card-bg); }
+
+    /* Bienvenue chez vous */
+    .cn-welcome { position: fixed; inset: 0; z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; text-align: center; padding: 2rem;
+        background: linear-gradient(160deg, var(--couple-soft), var(--gold-soft)); transition: opacity .6s ease; }
+    .cn-welcome.is-on { display: flex; }
+    .cn-welcome.is-leaving { opacity: 0; }
+    .cn-welcome .cn-photo { width: 7rem; height: 7rem; border-width: 4px; }
+    .cn-welcome p { font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--couple); }
+    .cn-welcome h2 { font-family: var(--font-serif); font-size: 2rem; color: var(--fg); }
+    @media (prefers-reduced-motion: reduce) { .cn-welcome { display: none !important; } }
+</style>
+
+{% import _self as cn %}
+
+{# Ordinateur : la barre de l'espace couple remplace le menu du site #}
+<header id="ks-top-nav" class="cn-top" aria-label="{{ t('couple.cadre.aria', 'Espace couple') }}">
+    <a href="{{ path('app_couple') }}" class="cn-who">
+        {{ cn.face(couple, photoUrl, false) }}
+        <span class="cn-names"><strong>{{ names }}</strong><span>{{ t('couple.sanctuaire', 'Sanctuaire du Couple') }}</span></span>
+    </a>
+    <nav class="cn-links" aria-label="{{ t('couple.cadre.pieces', 'Les pièces de notre espace') }}">
+        {% for r in rooms %}
+            {% set on = route == r[1] %}
+            <a href="{{ path(r[1]) }}" class="cn-link{{ on ? ' is-active' }}" {{ on ? 'aria-current="page"' }} title="{{ r[0] }}"><i data-lucide="{{ r[2] }}" aria-hidden="true"></i><span class="cn-link-label">{{ r[0] }}</span></a>
+        {% endfor %}
+    </nav>
+    <a href="{{ path('app_dashboard') }}" class="cn-leave"><i data-lucide="log-out" aria-hidden="true"></i> {{ t('couple.cadre.quitter', 'Quitter l\'espace couple') }}</a>
+</header>
+
+{# Téléphone : bandeau du haut, puis barre du bas avec les pièces #}
+<div class="cn-mobile">
+    <a href="{{ path('app_couple') }}" class="cn-who">
+        {{ cn.face(couple, photoUrl, false) }}
+        <span class="cn-names"><strong>{{ names }}</strong><span>{{ t('couple.sanctuaire', 'Sanctuaire du Couple') }}</span></span>
+    </a>
+    <a href="{{ path('app_dashboard') }}" class="cn-leave" aria-label="{{ t('couple.cadre.quitter', 'Quitter l\'espace couple') }}"><i data-lucide="log-out" aria-hidden="true"></i> {{ t('couple.cadre.quitter_court', 'Quitter') }}</a>
+</div>
+<nav id="ks-bottom-nav" class="cn-bottom" aria-label="{{ t('couple.cadre.pieces', 'Les pièces de notre espace') }}"
+     style="position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: var(--card-bg); border: 1px solid var(--couple-soft);
+            box-shadow: var(--card-shadow-hover); border-radius: var(--r-full); padding: 0.375rem 0.5rem; z-index: 100; width: calc(100% - 2rem); max-width: 420px; align-items: center; gap: 2px;">
+    {% for r in rooms|slice(0, 5) %}
+        {% set on = route == r[1] %}
+        <a href="{{ path(r[1]) }}" class="pill-item{{ on ? ' active' }}" aria-label="{{ r[0] }}" {{ on ? 'aria-current="page"' }}>
+            <i data-lucide="{{ r[2] }}" aria-hidden="true" style="width:20px;height:20px;"></i>
+            <span class="pill-label">{{ r[1] == 'app_couple_challenges' ? t('couple.cadre.defis_court', 'Défis') : (r[1] == 'app_couple_altar' ? 'Autel' : (r[1] == 'app_couple_workshop' ? 'Atelier' : (r[1] == 'app_couple_salon' ? 'Salon' : r[0]))) }}</span>
+        </a>
+    {% endfor %}
+</nav>
+
+{# Bienvenue chez vous : une fois par jour, à l'entrée dans l'espace #}
+<div class="cn-welcome" id="cn-welcome" aria-hidden="true">
+    {% if photoUrl %}<img src="{{ photoUrl }}" alt="" class="cn-photo">{% else %}{{ cn.face(couple, null, true) }}{% endif %}
+    <p>{{ t('couple.cadre.bienvenue', 'Bienvenue chez vous') }}</p>
+    <h2>{{ names }}</h2>
+</div>
+<script>
+    (function () {
+        var el = document.getElementById('cn-welcome');
+        if (!el) { return; }
+        var today = new Date().toISOString().slice(0, 10);
+        var key = 'ks-couple-bienvenue-{{ couple.id }}';
+        try {
+            if (window.localStorage.getItem(key) === today) { return; }
+            window.localStorage.setItem(key, today);
+        } catch (e) { return; }
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        el.classList.add('is-on');
+        setTimeout(function () { el.classList.add('is-leaving'); }, 1100);
+        setTimeout(function () { el.classList.remove('is-on', 'is-leaving'); }, 1750);
+    })();
+</script>
+{% endblock %}

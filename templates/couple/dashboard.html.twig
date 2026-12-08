@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'couple/_layout.html.twig' %}
 
 {% block title %}Notre couple{% endblock %}
 
@@ -14,6 +14,9 @@
     .ch-hero { background: linear-gradient(160deg, var(--couple-soft), var(--gold-soft)); border-radius: var(--r-xl, var(--r-lg)); padding: 2rem 1.5rem 1.75rem; margin-bottom: 1.5rem; text-align: center; }
     .ch-hero .ks-header__eyebrow { color: var(--couple); justify-content: center; }
     .ch-hero .ks-header__title { margin: .5rem 0 .35rem; }
+    .ch-photo { display: block; width: 100%; max-width: 34rem; max-height: 22rem; object-fit: cover; margin: 0 auto; border-radius: var(--r-lg); border: 5px solid var(--card-bg); box-shadow: var(--card-shadow-hover); }
+    .ch-photo-form { margin-top: 1.1rem; }
+    .ch-photo-row { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin: .6rem 0 .3rem; }
     .ch-since { color: var(--fg-light); font-size: .92rem; }
     .ch-flame { display: inline-flex; align-items: center; gap: .35rem; margin-top: .8rem; padding: .35rem .85rem; border-radius: var(--r-full); background: var(--card-bg); color: var(--couple); font-weight: 700; font-size: .88rem; box-shadow: var(--card-shadow); }
     .ch-flame .ks-ico { width: 16px; height: 16px; }
@@ -72,10 +75,14 @@
 <div class="cs-wrap">
     {# ── A. Accueil du couple ───────────────────────── #}
     <header class="ks-header ch-hero" id="accueil">
-        <div class="cs-duo" aria-hidden="true">
-            <span class="cs-avatar cs-avatar--big">{{ a.displayName|first|upper }}</span>
-            <span class="cs-avatar cs-avatar--big cs-avatar--b">{{ b.displayName|first|upper }}</span>
-        </div>
+        {% if couple.photo %}
+            <img src="{{ path('app_couple_photo', {v: couple.photoUpdatedAt ? couple.photoUpdatedAt.timestamp : 0}) }}" alt="{{ t('couple.photo.alt', 'Notre photo de couple') }}" class="ch-photo">
+        {% else %}
+            <div class="cs-duo" aria-hidden="true">
+                <span class="cs-avatar cs-avatar--big">{{ a.displayName|first|upper }}</span>
+                <span class="cs-avatar cs-avatar--big cs-avatar--b">{{ b.displayName|first|upper }}</span>
+            </div>
+        {% endif %}
         <span class="ks-header__eyebrow" style="display: flex; margin-top: .9rem;">{{ t('couple.accueil.surtitre', 'Notre couple') }}</span>
         <h1 class="ks-header__title">{{ a.displayName }} &amp; {{ b.displayName }}</h1>
         {% if couple.joinedAt %}<p class="ch-since">{{ t('couple.accueil.depuis', 'Ensemble sur KIINI SAWA depuis {date}', 'text', {date: couple.joinedAt|format_date(pattern: 'MMMM y', locale: 'fr')}) }}</p>{% endif %}
@@ -94,6 +101,21 @@
         {% else %}
             <p class="ch-vision-empty">{{ t('couple.accueil.vision_vide', 'Pourquoi êtes-vous ensemble ? Écrivez votre vision commune, elle s\'affichera ici.') }} <a href="{{ path('app_couple_workshop', {'_fragment': 'vision'}) }}">{{ t('couple.accueil.vision_ecrire', 'Écrire notre vision') }}</a></p>
         {% endif %}
+        <details class="cs-fold ch-photo-form">
+            <summary><i data-lucide="camera" class="ks-ico" aria-hidden="true"></i> {{ couple.photo ? t('couple.photo.changer', 'Changer notre photo') : t('couple.photo.mettre', 'Mettre une photo de nous') }}</summary>
+            <form method="post" action="{{ path('app_couple_photo_upload') }}" enctype="multipart/form-data" data-turbo="false" class="ch-photo-row">
+                <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required class="cs-input" aria-label="{{ t('couple.photo.choisir', 'Choisir une photo') }}">
+                <input type="hidden" name="_csrf_token" value="{{ token }}">
+                <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ t('couple.photo.envoyer', 'Enregistrer la photo') }}</button>
+            </form>
+            {% if couple.photo %}
+                <form method="post" action="{{ path('app_couple_photo_upload') }}" data-turbo="false" onsubmit="return confirm({{ t('couple.photo.confirmer_retrait', 'Retirer la photo de votre couple ?')|json_encode|e('html_attr') }})">
+                    <input type="hidden" name="action" value="remove"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <button type="submit" class="cs-link">{{ t('couple.photo.retirer', 'Retirer la photo') }}</button>
+                </form>
+            {% endif %}
+            <p class="cs-mini" style="margin-top: .4rem;">{{ t('couple.photo.prive', 'Visible par vous deux seulement. JPEG, PNG ou WebP, 8 Mo au plus. Effacée si l\'espace couple est fermé.') }}</p>
+        </details>
     </header>
 
     <div class="ch-cols">

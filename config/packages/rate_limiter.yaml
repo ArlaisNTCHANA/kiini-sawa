@@ -30,6 +30,10 @@ framework:
             policy: sliding_window
             limit: 5
             interval: '1 hour'
+        couple_photo:        # photo de l'espace couple, par compte (08/12/2026)
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
         boussole_submit:     # passations de la Boussole 360 enregistrées, par compte (site et application)
             policy: sliding_window
             limit: 10

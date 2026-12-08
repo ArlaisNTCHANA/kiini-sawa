@@ -98,3 +98,9 @@ fil d'Ariane, en-tête `ks-header`, messages), menu unique `App\Admin\Twig\Admin
 de couleur vivent dans `templates/shared/_design_tokens.html.twig`, partagé par `base.html.twig` et l'administration.
 Tableaux : `ks-table ks-table--cards` (en fiches sous 720 px, libellé de chaque cellule dans `data-label`).
 Détail : `docs/modules/admin.md`.
+
+## Espace couple (08/12/2026)
+
+Seule autre exception au menu unique : l'espace couple a son propre cadre (`templates/couple/_layout.html.twig`,
+bloc `app_nav` de `base.html.twig`), avec la barre du couple et « Quitter l'espace couple ». Mêmes variables de
+palette ; la terre cuite et l'or du couple sont définis dans `couple/_styles.html.twig`. Détail : `docs/modules/couple.md`.

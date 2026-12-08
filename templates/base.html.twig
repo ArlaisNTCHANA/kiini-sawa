@@ -346,6 +346,8 @@
 <body>
 <div class="ks-layout">
 
+    {# Menus du site. Un espace à part (l'espace couple, 08/12/2026) remplace ce bloc par son propre cadre. #}
+    {% block app_nav %}
     {% if app.user %}
     {% set cp = app.request.pathinfo %}
 
@@ -559,6 +561,7 @@
         </div>
     </nav>
     {% endif %}
+    {% endblock %}
 
     {# ══════════════════════════════════════════════════════════════════════
        CONTENU PRINCIPAL

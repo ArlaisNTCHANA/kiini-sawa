@@ -21,6 +21,7 @@ final class RateLimits
         #[Autowire(service: 'limiter.org_invite_licensed')] RateLimiterFactory $orgInviteLicensedLimiter,
         #[Autowire(service: 'limiter.org_create')] RateLimiterFactory $orgCreateLimiter,
         #[Autowire(service: 'limiter.couple_create')] RateLimiterFactory $coupleCreateLimiter,
+        #[Autowire(service: 'limiter.couple_photo')] RateLimiterFactory $couplePhotoLimiter,
         #[Autowire(service: 'limiter.plan_email')] RateLimiterFactory $planEmailLimiter,
         #[Autowire(service: 'limiter.account_security')] RateLimiterFactory $accountSecurityLimiter,
         #[Autowire(service: 'limiter.public_form')] RateLimiterFactory $publicFormLimiter,
@@ -34,7 +35,7 @@ final class RateLimits
     ) {
         $this->factories = [
             'push_test' => $pushTestLimiter, 'org_invite' => $orgInviteLimiter, 'org_invite_licensed' => $orgInviteLicensedLimiter,
-            'org_create' => $orgCreateLimiter, 'couple_create' => $coupleCreateLimiter, 'plan_email' => $planEmailLimiter, 'account_security' => $accountSecurityLimiter,
+            'org_create' => $orgCreateLimiter, 'couple_create' => $coupleCreateLimiter, 'couple_photo' => $couplePhotoLimiter, 'plan_email' => $planEmailLimiter, 'account_security' => $accountSecurityLimiter,
             'public_form' => $publicFormLimiter, 'public_form_ip' => $publicFormIpLimiter,
             'mobile_login_ip' => $mobileLoginIpLimiter, 'mobile_login_account' => $mobileLoginAccountLimiter, 'mobile_refresh' => $mobileRefreshLimiter,
             'accountability_invite' => $accountabilityInviteLimiter,

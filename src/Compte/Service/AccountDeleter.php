@@ -23,12 +23,14 @@ final class AccountDeleter
         private readonly EntityManagerInterface $em,
         private readonly LoggerInterface $logger,
         private readonly \App\Abonnement\Service\PaymentProofs $proofs,
+        private readonly \App\Couple\Service\CouplePhotos $couplePhotos,
     ) {
     }
 
     public function delete(User $user): void
     {
         $id = $user->getId();
+        $this->couplePhotos->deleteForUser($user); // photo de l'espace couple, qui disparaît avec le compte (fichier, hors base)
         $this->em->getConnection()->transactional(
             fn ($connection) => $connection->delete('`user`', ['id' => $id])
         );

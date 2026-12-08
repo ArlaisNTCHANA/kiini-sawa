@@ -27,6 +27,26 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Espace couple : un espace à part, avec la photo du couple — pas encore déployé
+
+Demande du fondateur : en ouvrant l'espace couple, « un vrai shifting », comme quand on entre dans l'administration,
+« même s'il faut charger une photo de couple ». Proposition validée : « A, B, C, D OK, et la ligne de confidentialité OK ».
+- **A. Cadre propre** : `templates/couple/_layout.html.twig` remplace le menu du site par la barre du couple (photo ou
+  monogrammes, prénoms, pièces, « Quitter l'espace couple ») ; barre du bas à cinq pièces sur téléphone. `base.html.twig` :
+  le menu est désormais dans un bloc `app_nav` (rien ne change pour les autres pages).
+- **B. « Bienvenue chez vous »** : voile une fois par jour et par appareil, sauté si l'appareil demande moins d'animations.
+- **C. Photo du couple** : `Couple::photo`, migration `Version20261208213735` (deux colonnes ajoutées), `CouplePhotos`
+  (réenregistrée en WebP sans métadonnées, `var/photos-couple/`), `GET/POST /couple/photo`, limite `couple_photo`.
+  Effacée à la fermeture de l'espace et avec le compte d'un conjoint (`AccountDeleter`).
+- **D. Toutes les pièces** (accueil, Atelier, Salon, rapport, Autel, Défis) dans ce cadre. Application mobile inchangée.
+- **Confidentialité v6** (`content/textes/legal/confidentialite_v6.md`, code `legal.confidentialite_v6`) : ligne du
+  tableau, section « La photo du couple », durée de conservation. Au déploiement, la v6 remplace la v5 publiée : si le
+  fondateur avait retouché la v5 dans Admin › Textes du site, reporter ses retouches.
+- Tests : `tests/Couple/CouplePhotoTest.php` (cadre, photo partagée par les deux seulement, retrait, refus d'un faux
+  fichier, effacement à la fermeture et à la suppression du compte), `LegalPagesTest`.
+- À savoir : `var/` n'est pas touché par le déploiement (rsync l'exclut) ; comme les preuves de paiement, les photos ne
+  sont pas dans la sauvegarde de la base (`sauvegarde.sh` ne copie que la base).
+
 ## 08/12/2026 — Espace couple : un vrai espace à deux (refonte) — déployé
 
 Constat du fondateur : l'espace couple est « très plat ». Proposition validée : « A à F OK, avec C2 ».
