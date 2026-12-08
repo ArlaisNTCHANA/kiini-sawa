@@ -27,6 +27,58 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Formation « Sous pression » : livret, deux présentations, manuel et guide — envoyés dans Admin › Bibliothèque
+
+Décision du fondateur : mêmes supports que la productivité (livret, Lunch & Learn 1 h, Master Class « Une journée »,
+manuel, guide) ; pas de formation d'une semaine, coaching optionnel (dossiers 4 et 7 vides). Il a autorisé la création
+d'illustrations ; la trame proposée a été validée (« Oui, vas-y »). Vouvoiement, aucun verset ajouté, écriture neutre.
+
+- Fichiers datés du 08/12 et descriptions : `livre-et-ressources/bibliotheque/Sous pression/` (livret 47 p. A5,
+  Lunch & Learn 16 diapositives et 2 ateliers, Master Class 43 diapositives et 4 ateliers, environ 6 h, manuel 11 p. A4,
+  guide 22 p.). Envoyés le 08/12 sur accord du fondateur (`envoyer-bibliotheque.sh`) : les 15 fichiers sont dans
+  `var/bibliotheque/Sous pression/` (vérifié par SSH). L'affichage dans l'admin reste à regarder par le fondateur.
+- Sources : `content_ll_sous_pression.js`, `content_mc_sous_pression.js`, `livret_sous_pression.js` (réglages lus par
+  `build_livret.js` via `CONF=`), `build_manuel_sous_pression.js`, `build_guide_sous_pression.js`,
+  `parcours-sous-pression.json`, images dans `img-sous-pression/` ; `outils-mac/build_sous_pression.sh` (présentations)
+  et `outils-mac/illustrations_sous_pression.js` (5 illustrations vectorielles : volant, balance, tour, porte, boussole).
+- `build_livret.js` modifié (sauvegarde `build_livret.avant-sous-pression.js`) : réglages par `CONF`, schémas du parcours
+  convertis automatiquement, images `![…](…)` des leçons, encadré `:::mediter` sans fond ni titre, `keepNext` sur les
+  encadrés « À vous ». Le livret productivité déjà livré n'est pas touché ; régénéré, sa mise en page bougerait un peu.
+- Piège : des encadrés « méditer » ombrés ont bloqué Word (100 % CPU plus de 10 min). Rendus sans fond, la conversion
+  passe en 3 min environ (`keepNext` la ralentit).
+- À signaler au fondateur, non corrigé (c'est son texte) : accords au masculin par défaut dans ses leçons et schémas
+  repris dans le livret (« seul », « fatigué », « paresseux », « jugé », « Je fais pour être aimé », « Je préfère me
+  débrouiller seul ») ; les présentations utilisent des tournures neutres. Les nouvelles illustrations sont des dessins
+  vectoriels simples, d'un style différent de ses peintures.
+- Ensuite : « Choix et engagement », puis les « Mon Plan de… ».
+
+## 08/12/2026 — Formation « De la productivité à la fécondité » : livret, deux présentations, manuel et guide — envoyés dans Admin › Bibliothèque
+
+Décision du fondateur : supports « au cas par cas ». Pour ce parcours : un livret (rédigé depuis les leçons de
+l'Académie), un Lunch & Learn (1 h), une Master Class (1 jour), un manuel de l'apprenant et un guide de l'animateur.
+Pas de livre ni de formation d'une semaine ; le coaching de groupe reste optionnel (dossiers « 4 Formation » et
+« 7 Coaching » vides). Vouvoiement, aucun verset ajouté. Règle générale : le dossier « 1 Livre » contient le livre
+ou un livret ; les trois parcours thématiques ont un livret, les six « Mon Plan de… » utilisent le livre KIINI.
+
+- Fichiers datés du 08/12 et leurs descriptions : `livre-et-ressources/bibliotheque/De la productivité à la fécondité/`
+  (livret 61 p. A5, Lunch & Learn 21 diapositives, Master Class 42 diapositives et 4 ateliers, manuel 10 p. A4,
+  guide 25 p.). Envoyés le 08/12 sur accord du fondateur (`envoyer-bibliotheque.sh`) : les 15 fichiers sont dans
+  `var/bibliotheque/` sur le serveur.
+- Sources : `livre-et-ressources/sources/formation/` : `content_ll_productivite.js`, `content_mc_productivite.js`,
+  `build_livret.js`, `build_manuel_productivite.js`, `build_guide_productivite.js`, images `img-productivite/`,
+  leçons `parcours-productivite.json`. `build_deck.js` a reçu des réglages (`COVER`, `COVER_ALT`, `PRES_TITLE`,
+  `ATELIER_LABEL`), une diapositive « photo » et une illustration possible sur les sections ; les présentations du
+  livre KIINI sortent identiques. Commandes : `outils-mac/build_prod.sh` et la section ajoutée dans
+  `outils-mac/LISEZ-MOI.md`.
+- Pièges : dans Word, les encadrés faits de tableaux (surtout avec listes ou tableaux imbriqués) rendent la mise en
+  page très lente, voire bloquante : encadrés en paragraphes ombrés à bordure gauche, lignes d'écriture en tabulations
+  à points de conduite. Après un arrêt forcé de Word, les fenêtres « mettre à jour les champs » bloquent AppleScript.
+- À décider par le fondateur : accords au masculin par défaut dans le texte de ses leçons, repris tels quels dans le
+  livret (« productif », « seul devant un écran ») et dans le quiz (« dispersé », « épuisé », « débordé, seul »).
+- Mode opératoire pour la suite (décisions, ordre de travail, contrôles, pièges, envoi) :
+  `livre-et-ressources/CONSIGNE-FORMATIONS-IA.md`, cité dans `AGENTS.md` et `CONTEXTE_POUR_IA.md`.
+- Ensuite : « Sous pression » (fait le 08/12, voir plus haut), puis « Choix et engagement », puis les « Mon Plan de… ».
+
 ## 08/12/2026 — Bibliothèque : une description par document (et date d'un fichier envoyé gardée) — déployé
 
 Demande du fondateur : sous chaque document de la Bibliothèque, une courte description (durée ou pages, usage, contenu).

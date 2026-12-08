@@ -138,6 +138,8 @@ signature et marqueurs de travail (« [HISTOIRE PERSONNELLE] »…). Les 3 premi
   endroit, et garder [ACTION] / [CHANGEMENT] dans l'Équation du But. Consigne prête à donner :
   `../livre-et-ressources/CONSIGNE-RELECTURE-IA.md`.
 - Phrases du livre encore recopiées (trop courtes pour être citées) : surveillées par `tests/Methode/BookFiguresTest.php`.
+- Supports de formation (présentations, livrets, manuels, guides de chaque parcours) : mode opératoire dans
+  `../livre-et-ressources/CONSIGNE-FORMATIONS-IA.md`.
 - Le livre dit « tu », l'application « vous » : les textes de l'application réécrits au vouvoiement restent à part.
 
 ## 8. Ce qui reste ouvert
