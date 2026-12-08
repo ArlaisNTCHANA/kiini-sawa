@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 08/12/2026 — Bibliothèque : une description par document (et date d'un fichier envoyé gardée) — pas encore déployé
+## 08/12/2026 — Bibliothèque : une description par document (et date d'un fichier envoyé gardée) — déployé
 
 Demande du fondateur : sous chaque document de la Bibliothèque, une courte description (durée ou pages, usage, contenu).
 - `Admin/Service/Bibliotheque` : un fichier `<nom de base>.description.txt` à côté du document (sans date, donc valable
@@ -42,8 +42,8 @@ Demande du fondateur : sous chaque document de la Bibliothèque, une courte desc
   écrasée. En contrepartie, une correction faite sur le Mac après coup ne part pas : c'est le site qui fait foi.
 - Défaut corrigé au passage : un fichier envoyé avec une date dans son nom (`Livre_KIINI_2026-12-20.pdf`) la perdait (le
   nettoyage changeait les tirets en « _ » et ajoutait la date du jour). La date est maintenant gardée.
-- Les douze descriptions du Livre KIINI sont écrites dans `livre-et-ressources/bibliotheque/Livre KIINI/*/` ; elles
-  partiront avec `bin/ops/envoyer-bibliotheque.sh`, après le déploiement.
+- Les douze descriptions du Livre KIINI sont écrites dans `livre-et-ressources/bibliotheque/Livre KIINI/*/` et envoyées
+  sur le serveur après le déploiement (08/12, sur « Oui, déploie » ; accueil 200, journal d'erreurs vide).
 - Tests : `tests/Admin/BibliothequeTest.php` (2 tests ajoutés). Suite complète verte (795) après avoir recréé la base de
   test, qui avait trop grossi (`DosProtectionTest` s'arrêtait).
 - Compte d'essai local créé pour vérifier l'écran : `verif-biblio@kiinisawa.local` (base locale seulement).
