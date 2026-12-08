@@ -1,0 +1,277 @@
+{% extends 'base.html.twig' %}
+{#
+    Fiche d'un livre : Notes, Citations, Actions (reliées aux six plans), Fiche (informations, étiquettes,
+    fin de lecture : appris, faire, transmettre). Aucune photo n'est gardée : seulement le texte.
+#}
+{% block title %}{{ book.title }} · Mes livres{% endblock %}
+
+{% macro delete_note(note) %}
+    <form method="post" action="{{ path('app_livres_note_delete', {noteId: note.id}) }}" data-turbo="false" class="lv-inline" onsubmit="return confirm('Supprimer {{ note.quote ? 'cette citation' : 'cette note' }} ?');">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+        <button type="submit" class="lv-linkbtn">Supprimer</button>
+    </form>
+{% endmacro %}
+
+{% block body %}
+{% include 'livres/_style.html.twig' %}
+{% set sourceNote = null %}
+{% for n in book.notes %}{% if n.id == sourceId %}{% set sourceNote = n %}{% endif %}{% endfor %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {back: {url: path('app_livres'), label: 'Mes livres'}, eyebrow: 'Mes livres', icon: 'library-big', title: book.title} %}
+
+    <div class="lv-head">
+        {% include 'livres/_cover.html.twig' with {book: book, large: true} only %}
+        <div class="lv-head__meta">
+            {% if book.author %}<p style="font-weight: 600;">{{ book.author }}</p>{% endif %}
+            <p style="font-size: .85rem; color: var(--fg-muted);">{{ [book.publisher, book.year]|filter(v => v)|join(' · ') }}{{ book.isbn ? (book.publisher or book.year ? ' · ') ~ 'ISBN ' ~ book.isbn }}</p>
+            {% if book.rating %}<p class="lv-stars" role="img" aria-label="{{ book.rating }} sur 5">{% for i in 1..book.rating %}<i data-lucide="star" class="ks-ico" aria-hidden="true" style="width: 13px; height: 13px; fill: currentColor;"></i>{% endfor %}</p>{% endif %}
+            {% if book.tags is not empty %}<div class="lv-tags">{% for tag in book.tags %}<a class="ks-badge ks-badge--muted" href="{{ path('app_livres', {etiquette: tag.id}) }}">{{ tag.name }}</a>{% endfor %}</div>{% endif %}
+            <form method="post" action="{{ path('app_livres_update', {id: book.id}) }}" data-turbo="false" style="display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: .75rem;">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                <input type="hidden" name="onglet" value="{{ tab }}">
+                <label class="ks-label" for="lv-status-top">Statut</label>
+                <select class="ks-input ks-input--sm" id="lv-status-top" name="status" onchange="this.form.requestSubmit()">
+                    {% for key, label in statuses %}<option value="{{ key }}" {{ book.status == key ? 'selected' }}>{{ label }}</option>{% endfor %}
+                </select>
+                <noscript><button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">Changer</button></noscript>
+            </form>
+            {% if book.startedAt %}<p style="font-size: .78rem; color: var(--fg-muted); margin-top: .4rem;">Commencé le {{ book.startedAt|date('d/m/Y') }}{{ book.finishedAt ? ', fini le ' ~ book.finishedAt|date('d/m/Y') }}</p>{% endif %}
+        </div>
+    </div>
+
+    {% set plainNotes = book.plainNotes %}
+    {% set quotes = book.quotes %}
+    <nav class="ks-tabs ks-scroll-row" aria-label="Rubriques du livre">
+        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'notes'}) }}" class="ks-tab {{ tab == 'notes' ? 'is-active' }}">Notes ({{ plainNotes|length }})</a>
+        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'citations'}) }}" class="ks-tab {{ tab == 'citations' ? 'is-active' }}">Citations ({{ quotes|length }})</a>
+        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'actions'}) }}" class="ks-tab {{ tab == 'actions' ? 'is-active' }}">Actions ({{ book.actions|length }})</a>
+        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'fiche'}) }}" class="ks-tab {{ tab == 'fiche' ? 'is-active' }}">Fiche du livre</a>
+    </nav>
+
+    {# ── Notes ─────────────────────────────────────────────────────────── #}
+    {% if tab == 'notes' %}
+        <form method="post" action="{{ path('app_livres_note_add', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--flat lv-form" style="margin-top: 1rem;">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+            <input type="hidden" name="kind" value="NOTE">
+            <div class="ks-field">
+                <label class="ks-label" for="lv-note">Nouvelle note</label>
+                <textarea class="ks-input" id="lv-note" name="content" rows="3" required maxlength="8000" placeholder="Ce que vous retenez, ce que cela vous inspire, une question…"></textarea>
+            </div>
+            <div class="lv-form__row">
+                <div class="ks-field"><label class="ks-label" for="lv-note-page">Page (facultatif)</label><input class="ks-input" id="lv-note-page" name="page" maxlength="20" inputmode="numeric"></div>
+                <div class="ks-field"><label class="ks-label" for="lv-note-verse">Verset lié (facultatif)</label><input class="ks-input" id="lv-note-verse" name="bibleRef" maxlength="40" placeholder="Ex. : Proverbes 4:23"></div>
+            </div>
+            <div><button type="submit" class="ks-btn ks-btn--primary">Ajouter la note</button></div>
+        </form>
+        <div class="lv-list">
+            {% for note in plainNotes %}
+                <article class="ks-card ks-card--flat lv-item">
+                    <p class="lv-text">{{ note.content }}</p>
+                    <div class="lv-item__meta">
+                        {% if note.page %}<span class="ks-badge ks-badge--muted">p. {{ note.page }}</span>{% endif %}
+                        {% if note.bibleRef %}<span class="ks-badge ks-badge--gold">{{ note.bibleRef }}</span>{% endif %}
+                        <span>{{ note.createdAt|date('d/m/Y') }}</span>
+                        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'actions', depuis: note.id}) }}#nouvelle-action" style="font-weight: 600; color: var(--primary);">J'en tire une action</a>
+                        {{ _self.delete_note(note) }}
+                    </div>
+                </article>
+            {% else %}
+                <p style="color: var(--fg-muted); text-align: center; margin-top: 1rem;">Pas encore de note. Pendant la lecture, notez ce qui vous marque.</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {# ── Citations ─────────────────────────────────────────────────────── #}
+    {% if tab == 'citations' %}
+        <form method="post" action="{{ path('app_livres_note_add', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--flat lv-form" style="margin-top: 1rem;" x-data="{ n: 0 }">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+            <input type="hidden" name="kind" value="QUOTE">
+            <div class="ks-field">
+                <label class="ks-label" for="lv-quote">Passage du livre</label>
+                <textarea class="ks-input" id="lv-quote" name="content" rows="3" required maxlength="{{ quoteMax }}" @input="n = $event.target.value.length" placeholder="Recopiez le passage qui vous parle. Sur le téléphone, photographiez la page : le texte est lu pour vous."></textarea>
+                <small style="color: var(--fg-muted);">Une citation, c'est un passage court : <span x-text="n">0</span> / {{ quoteMax }} caractères.</small>
+            </div>
+            <div class="lv-form__row">
+                <div class="ks-field"><label class="ks-label" for="lv-quote-page">Page</label><input class="ks-input" id="lv-quote-page" name="page" maxlength="20" inputmode="numeric"></div>
+            </div>
+            <div class="ks-field">
+                <label class="ks-label" for="lv-quote-comment">Pourquoi ce passage me parle (facultatif)</label>
+                <textarea class="ks-input" id="lv-quote-comment" name="comment" rows="2" maxlength="4000"></textarea>
+            </div>
+            <div><button type="submit" class="ks-btn ks-btn--primary">Garder la citation</button></div>
+        </form>
+        <div class="lv-list">
+            {% for note in quotes %}
+                <article class="ks-card ks-card--flat lv-item">
+                    <blockquote class="lv-quote">« {{ note.content }} »</blockquote>
+                    {% if note.comment %}<p class="lv-text" style="margin-top: .6rem; font-size: .9rem;">{{ note.comment }}</p>{% endif %}
+                    <div class="lv-item__meta">
+                        <span>{{ book.author ? book.author ~ ', ' }}<em>{{ book.title }}</em>{{ note.page ? ', p. ' ~ note.page }}</span>
+                        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'actions', depuis: note.id}) }}#nouvelle-action" style="font-weight: 600; color: var(--primary);">J'en tire une action</a>
+                        {{ _self.delete_note(note) }}
+                    </div>
+                </article>
+            {% else %}
+                <p style="color: var(--fg-muted); text-align: center; margin-top: 1rem;">Pas encore de citation.</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {# ── Actions ───────────────────────────────────────────────────────── #}
+    {% if tab == 'actions' %}
+        <form method="post" action="{{ path('app_livres_action_add', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--accent lv-form" id="nouvelle-action" style="margin-top: 1rem;" x-data="{ plan: '', form: 'A_FAIRE' }">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+            <p class="lv-question" style="margin: 0;">J'en tire une action</p>
+            {% if sourceNote %}
+                <input type="hidden" name="sourceId" value="{{ sourceNote.id }}">
+                <p style="margin: 0; font-size: .85rem; color: var(--fg-muted);">À partir de {{ sourceNote.quote ? 'la citation' : 'la note' }} : « {{ sourceNote.excerpt }} »{{ sourceNote.page ? ' (p. ' ~ sourceNote.page ~ ')' }}</p>
+            {% endif %}
+            <div class="ks-field">
+                <label class="ks-label" for="lv-action">L'action, en une phrase</label>
+                <input class="ks-input" id="lv-action" name="title" required maxlength="255" placeholder="Ex. : Prier 10 minutes avant d'ouvrir mes e-mails">
+            </div>
+            <div class="ks-field">
+                <label class="ks-label" for="lv-plan">Le plan que cette action nourrit</label>
+                <select class="ks-input" id="lv-plan" name="plan" required x-model="plan">
+                    <option value="">Choisir un plan…</option>
+                    {% for key, p in plans %}<option value="{{ key }}">{{ p.label }}</option>{% endfor %}
+                </select>
+            </div>
+            {% for key, group in goals %}
+                <div class="ks-field" x-show="plan === '{{ key }}'" x-cloak>
+                    <label class="ks-label" for="lv-goal-{{ key }}">Objectif précis de ce plan (facultatif)</label>
+                    {% if group.options is empty %}
+                        <p style="margin: 0; font-size: .85rem; color: var(--fg-muted);">Pas encore d'objectif dans votre {{ group.label }} : l'action sera reliée au plan.</p>
+                    {% else %}
+                        <select class="ks-input" id="lv-goal-{{ key }}" name="goal_{{ key }}">
+                            <option value="">Aucun objectif précis</option>
+                            {% for o in group.options %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}
+                        </select>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <fieldset class="ks-field" style="border: 0; padding: 0; margin: 0;">
+                <legend class="ks-label" style="margin-bottom: .35rem;">Ce qu'elle devient</legend>
+                <label style="display: flex; gap: .5rem; align-items: center;"><input type="radio" name="form" value="A_FAIRE" x-model="form" checked> Une action à faire (gardée ici et sur la page du plan)</label>
+                <label style="display: flex; gap: .5rem; align-items: center;"><input type="radio" name="form" value="RITUEL" x-model="form"> Un rituel, qui se répète</label>
+                <label style="display: flex; gap: .5rem; align-items: center;"><input type="radio" name="form" value="AGENDA" x-model="form"> Une tâche dans mon Agenda, à une date</label>
+            </fieldset>
+            <div class="ks-field" x-show="form === 'RITUEL'" x-cloak>
+                <label class="ks-label" for="lv-frequency">Fréquence</label>
+                <select class="ks-input" id="lv-frequency" name="frequency">
+                    <option value="DAILY">Chaque jour</option>
+                    <option value="WEEKLY">Chaque semaine</option>
+                    <option value="MONTHLY">Chaque mois</option>
+                </select>
+            </div>
+            <div class="ks-field" x-show="form === 'AGENDA'" x-cloak>
+                <label class="ks-label" for="lv-date">Date</label>
+                <input class="ks-input" type="date" id="lv-date" name="date" value="{{ 'tomorrow'|date('Y-m-d') }}">
+            </div>
+            <div><button type="submit" class="ks-btn ks-btn--primary">Ajouter l'action</button></div>
+        </form>
+
+        <div class="lv-list">
+            {% for action in book.actions %}
+                <article class="ks-card ks-card--flat lv-item">
+                    <div class="lv-item__top">
+                        <div style="display: flex; gap: .7rem; align-items: flex-start;">
+                            <form method="post" action="{{ path('app_livres_action_done', {actionId: action.id}) }}" data-turbo="false" class="lv-inline">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                                <button type="submit" class="lv-check {{ action.done ? 'is-done' }}" aria-label="{{ action.done ? 'Marquer comme à faire' : 'Marquer comme faite' }}"><i data-lucide="check" style="width: 14px; height: 14px;"></i></button>
+                            </form>
+                            <div>
+                                <p style="margin: 0; font-weight: 600;" class="{{ action.done ? 'lv-done' }}">{{ action.title }}</p>
+                                <div class="lv-item__meta" style="margin-top: .3rem;">
+                                    <span class="ks-badge">{{ action.planLabel }}</span>
+                                    {% if action.goalLabel %}<span>{{ action.goalLabel }}</span>{% endif %}
+                                    {% if action.form == 'RITUEL' %}<a href="{{ path('app_user_habits') }}" class="ks-badge ks-badge--muted">Rituel</a>{% endif %}
+                                    {% if action.form == 'AGENDA' %}<a href="{{ path('app_planner') }}" class="ks-badge ks-badge--muted">Agenda · {{ action.plannerTask.date|date('d/m/Y') }}</a>{% endif %}
+                                    {% if action.source %}<span>d'après {{ action.source.quote ? 'une citation' : 'une note' }}{{ action.source.page ? ', p. ' ~ action.source.page }}</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <form method="post" action="{{ path('app_livres_action_delete', {actionId: action.id}) }}" data-turbo="false" class="lv-inline" onsubmit="return confirm('Retirer cette action ? Le rituel ou la tâche de l\'Agenda déjà créés sont gardés.');">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                            <button type="submit" class="lv-linkbtn">Retirer</button>
+                        </form>
+                    </div>
+                </article>
+            {% else %}
+                <p style="color: var(--fg-muted); text-align: center; margin-top: 1rem;">Une lecture porte du fruit quand elle devient un geste. Quelle action allez-vous tirer de ce livre ?</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {# ── Fiche du livre ────────────────────────────────────────────────── #}
+    {% if tab == 'fiche' %}
+        <form method="post" action="{{ path('app_livres_update', {id: book.id}) }}" data-turbo="false" class="lv-form" style="margin-top: 1rem;">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+            <input type="hidden" name="onglet" value="fiche">
+
+            <section id="fin-de-lecture" class="ks-card {{ book.status == 'READ' ? 'ks-card--accent' : 'ks-card--flat' }} lv-form">
+                <h2 class="ks-section-title" style="margin: 0;">Fiche de fin de lecture</h2>
+                {% if book.status != 'READ' %}<p style="margin: 0; font-size: .85rem; color: var(--fg-muted);">À remplir quand vous aurez fini le livre (vous pouvez commencer avant).</p>{% endif %}
+                <div class="ks-field">
+                    <label class="ks-label lv-question" for="lv-learned">Qu'est-ce que ce livre m'a appris ?</label>
+                    <textarea class="ks-input" id="lv-learned" name="learned" rows="3" maxlength="4000">{{ book.learned }}</textarea>
+                </div>
+                <div class="ks-field">
+                    <label class="ks-label lv-question" for="lv-willdo">Qu'est-ce que je vais faire ?</label>
+                    <textarea class="ks-input" id="lv-willdo" name="willDo" rows="3" maxlength="4000">{{ book.willDo }}</textarea>
+                    <small><a href="{{ path('app_livres_show', {id: book.id, onglet: 'actions'}) }}#nouvelle-action">Transformer cela en action reliée à un plan</a></small>
+                </div>
+                <div class="ks-field">
+                    <label class="ks-label lv-question" for="lv-passon">À qui vais-je le transmettre ?</label>
+                    <textarea class="ks-input" id="lv-passon" name="passOn" rows="2" maxlength="4000">{{ book.passOn }}</textarea>
+                    <small style="color: var(--fg-muted);">Transmettre fait partie de la méthode : une action « Plan de Transmission » peut naître ici.</small>
+                </div>
+                <div class="ks-field">
+                    <label class="ks-label" for="lv-rating">Ma note</label>
+                    <select class="ks-input" id="lv-rating" name="rating" style="max-width: 14rem;">
+                        <option value="">Pas de note</option>
+                        {% for i in 1..5 %}<option value="{{ i }}" {{ book.rating == i ? 'selected' }}>{{ i }} sur 5</option>{% endfor %}
+                    </select>
+                </div>
+            </section>
+
+            <section class="ks-card ks-card--flat lv-form">
+                <h2 class="ks-section-title" style="margin: 0;">Informations</h2>
+                <div class="ks-field"><label class="ks-label" for="lv-e-title">Titre</label><input class="ks-input" id="lv-e-title" name="title" required maxlength="255" value="{{ book.title }}"></div>
+                <div class="lv-form__row">
+                    <div class="ks-field"><label class="ks-label" for="lv-e-author">Auteur</label><input class="ks-input" id="lv-e-author" name="author" maxlength="255" value="{{ book.author }}"></div>
+                    <div class="ks-field"><label class="ks-label" for="lv-e-isbn">ISBN</label><input class="ks-input" id="lv-e-isbn" name="isbn" maxlength="20" inputmode="numeric" value="{{ book.isbn }}"></div>
+                </div>
+                <div class="lv-form__row">
+                    <div class="ks-field"><label class="ks-label" for="lv-e-publisher">Éditeur</label><input class="ks-input" id="lv-e-publisher" name="publisher" maxlength="255" value="{{ book.publisher }}"></div>
+                    <div class="ks-field"><label class="ks-label" for="lv-e-year">Année</label><input class="ks-input" id="lv-e-year" name="year" inputmode="numeric" maxlength="4" value="{{ book.year }}"></div>
+                </div>
+                <div class="ks-field">
+                    <label class="ks-label" for="lv-e-tags">Étiquettes (séparées par des virgules)</label>
+                    <input class="ks-input" id="lv-e-tags" name="tags" maxlength="500" list="lv-tag-list" value="{{ book.tags|map(t => t.name)|join(', ') }}" placeholder="Ex. : Leadership, Famille, À offrir">
+                    <datalist id="lv-tag-list">
+                        {% for t in allTags %}<option value="{{ t.name }}">{% endfor %}
+                        {% for s in tagSuggestions %}<option value="{{ s }}">{% endfor %}
+                    </datalist>
+                    <small style="color: var(--fg-muted);">Idées : {{ tagSuggestions|join(', ') }}.</small>
+                </div>
+                <div class="ks-field">
+                    <label class="ks-label" for="lv-e-summary">Résumé (privé)</label>
+                    <textarea class="ks-input" id="lv-e-summary" name="summary" rows="5" maxlength="4000">{{ book.summary }}</textarea>
+                </div>
+            </section>
+            <div><button type="submit" class="ks-btn ks-btn--primary">Enregistrer la fiche</button></div>
+        </form>
+
+        <form method="post" action="{{ path('app_livres_delete', {id: book.id}) }}" data-turbo="false" style="margin-top: 2rem; text-align: right;" onsubmit="return confirm('Retirer ce livre de votre bibliothèque, avec ses notes et citations ? Les rituels et tâches déjà créés sont gardés.');">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+            <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm" style="color: var(--danger);">Retirer ce livre</button>
+        </form>
+    {% elseif book.summary %}
+        <details class="ks-card ks-card--flat" style="margin-top: 1.5rem;">
+            <summary style="cursor: pointer; font-weight: 600;">Résumé</summary>
+            <p class="lv-summary">{{ book.summary }}</p>
+        </details>
+    {% endif %}
+</div>
+{% endblock %}

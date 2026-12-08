@@ -827,6 +827,10 @@
                     <a href="{{ path('app_assessment_report', {id: giftResults.reportId}) }}" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Voir le rapport</a>
                 </p>
             {% endif %}
+            {# « Mes livres » : actions tirées des lectures et reliées à ce plan (08/12/2026) #}
+            {% for lvPlan in ['CROISSANCE', 'DEVELOPPEMENT', 'HYGIENE', 'TRANSMISSION'] %}
+                <div x-show="activePlan === '{{ lvPlan }}'" x-cloak>{% include 'livres/_plan_actions.html.twig' with {plan: lvPlan} only %}</div>
+            {% endfor %}
             {# Une action principale ; le reste dans « Plus » (audit du 16/11/2026) #}
             {% set visualizeUrls = {CROISSANCE: path('app_plan_de_croissance_visualize'), DEVELOPPEMENT: path('app_plan_de_developpement_visualize'), TRANSMISSION: path('app_plan_de_transmission_visualize'), HYGIENE: path('app_plan_d_hygiene_visualize')} %}
             <div class="hero-actions" x-data="{ more: false }">

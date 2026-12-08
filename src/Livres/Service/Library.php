@@ -1,0 +1,259 @@
+<?php
+
+namespace App\Livres\Service;
+
+use App\Compte\Entity\User;
+use App\Livres\Entity\Book;
+use App\Livres\Entity\BookAction;
+use App\Livres\Entity\BookNote;
+use App\Livres\Entity\BookReference;
+use App\Livres\Entity\BookTag;
+use App\PlanDeVie\Service\PlanCatalog;
+use App\Planner\Entity\PlannerTask;
+use App\Rituels\Entity\Habit;
+use App\Rituels\Enum\HabitFrequency;
+use Doctrine\ORM\EntityManagerInterface;
+
+/**
+ * « Mes livres » : les règles communes au site et à l'application (ajout, notes, citations, étiquettes, actions).
+ * Une saisie refusée lève \InvalidArgumentException avec un message à montrer tel quel.
+ */
+final class Library
+{
+    public const MAX_TAGS_PER_BOOK = 8;
+
+    public function __construct(
+        private readonly EntityManagerInterface $em,
+        private readonly PlanGoals $goals,
+    ) {
+    }
+
+    /**
+     * @param array<string, mixed> $data title, author, isbn, publisher, year, summary, status, rating
+     */
+    public function create(User $user, array $data): Book
+    {
+        $book = (new Book())->setUser($user);
+        $this->apply($book, $data + ['status' => 'TO_READ']);
+        if ('' === $book->getTitle()) {
+            throw new \InvalidArgumentException('Indiquez au moins le titre du livre.');
+        }
+        $this->em->persist($book);
+
+        return $book;
+    }
+
+    /**
+     * Mise à jour partielle : seuls les champs présents changent.
+     *
+     * @param array<string, mixed> $data
+     */
+    public function apply(Book $book, array $data): void
+    {
+        if (\array_key_exists('title', $data)) {
+            $title = trim((string) $data['title']);
+            if ('' === $title && '' !== $book->getTitle()) {
+                throw new \InvalidArgumentException('Le titre ne peut pas être vide.');
+            }
+            $book->setTitle($title);
+        }
+        if (\array_key_exists('author', $data)) {
+            $book->setAuthor(self::str($data['author']));
+        }
+        if (\array_key_exists('isbn', $data)) {
+            $raw = self::str($data['isbn']);
+            $isbn = Isbn::normalize($raw);
+            if (null !== $raw && null === $isbn) {
+                throw new \InvalidArgumentException('Ce numéro ISBN n\'est pas valide. Vérifiez les chiffres, ou laissez la case vide.');
+            }
+            $book->setIsbn($isbn);
+            // La couverture vient seulement de la fiche publique de ce numéro (jamais d'un nom de fichier envoyé)
+            $ref = null !== $isbn ? $this->em->find(BookReference::class, $isbn) : null;
+            if (null !== $ref?->getCover()) {
+                $book->setCover($ref->getCover());
+            }
+        }
+        if (\array_key_exists('publisher', $data)) {
+            $book->setPublisher(self::str($data['publisher']));
+        }
+        if (\array_key_exists('year', $data)) {
+            $book->setYear(is_numeric($data['year']) ? (int) $data['year'] : null);
+        }
+        if (\array_key_exists('summary', $data)) {
+            $book->setSummary(self::str($data['summary']));
+        }
+        if (\array_key_exists('status', $data) && \is_string($data['status'])) {
+            $book->setStatus($data['status']);
+        }
+        if (\array_key_exists('rating', $data)) {
+            $book->setRating(is_numeric($data['rating']) ? (int) $data['rating'] : null);
+        }
+        foreach (['learned' => 'setLearned', 'willDo' => 'setWillDo', 'passOn' => 'setPassOn'] as $key => $setter) {
+            if (\array_key_exists($key, $data)) {
+                $book->{$setter}(self::str($data[$key]));
+            }
+        }
+        if (\array_key_exists('tags', $data)) {
+            $this->setTags($book, \is_array($data['tags']) ? $data['tags'] : self::splitTags((string) $data['tags']));
+        }
+    }
+
+    /**
+     * Remplace les étiquettes d'un livre ; les nouvelles sont créées pour la personne.
+     *
+     * @param list<mixed> $names
+     */
+    public function setTags(Book $book, array $names): void
+    {
+        $user = $book->getUser();
+        $existing = [];
+        foreach ($this->tags($user) as $tag) {
+            $existing[mb_strtolower($tag->getName())] = $tag;
+        }
+        $tags = [];
+        foreach ($names as $name) {
+            $name = BookTag::normalize((string) $name);
+            if ('' === $name) {
+                continue;
+            }
+            $key = mb_strtolower($name);
+            if (!isset($existing[$key])) {
+                $existing[$key] = (new BookTag())->setUser($user)->setName($name);
+                $this->em->persist($existing[$key]);
+            }
+            $tags[$key] = $existing[$key];
+        }
+        if (\count($tags) > self::MAX_TAGS_PER_BOOK) {
+            throw new \InvalidArgumentException('Huit étiquettes au plus par livre.');
+        }
+        $book->replaceTags(array_values($tags));
+    }
+
+    /** @return list<BookTag> */
+    public function tags(User $user): array
+    {
+        return $this->em->getRepository(BookTag::class)->findBy(['user' => $user], ['name' => 'ASC']);
+    }
+
+    /** @return list<string> */
+    public static function splitTags(string $raw): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', $raw)), static fn (string $t) => '' !== $t));
+    }
+
+    /**
+     * Note (kind NOTE) ou citation (kind QUOTE).
+     *
+     * @param array<string, mixed> $data kind, content, page, comment, bibleRef
+     */
+    public function addNote(Book $book, array $data): BookNote
+    {
+        $kind = 'QUOTE' === ($data['kind'] ?? null) ? 'QUOTE' : 'NOTE';
+        $content = trim((string) ($data['content'] ?? ''));
+        if ('' === $content) {
+            throw new \InvalidArgumentException('QUOTE' === $kind ? 'Écrivez le passage que vous voulez garder.' : 'Écrivez votre note.');
+        }
+        if ('QUOTE' === $kind && mb_strlen($content) > BookNote::QUOTE_MAX) {
+            throw new \InvalidArgumentException('Une citation, c\'est un passage court (un paragraphe, '.BookNote::QUOTE_MAX.' caractères au plus). Gardez l\'essentiel.');
+        }
+        $note = (new BookNote())->setBook($book)->setKind($kind)->setContent($content)
+            ->setPage(self::str($data['page'] ?? null))->setComment(self::str($data['comment'] ?? null))
+            ->setBibleRef(self::str($data['bibleRef'] ?? null));
+        $book->getNotes()->add($note);
+        $book->touch();
+        if ('NOTE' === $kind && 'TO_READ' === $book->getStatus()) {
+            $book->setStatus('READING'); // prendre des notes, c'est être en train de lire
+        }
+        $this->em->persist($note);
+
+        return $note;
+    }
+
+    /**
+     * Action tirée d'une lecture, reliée à un plan. form : A_FAIRE (par défaut), RITUEL (fréquence) ou AGENDA (date).
+     *
+     * @param array<string, mixed> $data title, plan, goal, form, frequency, date, sourceId
+     */
+    public function addAction(Book $book, array $data): BookAction
+    {
+        $user = $book->getUser();
+        $title = trim((string) ($data['title'] ?? ''));
+        $plan = (string) ($data['plan'] ?? '');
+        if ('' === $title) {
+            throw new \InvalidArgumentException('Écrivez l\'action en une phrase.');
+        }
+        if (!isset(PlanCatalog::PLANS[$plan])) {
+            throw new \InvalidArgumentException('Choisissez le plan que cette action nourrit.');
+        }
+        $action = (new BookAction())->setBook($book)->setTitle($title)->setPlan($plan);
+
+        $goal = $this->goals->resolve($user, $plan, self::str($data['goal'] ?? null));
+        $action->setGoal($goal['value'] ?? null, $goal['label'] ?? null);
+
+        if (null !== ($sourceId = $data['sourceId'] ?? null) && is_numeric($sourceId)) {
+            foreach ($book->getNotes() as $note) {
+                if ($note->getId() === (int) $sourceId) {
+                    $action->setSource($note);
+                }
+            }
+        }
+
+        $form = (string) ($data['form'] ?? 'A_FAIRE');
+        if ('RITUEL' === $form) {
+            $frequency = HabitFrequency::tryFrom((string) ($data['frequency'] ?? 'DAILY')) ?? HabitFrequency::DAILY;
+            $habit = (new Habit())->setUser($user)->setTitle($title)->setFrequency($frequency);
+            // L'ancrage du rituel reste à écrire par la personne (page Rituels) : on n'y met rien d'office
+            $this->linkHabit($habit, $goal['entity'] ?? null);
+            $this->em->persist($habit);
+            $action->setHabit($habit);
+        } elseif ('AGENDA' === $form) {
+            $date = \DateTime::createFromFormat('!Y-m-d', (string) ($data['date'] ?? ''));
+            if (false === $date) {
+                throw new \InvalidArgumentException('Choisissez la date à laquelle vous ferez cette action.');
+            }
+            $task = (new PlannerTask())->setUser($user)->setTitle($title)->setDate($date)->setIsAllDay(true)
+                ->setDescription(self::inspiredBy($action));
+            if (($goal['entity'] ?? null) instanceof \App\PlanDeCroissance\Entity\GrowthGoal) {
+                $task->setGrowthGoal($goal['entity']);
+            }
+            $this->em->persist($task);
+            $action->setPlannerTask($task);
+        }
+        $book->getActions()->add($action);
+        $book->touch();
+        $this->em->persist($action);
+
+        return $action;
+    }
+
+    /** « Inspiré par : Titre, p. 42 » (encadré de la page du plan et description de la tâche de l'Agenda). */
+    public static function inspiredBy(BookAction $action): string
+    {
+        $page = $action->getSource()?->getPage();
+
+        return 'Inspiré par : '.$action->getBook()?->getTitle().(null !== $page ? ', p. '.$page : '');
+    }
+
+    private function linkHabit(Habit $habit, ?object $goal): void
+    {
+        match (true) {
+            $goal instanceof \App\PlanDeVie\Entity\LifeGoal => $habit->setLifeGoal($goal),
+            $goal instanceof \App\PlanDeCroissance\Entity\GrowthGoal => $habit->setGrowthGoal($goal),
+            $goal instanceof \App\PlanDeDeveloppement\Entity\SkillGoal => $habit->setSkillGoal($goal),
+            $goal instanceof \App\PlanDHygiene\Entity\HygieneDomain => $habit->setHygieneDomain($goal),
+            $goal instanceof \App\PlanDeTransmission\Entity\LegacyGoal => $habit->setLegacyGoal($goal),
+            // Le Plan d'Intendance n'a pas (encore) de lien direct avec les Rituels : l'action garde le lien
+            default => null,
+        };
+    }
+
+    private static function str(mixed $value): ?string
+    {
+        if (null === $value || \is_array($value)) {
+            return null;
+        }
+        $value = trim((string) $value);
+
+        return '' === $value ? null : $value;
+    }
+}

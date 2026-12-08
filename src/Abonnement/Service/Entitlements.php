@@ -40,6 +40,8 @@ final class Entitlements
         'planner' => ['isEnablePlannerFree', 'Agenda'],
         'social' => ['isEnableSocialFree', 'Partenaires de Redevabilité'],
         'method' => ['isEnableMethodFree', 'Le livre en entier'],
+        // Réservé à PRO, sans interrupteur « gratuit » (décision du fondateur, 08/12/2026)
+        'livres' => [null, 'Mes livres'],
     ];
 
     /** Limites de l'offre gratuite => getter de la configuration. */

@@ -436,6 +436,7 @@
                         {% set ddItems1 = [
                             { label: 'Mon profil',      icon: 'user',          href: path('app_profile'),                desc: 'Compte, préférences et données' },
                             { label: is_pro() ? (is_trialing() ? 'Essai PRO' : 'Mon abonnement') : 'Passer à PRO', icon: 'crown', href: path('app_subscription'), desc: is_trialing() ? 'Jusqu\'au ' ~ pro_until()|date('d/m') : (is_pro() ? 'Offre PRO' : 'Débloquer tous les plans') },
+                            { label: 'Mes livres',      icon: 'library-big',   href: path('app_livres'),                 desc: is_pro() ? 'Lectures, notes et actions' : 'Offre PRO' },
                             { label: 'Notifications',   icon: 'bell',          href: path('app_notifications'),          desc: unread_notifications() ? unread_notifications() ~ ' non lue' ~ (unread_notifications() > 1 ? 's') : 'Tout est lu' },
                             { label: 'Installer l\'application', icon: 'smartphone', href: path('app_install'), desc: 'Sur votre téléphone' },
                         ] %}
@@ -545,6 +546,7 @@
                         <div class="ks-sheet__grid">
                             <a href="{{ path('app_quick') }}" class="ks-sheet__link" @click="o = false"><i data-lucide="zap"></i>Aujourd'hui en un geste</a>
                             <a href="{{ path('app_profile') }}" class="ks-sheet__link" @click="o = false"><i data-lucide="user"></i>Mon profil</a>
+                            <a href="{{ path('app_livres') }}" class="ks-sheet__link" @click="o = false"><i data-lucide="library-big"></i>Mes livres{% if not is_pro() %} <span style="font-size: .6rem; font-weight: 800; padding: .05rem .35rem; border-radius: 999px; background: var(--gold-soft); color: var(--accent);">PRO</span>{% endif %}</a>
                             <a href="{{ path('app_notifications') }}" class="ks-sheet__link" @click="o = false"><i data-lucide="bell"></i>Notifications{{ unread_notifications() ? ' (' ~ unread_notifications() ~ ')' }}</a>
                             <a href="{{ path('app_subscription') }}" class="ks-sheet__link" @click="o = false"><i data-lucide="crown"></i>{{ is_pro() ? (is_trialing() ? 'Essai PRO' : 'Mon abonnement') : 'Passer à PRO' }}</a>
                             <a href="{{ path('app_install') }}" class="ks-sheet__link" @click="o = false"><i data-lucide="smartphone"></i>Installer l'application</a>

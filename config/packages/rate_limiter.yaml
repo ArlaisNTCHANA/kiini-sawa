@@ -70,6 +70,10 @@ framework:
             policy: sliding_window
             limit: 30
             interval: '15 minutes'
+        book_lookup:         # « Mes livres » : recherches dans les bases de livres ouvertes, par compte (site et application)
+            policy: sliding_window
+            limit: 60
+            interval: '1 hour'
 
 # Les tests enchaînent les inscriptions depuis la même adresse : limites relevées
 when@test:

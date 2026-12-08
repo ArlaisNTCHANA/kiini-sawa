@@ -27,6 +27,28 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — « Mes livres », étape 1 : le site et l'API (pas encore déployé)
+
+- **Décisions du fondateur** (proposition `livre-et-ressources/propositions/module-mes-livres.md`) : nom « Mes livres » ;
+  **réservé à PRO** (fonction `livres` d'`Entitlements`, sans interrupteur gratuit) ; site **et** appli ; accès par le
+  **menu du compte** en haut à droite (et « Menu › Mon compte » sur téléphone, exception notée dans `docs/design.md`) ;
+  fiche de fin de lecture à trois questions (appris, faire, transmettre).
+- Module `src/Livres` (doc : `docs/modules/livres.md`), migration `Version20261208160000` (6 tables nouvelles, rien
+  d'existant modifié). Pages `/mes-livres` : bibliothèque (filtres statut, étiquette, plan), ajout par titre ou ISBN
+  (Open Library et Google Books, interrogés par le serveur avec le seul numéro ou les mots tapés ; fiches gardées dans
+  `book_reference` ; couvertures copiées dans `var/couvertures/`), fiche du livre (Notes, Citations limitées à
+  1 000 caractères, Actions, Fiche). Une action est reliée à un des six plans (et à un objectif) et devient un rituel,
+  une tâche de l'Agenda ou reste « à faire ». Encadré « Tirées de mes lectures » sur la page de chaque plan.
+- API mobile `/api/mobile/v1/livres` (`MobileLivresController`) : liste, objectifs, `isbn/{isbn}`, `recherche`, création,
+  détail, PATCH, notes, actions, couverture ; 403 `pro_required` en gratuit. Limite `book_lookup` : 60 recherches/heure.
+- Tests : `tests/Livres/`, `tests/Mobile/MobileLivresTest.php` (bases de livres simulées : `tests/Support/BookApiMock.php`,
+  branché dans `config/services.yaml` `when@test`). Vérifié aussi à la main en local, avec les vraies bases.
+- **Pièges** : `DosProtectionTest::testRemindersAreProcessedInBatchesWithoutSkippingAnyone` manque de mémoire tant que
+  la base de test n'est pas recréée (elle a grossi, voir `AGENTS.md` § 5) ; pas lié à ce chantier. Les étoiles « ★ »
+  comptent comme des émojis (`DesignRulesTest`) : utiliser l'icône Lucide `star`.
+- Reste : étape 2 (appli : caméra, code-barres, lecture du texte sur le téléphone) ; au déploiement, vérifier que le
+  serveur peut joindre openlibrary.org et googleapis.com (sinon la saisie à la main reste possible).
+
 ## 08/12/2026 — Test « Équilibre de Vie » aligné sur les sept cercles ; la saison est gardée
 
 - **Décision du fondateur : la notion de saison est gardée** dans le livre et sur le site (plus de remise en cause).

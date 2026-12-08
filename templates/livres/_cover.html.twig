@@ -1,0 +1,6 @@
+{# Vignette de couverture, ou un livre dessiné s'il n'y en a pas. Paramètres : book, large (bool). #}
+{% if book.cover %}
+    <img src="{{ path('app_livres_cover', {name: book.cover}) }}" alt="" class="lv-cover{{ large|default(false) ? ' lv-cover--lg' }}" loading="lazy">
+{% else %}
+    <span class="lv-cover{{ large|default(false) ? ' lv-cover--lg' }}" aria-hidden="true"><i data-lucide="book" style="width: 24px; height: 24px;"></i></span>
+{% endif %}

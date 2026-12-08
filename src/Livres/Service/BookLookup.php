@@ -1,0 +1,267 @@
+<?php
+
+namespace App\Livres\Service;
+
+use App\Livres\Entity\BookReference;
+use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
+
+/**
+ * Trouve le titre, l'auteur, l'éditeur, l'année et la couverture d'un livre dans des bases ouvertes et gratuites :
+ * Open Library d'abord, Google Books ensuite. C'est le serveur qui demande, et il n'envoie que le numéro ISBN ou les
+ * mots tapés : jamais le nom ni le compte de la personne. Les fiches trouvées par ISBN sont gardées (BookReference).
+ * Une base injoignable ne bloque jamais : la personne complète alors à la main.
+ */
+final class BookLookup
+{
+    public const SOURCES = ['OPEN_LIBRARY' => 'Open Library', 'GOOGLE_BOOKS' => 'Google Books'];
+    /** Un numéro cherché sans résultat est redemandé au bout de 30 jours (les bases s'enrichissent). */
+    private const MISS_TTL = '-30 days';
+    /** Couvertures acceptées : seulement depuis ces adresses (jamais une adresse fournie par la personne). */
+    private const COVER_HOSTS = ['covers.openlibrary.org', 'books.google.com', 'books.googleusercontent.com'];
+
+    public function __construct(
+        private readonly HttpClientInterface $http,
+        private readonly EntityManagerInterface $em,
+        private readonly CoverStore $covers,
+        private readonly LoggerInterface $logger,
+        #[Autowire(service: 'limiter.book_lookup')] private readonly RateLimiterFactory $limiter,
+    ) {
+    }
+
+    /** false si la personne a fait trop de recherches (protection des bases ouvertes). */
+    public function allow(int $userId): bool
+    {
+        return $this->limiter->create('book_lookup|'.$userId)->consume()->isAccepted();
+    }
+
+    /**
+     * Fiche d'un livre par son ISBN, ou null si aucune base ne le connaît.
+     *
+     * @return array{isbn: string, title: string, author: ?string, publisher: ?string, year: ?int, cover: ?string, source: ?string}|null
+     */
+    public function byIsbn(string $raw): ?array
+    {
+        $isbn = Isbn::normalize($raw);
+        if (null === $isbn) {
+            return null;
+        }
+        $ref = $this->em->find(BookReference::class, $isbn);
+        if (null !== $ref && ($ref->isFound() || $ref->getFetchedAt() > new \DateTimeImmutable(self::MISS_TTL))) {
+            return $ref->isFound() ? self::export($ref) : null;
+        }
+        $ref ??= new BookReference($isbn);
+
+        $data = $this->openLibraryIsbn($isbn) ?? $this->googleIsbn($isbn);
+        if (null === $data) {
+            $ref->markMissing();
+        } else {
+            $ref->fill($data);
+            if (null === $ref->getCover() && null !== $data['coverUrl']) {
+                $ref->setCover($this->downloadCover($data['coverUrl']));
+            }
+        }
+        $this->em->persist($ref);
+        $this->em->flush();
+
+        return $ref->isFound() ? self::export($ref) : null;
+    }
+
+    /**
+     * Recherche par titre (et auteur) : quelques propositions à choisir. Rien n'est gardé.
+     *
+     * @return list<array{isbn: ?string, title: string, author: ?string, publisher: ?string, year: ?int, source: string}>
+     */
+    public function search(string $query, int $max = 6): array
+    {
+        $query = trim(mb_substr($query, 0, 120));
+        if (mb_strlen($query) < 2) {
+            return [];
+        }
+        $results = [];
+        $json = $this->getJson('https://www.googleapis.com/books/v1/volumes', ['q' => $query, 'maxResults' => $max, 'printType' => 'books']);
+        foreach ($json['items'] ?? [] as $item) {
+            if (null !== ($r = self::fromGoogle($item['volumeInfo'] ?? []))) {
+                $results[] = ['isbn' => self::googleIsbn13($item['volumeInfo'] ?? [])] + self::public($r);
+            }
+        }
+        if ([] === $results) {
+            $json = $this->getJson('https://openlibrary.org/search.json', ['q' => $query, 'limit' => $max, 'fields' => 'title,author_name,isbn,first_publish_year,publisher']);
+            foreach ($json['docs'] ?? [] as $doc) {
+                $title = trim((string) ($doc['title'] ?? ''));
+                if ('' === $title) {
+                    continue;
+                }
+                $isbn = null;
+                foreach ($doc['isbn'] ?? [] as $candidate) {
+                    if (null !== ($isbn = Isbn::normalize((string) $candidate))) {
+                        break;
+                    }
+                }
+                $results[] = [
+                    'isbn' => $isbn, 'title' => $title, 'author' => self::names($doc['author_name'] ?? []),
+                    'publisher' => isset($doc['publisher'][0]) ? (string) $doc['publisher'][0] : null,
+                    'year' => isset($doc['first_publish_year']) ? (int) $doc['first_publish_year'] : null, 'source' => 'OPEN_LIBRARY',
+                ];
+            }
+        }
+
+        return \array_slice($results, 0, $max);
+    }
+
+    /** @return array{title: string, author: ?string, publisher: ?string, year: ?int, source: string, coverUrl: ?string}|null */
+    private function openLibraryIsbn(string $isbn): ?array
+    {
+        $json = $this->getJson('https://openlibrary.org/api/books', ['bibkeys' => 'ISBN:'.$isbn, 'format' => 'json', 'jscmd' => 'data']);
+        $book = $json['ISBN:'.$isbn] ?? null;
+        if (!\is_array($book) || '' === trim((string) ($book['title'] ?? ''))) {
+            return null;
+        }
+        $title = trim((string) $book['title']);
+        if ('' !== trim((string) ($book['subtitle'] ?? ''))) {
+            $title .= ' : '.trim((string) $book['subtitle']);
+        }
+
+        return [
+            'title' => $title,
+            'author' => self::names(array_column($book['authors'] ?? [], 'name')),
+            'publisher' => isset($book['publishers'][0]['name']) ? (string) $book['publishers'][0]['name'] : null,
+            'year' => self::year($book['publish_date'] ?? null),
+            'source' => 'OPEN_LIBRARY',
+            'coverUrl' => 'https://covers.openlibrary.org/b/isbn/'.$isbn.'-M.jpg?default=false',
+        ];
+    }
+
+    /** @return array{title: string, author: ?string, publisher: ?string, year: ?int, source: string, coverUrl: ?string}|null */
+    private function googleIsbn(string $isbn): ?array
+    {
+        $json = $this->getJson('https://www.googleapis.com/books/v1/volumes', ['q' => 'isbn:'.$isbn, 'maxResults' => 1]);
+
+        return self::fromGoogle($json['items'][0]['volumeInfo'] ?? []);
+    }
+
+    /**
+     * @param array<string, mixed> $info
+     *
+     * @return array{title: string, author: ?string, publisher: ?string, year: ?int, source: string, coverUrl: ?string}|null
+     */
+    private static function fromGoogle(array $info): ?array
+    {
+        $title = trim((string) ($info['title'] ?? ''));
+        if ('' === $title) {
+            return null;
+        }
+        if ('' !== trim((string) ($info['subtitle'] ?? ''))) {
+            $title .= ' : '.trim((string) $info['subtitle']);
+        }
+        $cover = $info['imageLinks']['thumbnail'] ?? $info['imageLinks']['smallThumbnail'] ?? null;
+
+        return [
+            'title' => $title,
+            'author' => self::names($info['authors'] ?? []),
+            'publisher' => isset($info['publisher']) ? (string) $info['publisher'] : null,
+            'year' => self::year($info['publishedDate'] ?? null),
+            'source' => 'GOOGLE_BOOKS',
+            'coverUrl' => \is_string($cover) ? preg_replace('#^http://#', 'https://', $cover) : null,
+        ];
+    }
+
+    /** @param array<string, mixed> $info */
+    private static function googleIsbn13(array $info): ?string
+    {
+        foreach ($info['industryIdentifiers'] ?? [] as $id) {
+            if (null !== ($isbn = Isbn::normalize((string) ($id['identifier'] ?? '')))) {
+                return $isbn;
+            }
+        }
+
+        return null;
+    }
+
+    /** @param array{title: string, author: ?string, publisher: ?string, year: ?int, source: string, coverUrl: ?string} $r */
+    private static function public(array $r): array
+    {
+        unset($r['coverUrl']);
+
+        return $r;
+    }
+
+    private function downloadCover(string $url): ?string
+    {
+        $host = parse_url($url, \PHP_URL_HOST);
+        if ('https' !== parse_url($url, \PHP_URL_SCHEME) || !\in_array($host, self::COVER_HOSTS, true)) {
+            return null;
+        }
+        try {
+            $response = $this->http->request('GET', $url, ['timeout' => 5, 'max_redirects' => 2, 'max_duration' => 8]);
+            if (200 !== $response->getStatusCode()) {
+                return null;
+            }
+            $length = (int) ($response->getHeaders(false)['content-length'][0] ?? 0);
+            if ($length > CoverStore::MAX_BYTES) {
+                return null;
+            }
+
+            return $this->covers->save($response->getContent(false));
+        } catch (\Throwable $e) {
+            $this->logger->info('Mes livres : couverture indisponible', ['error' => $e->getMessage()]);
+
+            return null;
+        }
+    }
+
+    /**
+     * @param array<string, scalar> $query
+     *
+     * @return array<string, mixed>
+     */
+    private function getJson(string $url, array $query): array
+    {
+        try {
+            $response = $this->http->request('GET', $url, [
+                'query' => $query, 'timeout' => 5, 'max_duration' => 8,
+                'headers' => ['Accept' => 'application/json', 'User-Agent' => 'KIINI-SAWA-livres/1.0'],
+            ]);
+            if (200 !== $response->getStatusCode()) {
+                return [];
+            }
+            $data = json_decode($response->getContent(false), true);
+
+            return \is_array($data) ? $data : [];
+        } catch (\Throwable $e) {
+            $this->logger->info('Mes livres : base de livres injoignable', ['url' => $url, 'error' => $e->getMessage()]);
+
+            return [];
+        }
+    }
+
+    /** @param iterable<mixed> $names */
+    private static function names(iterable $names): ?string
+    {
+        $list = [];
+        foreach ($names as $n) {
+            if ('' !== ($n = trim((string) $n)) && !\in_array($n, $list, true)) {
+                $list[] = $n;
+            }
+        }
+
+        return [] === $list ? null : implode(', ', \array_slice($list, 0, 3));
+    }
+
+    private static function year(mixed $date): ?int
+    {
+        return preg_match('/\b(1[5-9]\d\d|20\d\d)\b/', (string) $date, $m) ? (int) $m[1] : null;
+    }
+
+    /** @return array{isbn: string, title: string, author: ?string, publisher: ?string, year: ?int, cover: ?string, source: ?string} */
+    private static function export(BookReference $ref): array
+    {
+        return [
+            'isbn' => $ref->getIsbn(), 'title' => (string) $ref->getTitle(), 'author' => $ref->getAuthor(),
+            'publisher' => $ref->getPublisher(), 'year' => $ref->getYear(), 'cover' => $ref->getCover(), 'source' => $ref->getSource(),
+        ];
+    }
+}

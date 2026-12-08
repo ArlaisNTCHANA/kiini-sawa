@@ -1,0 +1,373 @@
+<?php
+
+namespace App\Livres\Entity;
+
+use App\Compte\Entity\User;
+use App\Livres\Repository\BookRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Un livre de la bibliothèque personnelle (« Mes livres », décision du fondateur du 08/12/2026).
+ * Privé : jamais montré à un autre membre. Le résumé (quatrième de couverture) est un aide-mémoire personnel.
+ */
+#[ORM\Entity(repositoryClass: BookRepository::class)]
+#[ORM\Table(name: 'book')]
+#[ORM\Index(columns: ['user_id', 'status'], name: 'idx_book_user_status')]
+class Book
+{
+    /** Statut => libellé affiché. */
+    public const STATUSES = [
+        'TO_READ' => 'À lire',
+        'READING' => 'En cours',
+        'READ' => 'Lu',
+        'PAUSED' => 'Mis de côté',
+    ];
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    private ?User $user = null;
+
+    #[ORM\Column(length: 255)]
+    private string $title = '';
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $author = null;
+
+    #[ORM\Column(length: 13, nullable: true)]
+    private ?string $isbn = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $publisher = null;
+
+    #[ORM\Column(name: 'pub_year', type: Types::SMALLINT, nullable: true)]
+    private ?int $year = null;
+
+    /** Vignette de couverture copiée sur le serveur (nom de fichier dans var/couvertures), ou null. */
+    #[ORM\Column(length: 40, nullable: true)]
+    private ?string $cover = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $summary = null;
+
+    #[ORM\Column(length: 12)]
+    private string $status = 'TO_READ';
+
+    #[ORM\Column(type: Types::SMALLINT, nullable: true)]
+    private ?int $rating = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $startedAt = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $finishedAt = null;
+
+    /** Fiche de fin de lecture : « Qu'est-ce que ce livre m'a appris ? » */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $learned = null;
+
+    /** « Qu'est-ce que je vais faire ? » */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $willDo = null;
+
+    /** « À qui vais-je le transmettre ? » */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $passOn = null;
+
+    /** @var Collection<int, BookTag> */
+    #[ORM\ManyToMany(targetEntity: BookTag::class)]
+    #[ORM\JoinTable(name: 'book_tag_link')]
+    #[ORM\JoinColumn(onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(onDelete: 'CASCADE')]
+    #[ORM\OrderBy(['name' => 'ASC'])]
+    private Collection $tags;
+
+    /** @var Collection<int, BookNote> */
+    #[ORM\OneToMany(mappedBy: 'book', targetEntity: BookNote::class, cascade: ['remove'])]
+    #[ORM\OrderBy(['createdAt' => 'DESC'])]
+    private Collection $notes;
+
+    /** @var Collection<int, BookAction> */
+    #[ORM\OneToMany(mappedBy: 'book', targetEntity: BookAction::class, cascade: ['remove'])]
+    #[ORM\OrderBy(['createdAt' => 'DESC'])]
+    private Collection $actions;
+
+    #[ORM\Column]
+    private \DateTimeImmutable $createdAt;
+
+    #[ORM\Column]
+    private \DateTimeImmutable $updatedAt;
+
+    public function __construct()
+    {
+        $this->tags = new ArrayCollection();
+        $this->notes = new ArrayCollection();
+        $this->actions = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(User $user): static
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(string $title): static
+    {
+        $this->title = mb_substr(trim($title), 0, 255);
+
+        return $this->touch();
+    }
+
+    public function getAuthor(): ?string
+    {
+        return $this->author;
+    }
+
+    public function setAuthor(?string $author): static
+    {
+        $this->author = self::clean($author, 255);
+
+        return $this->touch();
+    }
+
+    public function getIsbn(): ?string
+    {
+        return $this->isbn;
+    }
+
+    public function setIsbn(?string $isbn): static
+    {
+        $this->isbn = $isbn ?: null;
+
+        return $this->touch();
+    }
+
+    public function getPublisher(): ?string
+    {
+        return $this->publisher;
+    }
+
+    public function setPublisher(?string $publisher): static
+    {
+        $this->publisher = self::clean($publisher, 255);
+
+        return $this->touch();
+    }
+
+    public function getYear(): ?int
+    {
+        return $this->year;
+    }
+
+    public function setYear(?int $year): static
+    {
+        $this->year = null !== $year && $year > 0 && $year < 3000 ? $year : null;
+
+        return $this->touch();
+    }
+
+    public function getCover(): ?string
+    {
+        return $this->cover;
+    }
+
+    public function setCover(?string $cover): static
+    {
+        $this->cover = $cover;
+
+        return $this->touch();
+    }
+
+    public function getSummary(): ?string
+    {
+        return $this->summary;
+    }
+
+    public function setSummary(?string $summary): static
+    {
+        $this->summary = self::clean($summary, 4000);
+
+        return $this->touch();
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function getStatusLabel(): string
+    {
+        return self::STATUSES[$this->status] ?? $this->status;
+    }
+
+    /** Change le statut et tient les dates de lecture à jour (début, fin). */
+    public function setStatus(string $status): static
+    {
+        if (!isset(self::STATUSES[$status])) {
+            return $this;
+        }
+        $this->status = $status;
+        $now = new \DateTimeImmutable();
+        if ('READING' === $status && null === $this->startedAt) {
+            $this->startedAt = $now;
+        }
+        if ('READ' === $status) {
+            $this->startedAt ??= $now;
+            $this->finishedAt ??= $now;
+        } else {
+            $this->finishedAt = null;
+        }
+
+        return $this->touch();
+    }
+
+    public function getRating(): ?int
+    {
+        return $this->rating;
+    }
+
+    public function setRating(?int $rating): static
+    {
+        $this->rating = null !== $rating && $rating >= 1 && $rating <= 5 ? $rating : null;
+
+        return $this->touch();
+    }
+
+    public function getStartedAt(): ?\DateTimeImmutable
+    {
+        return $this->startedAt;
+    }
+
+    public function getFinishedAt(): ?\DateTimeImmutable
+    {
+        return $this->finishedAt;
+    }
+
+    public function getLearned(): ?string
+    {
+        return $this->learned;
+    }
+
+    public function setLearned(?string $learned): static
+    {
+        $this->learned = self::clean($learned, 4000);
+
+        return $this->touch();
+    }
+
+    public function getWillDo(): ?string
+    {
+        return $this->willDo;
+    }
+
+    public function setWillDo(?string $willDo): static
+    {
+        $this->willDo = self::clean($willDo, 4000);
+
+        return $this->touch();
+    }
+
+    public function getPassOn(): ?string
+    {
+        return $this->passOn;
+    }
+
+    public function setPassOn(?string $passOn): static
+    {
+        $this->passOn = self::clean($passOn, 4000);
+
+        return $this->touch();
+    }
+
+    /** @return Collection<int, BookTag> */
+    public function getTags(): Collection
+    {
+        return $this->tags;
+    }
+
+    /** @param iterable<BookTag> $tags */
+    public function replaceTags(iterable $tags): static
+    {
+        $this->tags->clear();
+        foreach ($tags as $tag) {
+            if (!$this->tags->contains($tag)) {
+                $this->tags->add($tag);
+            }
+        }
+
+        return $this->touch();
+    }
+
+    /** @return Collection<int, BookNote> */
+    public function getNotes(): Collection
+    {
+        return $this->notes;
+    }
+
+    /** @return list<BookNote> */
+    public function getQuotes(): array
+    {
+        return array_values($this->notes->filter(fn (BookNote $n) => $n->isQuote())->toArray());
+    }
+
+    /** @return list<BookNote> */
+    public function getPlainNotes(): array
+    {
+        return array_values($this->notes->filter(fn (BookNote $n) => !$n->isQuote())->toArray());
+    }
+
+    /** @return Collection<int, BookAction> */
+    public function getActions(): Collection
+    {
+        return $this->actions;
+    }
+
+    public function getCreatedAt(): \DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function getUpdatedAt(): \DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
+
+    public function touch(): static
+    {
+        $this->updatedAt = new \DateTimeImmutable();
+
+        return $this;
+    }
+
+    public static function clean(?string $text, int $max): ?string
+    {
+        $text = null === $text ? '' : trim($text);
+
+        return '' === $text ? null : mb_substr($text, 0, $max);
+    }
+}

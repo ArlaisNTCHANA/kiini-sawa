@@ -86,7 +86,8 @@ Une seule définition pour l'ordinateur et le téléphone : `App\Shared\Twig\Nav
 
 - Ordinateur : barre du haut, un panneau par rubrique (survol ou clic, Échap pour fermer).
 - Téléphone : barre du bas (Aujourd'hui, Mes plans, Rituels, Journal, Menu) ; « Menu » ouvre les six rubriques puis le compte.
-- Menu du compte : profil, abonnement, notifications, installation, avis, déconnexion ; **jamais de fonctionnalité**.
+- Menu du compte : profil, abonnement, notifications, installation, avis, déconnexion ; **jamais de fonctionnalité**,
+  sauf « Mes livres » (bibliothèque personnelle, PRO), placé là par décision du fondateur (08/12/2026).
 - Ajouter une page : l'inscrire dans `NavigationExtension::SECTIONS` (et son préfixe d'adresse dans `match`) ;
   `tests/Shared/NavigationTest.php` vérifie que chaque page du menu s'ouvre.
 

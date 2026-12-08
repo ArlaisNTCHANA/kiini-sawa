@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+{#
+    Ajouter un livre sur le site : chercher par titre (ou ISBN), choisir, vérifier ; ou tout écrire à la main.
+    Les bases ouvertes (Open Library, Google Books) ne reçoivent que les mots tapés ou le numéro ISBN.
+#}
+{% block title %}Ajouter un livre{% endblock %}
+
+{% macro add_form(r, statuses, label) %}
+    <form method="post" action="{{ path('app_livres_create') }}" data-turbo="false" class="lv-inline">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+        <input type="hidden" name="title" value="{{ r.title }}">
+        <input type="hidden" name="author" value="{{ r.author }}">
+        <input type="hidden" name="isbn" value="{{ r.isbn }}">
+        <input type="hidden" name="publisher" value="{{ r.publisher }}">
+        <input type="hidden" name="year" value="{{ r.year }}">
+        <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">{{ label }}</button>
+    </form>
+{% endmacro %}
+
+{% block body %}
+{% include 'livres/_style.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        back: {url: path('app_livres'), label: 'Mes livres'},
+        eyebrow: 'Mes livres', icon: 'library-big',
+        title: 'Ajouter un livre',
+        lead: 'Tapez le titre, ou le numéro ISBN imprimé au dos du livre près du code-barres. Sur le téléphone, l\'application le scanne pour vous.'
+    } %}
+
+    <form method="get" action="{{ path('app_livres_add') }}" class="ks-card ks-card--flat lv-form" role="search">
+        <div class="ks-field">
+            <label class="ks-label" for="lv-q">Titre, auteur ou ISBN</label>
+            <input class="ks-input" id="lv-q" name="q" value="{{ q }}" maxlength="120" placeholder="Ex. : Le leader qui sommeille en vous, ou 978…" autofocus>
+        </div>
+        <div><button type="submit" class="ks-btn ks-btn--primary"><i data-lucide="search" style="width: 16px; height: 16px;"></i> Chercher</button></div>
+    </form>
+
+    {% if limited %}
+        <p class="ks-alert ks-alert--warning" style="margin-top: 1rem;">Vous avez fait beaucoup de recherches dans l'heure. Réessayez un peu plus tard, ou écrivez le livre à la main ci-dessous.</p>
+    {% elseif isbnSearched %}
+        {% if isbnFound %}
+            <h2 class="ks-section-title">Livre trouvé</h2>
+            <div class="ks-card lv-result">
+                <div class="lv-book" style="padding: 0;">
+                    {% include 'livres/_cover.html.twig' with {book: isbnFound} only %}
+                    <div>
+                        <p class="lv-book__title">{{ isbnFound.title }}</p>
+                        <p class="lv-book__author">{{ isbnFound.author }}{{ isbnFound.publisher ? ' · ' ~ isbnFound.publisher }}{{ isbnFound.year ? ' · ' ~ isbnFound.year }}</p>
+                    </div>
+                </div>
+                {{ _self.add_form(isbnFound, statuses, 'Ajouter à ma bibliothèque') }}
+            </div>
+        {% else %}
+            <p class="ks-alert ks-alert--info" style="margin-top: 1rem;">Ce numéro ISBN n'est connu d'aucune base ouverte. Écrivez le titre et l'auteur ci-dessous : le numéro est déjà noté.</p>
+        {% endif %}
+    {% elseif q is not empty %}
+        <h2 class="ks-section-title">Résultats</h2>
+        {% if results is empty %}
+            <p class="ks-alert ks-alert--info">Aucun livre trouvé pour « {{ q }} ». Vérifiez l'orthographe, ou écrivez le livre à la main ci-dessous.</p>
+        {% else %}
+            <div class="lv-results">
+                {% for r in results %}
+                    <div class="ks-card ks-card--flat lv-result">
+                        <div>
+                            <p class="lv-book__title">{{ r.title }}</p>
+                            <p class="lv-book__author" style="margin: 0;">{{ r.author ?: 'Auteur inconnu' }}{{ r.year ? ' · ' ~ r.year }}{{ r.publisher ? ' · ' ~ r.publisher }}</p>
+                        </div>
+                        {{ _self.add_form(r, statuses, 'Choisir') }}
+                    </div>
+                {% endfor %}
+            </div>
+            <p style="font-size: .78rem; color: var(--fg-muted); margin-top: .6rem;">Résultats proposés par Google Books ou Open Library, bases ouvertes. Vous pourrez tout corriger ensuite.</p>
+        {% endif %}
+    {% endif %}
+
+    <h2 class="ks-section-title">Écrire le livre à la main</h2>
+    <form method="post" action="{{ path('app_livres_create') }}" data-turbo="false" class="ks-card ks-card--flat lv-form">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+        <div class="ks-field">
+            <label class="ks-label" for="lv-title">Titre</label>
+            <input class="ks-input" id="lv-title" name="title" maxlength="255" required value="{{ isbnSearched and not isbnFound ? '' : (results is empty and not isbnSearched ? q : '') }}">
+        </div>
+        <div class="lv-form__row">
+            <div class="ks-field">
+                <label class="ks-label" for="lv-author">Auteur (facultatif)</label>
+                <input class="ks-input" id="lv-author" name="author" maxlength="255">
+            </div>
+            <div class="ks-field">
+                <label class="ks-label" for="lv-isbn">ISBN (facultatif)</label>
+                <input class="ks-input" id="lv-isbn" name="isbn" maxlength="20" inputmode="numeric" value="{{ isbnSearched ? q }}">
+            </div>
+        </div>
+        <div class="ks-field">
+            <label class="ks-label" for="lv-status">Où en êtes-vous ?</label>
+            <select class="ks-input" id="lv-status" name="status">
+                {% for key, label in statuses %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="ks-field">
+            <label class="ks-label" for="lv-summary">Résumé (facultatif)</label>
+            <textarea class="ks-input" id="lv-summary" name="summary" rows="3" maxlength="4000" placeholder="Le texte de la quatrième de couverture, ou quelques mots à vous. Il reste privé."></textarea>
+        </div>
+        <div><button type="submit" class="ks-btn ks-btn--secondary">Ajouter ce livre</button></div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+{#
+    « Mes livres » : la bibliothèque personnelle (privée). Filtres : statut, étiquette, plan nourri par les actions.
+    Contrôleur : App\Livres\Controller\LivresController. Documentation : docs/modules/livres.md.
+#}
+{% block title %}Mes livres{% endblock %}
+
+{% block body %}
+{% include 'livres/_style.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% embed 'shared/_page_header.html.twig' with {
+        eyebrow: 'Mes livres', icon: 'library-big',
+        title: 'Ma bibliothèque',
+        lead: 'Les livres que vous lisez, vos notes, vos citations, et surtout ce que vous en faites : chaque lecture peut nourrir l\'un de vos six plans.'
+    } %}
+        {% block actions %}
+            <p style="margin-top: 1rem;"><a href="{{ path('app_livres_add') }}" class="ks-btn ks-btn--primary"><i data-lucide="plus" style="width: 16px; height: 16px;"></i> Ajouter un livre</a></p>
+        {% endblock %}
+    {% endembed %}
+
+    {% set total = counts|reduce((sum, n) => sum + n, 0) %}
+    {% if total > 0 %}
+    <nav class="lv-filters" aria-label="Filtrer par statut">
+        <a href="{{ path('app_livres') }}" class="lv-chip {{ filters.statut is null and filters.etiquette is null and filters.plan is null ? 'is-active' }}">Tous <small>{{ total }}</small></a>
+        {% for key, label in statuses %}
+            {% if counts[key] > 0 %}
+            <a href="{{ path('app_livres', {statut: key}) }}" class="lv-chip {{ filters.statut == key ? 'is-active' }}">{{ label }} <small>{{ counts[key] }}</small></a>
+            {% endif %}
+        {% endfor %}
+    </nav>
+    {% if tags is not empty %}
+    <nav class="lv-filters" aria-label="Filtrer par étiquette" style="margin-top: -.6rem;">
+        {% for tag in tags %}
+            <a href="{{ path('app_livres', {etiquette: tag.id}) }}" class="lv-chip {{ filters.etiquette == tag.id ? 'is-active' }}"><i data-lucide="tag" style="width: 12px; height: 12px;"></i>{{ tag.name }}</a>
+        {% endfor %}
+    </nav>
+    {% endif %}
+    <form method="get" action="{{ path('app_livres') }}" class="lv-filters" style="margin-top: -.6rem; align-items: center;">
+        <label class="ks-label" for="lv-plan-filter" style="font-weight: 500; color: var(--fg-muted);">Livres qui nourrissent</label>
+        <select class="ks-input ks-input--sm" id="lv-plan-filter" name="plan" onchange="this.form.requestSubmit()">
+            <option value="">tous mes plans</option>
+            {% for key, plan in plans %}<option value="{{ key }}" {{ filters.plan == key ? 'selected' }}>le {{ plan.label }}</option>{% endfor %}
+        </select>
+        <noscript><button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">Filtrer</button></noscript>
+    </form>
+    {% endif %}
+
+    {% if books is empty %}
+        <div class="ks-card ks-empty">
+            <div class="ks-empty__icon"><i data-lucide="library-big"></i></div>
+            {% if total == 0 %}
+                <p class="ks-empty__title">Votre bibliothèque est vide</p>
+                <p class="ks-empty__text">Ajoutez le livre que vous lisez en ce moment. Sur le téléphone, l'application KIINI SAWA le reconnaît en scannant son code-barres.</p>
+                <a href="{{ path('app_livres_add') }}" class="ks-btn ks-btn--primary">Ajouter mon premier livre</a>
+            {% else %}
+                <p class="ks-empty__title">Aucun livre ici</p>
+                <p class="ks-empty__text">Aucun livre ne correspond à ce filtre.</p>
+                <a href="{{ path('app_livres') }}" class="ks-btn ks-btn--secondary">Voir tous mes livres</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="lv-shelf">
+            {% for book in books %}
+                <a href="{{ path('app_livres_show', {id: book.id}) }}" class="ks-card ks-card--link lv-book">
+                    {% include 'livres/_cover.html.twig' with {book: book} only %}
+                    <div style="min-width: 0;">
+                        <p class="lv-book__title">{{ book.title }}</p>
+                        {% if book.author %}<p class="lv-book__author">{{ book.author }}</p>{% endif %}
+                        <span class="ks-badge {{ book.status == 'READ' ? 'ks-badge--success' : (book.status == 'READING' ? '' : 'ks-badge--muted') }}">{{ book.statusLabel }}</span>
+                        {% if book.rating %}<span class="lv-stars" role="img" aria-label="{{ book.rating }} sur 5">{% for i in 1..book.rating %}<i data-lucide="star" class="ks-ico" aria-hidden="true" style="width: 13px; height: 13px; fill: currentColor;"></i>{% endfor %}</span>{% endif %}
+                        {% if book.tags is not empty %}
+                        <div class="lv-tags">{% for tag in book.tags %}<span class="ks-badge ks-badge--muted">{{ tag.name }}</span>{% endfor %}</div>
+                        {% endif %}
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

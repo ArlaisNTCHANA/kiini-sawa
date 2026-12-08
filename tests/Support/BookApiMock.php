@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Tests\Support;
+
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
+
+/**
+ * Fausses bases de livres pour les tests de « Mes livres » (aucune requête ne sort de la machine).
+ * - 9782070612758 : connu d'Open Library (avec couverture) ;
+ * - 9780000000002 : connu seulement de Google Books ;
+ * - tout autre numéro : inconnu ;
+ * - recherche « petit prince » : deux résultats Google Books.
+ * self::$requests compte les appels (pour vérifier que les fiches sont gardées).
+ */
+final class BookApiMock extends MockHttpClient
+{
+    public static int $requests = 0;
+
+    public function __construct()
+    {
+        parent::__construct(function (string $method, string $url): MockResponse {
+            ++self::$requests;
+            $json = static fn (array $data) => new MockResponse(json_encode($data, \JSON_THROW_ON_ERROR), ['http_code' => 200, 'response_headers' => ['content-type' => 'application/json']]);
+
+            if (str_starts_with($url, 'https://openlibrary.org/api/books')) {
+                return str_contains($url, '9782070612758')
+                    ? $json(['ISBN:9782070612758' => ['title' => 'Le Petit Prince', 'authors' => [['name' => 'Antoine de Saint-Exupéry']], 'publishers' => [['name' => 'Gallimard']], 'publish_date' => '2007']])
+                    : $json([]);
+            }
+            if (str_starts_with($url, 'https://covers.openlibrary.org/')) {
+                return new MockResponse(self::png(), ['http_code' => 200, 'response_headers' => ['content-type' => 'image/png']]);
+            }
+            if (str_starts_with($url, 'https://www.googleapis.com/books/v1/volumes')) {
+                $query = urldecode((string) parse_url($url, \PHP_URL_QUERY));
+                if (str_contains($query, 'isbn:9780000000002')) {
+                    return $json(['items' => [['volumeInfo' => ['title' => 'Le leader serviteur', 'subtitle' => 'Diriger en servant', 'authors' => ['Jean Exemple'], 'publisher' => 'Éditions Test', 'publishedDate' => '2019-03-01']]]]);
+                }
+                if (str_contains(mb_strtolower($query), 'petit prince')) {
+                    return $json(['items' => [
+                        ['volumeInfo' => ['title' => 'Le Petit Prince', 'authors' => ['Antoine de Saint-Exupéry'], 'publishedDate' => '1943', 'industryIdentifiers' => [['type' => 'ISBN_13', 'identifier' => '9782070612758']]]],
+                        ['volumeInfo' => ['title' => 'Le Petit Prince (édition illustrée)', 'authors' => ['Antoine de Saint-Exupéry']]],
+                    ]]);
+                }
+
+                return $json(['totalItems' => 0]);
+            }
+
+            return new MockResponse('', ['http_code' => 404]);
+        });
+    }
+
+    private static function png(): string
+    {
+        $img = imagecreatetruecolor(40, 60);
+        imagefill($img, 0, 0, (int) imagecolorallocate($img, 46, 107, 83));
+        ob_start();
+        imagepng($img);
+
+        return (string) ob_get_clean();
+    }
+}

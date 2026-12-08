@@ -36,3 +36,9 @@ when@test:
         security.csrf.token_manager:
             class: App\Tests\Support\FixedCsrfTokenManager
             public: true
+        # « Mes livres » : fausses bases de livres (aucune requête vers Open Library ou Google Books pendant les tests)
+        App\Tests\Support\BookApiMock: ~
+        App\Livres\Service\BookLookup:
+            autowire: true
+            arguments:
+                $http: '@App\Tests\Support\BookApiMock'
