@@ -132,6 +132,33 @@ class AccountabilityTest extends WebTestCase
         $this->assertSelectorTextContains('#engagement-'.$c->getId(), 'Appel passé');
     }
 
+    /** Un partenaire qui a un compte (même créé après la demande) voit la demande dans son espace (08/12/2026). */
+    public function testPartnerWithAccountSeesTheRequestInTheirSpace(): void
+    {
+        $owner = $this->createUser(pro: true); // deux engagements ouverts : offre PRO
+        $partner = $this->createUser();
+        $this->client->loginUser($owner);
+        $this->createCommitment(['target' => '', 'freeLabel' => 'Lire un chapitre par jour', 'connectionId' => 0, 'partnerName' => 'Ruth', 'partnerEmail' => (string) $partner->getEmail(), 'consent' => '1']);
+        $notification = $this->em()->getRepository(\App\Notification\Entity\Notification::class)
+            ->findOneBy(['user' => $partner->getId(), 'type' => \App\Notification\Enum\NotificationType::ACCOUNTABILITY]);
+        $this->assertNotNull($notification, 'Notification dans l\'application');
+
+        $this->client->loginUser($this->findUser((string) $partner->getEmail()));
+        $this->client->request('GET', '/social');
+        $this->assertStringContainsString('vous demande de l\'accompagner pour « Lire un chapitre par jour »', (string) $this->client->getResponse()->getContent());
+
+        // Demande faite avant l'inscription du partenaire : rattachée à son compte quand il arrive
+        $email = 'futur-'.uniqid().'@exemple.org';
+        $this->client->loginUser($this->findUser((string) $owner->getEmail()));
+        $this->createCommitment(['target' => '', 'freeLabel' => 'Jeûner le lundi', 'connectionId' => 0, 'partnerName' => 'Boaz', 'partnerEmail' => $email, 'consent' => '1']);
+        $newcomer = (new \App\Compte\Entity\User())->setEmail($email)->setRoles([])->setIsVerified(true)->setPassword('x');
+        $this->em()->persist($newcomer);
+        $this->em()->flush();
+        $pending = static::getContainer()->get(\App\Social\Service\AccountabilityService::class)->pendingAsPartner($newcomer);
+        $this->assertCount(1, $pending);
+        $this->assertSame($newcomer, $pending[0]->getPartnerUser());
+    }
+
     public function testPartnerCanStopAndDeclineAndNobodyElseCanActOnACommitment(): void
     {
         $owner = $this->createUser();

@@ -379,6 +379,21 @@
                 {% endif %}
             </div>
 
+            {% if asPartnerPending|default([]) is not empty %}
+                <div class="social-section">
+                    <h2 class="social-heading">
+                        <span class="social-heading-icon" style="background: var(--primary-glow); color: var(--primary);"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+                        {{ t('social.redevabilite.demandes_recues', 'On vous demande d\'être Partenaire de Redevabilité') }}
+                    </h2>
+                    {% for c in asPartnerPending %}
+                        <div class="social-card-inner" style="margin-bottom: .75rem;">
+                            <p><strong>{{ c.owner.displayName }}</strong> vous demande de l'accompagner pour « {{ c.targetLabel }} ».</p>
+                            <p class="ac-mini"><a href="{{ path('app_accountability_partner', {token: c.partnerToken}) }}" style="color: var(--primary); font-weight: 700;">{{ t('social.redevabilite.repondre', 'Voir la demande et répondre') }}</a></p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
             {% if asPartner is not empty %}
                 <div class="social-section">
                     <h2 class="social-heading">

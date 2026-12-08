@@ -27,6 +27,19 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Partenaire de Redevabilité : la demande apparaît dans l'espace de la personne choisie — déployé
+
+Demande du fondateur : « même principe que le couple ». Deux façons d'inviter :
+- **Partage des plans** (`Connection`, `PartnerDirectory::requestConnection`) : déjà bon pour qui a un compte (demande
+  dans `/social` + notification). Sans compte, rien n'est gardé (le message le dit) : **non changé**, ce serait un
+  changement de table (`receiver` obligatoire). L'engagement couvre ce cas.
+- **Engagement** (`AccountabilityCommitment`) : la demande en attente n'était visible que par le lien de l'e-mail.
+  Maintenant `AccountabilityService::pendingAsPartner` (par compte, ou par adresse e-mail si `partner_user` est vide,
+  qu'il rattache alors au compte) ; bloc « On vous demande d'être Partenaire de Redevabilité » sur `/social`, lien vers
+  la page de réponse ; notification dans l'application et sur le téléphone à la création (`ACCOUNTABILITY`, sans
+  second e-mail, clé « accountability-request-<id> »). L'API mobile n'affiche pas encore ces demandes.
+- Test : `AccountabilityTest::testPartnerWithAccountSeesTheRequestInTheirSpace`. Suite complète : 799 OK.
+
 ## 08/12/2026 — Espace couple : l'invitation apparaît dans l'espace de la personne invitée — pas encore déployé
 
 Constat du fondateur : une invitation couple envoyée, mais la personne ne la voyait pas dans son espace. Cause : on ne

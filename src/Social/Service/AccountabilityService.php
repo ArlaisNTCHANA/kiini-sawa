@@ -50,6 +50,34 @@ final class AccountabilityService
         return $this->em->getRepository(AccountabilityCommitment::class)->findBy(['partnerUser' => $user, 'status' => AccountabilityCommitment::STATUS_ACTIVE], ['createdAt' => 'DESC']);
     }
 
+    /**
+     * Demandes en attente adressées à ce membre (par son compte ou par son adresse e-mail) : il les voit dans son espace,
+     * sans dépendre du lien de l'e-mail (08/12/2026). Une demande faite avant son inscription est rattachée à son compte.
+     *
+     * @return list<AccountabilityCommitment>
+     */
+    public function pendingAsPartner(User $user): array
+    {
+        $email = mb_strtolower(trim((string) $user->getEmail()));
+        $found = $this->em->getRepository(AccountabilityCommitment::class)->createQueryBuilder('c')
+            ->where('c.status = :pending')->andWhere('c.partnerUser = :u OR (c.partnerUser IS NULL AND c.partnerEmail = :email)')
+            ->andWhere('c.owner <> :u')
+            ->setParameter('pending', AccountabilityCommitment::STATUS_PENDING)->setParameter('u', $user)->setParameter('email', $email)
+            ->orderBy('c.createdAt', 'DESC')->getQuery()->getResult();
+        $linked = false;
+        foreach ($found as $c) {
+            if (null === $c->getPartnerUser() && '' !== $email) {
+                $c->setPartnerUser($user);
+                $linked = true;
+            }
+        }
+        if ($linked) {
+            $this->em->flush();
+        }
+
+        return $found;
+    }
+
     /** Un engagement ouvert (en attente, actif ou en pause) suit-il déjà ce rituel ou cet objectif ? */
     public function isFollowed(User $owner, string $targetType, int $targetId): bool
     {
@@ -163,6 +191,12 @@ final class AccountabilityService
         );
         $this->em->persist($commitment);
         $this->em->flush();
+
+        // Le partenaire a déjà un compte : il voit aussi la demande dans l'application (sans second e-mail). 08/12/2026.
+        if (null !== $partnerUser && $partnerUser->isVerified()) {
+            $this->notifier->notify($partnerUser, NotificationType::ACCOUNTABILITY, $owner->getDisplayName().' vous demande d\'être son Partenaire de Redevabilité',
+                'Pour « '.$commitment->getTargetLabel().' ». Répondez depuis la page Partenaires.', '/social', 'accountability-request-'.$commitment->getId(), ['send' => false]);
+        }
 
         $this->mail($commitment->getPartnerEmail(), $owner->getDisplayName().' vous demande d\'être son Partenaire de Redevabilité', 'social/accountability/email/invitation.html.twig', [
             'c' => $commitment,

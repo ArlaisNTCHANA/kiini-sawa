@@ -125,6 +125,7 @@ class SocialController extends AbstractController
             'stats' => $stats,
             'nextAllowed' => $nextAllowed,
             'asPartner' => $accountability->commitmentsAsPartner($user),
+            'asPartnerPending' => $accountability->pendingAsPartner($user),
             'canCreate' => $accountability->canCreate($user),
             'pendingReceived' => $pendingReceived,
             'pendingSent' => $pendingSent,
