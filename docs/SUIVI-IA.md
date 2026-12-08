@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 08/12/2026 — Partenaire de Redevabilité : demande de partage gardée sans compte ; demandes en attente dans l'appli — pas encore déployé
+## 08/12/2026 — Partenaire de Redevabilité : demande de partage gardée sans compte ; demandes en attente dans l'appli — déployé
 
 Demande du fondateur : « règle les deux limites ».
 - **Partage à une adresse sans compte** : nouvelle table `connection_invitation` (entité `Social/Entity/ConnectionInvitation`,
