@@ -231,7 +231,7 @@ class CoupleSanctuaryController extends AbstractController
             $this->addFlash('error', $e->getMessage());
         }
 
-        return $this->redirectToRoute('app_couple', ['_fragment' => 'sanctuaire']);
+        return $this->redirectToRoute('app_couple', ['_fragment' => 'entre-nous']);
     }
 
     /** @return array{retreat: array<string, mixed>|null, pastRetreats: list<array{retreat: \App\Couple\Entity\CoupleRetreat, days: int}>} */

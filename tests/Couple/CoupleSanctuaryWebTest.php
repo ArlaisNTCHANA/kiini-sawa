@@ -56,7 +56,12 @@ class CoupleSanctuaryWebTest extends WebTestCase
         foreach (['L\'Autel', 'Le Jardin des défis', 'L\'Atelier', 'Le Salon'] as $room) {
             $this->assertSelectorTextContains('#sanctuaire', $room);
         }
-        $this->assertSelectorTextContains('#sanctuaire', CoupleSanctuaryCatalog::dailyVerse()['reference']);
+        $this->assertSelectorTextContains('#aujourdhui', CoupleSanctuaryCatalog::dailyVerse()['reference']);
+        // L'Atelier et Le Salon sont des pages (refonte du 08/12/2026)
+        $this->assertSelectorExists('#sanctuaire a[href="/couple/atelier"]');
+        $this->assertSelectorExists('#sanctuaire a[href="/couple/salon"]');
+        // Une seule action principale sur l'accueil
+        $this->assertCount(1, $this->client->getCrawler()->filter('main .ks-btn--primary'));
     }
 
     public function testPagesStayClosedWithoutAUsableCouple(): void
@@ -66,6 +71,10 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $this->client->request('GET', '/couple/autel');
         $this->assertResponseRedirects('/couple');
         $this->client->request('GET', '/couple/defis');
+        $this->assertResponseRedirects('/couple');
+        $this->client->request('GET', '/couple/atelier');
+        $this->assertResponseRedirects('/couple');
+        $this->client->request('GET', '/couple/salon');
         $this->assertResponseRedirects('/couple');
 
         $alone = $this->createUser();
@@ -190,16 +199,47 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $this->assertSelectorNotExists('#retraite form[action="/couple/retraite/confirmer"]');
     }
 
+    /** Accueil (refonte du 08/12/2026) : « Aujourd'hui, à deux » suit le défi, « Entre nous » montre le mot laissé. */
+    public function testTodayCardFollowsTheChallengeAndTheWordAppearsBetweenUs(): void
+    {
+        [, $a, $b] = $this->activeCouple();
+        $this->client->loginUser($a);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#aujourdhui .ks-btn--primary', 'Choisir un défi');
+
+        $code = array_key_first(CoupleSanctuaryCatalog::CHALLENGES);
+        $this->post('/couple/defis', '/couple/defis/commencer', ['code' => $code]);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#aujourdhui .ks-btn--primary', 'Vivre le jour 1');
+
+        $this->post('/couple/defis', '/couple/defis/valider', ['note' => 'Merci pour ton écoute']);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#aujourdhui', 'Il reste à '.$b->getDisplayName());
+        $this->assertSelectorNotExists('main .ks-btn--primary');
+
+        $this->client->loginUser($b);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#aujourdhui .ks-btn--primary', 'Vivre le jour 1');
+        $this->assertSelectorTextContains('#entre-nous', $a->getDisplayName().' a laissé un mot');
+        $this->assertSelectorTextContains('#entre-nous', 'Merci pour ton écoute');
+    }
+
     public function testSignalReachesThePartner(): void
     {
         [, $a, $b] = $this->activeCouple();
         $this->client->loginUser($a);
         $preset = array_key_first(CoupleSanctuaryCatalog::PING_PRESETS);
         $this->post('/couple', '/couple/signal', ['preset' => $preset, 'message' => 'Je pense à toi']);
-        $this->assertResponseRedirects('/couple#sanctuaire');
+        $this->assertResponseRedirects('/couple#entre-nous');
 
         $notes = $this->em()->getRepository(Notification::class)->findBy(['user' => $b->getId()]);
         $this->assertNotEmpty($notes);
         $this->assertStringContainsString('Je pense à toi', end($notes)->getMessage());
+
+        // Le signal est gardé : les deux conjoints le retrouvent dans « Entre nous » (choix C2, 08/12/2026)
+        $this->client->loginUser($b);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#entre-nous', $a->getDisplayName().' a envoyé un signal');
+        $this->assertSelectorTextContains('#entre-nous', 'Je pense à toi');
     }
 }

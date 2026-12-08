@@ -33,7 +33,7 @@ class CoupleController extends AbstractController
     }
 
     #[Route('/couple', name: 'app_couple', methods: ['GET'])]
-    public function index(Request $request, SubscriptionManager $prices, \App\Couple\Service\CoupleSanctuaryService $sanctuary): Response
+    public function index(Request $request, SubscriptionManager $prices, \App\Couple\Service\CoupleSanctuaryService $sanctuary, \App\Couple\Service\CoupleHomeService $home): Response
     {
         $user = $this->user();
         $couple = $this->couples->coupleOf($user);
@@ -55,23 +55,73 @@ class CoupleController extends AbstractController
             return $this->render('couple/locked.html.twig', ['couple' => $couple, 'partner' => $couple->partnerOf($user), 'duo' => $duo]);
         }
 
-        $month = new \DateTimeImmutable('first day of this month midnight');
+        $sanctuaryData = $sanctuary->homeData($couple, $user);
 
         return $this->render('couple/dashboard.html.twig', [
             'couple' => $couple,
             'partner' => $couple->partnerOf($user),
-            'themes' => CoupleService::THEMES,
+            'sanctuary' => $sanctuaryData,
+            'today' => $home->today($sanctuaryData),
+            'moments' => $home->moments($couple),
+            'memories' => $home->memories($couple),
+            'sharesTests' => $couple->sharesTests($user),
+            'reviewDone' => null !== $this->couples->reviewFor($couple, new \DateTimeImmutable('first day of this month midnight')),
+            'counts' => [
+                'values' => \count($couple->itemsOfKind('VALUE')),
+                'projects' => \count($couple->itemsOfKind('PROJECT')),
+                'dreams' => \count($this->couples->dreams($couple)['toLive']),
+                'lived' => \count($this->couples->dreams($couple)['lived']),
+                'themes' => \count($couple->itemsOfKind('THEME')),
+                'rituals' => \count($couple->itemsOfKind('RITUAL')),
+            ],
+        ]);
+    }
+
+    /** L'Atelier : vision, verset, valeurs, projets communs, rêves à deux et souvenirs (08/12/2026). */
+    #[Route('/couple/atelier', name: 'app_couple_workshop', methods: ['GET'])]
+    public function workshop(): Response
+    {
+        $couple = $this->usableCouple();
+        if (!$couple) {
+            return $this->redirectToRoute('app_couple');
+        }
+
+        return $this->render('couple/workshop.html.twig', [
+            'couple' => $couple,
+            'partner' => $couple->partnerOf($this->user()),
             'categories' => CoupleService::PROJECT_CATEGORIES,
+            'dreams' => $this->couples->dreams($couple),
+            'dreamStatuses' => CoupleItem::DREAM_STATUSES,
+        ]);
+    }
+
+    /** Le Salon : thèmes de croissance, rituels de couple, revue du mois et décisions passées (08/12/2026). */
+    #[Route('/couple/salon', name: 'app_couple_salon', methods: ['GET'])]
+    public function salon(): Response
+    {
+        $couple = $this->usableCouple();
+        if (!$couple) {
+            return $this->redirectToRoute('app_couple');
+        }
+        $month = new \DateTimeImmutable('first day of this month midnight');
+
+        return $this->render('couple/salon.html.twig', [
+            'couple' => $couple,
+            'partner' => $couple->partnerOf($this->user()),
+            'themes' => CoupleService::THEMES,
             'frequencies' => CoupleService::RITUAL_FREQUENCIES,
             'review' => $this->couples->reviewFor($couple, $month),
             'reviews' => $this->couples->reviews($couple),
             'questions' => CoupleReview::QUESTIONS,
             'month' => $month,
-            'sharesTests' => $couple->sharesTests($user),
-            'sanctuary' => $sanctuary->homeData($couple, $user),
-            'dreams' => $this->couples->dreams($couple),
-            'dreamStatuses' => CoupleItem::DREAM_STATUSES,
         ]);
+    }
+
+    private function usableCouple(): ?Couple
+    {
+        $couple = $this->couples->coupleOf($this->user());
+
+        return $couple && $this->couples->canUse($couple) ? $couple : null;
     }
 
     #[Route('/couple/creer', name: 'app_couple_create', methods: ['POST'])]
@@ -153,7 +203,7 @@ class CoupleController extends AbstractController
         $this->em->flush();
         $this->addFlash('success', 'Votre vision commune est enregistrée.');
 
-        return $this->redirectToRoute('app_couple', ['_fragment' => 'vision']);
+        return $this->redirectToRoute('app_couple_workshop', ['_fragment' => 'vision']);
     }
 
     #[Route('/couple/elements', name: 'app_couple_item_add', methods: ['POST'])]
@@ -167,7 +217,7 @@ class CoupleController extends AbstractController
             $this->addFlash('error', $e->getMessage());
         }
 
-        return $this->redirectToRoute('app_couple', ['_fragment' => $this->fragment($kind)]);
+        return $this->redirectToRoute($this->pageOf($kind), ['_fragment' => $this->fragment($kind)]);
     }
 
     #[Route('/couple/elements/{id}', name: 'app_couple_item_update', requirements: ['id' => '\d+'], methods: ['POST'])]
@@ -186,7 +236,17 @@ class CoupleController extends AbstractController
             $this->couples->updateItem($item, $request->request->all(), $this->user());
         }
 
-        return $this->redirectToRoute('app_couple', ['_fragment' => $fragment]);
+        return $this->redirectToRoute($this->pageOf($item->getKind()), ['_fragment' => $fragment]);
+    }
+
+    /** Page de l'espace couple où vit chaque sorte d'élément (refonte du 08/12/2026). */
+    private function pageOf(string $kind): string
+    {
+        return match ($kind) {
+            'THEME', 'RITUAL' => 'app_couple_salon',
+            'INTENTION' => 'app_couple_altar',
+            default => 'app_couple_workshop',
+        };
     }
 
     private function fragment(string $kind): string
@@ -201,7 +261,7 @@ class CoupleController extends AbstractController
         $this->couples->saveReview($couple, $this->user(), $request->request->all('answers'));
         $this->addFlash('success', 'Revue de couple enregistrée.');
 
-        return $this->redirectToRoute('app_couple', ['_fragment' => 'revue']);
+        return $this->redirectToRoute('app_couple_salon', ['_fragment' => 'revue']);
     }
 
     #[Route('/couple/rapport', name: 'app_couple_report', methods: ['GET'])]

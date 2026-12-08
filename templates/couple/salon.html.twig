@@ -1,0 +1,116 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Le Salon · Sanctuaire du Couple{% endblock %}
+
+{# Le Salon (08/12/2026) : thèmes de croissance, rituels de couple, revue du mois et décisions passées. Contenu repris tel quel de l'ancienne page /couple. #}
+{% block body %}
+{% include 'couple/_styles.html.twig' %}
+<style>
+    .sl-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; margin-top: .75rem; }
+    .sl-theme { border: 1.5px solid var(--bg-alt); border-radius: var(--r-md); padding: .9rem; display: flex; flex-direction: column; }
+    .sl-theme__name { font-weight: 700; display: flex; gap: .4rem; align-items: center; }
+    .sl-theme__name .ks-ico { width: 16px; height: 16px; color: var(--couple); }
+    .sl-chosen { border-left: 3px solid var(--couple); background: var(--couple-soft); border-radius: 0 var(--r-md) var(--r-md) 0; padding: .9rem 1rem; margin-bottom: .6rem; display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+    .sl-q { margin-bottom: 1rem; }
+    .sl-q label { font-weight: 700; display: block; }
+    .sl-past p { padding: .45rem 0; border-top: 1px solid var(--bg-alt); }
+</style>
+{% set token = csrf_token('couple') %}
+
+<div class="cs-wrap cs-wrap--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        back: {url: path('app_couple'), label: t('couple.retour', 'Notre couple')},
+        eyebrow: t('couple.sanctuaire', 'Sanctuaire du Couple'), icon: 'sofa',
+        title: 'Le Salon',
+        lead: t('couple.salon.intro', 'La pièce où l\'on s\'assoit ensemble : vos thèmes de croissance, vos rituels de couple et, une fois par mois, votre revue.')
+    } %}
+
+    {# ── Thèmes de croissance ───────────────── #}
+    <section class="ks-card cs-card" id="theme">
+        <h2><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i> {{ t('couple.themes.titre', 'Nos thèmes de croissance') }}</h2>
+        <p class="cs-sub">{{ t('couple.themes.intro', 'Choisissez un à trois thèmes à travailler en ce moment, et notez votre engagement.') }}</p>
+        {% set chosen = couple.itemsOfKind('THEME') %}
+        {% for th in chosen %}
+            {% set meta = themes[th.category] ?? null %}
+            <div class="sl-chosen">
+                <div class="cs-item__body">
+                    <strong>{% if meta %}<i data-lucide="{{ meta[1] }}" class="ks-ico" style="width: 16px; height: 16px; color: var(--couple); vertical-align: -3px;" aria-hidden="true"></i> {% endif %}{{ th.title }}</strong>{% if meta %}<span class="cs-mini"> · {{ meta[2] }}</span>{% endif %}
+                    <form method="post" action="{{ path('app_couple_item_update', {id: th.id}) }}" style="display: flex; gap: .5rem; margin-top: .5rem; flex-wrap: wrap;">
+                        <input name="details" class="cs-input" style="flex: 1; min-width: 200px;" value="{{ th.details }}" placeholder="{{ meta ? 'Idée : ' ~ meta[3] : 'Notre engagement' }}" aria-label="Notre engagement">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">OK</button>
+                    </form>
+                </div>
+                <form method="post" action="{{ path('app_couple_item_update', {id: th.id}) }}">
+                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <button class="cs-icon-btn" type="submit" aria-label="Retirer"><i data-lucide="x" class="ks-ico" aria-hidden="true"></i></button>
+                </form>
+            </div>
+        {% endfor %}
+        {% set chosenKeys = chosen|map(x => x.category) %}
+        <details class="cs-fold" {{ chosen is empty ? 'open' }}>
+            <summary><i data-lucide="plus" class="ks-ico" aria-hidden="true"></i> {{ t('couple.themes.choisir', 'Choisir un thème') }}</summary>
+            <div class="sl-themes">
+                {% for key, meta in themes %}
+                    {% if key not in chosenKeys %}
+                        <form method="post" action="{{ path('app_couple_item_add') }}" class="sl-theme">
+                            <input type="hidden" name="kind" value="THEME"><input type="hidden" name="category" value="{{ key }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                            <div class="sl-theme__name"><i data-lucide="{{ meta[1] }}" class="ks-ico" aria-hidden="true"></i> {{ meta[0] }}</div>
+                            <p class="cs-mini" style="margin: .3rem 0 .6rem; flex: 1;">{{ meta[2] }}</p>
+                            <div><button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">Choisir</button></div>
+                        </form>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </details>
+    </section>
+
+    {# ── Rituels ───────────────────────────── #}
+    <section class="ks-card cs-card" id="ritual">
+        <h2><i data-lucide="repeat" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rituels.titre', 'Nos rituels de couple') }}</h2>
+        <p class="cs-sub">{{ t('couple.rituels.intro', 'Les petites habitudes qui font les grands couples.') }}</p>
+        {% for r in couple.itemsOfKind('RITUAL') %}
+            <div class="cs-item">
+                <div class="cs-item__body"><span class="cs-pill" style="margin-right: .3rem;">{{ frequencies[r.category] ?? '' }}</span><strong>{{ r.title }}</strong></div>
+                <form method="post" action="{{ path('app_couple_item_update', {id: r.id}) }}">
+                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <button class="cs-icon-btn" type="submit" aria-label="Retirer"><i data-lucide="x" class="ks-ico" aria-hidden="true"></i></button>
+                </form>
+            </div>
+        {% else %}
+            <p class="cs-mini">{{ t('couple.rituels.vide', 'Idées : prière du soir, rendez-vous amoureux mensuel, point budget, marche du dimanche.') }}</p>
+        {% endfor %}
+        <form method="post" action="{{ path('app_couple_item_add') }}" style="display: flex; gap: .5rem; margin-top: .9rem; flex-wrap: wrap;">
+            <input type="hidden" name="kind" value="RITUAL"><input type="hidden" name="_csrf_token" value="{{ token }}">
+            <input name="title" class="cs-input" required maxlength="255" placeholder="Ex. : Prier ensemble avant de dormir" style="flex: 1; min-width: 200px;" aria-label="Rituel">
+            <select name="category" class="cs-input" aria-label="Fréquence">{% for k, l in frequencies %}<option value="{{ k }}">{{ l }}</option>{% endfor %}</select>
+            <button class="ks-btn ks-btn--secondary" type="submit">Ajouter</button>
+        </form>
+    </section>
+
+    {# ── Revue de couple ───────────────────── #}
+    <section class="ks-card cs-card" id="revue" style="border-top: 4px solid var(--couple);">
+        <h2><i data-lucide="calendar" class="ks-ico" aria-hidden="true"></i> {{ t('couple.revue.titre', 'Notre revue de {mois}', 'text', {mois: month|format_date(pattern: 'MMMM', locale: 'fr')}) }}</h2>
+        <p class="cs-sub">{{ t('couple.revue.intro', 'À faire ensemble, une fois par mois, dans un moment calme. Chacun peut la compléter.') }}</p>
+        {% if review %}<p style="margin-bottom: 1rem;"><span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> {{ t('couple.revue.enregistree', 'Enregistrée le {date}', 'text', {date: review.updatedAt|format_date(pattern: 'd MMMM', locale: 'fr')}) }}</span></p>{% endif %}
+        <form method="post" action="{{ path('app_couple_review') }}">
+            {% for key, q in questions %}
+                <div class="sl-q">
+                    <label for="r-{{ key }}">{{ q[0] }}</label>
+                    <p class="cs-mini" style="margin-bottom: .3rem;">{{ q[1] }}</p>
+                    <textarea id="r-{{ key }}" name="answers[{{ key }}]" class="cs-input" rows="2" style="width: 100%;">{{ review ? review.answers[key] ?? '' }}</textarea>
+                </div>
+            {% endfor %}
+            <input type="hidden" name="_csrf_token" value="{{ token }}">
+            <button class="ks-btn ks-btn--primary" type="submit">Enregistrer notre revue</button>
+        </form>
+        {% set past = reviews|filter(r => not review or r.id != review.id) %}
+        {% if past|length %}
+            <div class="sl-past" style="margin-top: 1.5rem;">
+                <p style="font-weight: 700; margin-bottom: .4rem;">{{ t('couple.revue.passees', 'Nos décisions des mois précédents') }}</p>
+                {% for r in past %}<p class="cs-mini"><strong>{{ r.month|format_date(pattern: 'MMMM y', locale: 'fr')|capitalize }}</strong> : {{ r.answers.decision ?? '—' }}</p>{% endfor %}
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -3,17 +3,23 @@
 {% block title %}Notre couple{% endblock %}
 
 {% block body %}
-<div style="max-width: 640px; margin: 0 auto; padding: 2.5rem 1.25rem 8rem;">
-    <h1 style="font-family: var(--font-serif); color: var(--primary); font-size: 2rem;">En attente de votre conjoint</h1>
-    <p style="color: var(--fg-light); margin: .4rem 0 1.5rem;">{% if couple.invitedEmail %}Une invitation a été envoyée à <strong>{{ couple.invitedEmail }}</strong>. {% endif %}Partagez ce lien avec votre conjoint : il (elle) créera son compte, puis rejoindra votre espace.</p>
-    <div style="display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-        <input value="{{ inviteUrl }}" readonly onclick="this.select()" aria-label="Lien d'invitation" style="flex: 1; min-width: 240px; padding: .7rem .85rem; border: 1.5px solid var(--border); border-radius: var(--r-md); font: inherit;">
-        <button type="button" onclick="navigator.clipboard.writeText('{{ inviteUrl|e('js') }}'); this.textContent = 'Copié ✓'" style="padding: .7rem 1.1rem; border: none; border-radius: var(--r-md); background: var(--primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer;">Copier</button>
-        <a target="_blank" rel="noopener" href="https://wa.me/?text={{ ('Rejoins-moi sur KIINI SAWA pour bâtir notre couple : ' ~ inviteUrl)|url_encode }}" style="padding: .7rem 1.1rem; border-radius: var(--r-md); background: var(--bg-alt); color: var(--fg); font-weight: 600; text-decoration: none;">WhatsApp</a>
-    </div>
-    <form method="post" action="{{ path('app_couple_settings') }}" onsubmit="return confirm('Annuler l\'invitation ?')">
-        <input type="hidden" name="action" value="dissolve"><input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
-        <button type="submit" style="background: none; border: none; color: var(--fg-muted); text-decoration: underline; cursor: pointer; font: inherit;">Annuler l'invitation</button>
-    </form>
+{% include 'couple/_styles.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        eyebrow: t('couple.debut.surtitre', 'Espace couple'), icon: 'hourglass',
+        title: t('couple.attente.titre', 'En attente de votre conjoint')
+    } %}
+    <section class="ks-card cs-card">
+        <p class="cs-sub" style="font-size: .98rem; color: var(--fg-light);">{% if couple.invitedEmail %}{{ t('couple.attente.envoyee', 'Une invitation a été envoyée à {email}.', 'text', {email: couple.invitedEmail}) }} {% endif %}{{ t('couple.attente.lien', 'Partagez ce lien avec votre conjoint : une fois son compte créé, votre espace commun s\'ouvrira.') }}</p>
+        <div style="display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+            <input value="{{ inviteUrl }}" readonly onclick="this.select()" aria-label="Lien d'invitation" class="cs-input" style="flex: 1; min-width: 240px;">
+            <button type="button" class="ks-btn ks-btn--primary" onclick="navigator.clipboard.writeText('{{ inviteUrl|e('js') }}'); this.textContent = '{{ t('couple.attente.copie', 'Copié')|e('js') }}'">{{ t('couple.attente.copier', 'Copier') }}</button>
+            <a class="ks-btn ks-btn--secondary" target="_blank" rel="noopener" href="https://wa.me/?text={{ ('Rejoins-moi sur KIINI SAWA pour bâtir notre couple : ' ~ inviteUrl)|url_encode }}">WhatsApp</a>
+        </div>
+        <form method="post" action="{{ path('app_couple_settings') }}" onsubmit="return confirm('Annuler l\'invitation ?')">
+            <input type="hidden" name="action" value="dissolve"><input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
+            <button type="submit" class="cs-link">Annuler l'invitation</button>
+        </form>
+    </section>
 </div>
 {% endblock %}

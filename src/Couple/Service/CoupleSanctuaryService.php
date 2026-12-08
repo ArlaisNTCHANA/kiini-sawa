@@ -8,6 +8,7 @@ use App\Couple\Entity\CoupleChallenge;
 use App\Couple\Entity\CoupleItem;
 use App\Couple\Entity\CoupleMeditation;
 use App\Couple\Entity\CoupleRetreat;
+use App\Couple\Entity\CoupleSignal;
 use App\Couple\Entity\CoupleReview;
 use App\Notification\Enum\NotificationType;
 use App\Notification\Service\Notifier;
@@ -420,6 +421,10 @@ final class CoupleSanctuaryService
         $body = '' !== $cleanCustom
             ? sprintf('%s : « %s »', $senderName, mb_substr($cleanCustom, 0, 240))
             : str_replace('{prenom}', $senderName, $meta['body']);
+
+        // Gardé pour le fil « Entre nous » de l'accueil du couple (08/12/2026)
+        $this->em->persist(new CoupleSignal($couple, $by, $preset, '' !== $cleanCustom ? $cleanCustom : null));
+        $this->em->flush();
 
         $this->notifier->notify(
             $partner,

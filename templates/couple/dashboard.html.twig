@@ -2,307 +2,322 @@
 
 {% block title %}Notre couple{% endblock %}
 
+{#
+    Accueil de l'espace couple (refonte du 08/12/2026, validée par le fondateur : « A à F OK, avec C2 »).
+    A. l'accueil du couple ; B. « Aujourd'hui, à deux » (la seule action principale) ; C. « Entre nous » (fil + signal) ;
+    D. les quatre pièces (L'Atelier et Le Salon sont des pages : /couple/atelier, /couple/salon) ; livre de bord ;
+    rapport croisé ; réglages. Les anciens liens (/couple#reves, #revue…) sont renvoyés vers la bonne page.
+#}
 {% block body %}
+{% include 'couple/_styles.html.twig' %}
 <style>
-    .cp-wrap { max-width: var(--page-wide); margin: 0 auto; padding: 2rem 1.25rem 8rem; }
-    .cp-card { background: var(--card-bg); border-radius: var(--r-lg); box-shadow: var(--card-shadow); padding: 1.5rem; margin-bottom: 1.25rem; }
-    .cp-card h2 { font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: .3rem; display: flex; align-items: center; gap: .5rem; }
-    .cp-sub { color: var(--fg-muted); font-size: .88rem; margin-bottom: 1rem; }
-    .cp-input { padding: .6rem .8rem; border: 1.5px solid var(--border); border-radius: var(--r-md); font: inherit; font-size: .9rem; background: #fff; }
-    .cp-btn { padding: .6rem 1.1rem; border: none; border-radius: var(--r-md); background: var(--primary); color: #fff; font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; }
-    .cp-btn.sec { background: var(--bg-alt); color: var(--fg); }
-    .cp-item { border-top: 1px solid var(--bg-alt); padding: .75rem 0; display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
-    .cp-item:first-child { border-top: none; }
-    .cp-pill { display: inline-block; font-size: .7rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: var(--couple-soft); color: #BE185D; margin-right: .3rem; }
-    .cp-mini { font-size: .78rem; color: var(--fg-muted); }
-    .cp-x { background: none; border: none; color: var(--border-strong); cursor: pointer; font-size: 1rem; }
-    .cp-x:hover { color: var(--danger); }
-    .cp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; }
-    .cp-theme { border: 1.5px solid var(--bg-alt); border-radius: var(--r-md); padding: .9rem; }
-    .cp-h3 { font-family: var(--font-serif); font-size: 1.08rem; margin: 1.6rem 0 .2rem; display: flex; align-items: center; gap: .45rem; padding-top: 1.2rem; border-top: 1px solid var(--bg-alt); }
-    .cp-h3:first-of-type { margin-top: .6rem; padding-top: 0; border-top: none; }
-    .cp-form { display: grid; grid-template-columns: 1fr; gap: .5rem; margin-top: .5rem; }
-    .cp-form > * { min-width: 0; }
-    @media (min-width: 640px) { .cp-form { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 639px) { .cp-form [style*="grid-column"] { grid-column: auto !important; } }
-    .cp-status { display: inline-block; font-size: .7rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; margin-right: .4rem; background: var(--bg-alt); color: var(--fg-muted); }
-    .cp-status--planned { background: var(--primary-soft); color: var(--primary-dark); }
-    .cp-steps { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
-    .cp-step { font: inherit; font-size: .78rem; padding: .25rem .65rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: .25rem; }
-    .cp-step:hover { border-color: var(--primary-light); }
-    .cp-step.is-on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
-    .cp-step .ks-ico { width: 14px; height: 14px; }
-    .cp-edit { margin-top: .4rem; }
-    .cp-edit summary { cursor: pointer; font-size: .8rem; color: var(--primary); font-weight: 600; }
-    .cp-memory { border: 1.5px solid var(--couple-soft); border-radius: var(--r-md); padding: .9rem 1rem; margin-top: .6rem; }
-    .cp-memory__text { margin: .5rem 0 .2rem; font-family: var(--font-serif); line-height: 1.6; }
-    .cp-link { background: none; border: none; padding: 0; font: inherit; font-size: .78rem; color: var(--fg-muted); text-decoration: underline; cursor: pointer; }
+    .ch-hero { background: linear-gradient(160deg, var(--couple-soft), var(--gold-soft)); border-radius: var(--r-xl, var(--r-lg)); padding: 2rem 1.5rem 1.75rem; margin-bottom: 1.5rem; text-align: center; }
+    .ch-hero .ks-header__eyebrow { color: var(--couple); justify-content: center; }
+    .ch-hero .ks-header__title { margin: .5rem 0 .35rem; }
+    .ch-since { color: var(--fg-light); font-size: .92rem; }
+    .ch-flame { display: inline-flex; align-items: center; gap: .35rem; margin-top: .8rem; padding: .35rem .85rem; border-radius: var(--r-full); background: var(--card-bg); color: var(--couple); font-weight: 700; font-size: .88rem; box-shadow: var(--card-shadow); }
+    .ch-flame .ks-ico { width: 16px; height: 16px; }
+    .ch-vision { max-width: 40rem; margin: 1.4rem auto 0; font-family: var(--font-serif); font-size: 1.18rem; line-height: 1.6; color: var(--fg); }
+    .ch-vision-ref { display: block; margin-top: .5rem; font-family: var(--font-sans); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--couple); }
+    .ch-vision-empty { margin-top: 1.2rem; font-size: .92rem; color: var(--fg-light); }
+    .ch-vision-empty a { color: var(--couple); font-weight: 700; }
+
+    .ch-cols { display: grid; gap: 1.25rem; }
+    @media (min-width: 900px) { .ch-cols { grid-template-columns: 1.15fr 1fr; align-items: start; } }
+
+    .ch-today { border-top: 4px solid var(--couple); }
+    .ch-verse { font-family: var(--font-serif); font-size: 1rem; line-height: 1.55; color: var(--fg-light); padding: .8rem 1rem; background: var(--bg); border-radius: var(--r-md); margin-bottom: 1.1rem; }
+    .ch-verse span { display: block; margin-top: .3rem; font-family: var(--font-sans); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--couple); }
+    .ch-step { font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--couple); }
+    .ch-prompt { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.5; margin: .4rem 0 1rem; }
+    .ch-who { display: flex; gap: .6rem; flex-wrap: wrap; margin: .2rem 0 1.1rem; }
+    .ch-who > span { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 600; padding: .25rem .8rem .25rem .25rem; border-radius: var(--r-full); background: var(--bg-alt); color: var(--fg-muted); }
+    .ch-who > span.is-done { background: var(--primary-soft); color: var(--primary-dark); }
+    .ch-who .ks-ico { width: 14px; height: 14px; }
+
+    .ch-feed { list-style: none; margin: 0; padding: 0; }
+    .ch-moment { display: flex; gap: .75rem; padding: .8rem 0; border-top: 1px solid var(--bg-alt); }
+    .ch-moment:first-child { border-top: none; padding-top: .2rem; }
+    .ch-moment__icon { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--couple-soft); color: var(--couple); flex-shrink: 0; }
+    .ch-moment__icon .ks-ico { width: 15px; height: 15px; }
+    .ch-moment__text { font-size: .92rem; line-height: 1.45; }
+    .ch-moment__text a { color: inherit; }
+    .ch-moment__quote { margin-top: .3rem; font-family: var(--font-serif); font-size: .98rem; color: var(--fg-light); border-left: 2px solid var(--couple-soft); padding-left: .65rem; }
+    .ch-moment__when { font-size: .74rem; color: var(--fg-subtle); margin-top: .2rem; }
+
+    .ch-signal { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--bg-alt); }
+    .ch-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .6rem; }
+    .ch-chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .ch-chip span { display: inline-block; font-size: .82rem; padding: .35rem .8rem; border-radius: var(--r-full); border: 1.5px solid var(--border); background: var(--card-bg); cursor: pointer; }
+    .ch-chip input:checked + span { border-color: var(--couple); background: var(--couple-soft); color: var(--couple); font-weight: 700; }
+    .ch-chip input:focus-visible + span { outline: 2px solid var(--couple); outline-offset: 2px; }
+    .ch-signal__row { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+    .ch-rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; }
+    .ch-room { display: block; padding: 1.15rem 1.2rem; border-radius: var(--r-lg); background: var(--card-bg); box-shadow: var(--card-shadow); text-decoration: none; color: inherit; border-top: 3px solid var(--couple-soft); transition: box-shadow .2s, transform .2s; }
+    .ch-room:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-1px); border-top-color: var(--couple); }
+    .ch-room__icon { width: 2.3rem; height: 2.3rem; border-radius: var(--r-md); background: var(--couple-soft); color: var(--couple); display: inline-flex; align-items: center; justify-content: center; margin-bottom: .6rem; }
+    .ch-room strong { display: block; font-family: var(--font-serif); font-size: 1.1rem; }
+    .ch-room p { font-size: .84rem; color: var(--fg-muted); margin: .25rem 0 .5rem; line-height: 1.45; }
+
+    .ch-foot { display: grid; gap: 1.25rem; }
+    @media (min-width: 760px) { .ch-foot { grid-template-columns: 1fr 1fr; } }
 </style>
 {% set token = csrf_token('couple') %}
+{% set me = app.user %}
+{% set a = couple.partnerA %}
+{% set b = couple.partnerB %}
+{% set partnerName = partner ? partner.displayName : 'votre conjoint' %}
 
-<div class="cp-wrap">
-    <p class="ks-header__eyebrow" style="color: var(--couple);">Notre couple</p>
-    <h1 class="ks-header__title">{{ couple.partnerA.displayName }} &amp; {{ couple.partnerB.displayName }}</h1>
-    <p class="cp-mini" style="margin-bottom: 1.25rem;">Ensemble sur KIINI SAWA depuis {{ couple.joinedAt|format_date(pattern: 'MMMM y', locale: 'fr') }} · <a href="{{ path('app_couple_report') }}" style="color: var(--primary); font-weight: 700;"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> Notre rapport croisé</a></p>
-
-    {% include 'couple/sanctuary/_home.html.twig' %}
-
-    {# ── Vision ───────────────────────────── #}
-    <section class="cp-card" id="vision">
-        <h2><i data-lucide="compass" class="ks-ico" aria-hidden="true"></i> Notre vision commune</h2>
-        <p class="cp-sub">Pourquoi sommes-nous ensemble ? Ce que nous voulons bâtir et laisser.</p>
-        <form method="post" action="{{ path('app_couple_vision') }}">
-            <textarea name="vision" class="cp-input" rows="4" style="width: 100%;" placeholder="Ex. : Bâtir un foyer où Dieu est au centre, où chacun grandit dans sa vocation, et ouvert à ceux qui ont besoin d'une famille." aria-label="Vision commune">{{ couple.vision }}</textarea>
-            <input name="verse" class="cp-input" style="width: 100%; margin-top: .5rem;" value="{{ couple.verse }}" placeholder="La parole qui nous porte (ex. : Josué 24:15)" aria-label="Verset du couple">
-            <input type="hidden" name="_csrf_token" value="{{ token }}">
-            <div style="margin-top: .6rem;"><button class="cp-btn" type="submit">Enregistrer</button></div>
-        </form>
-    </section>
-
-    {# ── Valeurs ───────────────────────────── #}
-    <section class="cp-card" id="value">
-        <h2><i data-lucide="gem" class="ks-ico" aria-hidden="true"></i> Nos valeurs communes</h2>
-        <p class="cp-sub">Ce qui guide nos décisions de couple, même quand c'est difficile.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem;">
-            {% for v in couple.itemsOfKind('VALUE') %}
-                <form method="post" action="{{ path('app_couple_item_update', {id: v.id}) }}" style="display: inline-flex; align-items: center; gap: .2rem; background: var(--primary-soft); border-radius: 999px; padding: .3rem .4rem .3rem .8rem;">
-                    <span style="font-weight: 600; color: var(--primary);">{{ v.title }}</span>
-                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                    <button class="cp-x" type="submit" title="Retirer" aria-label="Retirer {{ v.title }}">×</button>
-                </form>
-            {% else %}
-                <span class="cp-mini">Aucune valeur pour l'instant.</span>
-            {% endfor %}
+<div class="cs-wrap">
+    {# ── A. Accueil du couple ───────────────────────── #}
+    <header class="ks-header ch-hero" id="accueil">
+        <div class="cs-duo" aria-hidden="true">
+            <span class="cs-avatar cs-avatar--big">{{ a.displayName|first|upper }}</span>
+            <span class="cs-avatar cs-avatar--big cs-avatar--b">{{ b.displayName|first|upper }}</span>
         </div>
-        <form method="post" action="{{ path('app_couple_item_add') }}" style="display: flex; gap: .5rem;">
-            <input type="hidden" name="kind" value="VALUE"><input type="hidden" name="_csrf_token" value="{{ token }}">
-            <input name="title" class="cp-input" required maxlength="255" placeholder="Ex. : Fidélité, Pardon, Générosité" style="flex: 1;" aria-label="Valeur">
-            <button class="cp-btn" type="submit">Ajouter</button>
-        </form>
+        <span class="ks-header__eyebrow" style="display: flex; margin-top: .9rem;">{{ t('couple.accueil.surtitre', 'Notre couple') }}</span>
+        <h1 class="ks-header__title">{{ a.displayName }} &amp; {{ b.displayName }}</h1>
+        {% if couple.joinedAt %}<p class="ch-since">{{ t('couple.accueil.depuis', 'Ensemble sur KIINI SAWA depuis {date}', 'text', {date: couple.joinedAt|format_date(pattern: 'MMMM y', locale: 'fr')}) }}</p>{% endif %}
+        <span class="ch-flame">
+            <i data-lucide="flame" class="ks-ico" aria-hidden="true"></i>
+            {% if couple.streakDays > 1 %}
+                {{ t('couple.accueil.flamme', 'Flamme commune : {n} jours d\'affilée', 'text', {n: couple.streakDays}) }}
+            {% elseif couple.streakDays == 1 %}
+                {{ t('couple.accueil.flamme_un', 'Flamme commune : 1 jour') }}
+            {% else %}
+                {{ t('couple.accueil.flamme_zero', 'Un défi ou une méditation vécus aujourd\'hui allument votre flamme') }}
+            {% endif %}
+        </span>
+        {% if couple.vision %}
+            <blockquote class="ch-vision">« {{ couple.vision|length > 320 ? couple.vision|slice(0, 320) ~ '…' : couple.vision }} »{% if couple.verse %}<span class="ch-vision-ref">{{ couple.verse }}</span>{% endif %}</blockquote>
+        {% else %}
+            <p class="ch-vision-empty">{{ t('couple.accueil.vision_vide', 'Pourquoi êtes-vous ensemble ? Écrivez votre vision commune, elle s\'affichera ici.') }} <a href="{{ path('app_couple_workshop', {'_fragment': 'vision'}) }}">{{ t('couple.accueil.vision_ecrire', 'Écrire notre vision') }}</a></p>
+        {% endif %}
+    </header>
+
+    <div class="ch-cols">
+        {# ── B. Aujourd'hui, à deux ───────────────────── #}
+        <section class="ks-card cs-card ch-today" id="aujourdhui">
+            <h2 class="cs-h2"><i data-lucide="sunrise" class="ks-ico" aria-hidden="true"></i> {{ t('couple.aujourdhui.titre', 'Aujourd\'hui, à deux') }}</h2>
+            <p class="ch-verse">« {{ sanctuary.couple.dailyVerse.text }} »<span>{{ t('couple.aujourdhui.parole', 'Parole du jour') }} · {{ sanctuary.couple.dailyVerse.reference }}</span></p>
+
+            {% set ch = today.challenge %}
+            {% set med = today.meditation %}
+            {% if today.type == 'retreat' %}
+                <p class="ch-step">{{ t('couple.aujourdhui.retraite.surtitre', 'Temps de retraite') }}</p>
+                <p class="ch-prompt">{{ t('couple.aujourdhui.retraite.texte', '{prenom} propose un temps de retraite du {debut} au {fin}.', 'text', {prenom: today.retreat.proposedBy, debut: today.retreat.startsOn|date('d/m/Y'), fin: today.retreat.endsOn|date('d/m/Y')}) }}</p>
+                <a class="ks-btn ks-btn--primary" href="{{ path('app_couple_challenges', {'_fragment': 'retraite'}) }}">{{ t('couple.aujourdhui.retraite.bouton', 'Voir et confirmer') }}</a>
+            {% elseif today.type == 'challenge' or (today.type in ['waiting', 'rest'] and ch) %}
+                <p class="ch-step">{{ ch.title }} · {{ t('couple.aujourdhui.jour', 'jour {n} sur {total}', 'text', {n: ch.currentDay, total: ch.totalDays}) }}</p>
+                {% if today.type == 'challenge' %}
+                    <p class="ch-prompt">{{ ch.todayPrompt }}</p>
+                {% elseif today.type == 'waiting' %}
+                    <p class="ch-prompt">{{ t('couple.aujourdhui.attente', 'Votre part du jour est faite. Il reste à {prenom} de valider ce jour.', 'text', {prenom: partnerName}) }}</p>
+                {% else %}
+                    <p class="ch-prompt">{{ t('couple.aujourdhui.repos', 'Tout est vécu pour aujourd\'hui.') }}</p>
+                    <p class="cs-sub">{{ ch.rhythmMessage }}</p>
+                {% endif %}
+                {% if not ch.locked %}
+                    <div class="ch-who">
+                        <span class="{{ ch.todayDoneByMe ? 'is-done' }}"><span class="cs-avatar cs-avatar--sm">{{ me.displayName|first|upper }}</span>{{ t('couple.aujourdhui.vous', 'Vous') }}{% if ch.todayDoneByMe %} <i data-lucide="check" class="ks-ico" aria-hidden="true"></i>{% endif %}</span>
+                        <span class="{{ ch.todayDoneByPartner ? 'is-done' }}"><span class="cs-avatar cs-avatar--sm cs-avatar--b" style="margin-left: 0;">{{ partnerName|first|upper }}</span>{{ partnerName }}{% if ch.todayDoneByPartner %} <i data-lucide="check" class="ks-ico" aria-hidden="true"></i>{% endif %}</span>
+                    </div>
+                {% endif %}
+                {% if today.type == 'challenge' %}
+                    <a class="ks-btn ks-btn--primary" href="{{ path('app_couple_challenges') }}">{{ t('couple.aujourdhui.defi.bouton', 'Vivre le jour {n}', 'text', {n: ch.currentDay}) }}</a>
+                {% elseif today.type == 'waiting' %}
+                    <a class="ks-btn ks-btn--secondary" href="#entre-nous">{{ t('couple.aujourdhui.attente.bouton', 'Laisser un mot à {prenom}', 'text', {prenom: partnerName}) }}</a>
+                {% else %}
+                    <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_altar') }}">{{ t('couple.aujourdhui.repos.bouton', 'Passer un moment à L\'Autel') }}</a>
+                {% endif %}
+            {% elseif today.type == 'meditation' %}
+                <p class="ch-step">{{ med.title }} · {{ t('couple.aujourdhui.etape', 'étape {n} sur {total}', 'text', {n: med.currentStep, total: med.totalSteps}) }}</p>
+                <p class="ch-prompt">{{ t('couple.aujourdhui.meditation.texte', 'Quelques minutes à deux : une parole, une réflexion, une question à vous poser ensemble.') }}</p>
+                <div class="ch-who">
+                    <span><span class="cs-avatar cs-avatar--sm">{{ me.displayName|first|upper }}</span>{{ t('couple.aujourdhui.vous', 'Vous') }}</span>
+                    <span class="{{ med.stepDoneByPartner ? 'is-done' }}"><span class="cs-avatar cs-avatar--sm cs-avatar--b" style="margin-left: 0;">{{ partnerName|first|upper }}</span>{{ partnerName }}{% if med.stepDoneByPartner %} <i data-lucide="check" class="ks-ico" aria-hidden="true"></i>{% endif %}</span>
+                </div>
+                <a class="ks-btn ks-btn--primary" href="{{ path('app_couple_altar', {'_fragment': 'meditation'}) }}">{{ t('couple.aujourdhui.meditation.bouton', 'Méditer ensemble') }}</a>
+            {% elseif today.type == 'review' %}
+                <p class="ch-step">{{ t('couple.aujourdhui.revue.surtitre', 'Revue du mois') }}</p>
+                <p class="ch-prompt">{{ t('couple.aujourdhui.revue.texte', 'Le mois touche à sa fin : prenez un moment calme pour faire le point ensemble.') }}</p>
+                <a class="ks-btn ks-btn--primary" href="{{ path('app_couple_salon', {'_fragment': 'revue'}) }}">{{ t('couple.aujourdhui.revue.bouton', 'Faire notre revue') }}</a>
+            {% else %}
+                <p class="ch-step">{{ t('couple.aujourdhui.commencer.surtitre', 'Le Jardin des défis') }}</p>
+                <p class="ch-prompt">{{ t('couple.aujourdhui.commencer.texte', 'Choisissez un défi à vivre à deux : un petit pas par jour, écoute, gratitude, soirs sans écran, prière.') }}</p>
+                <a class="ks-btn ks-btn--primary" href="{{ path('app_couple_challenges') }}">{{ t('couple.aujourdhui.commencer.bouton', 'Choisir un défi') }}</a>
+            {% endif %}
+
+            {% if today.type != 'meditation' and med and not med.locked and not med.stepDoneByMe %}
+                <p class="cs-mini" style="margin-top: 1rem;"><i data-lucide="book-open" class="ks-ico" aria-hidden="true"></i> {{ t('couple.aujourdhui.aussi_meditation', 'À L\'Autel aussi : {titre}, étape {n}.', 'text', {titre: med.title, n: med.currentStep}) }} <a href="{{ path('app_couple_altar', {'_fragment': 'meditation'}) }}">{{ t('couple.aujourdhui.ouvrir', 'Ouvrir') }}</a></p>
+            {% endif %}
+            {% if today.retreat and today.retreat.status == 'active' %}
+                <p class="cs-mini" style="margin-top: 1rem;">{{ t('couple.aujourdhui.retraite_active', 'En retraite jusqu\'au {fin} : plusieurs jours de défi et étapes de méditation peuvent être vécus aujourd\'hui.', 'text', {fin: today.retreat.endsOn|date('d/m/Y')}) }}</p>
+            {% endif %}
+        </section>
+
+        {# ── C. Entre nous ───────────────────────────── #}
+        <section class="ks-card cs-card" id="entre-nous">
+            <h2 class="cs-h2"><i data-lucide="heart-handshake" class="ks-ico" aria-hidden="true"></i> {{ t('couple.entre_nous.titre', 'Entre nous') }}</h2>
+            <p class="cs-sub">{{ t('couple.entre_nous.intro', 'Ce qui s\'est passé entre vous ces derniers temps. Visible par vous deux seulement.') }}</p>
+            {% if moments is empty %}
+                <p class="cs-mini">{{ t('couple.entre_nous.vide', 'Vos mots, vos intentions et vos rêves apparaîtront ici.') }}</p>
+            {% else %}
+                <ul class="ch-feed">
+                    {% for m in moments %}
+                        {% set who = m.by ? m.by.displayName : t('couple.entre_nous.lun_de_vous', 'L\'un de vous') %}
+                        {% set icon = {signal: 'send', challenge_note: 'message-circle-heart', challenge_started: 'sprout', challenge_done: 'sprout', meditation_done: 'book-open', intention: 'hand-heart', dream: 'sparkles', dream_lived: 'book-heart', project: 'target', value: 'gem', review: 'calendar', retreat: 'sunrise', joined: 'heart'}[m.type] ?? 'heart' %}
+                        {% set url = m.anchor == 'challenges' ? path('app_couple_challenges') : (m.anchor == 'altar' ? path('app_couple_altar') : (m.anchor == 'revue' ? path('app_couple_salon', {'_fragment': 'revue'}) : (m.anchor ? path('app_couple_workshop', {'_fragment': m.anchor}) : null))) %}
+                        <li class="ch-moment">
+                            <span class="ch-moment__icon" aria-hidden="true"><i data-lucide="{{ icon }}" class="ks-ico"></i></span>
+                            <div style="min-width: 0;">
+                                <p class="ch-moment__text">
+                                    {%- set vars = {prenom: who, titre: m.title ?? ''} -%}
+                                    {%- if m.type == 'signal' and m.title -%}{{ t('couple.moment.signal', '{prenom} a envoyé un signal : {titre}', 'text', vars) }}
+                                    {%- elseif m.type == 'signal' -%}{{ t('couple.moment.signal_sans_titre', '{prenom} a envoyé un signal', 'text', vars) }}
+                                    {%- elseif m.type == 'challenge_note' -%}{{ t('couple.moment.mot_defi', '{prenom} a laissé un mot dans « {titre} »', 'text', vars) }}
+                                    {%- elseif m.type == 'challenge_started' -%}{{ t('couple.moment.defi_commence', 'Vous avez commencé le défi « {titre} »', 'text', vars) }}
+                                    {%- elseif m.type == 'challenge_done' -%}{{ t('couple.moment.defi_vecu', 'Défi « {titre} » vécu jusqu\'au bout, ensemble', 'text', vars) }}
+                                    {%- elseif m.type == 'meditation_done' -%}{{ t('couple.moment.meditation_vecue', 'Méditation « {titre} » terminée à deux', 'text', vars) }}
+                                    {%- elseif m.type == 'intention' -%}{{ t('couple.moment.intention', '{prenom} a confié une intention de prière : « {titre} »', 'text', vars) }}
+                                    {%- elseif m.type == 'dream' -%}{{ t('couple.moment.reve', '{prenom} a ajouté un rêve à deux : « {titre} »', 'text', vars) }}
+                                    {%- elseif m.type == 'dream_lived' -%}{{ t('couple.moment.reve_vecu', 'Vécu ensemble : « {titre} »', 'text', vars) }}
+                                    {%- elseif m.type == 'project' -%}{{ t('couple.moment.projet', '{prenom} a ajouté un projet commun : « {titre} »', 'text', vars) }}
+                                    {%- elseif m.type == 'value' -%}{{ t('couple.moment.valeur', '{prenom} a ajouté une valeur commune : « {titre} »', 'text', vars) }}
+                                    {%- elseif m.type == 'review' -%}{{ t('couple.moment.revue', 'Votre revue du mois a été complétée', 'text', vars) }}
+                                    {%- elseif m.type == 'retreat' -%}{{ t('couple.moment.retraite', '{prenom} a proposé un temps de retraite', 'text', vars) }}
+                                    {%- else -%}{{ t('couple.moment.naissance', 'Votre espace couple est né', 'text', vars) }}
+                                    {%- endif -%}
+                                    {% if url %} <a href="{{ url }}" aria-label="{{ t('couple.entre_nous.voir', 'Voir') }}"><i data-lucide="chevron-right" class="ks-ico" style="width: 14px; height: 14px; vertical-align: -2px;" aria-hidden="true"></i></a>{% endif %}
+                                </p>
+                                {% if m.quote %}<p class="ch-moment__quote">{% if m.type == 'review' %}{{ t('couple.moment.decision', 'Décision :') }} {% endif %}« {{ m.quote|length > 220 ? m.quote|slice(0, 220) ~ '…' : m.quote }} »</p>{% endif %}
+                                {% set days = date('today').diff(date(m.at|date('Y-m-d'))).days %}
+                                <p class="ch-moment__when">
+                                    {%- if days == 0 -%}{{ t('couple.entre_nous.aujourdhui', 'aujourd\'hui') }}
+                                    {%- elseif days == 1 -%}{{ t('couple.entre_nous.hier', 'hier') }}
+                                    {%- elseif days < 7 -%}{{ t('couple.entre_nous.il_y_a', 'il y a {n} jours', 'text', {n: days}) }}
+                                    {%- else -%}{{ m.at|format_date(pattern: 'd MMMM y', locale: 'fr') }}{%- endif -%}
+                                </p>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% if partner %}
+                <form method="post" action="{{ path('app_couple_signal') }}" class="ch-signal">
+                    <input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <p style="font-weight: 700;">{{ t('couple.mot.titre_form', 'Un mot pour {prenom}', 'text', {prenom: partner.displayName}) }}</p>
+                    <div class="ch-chips" role="radiogroup" aria-label="{{ t('couple.mot.choisir', 'Choisir un signal') }}">
+                        {% for p in sanctuary.pingPresets %}
+                            <label class="ch-chip"><input type="radio" name="preset" value="{{ p.code }}" {{ loop.first ? 'checked' }}><span>{{ p.label }}</span></label>
+                        {% endfor %}
+                    </div>
+                    <div class="ch-signal__row">
+                        <input name="message" class="cs-input" maxlength="240" placeholder="{{ t('couple.mot.mot_facultatif', 'Votre mot (facultatif)') }}" style="flex: 1; min-width: 180px;" aria-label="{{ t('couple.mot.votre_mot', 'Votre mot') }}">
+                        <button class="ks-btn ks-btn--secondary" type="submit"><i data-lucide="send" class="ks-ico" aria-hidden="true"></i> {{ t('couple.mot.envoyer', 'Envoyer') }}</button>
+                    </div>
+                </form>
+            {% endif %}
+        </section>
+    </div>
+
+    {# ── D. Les quatre pièces ────────────────────── #}
+    <section id="sanctuaire" style="margin: 1rem 0 1.5rem;">
+        <h2 class="ks-section-title" style="display: flex; align-items: center; gap: .5rem;"><i data-lucide="flame" class="ks-ico" style="color: var(--couple);" aria-hidden="true"></i> {{ t('couple.pieces.titre', 'Notre Sanctuaire du Couple') }}</h2>
+        <p class="cs-sub" style="margin-top: -.5rem;">{{ t('couple.pieces.intro', 'Votre maison à deux, en quatre pièces.') }}</p>
+        {% set ch = sanctuary.activeChallenge %}
+        {% set med = sanctuary.activeMeditation %}
+        <div class="ch-rooms">
+            <a class="ch-room" href="{{ path('app_couple_altar') }}">
+                <span class="ch-room__icon"><i data-lucide="book-open" class="ks-ico" aria-hidden="true"></i></span>
+                <strong>L'Autel</strong>
+                {% if med %}
+                    <p>{{ med.title }} : {{ t('couple.aujourdhui.etape', 'étape {n} sur {total}', 'text', {n: med.currentStep, total: med.totalSteps}) }}</p>
+                    {% if med.locked %}<span class="cs-pill cs-pill--muted">{{ t('couple.pieces.suite_demain', 'Suite demain') }}</span>{% elseif not med.stepDoneByMe %}<span class="cs-pill">{{ t('couple.pieces.a_vous', 'À vous aujourd\'hui') }}</span>{% elseif not med.stepDoneByPartner %}<span class="cs-pill cs-pill--gold">{{ t('couple.pieces.en_attente', 'En attente de {prenom}', 'text', {prenom: partnerName}) }}</span>{% endif %}
+                {% else %}
+                    <p>{{ t('couple.pieces.autel', 'Méditations à deux et intentions de prière.') }}</p>
+                    {% if sanctuary.counts.intentions > 0 %}<span class="cs-pill cs-pill--muted">{{ t('couple.pieces.intentions', 'Intentions : {n}', 'text', {n: sanctuary.counts.intentions}) }}</span>{% endif %}
+                {% endif %}
+            </a>
+            <a class="ch-room" href="{{ path('app_couple_challenges') }}">
+                <span class="ch-room__icon"><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i></span>
+                <strong>Le Jardin des défis</strong>
+                {% if ch %}
+                    <p>{{ ch.title }} : {{ t('couple.aujourdhui.jour', 'jour {n} sur {total}', 'text', {n: ch.currentDay, total: ch.totalDays}) }}</p>
+                    {% if ch.locked %}<span class="cs-pill cs-pill--muted">{{ t('couple.pieces.suite_demain', 'Suite demain') }}</span>{% elseif not ch.todayDoneByMe %}<span class="cs-pill">{{ t('couple.pieces.a_vous', 'À vous aujourd\'hui') }}</span>{% elseif not ch.todayDoneByPartner %}<span class="cs-pill cs-pill--gold">{{ t('couple.pieces.en_attente', 'En attente de {prenom}', 'text', {prenom: partnerName}) }}</span>{% endif %}
+                {% else %}
+                    <p>{{ t('couple.pieces.jardin', 'Un petit pas par jour, vécu ensemble : écoute, gratitude, soirs sans écran, prière.') }}</p>
+                {% endif %}
+            </a>
+            <a class="ch-room" href="{{ path('app_couple_workshop') }}">
+                <span class="ch-room__icon"><i data-lucide="hammer" class="ks-ico" aria-hidden="true"></i></span>
+                <strong>L'Atelier</strong>
+                <p>{{ t('couple.pieces.atelier', 'Vision commune, verset du foyer, valeurs, projets et rêves à deux.') }}</p>
+                {% if counts.projects + counts.dreams + counts.values > 0 %}<span class="cs-pill cs-pill--muted">{{ t('couple.pieces.atelier_compte', 'Projets : {p} · Rêves : {r} · Valeurs : {v}', 'text', {p: counts.projects, r: counts.dreams, v: counts.values}) }}</span>{% endif %}
+            </a>
+            <a class="ch-room" href="{{ path('app_couple_salon') }}">
+                <span class="ch-room__icon"><i data-lucide="sofa" class="ks-ico" aria-hidden="true"></i></span>
+                <strong>Le Salon</strong>
+                <p>{{ t('couple.pieces.salon', 'Thèmes de croissance, rituels de couple et revue du mois.') }}</p>
+                {% if not reviewDone %}<span class="cs-pill">{{ t('couple.pieces.revue_a_faire', 'Revue du mois à faire') }}</span>{% else %}<span class="cs-pill cs-pill--green">{{ t('couple.pieces.revue_faite', 'Revue du mois faite') }}</span>{% endif %}
+            </a>
+        </div>
     </section>
 
-    {# ── Projets ───────────────────────────── #}
-    <section class="cp-card" id="reves">
-        <h2><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Nos rêves à deux</h2>
-        <p class="cp-sub">Ce que nous voulons bâtir, découvrir et vivre ensemble. Tout ce qui est ici est visible par vous deux, et seulement par vous deux.</p>
-
-        <h3 class="cp-h3" id="project"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Nos projets communs</h3>
-        <p class="cp-sub">Ce que nous voulons être, faire, avoir et donner ensemble.</p>
-        {% for p in couple.itemsOfKind('PROJECT') %}
-            <div class="cp-item">
-                <div style="flex: 1;">
-                    <span class="cp-pill">{{ categories[p.category] ?? 'Projet' }}</span><strong>{{ p.title }}</strong>
-                    {% if p.details %}<p class="cp-mini" style="margin-top: .2rem;">{{ p.details }}</p>{% endif %}
-                    <form method="post" action="{{ path('app_couple_item_update', {id: p.id}) }}" style="display: flex; gap: .5rem; align-items: center; margin-top: .4rem; flex-wrap: wrap;" x-data="{ v: {{ p.progress }} }">
-                        <input type="range" name="progress" min="0" max="100" step="5" x-model="v" style="accent-color: var(--primary); width: 140px;" aria-label="Avancement">
-                        <span class="cp-mini" x-text="v + ' %'"></span>
-                        <input type="date" name="deadline" class="cp-input" style="padding: .3rem .5rem;" value="{{ p.deadline ? p.deadline|date('Y-m-d') }}" aria-label="Échéance">
-                        <input type="hidden" name="_csrf_token" value="{{ token }}">
-                        <button class="cp-btn sec" type="submit" style="padding: .35rem .7rem;">OK</button>
-                    </form>
-                </div>
-                <form method="post" action="{{ path('app_couple_item_update', {id: p.id}) }}" onsubmit="return confirm('Supprimer ce projet ?')">
-                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                    <button class="cp-x" type="submit" aria-label="Supprimer">×</button>
-                </form>
-            </div>
-        {% else %}
-            <p class="cp-mini">Aucun projet commun pour l'instant.</p>
-        {% endfor %}
-        <form method="post" action="{{ path('app_couple_item_add') }}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; margin-top: 1rem;">
-            <input type="hidden" name="kind" value="PROJECT"><input type="hidden" name="_csrf_token" value="{{ token }}">
-            <input name="title" class="cp-input" required maxlength="255" placeholder="Ex. : Acheter notre maison" style="grid-column: span 2;" aria-label="Projet">
-            <select name="category" class="cp-input" aria-label="Catégorie">{% for k, l in categories %}<option value="{{ k }}">{{ l }}</option>{% endfor %}</select>
-            <input type="date" name="deadline" class="cp-input" aria-label="Échéance">
-            <input name="details" class="cp-input" maxlength="1000" placeholder="Premier pas, détails (facultatif)" style="grid-column: 1 / -1;" aria-label="Détails">
-            <div><button class="cp-btn" type="submit">Ajouter le projet</button></div>
-        </form>
-
-        {# Voyages et expériences (28/11/2026) #}
-        <h3 class="cp-h3" id="a-vivre"><i data-lucide="plane" class="ks-ico" aria-hidden="true"></i> Nos voyages et ce que nous voulons vivre</h3>
-        <p class="cp-sub">Les voyages à faire, les expériences à vivre ensemble. Chacun avance à son rythme : on en rêve, c'est prévu, puis c'est vécu.</p>
-        {% for d in dreams.toLive %}
-            <div class="cp-item" id="reve-{{ d.id }}">
-                <div style="flex: 1; min-width: 0;">
-                    <span class="cp-pill"><i data-lucide="{{ d.kind == 'TRIP' ? 'plane' : 'heart-handshake' }}" class="ks-ico" aria-hidden="true"></i> {{ d.kind == 'TRIP' ? 'Voyage' : 'À vivre' }}</span><span class="cp-status cp-status--{{ d.category|lower }}">{{ dreamStatuses[d.category] ?? 'On en rêve' }}</span>
-                    <strong>{{ d.title }}</strong>
-                    {% set facts = [d.place, d.period, d.budget ? 'budget ' ~ d.budget : null]|filter(f => f) %}
-                    {% if facts is not empty %}<p class="cp-mini" style="margin-top: .2rem;">{{ facts|join(' · ') }}</p>{% endif %}
-                    {% if d.details %}<p class="cp-mini" style="margin-top: .2rem;">{{ d.details }}</p>{% endif %}
-                    {% if d.createdBy %}<p class="cp-mini" style="margin-top: .2rem;">Ajouté par {{ d.createdBy.displayName }}</p>{% endif %}
-                    <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}" class="cp-steps" aria-label="Où en est « {{ d.title }} » ?">
-                        <input type="hidden" name="_csrf_token" value="{{ token }}">
-                        {% for k, l in dreamStatuses %}
-                            <button type="submit" name="category" value="{{ k }}" class="cp-step{{ d.category == k ? ' is-on' }}" {{ d.category == k ? 'aria-pressed="true"' : 'aria-pressed="false"' }}>{% if k == 'LIVED' %}<i data-lucide="check" class="ks-ico" aria-hidden="true"></i> {% endif %}{{ l }}</button>
-                        {% endfor %}
-                    </form>
-                    <details class="cp-edit">
-                        <summary>Modifier</summary>
-                        <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}" class="cp-form">
-                            <input type="hidden" name="_csrf_token" value="{{ token }}">
-                            <input name="title" class="cp-input" required maxlength="255" value="{{ d.title }}" style="grid-column: 1 / -1;" aria-label="Titre">
-                            <input name="place" class="cp-input" maxlength="255" value="{{ d.place }}" placeholder="{{ d.kind == 'TRIP' ? 'Destination' : 'Lieu (facultatif)' }}" aria-label="{{ d.kind == 'TRIP' ? 'Destination' : 'Lieu' }}">
-                            <input name="period" class="cp-input" maxlength="80" value="{{ d.period }}" placeholder="Quand ? (ex. : été 2027)" aria-label="Période">
-                            <input name="budget" class="cp-input" maxlength="80" value="{{ d.budget }}" placeholder="Budget estimé (facultatif)" aria-label="Budget estimé">
-                            <input name="details" class="cp-input" maxlength="1000" value="{{ d.details }}" placeholder="Pourquoi ce rêve, premier pas…" style="grid-column: 1 / -1;" aria-label="Détails">
-                            <div><button class="cp-btn sec" type="submit">Enregistrer</button></div>
-                        </form>
-                    </details>
-                </div>
-                <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}" onsubmit="return confirm('Retirer « {{ d.title|e('js') }} » de vos rêves ?')">
-                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                    <button class="cp-x" type="submit" aria-label="Retirer {{ d.title }}">×</button>
-                </form>
-            </div>
-        {% else %}
-            <p class="cp-mini">Rien pour l'instant. Idées : revoir l'endroit de notre rencontre, une retraite à deux, visiter la famille au pays, un voyage pour nos 10 ans.</p>
-        {% endfor %}
-        <form method="post" action="{{ path('app_couple_item_add') }}" class="cp-form" style="margin-top: 1rem;">
-            <input type="hidden" name="_csrf_token" value="{{ token }}">
-            <select name="kind" class="cp-input" aria-label="Sorte de rêve">
-                <option value="TRIP">Un voyage</option>
-                <option value="EXPERIENCE">Une expérience à vivre</option>
-            </select>
-            <input name="title" class="cp-input" required maxlength="255" placeholder="Ex. : Voir les chutes de la Lobé ensemble" style="grid-column: span 2;" aria-label="Titre du rêve">
-            <input name="place" class="cp-input" maxlength="255" placeholder="Destination ou lieu" aria-label="Destination ou lieu">
-            <input name="period" class="cp-input" maxlength="80" placeholder="Quand ? (ex. : été 2027)" aria-label="Période">
-            <input name="budget" class="cp-input" maxlength="80" placeholder="Budget estimé" aria-label="Budget estimé">
-            <input name="details" class="cp-input" maxlength="1000" placeholder="Pourquoi ce rêve (facultatif)" style="grid-column: 1 / -1;" aria-label="Pourquoi ce rêve">
-            <div><button class="cp-btn" type="submit">Ajouter à nos rêves</button></div>
-        </form>
-
-        {# Souvenirs #}
-        <h3 class="cp-h3" id="vecu"><i data-lucide="book-heart" class="ks-ico" aria-hidden="true"></i> Ce que nous avons vécu</h3>
-        {% for d in dreams.lived %}
-            <article class="cp-memory" id="reve-{{ d.id }}">
-                <div style="display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start;">
-                    <div>
-                        <strong>{{ d.title }}</strong>
-                        <p class="cp-mini">{{ [d.place, d.livedAt ? 'vécu en ' ~ d.livedAt|format_date(pattern: 'MMMM y', locale: 'fr') : null]|filter(f => f)|join(' · ') }}</p>
-                    </div>
-                    <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}">
-                        <input type="hidden" name="_csrf_token" value="{{ token }}">
-                        <button type="submit" name="category" value="PLANNED" class="cp-link">Pas encore vécu</button>
-                    </form>
-                </div>
-                {% if d.memory %}<p class="cp-memory__text">{{ d.memory|nl2br }}</p>{% endif %}
-                <details class="cp-edit" {{ d.memory ? '' : 'open' }}>
-                    <summary>{{ d.memory ? 'Modifier notre souvenir' : 'Écrire notre souvenir' }}</summary>
-                    <form method="post" action="{{ path('app_couple_item_update', {id: d.id}) }}">
-                        <input type="hidden" name="_csrf_token" value="{{ token }}">
-                        <textarea name="memory" class="cp-input" rows="3" maxlength="5000" style="width: 100%;" placeholder="Ce que nous en gardons, ce qui nous a fait rire, ce pour quoi nous rendons grâce…" aria-label="Notre souvenir de « {{ d.title }} »">{{ d.memory }}</textarea>
-                        <div style="display: flex; gap: .5rem; align-items: center; margin-top: .4rem; flex-wrap: wrap;">
-                            <label class="cp-mini" for="lv-{{ d.id }}">Vécu le</label>
-                            <input id="lv-{{ d.id }}" type="date" name="livedAt" class="cp-input" style="padding: .3rem .5rem;" value="{{ d.livedAt ? d.livedAt|date('Y-m-d') }}">
-                            <button class="cp-btn sec" type="submit" style="padding: .35rem .7rem;">Enregistrer</button>
-                        </div>
-                    </form>
-                </details>
+    {# ── Notre livre de bord ─────────────────────── #}
+    <section class="ks-card cs-card" id="livre-de-bord">
+        <h2 class="cs-h2"><i data-lucide="book-heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.livre_de_bord.titre', 'Notre livre de bord') }}</h2>
+        {% for d in memories %}
+            <article class="cs-memory">
+                <strong>{{ d.title }}</strong>
+                <p class="cs-mini">{{ [d.place, d.livedAt ? 'vécu en ' ~ d.livedAt|format_date(pattern: 'MMMM y', locale: 'fr') : null]|filter(f => f)|join(' · ') }}</p>
+                {% if d.memory %}<p class="cs-memory__text">{{ (d.memory|length > 400 ? d.memory|slice(0, 400) ~ '…' : d.memory)|nl2br }}</p>{% endif %}
             </article>
         {% else %}
-            <p class="cp-mini">Quand un rêve est vécu, il s'inscrit ici avec votre souvenir : le petit livre de bord de votre couple.</p>
+            <p class="cs-sub">{{ t('couple.livre_de_bord.vide', 'Quand un rêve est vécu, il s\'inscrit ici avec votre souvenir : le petit livre de bord de votre couple.') }}</p>
         {% endfor %}
+        <p style="margin-top: .9rem;"><a class="ks-btn ks-btn--ghost" href="{{ path('app_couple_workshop', {'_fragment': 'reves'}) }}">{{ counts.lived > 0 ? t('couple.livre_de_bord.tout', 'Tous nos rêves et souvenirs') : t('couple.livre_de_bord.rever', 'Nos rêves à deux') }} <i data-lucide="arrow-right" class="ks-ico" aria-hidden="true"></i></a></p>
     </section>
 
-    {# ── Thèmes de croissance ───────────────── #}
-    <section class="cp-card" id="theme">
-        <h2><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i> Nos thèmes de croissance</h2>
-        <p class="cp-sub">Choisissez un à trois thèmes à travailler en ce moment, et notez votre engagement.</p>
-        {% set chosen = couple.itemsOfKind('THEME') %}
-        {% for t in chosen %}
-            {% set meta = themes[t.category] ?? null %}
-            <div class="cp-item">
-                <div style="flex: 1;">
-                    <strong>{{ t.title }}</strong>{% if meta %}<span class="cp-mini"> · {{ meta[2] }}</span>{% endif %}
-                    <form method="post" action="{{ path('app_couple_item_update', {id: t.id}) }}" style="display: flex; gap: .5rem; margin-top: .4rem;">
-                        <input name="details" class="cp-input" style="flex: 1;" value="{{ t.details }}" placeholder="{{ meta ? 'Idée : ' ~ meta[3] : 'Notre engagement' }}" aria-label="Notre engagement">
-                        <input type="hidden" name="_csrf_token" value="{{ token }}">
-                        <button class="cp-btn sec" type="submit" style="padding: .35rem .7rem;">OK</button>
-                    </form>
-                </div>
-                <form method="post" action="{{ path('app_couple_item_update', {id: t.id}) }}">
-                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                    <button class="cp-x" type="submit" aria-label="Retirer">×</button>
-                </form>
-            </div>
-        {% endfor %}
-        {% set chosenKeys = chosen|map(t => t.category) %}
-        <div class="cp-grid" style="margin-top: 1rem;">
-            {% for key, meta in themes %}
-                {% if key not in chosenKeys %}
-                    <form method="post" action="{{ path('app_couple_item_add') }}" class="cp-theme">
-                        <input type="hidden" name="kind" value="THEME"><input type="hidden" name="category" value="{{ key }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                        <div style="font-weight: 700; display: flex; gap: .4rem; align-items: center;"><i data-lucide="{{ meta[1] }}" style="width: 16px; height: 16px; color: var(--couple);"></i> {{ meta[0] }}</div>
-                        <p class="cp-mini" style="margin: .3rem 0 .6rem;">{{ meta[2] }}</p>
-                        <button class="cp-btn sec" type="submit" style="padding: .35rem .7rem;">Choisir</button>
-                    </form>
-                {% endif %}
-            {% endfor %}
-        </div>
-    </section>
+    <div class="ch-foot">
+        <section class="ks-card cs-card">
+            <h2 class="cs-h2"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.titre', 'Notre rapport croisé') }}</h2>
+            <p class="cs-sub">{{ t('couple.rapport.intro', 'Vos profils de personnalité côte à côte, avec des pistes pour mieux vous comprendre.') }}</p>
+            <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_report') }}">{{ t('couple.rapport.ouvrir', 'Ouvrir notre rapport') }}</a>
+        </section>
 
-    {# ── Rituels ───────────────────────────── #}
-    <section class="cp-card" id="ritual">
-        <h2><i data-lucide="repeat" class="ks-ico" aria-hidden="true"></i> Nos rituels de couple</h2>
-        <p class="cp-sub">Les petites habitudes qui font les grands couples.</p>
-        {% for r in couple.itemsOfKind('RITUAL') %}
-            <div class="cp-item">
-                <div><span class="cp-pill">{{ frequencies[r.category] ?? '' }}</span><strong>{{ r.title }}</strong></div>
-                <form method="post" action="{{ path('app_couple_item_update', {id: r.id}) }}">
-                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                    <button class="cp-x" type="submit" aria-label="Retirer">×</button>
-                </form>
-            </div>
-        {% else %}
-            <p class="cp-mini">Idées : prière du soir, rendez-vous amoureux mensuel, point budget, marche du dimanche.</p>
-        {% endfor %}
-        <form method="post" action="{{ path('app_couple_item_add') }}" style="display: flex; gap: .5rem; margin-top: .75rem; flex-wrap: wrap;">
-            <input type="hidden" name="kind" value="RITUAL"><input type="hidden" name="_csrf_token" value="{{ token }}">
-            <input name="title" class="cp-input" required maxlength="255" placeholder="Ex. : Prier ensemble avant de dormir" style="flex: 1; min-width: 200px;" aria-label="Rituel">
-            <select name="category" class="cp-input" aria-label="Fréquence">{% for k, l in frequencies %}<option value="{{ k }}">{{ l }}</option>{% endfor %}</select>
-            <button class="cp-btn" type="submit">Ajouter</button>
-        </form>
-    </section>
-
-    {# ── Revue de couple ───────────────────── #}
-    <section class="cp-card" id="revue">
-        <h2><i data-lucide="calendar" class="ks-ico" aria-hidden="true"></i> Notre revue de {{ month|format_date(pattern: 'MMMM', locale: 'fr') }}</h2>
-        <p class="cp-sub">À faire ensemble, une fois par mois, dans un moment calme. Chacun peut la compléter.</p>
-        <form method="post" action="{{ path('app_couple_review') }}">
-            {% for key, q in questions %}
-                <div style="margin-bottom: .9rem;">
-                    <label for="r-{{ key }}" style="font-weight: 700;">{{ q[0] }}</label>
-                    <p class="cp-mini" style="margin-bottom: .3rem;">{{ q[1] }}</p>
-                    <textarea id="r-{{ key }}" name="answers[{{ key }}]" class="cp-input" rows="2" style="width: 100%;">{{ review ? review.answers[key] ?? '' }}</textarea>
-                </div>
-            {% endfor %}
-            <input type="hidden" name="_csrf_token" value="{{ token }}">
-            <button class="cp-btn" type="submit">Enregistrer notre revue</button>
-        </form>
-        {% set past = reviews|filter(r => not review or r.id != review.id) %}
-        {% if past|length %}
-            <div style="margin-top: 1.25rem;">
-                <p style="font-weight: 700; margin-bottom: .4rem;">Nos décisions des mois précédents</p>
-                {% for r in past %}<p class="cp-mini" style="padding: .3rem 0; border-top: 1px solid var(--bg-alt);"><strong>{{ r.month|format_date(pattern: 'MMMM y', locale: 'fr')|capitalize }}</strong> : {{ r.answers.decision ?? '—' }}</p>{% endfor %}
-            </div>
-        {% endif %}
-    </section>
-
-    {# ── Réglages ──────────────────────────── #}
-    <section class="cp-card">
-        <h2><i data-lucide="settings" class="ks-ico" aria-hidden="true"></i> Réglages</h2>
-        <form method="post" action="{{ path('app_couple_settings') }}">
-            <label style="display: flex; gap: .6rem; align-items: center; cursor: pointer;">
-                <input type="checkbox" name="shareTests" value="1" {{ sharesTests ? 'checked' }} style="accent-color: var(--primary);">
-                Je partage mes résultats de tests avec {{ partner.displayName }} (rapport croisé)
-            </label>
-            <input type="hidden" name="action" value="share"><input type="hidden" name="_csrf_token" value="{{ token }}">
-            <button class="cp-btn sec" type="submit" style="margin-top: .6rem;">Enregistrer</button>
-        </form>
-        <form method="post" action="{{ path('app_couple_settings') }}" style="margin-top: 1rem;" onsubmit="return confirm('Fermer l\'espace couple ? Tout ce qui est commun (vision, projets, revues) sera supprimé. Vos espaces personnels restent intacts.')">
-            <input type="hidden" name="action" value="dissolve"><input type="hidden" name="_csrf_token" value="{{ token }}">
-            <button type="submit" style="background: none; border: none; color: var(--fg-muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: .85rem;">Fermer l'espace couple</button>
-        </form>
-    </section>
+        <section class="ks-card cs-card" id="reglages">
+            <h2 class="cs-h2"><i data-lucide="settings" class="ks-ico" aria-hidden="true"></i> {{ t('couple.reglages.titre', 'Réglages') }}</h2>
+            <form method="post" action="{{ path('app_couple_settings') }}">
+                <label style="display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; font-size: .92rem;">
+                    <input type="checkbox" name="shareTests" value="1" {{ sharesTests ? 'checked' }} style="accent-color: var(--primary); margin-top: .25rem;">
+                    <span>{{ t('couple.reglages.partage', 'Je partage mes résultats de tests avec {prenom} (rapport croisé)', 'text', {prenom: partnerName}) }}</span>
+                </label>
+                <input type="hidden" name="action" value="share"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit" style="margin-top: .7rem;">{{ t('couple.reglages.enregistrer', 'Enregistrer') }}</button>
+            </form>
+            <form method="post" action="{{ path('app_couple_settings') }}" style="margin-top: 1rem;" onsubmit="return confirm('Fermer l\'espace couple ? Tout ce qui est commun (vision, projets, revues) sera supprimé. Vos espaces personnels restent intacts.')">
+                <input type="hidden" name="action" value="dissolve"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                <button type="submit" class="cs-link">Fermer l'espace couple</button>
+            </form>
+        </section>
+    </div>
 </div>
+
+<script>
+    // Anciens liens (e-mails, notifications) vers des sections déplacées dans L'Atelier ou Le Salon (08/12/2026)
+    (function () {
+        var hash = window.location.hash.slice(1);
+        if (!hash) { return; }
+        var salon = ['theme', 'ritual', 'revue'];
+        var atelier = ['vision', 'value', 'reves', 'project', 'a-vivre', 'vecu'];
+        if (salon.indexOf(hash) !== -1) {
+            window.location.replace('{{ path('app_couple_salon')|e('js') }}#' + hash);
+        } else if (atelier.indexOf(hash) !== -1 || hash.indexOf('reve-') === 0) {
+            window.location.replace('{{ path('app_couple_workshop')|e('js') }}#' + hash);
+        }
+    })();
+</script>
 {% endblock %}

@@ -113,6 +113,8 @@ class CoupleTest extends WebTestCase
         $this->assertTrue($entitlements->isPro($a));
         $this->assertTrue($entitlements->isPro($b), 'Un seul paiement Duo rend les deux conjoints PRO');
         $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('main', 'Aujourd\'hui, à deux');
+        $this->client->request('GET', '/couple/atelier');
         $this->assertSelectorTextContains('main', 'Notre vision commune');
     }
 
@@ -131,7 +133,7 @@ class CoupleTest extends WebTestCase
     {
         [$couple, $a, $b] = $this->activeCouple();
         $this->client->loginUser($a);
-        $crawler = $this->client->request('GET', '/couple');
+        $crawler = $this->client->request('GET', '/couple/atelier');
         $token = $crawler->filter('form[action="/couple/vision"] input[name=_csrf_token]')->attr('value');
 
         $this->client->request('POST', '/couple/vision', ['vision' => 'Un foyer ouvert', 'verse' => 'Josué 24:15', '_csrf_token' => $token]);
@@ -139,12 +141,22 @@ class CoupleTest extends WebTestCase
         $this->client->request('POST', '/couple/elements', ['kind' => 'THEME', 'category' => 'FINANCES', '_csrf_token' => $token]);
         $this->client->request('POST', '/couple/revue', ['answers' => ['decision' => 'Un rendez-vous par mois'], '_csrf_token' => $token]);
 
-        // Le conjoint voit et modifie les mêmes éléments
+        $this->assertResponseRedirects('/couple/salon#revue');
+
+        // Le conjoint voit et modifie les mêmes éléments : la vision et le fil « Entre nous » sur l'accueil,
+        // les projets dans L'Atelier, les thèmes et la revue dans Le Salon (refonte du 08/12/2026)
         $this->client->loginUser($b);
-        $crawler = $this->client->request('GET', '/couple');
-        $this->assertSelectorTextContains('main', 'Un foyer ouvert');
-        $this->assertSelectorTextContains('main', 'Acheter notre maison');
-        $this->assertSelectorTextContains('main', 'Finances');
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#accueil', 'Un foyer ouvert');
+        $this->assertSelectorTextContains('#accueil', 'Josué 24:15');
+        $this->assertSelectorTextContains('#entre-nous', 'Acheter notre maison');
+        $this->assertSelectorTextContains('#entre-nous', 'Un rendez-vous par mois');
+        $this->client->request('GET', '/couple/salon');
+        $this->assertSelectorTextContains('#theme', 'Finances');
+        $this->assertSelectorTextContains('#revue', 'Un rendez-vous par mois');
+        $crawler = $this->client->request('GET', '/couple/atelier');
+        $this->assertSelectorTextContains('#project', 'Nos projets communs');
+        $this->assertSelectorTextContains('#reves', 'Acheter notre maison');
         $project = $this->em()->getRepository(CoupleItem::class)->findOneBy(['couple' => $couple, 'kind' => 'PROJECT']);
         $tokenB = $crawler->filter('form[action="/couple/vision"] input[name=_csrf_token]')->attr('value');
         $this->client->request('POST', '/couple/elements/'.$project->getId(), ['progress' => 40, '_csrf_token' => $tokenB]);
@@ -154,7 +166,7 @@ class CoupleTest extends WebTestCase
         // Un autre couple ne peut pas y toucher
         [, $other] = $this->activeCouple();
         $this->client->loginUser($other);
-        $crawler = $this->client->request('GET', '/couple');
+        $crawler = $this->client->request('GET', '/couple/atelier');
         $tokenO = $crawler->filter('form[action="/couple/vision"] input[name=_csrf_token]')->attr('value');
         $this->client->request('POST', '/couple/elements/'.$project->getId(), ['action' => 'delete', '_csrf_token' => $tokenO]);
         $this->assertResponseStatusCodeSame(404);
@@ -165,14 +177,14 @@ class CoupleTest extends WebTestCase
     {
         [$couple, $a, $b] = $this->activeCouple();
         $this->client->loginUser($a);
-        $crawler = $this->client->request('GET', '/couple');
+        $crawler = $this->client->request('GET', '/couple/atelier');
         $this->assertSelectorTextContains('#reves', 'Nos rêves à deux');
         $this->assertSelectorExists('#project'); // les projets restent en place
         $token = $crawler->filter('form[action="/couple/vision"] input[name=_csrf_token]')->attr('value');
 
         $this->client->request('POST', '/couple/elements', ['kind' => 'TRIP', 'title' => 'Voir Kribi ensemble', 'place' => 'Kribi, Cameroun',
             'period' => 'été 2027', 'budget' => '900 000 FCFA', 'category' => 'LIVED', '_csrf_token' => $token]);
-        $this->assertResponseRedirects('/couple#reves');
+        $this->assertResponseRedirects('/couple/atelier#reves');
         $trip = $this->em()->getRepository(CoupleItem::class)->findOneBy(['couple' => $couple, 'kind' => 'TRIP']);
         $this->assertSame('LIVED', $trip->getCategory(), 'la catégorie envoyée s\'applique');
         $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['category' => 'DREAM', '_csrf_token' => $token]);
@@ -182,13 +194,15 @@ class CoupleTest extends WebTestCase
         $notes = $this->em()->getRepository(\App\Notification\Entity\Notification::class)->findBy(['user' => $b]);
         $this->assertContains('Un nouveau voyage à deux', array_map(fn ($n) => $n->getTitle(), $notes));
         $this->client->loginUser($b);
-        $crawler = $this->client->request('GET', '/couple');
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('#entre-nous', 'Voir Kribi ensemble');
+        $crawler = $this->client->request('GET', '/couple/atelier');
         $this->assertSelectorTextContains('#reves', 'Voir Kribi ensemble');
         $this->assertSelectorTextContains('#reves', 'Kribi, Cameroun · été 2027 · budget 900 000 FCFA');
         $this->assertSelectorTextContains('#reves', 'Un cours de danse');
         $tokenB = $crawler->filter('form[action="/couple/vision"] input[name=_csrf_token]')->attr('value');
         $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['category' => 'PLANNED', '_csrf_token' => $tokenB]);
-        $this->assertResponseRedirects('/couple#reve-'.$trip->getId());
+        $this->assertResponseRedirects('/couple/atelier#reve-'.$trip->getId());
         $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['category' => 'LIVED', '_csrf_token' => $tokenB]);
         $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['memory' => "La plage au lever du soleil.\nMerci Seigneur.", '_csrf_token' => $tokenB]);
         $this->em()->clear();
@@ -198,9 +212,12 @@ class CoupleTest extends WebTestCase
         $notesA = $this->em()->getRepository(\App\Notification\Entity\Notification::class)->findBy(['user' => $a]);
         $this->assertContains('Un rêve vécu ensemble', array_map(fn ($n) => $n->getTitle(), $notesA));
 
+        $this->client->request('GET', '/couple/atelier');
+        $this->assertSelectorTextContains('#vecu + .cs-memory', 'Voir Kribi ensemble');
+        $this->assertSelectorTextContains('.cs-memory', 'La plage au lever du soleil.');
+        // Le souvenir s'inscrit aussi dans « Notre livre de bord » de l'accueil
         $this->client->request('GET', '/couple');
-        $this->assertSelectorTextContains('#vecu + .cp-memory', 'Voir Kribi ensemble');
-        $this->assertSelectorTextContains('.cp-memory', 'La plage au lever du soleil.');
+        $this->assertSelectorTextContains('#livre-de-bord', 'La plage au lever du soleil.');
 
         // Un statut inconnu est ignoré
         $this->client->request('POST', '/couple/elements/'.$trip->getId(), ['category' => 'HAVE', '_csrf_token' => $tokenB]);

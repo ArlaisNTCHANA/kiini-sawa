@@ -27,6 +27,35 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Espace couple : un vrai espace à deux (refonte) — pas encore déployé
+
+Constat du fondateur : l'espace couple est « très plat ». Proposition validée : « A à F OK, avec C2 ».
+- **A. Accueil du couple** (`/couple`, `couple/dashboard.html.twig`) : deux monogrammes, prénoms, « ensemble depuis »,
+  flamme commune, vision et verset du foyer en grand (ou invitation à l'écrire).
+- **B. « Aujourd'hui, à deux »** : la seule action principale de la page (`CoupleHomeService::today`) : confirmer une
+  retraite, valider le jour du défi, l'étape de méditation, la revue du mois (dès le 20), commencer un défi ; sinon
+  « en attente de {conjoint} » ou « tout est vécu ». Les deux conjoints côte à côte (fait / pas encore).
+- **C2. « Entre nous »** : fil des 6 derniers moments (`CoupleHomeService::moments`) et « Un mot pour {conjoint} ».
+  Les signaux sont désormais **gardés** : entité `CoupleSignal`, migration `Version20261208211329` (nouvelle table
+  seulement), enregistrés par `CoupleSanctuaryService::sendPing` (site et appli). L'API mobile ne change pas.
+- **D. Les pièces deviennent des pages** : `/couple/atelier` (vision, verset, valeurs, projets, rêves, souvenirs) et
+  `/couple/salon` (thèmes, rituels, revue, décisions passées). Les formulaires postent aux mêmes adresses et reviennent
+  sur la bonne page ; les notifications pointent vers `/couple/atelier#reves` et `/couple/salon#revue` ; les anciens
+  liens `/couple#…` sont renvoyés par un petit script. « Notre livre de bord » (3 derniers souvenirs) sur l'accueil.
+- **E. Visuels** : composants `ks-`, styles communs `couple/_styles.html.twig` (variables seulement : plus de rose en
+  dur ni de « × »), formulaires repliés (« Ajouter un projet »…), barres d'avancement, cartes de rêves, souvenirs en
+  carnet. Pages « commencer », « en attente » (plus de « il (elle) »), « verrouillé », « invitation » refaites.
+  `couple/sanctuary/_home.html.twig` supprimé (remplacé par l'accueil).
+- **F.** Textes nouveaux ou déplacés par `t()` (codes `couple.accueil.*`, `couple.aujourdhui.*`, `couple.moment.*`…).
+- Rien de supprimé : tous les champs et actions de l'ancienne page sont dans L'Atelier ou Le Salon.
+- Tests : `CoupleTest` et `CoupleSanctuaryWebTest` adaptés, plus `testTodayCardFollowsTheChallengeAndTheWordAppearsBetweenUs`
+  et le signal retrouvé dans « Entre nous ». Vérifié dans le navigateur local (ordinateur et téléphone) avec deux comptes
+  d'essai locaux. Suite complète : 801 OK.
+- **Pièges** : la date d'un mot laissé dans un défi est approchée (pas d'heure par conjoint : jour validé à deux, sinon
+  jour prévu du défi). Au déploiement, la migration crée la table `couple_signal` ; les signaux envoyés avant ne sont
+  pas dans le fil.
+- Reste possible (non demandé) : montrer « Entre nous » dans l'appli mobile (il faudrait l'ajouter à l'API).
+
 ## 08/12/2026 — Politique de confidentialité v5 : les proches invités — déployé
 
 Demande du fondateur : ajouter la ligne sur les adresses des proches invités. Nouveau code `legal.confidentialite_v5`

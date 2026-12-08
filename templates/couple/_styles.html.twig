@@ -1,0 +1,51 @@
+{# Styles communs de l'espace couple (refonte du 08/12/2026) : accueil, L'Atelier, Le Salon. Couleurs : variables de la palette seulement. #}
+<style>
+    .cs-wrap { max-width: var(--page-wide); margin: 0 auto; padding: 2rem 1.25rem 8rem; }
+    .cs-wrap--narrow { max-width: var(--page-standard); }
+    .cs-card { margin-bottom: 1.25rem; }
+    .cs-card > h2, .cs-h2 { font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 .3rem; display: flex; align-items: center; gap: .5rem; }
+    .cs-card > h2 .ks-ico, .cs-h2 .ks-ico { color: var(--couple); }
+    .cs-h3 { font-family: var(--font-serif); font-size: 1.08rem; margin: 1.6rem 0 .2rem; display: flex; align-items: center; gap: .45rem; padding-top: 1.2rem; border-top: 1px solid var(--bg-alt); }
+    .cs-h3 .ks-ico { color: var(--couple); }
+    .cs-sub { color: var(--fg-muted); font-size: .9rem; margin-bottom: 1rem; line-height: 1.55; }
+    .cs-mini { font-size: .8rem; color: var(--fg-muted); }
+    .cs-input { padding: .6rem .8rem; border: 1.5px solid var(--border); border-radius: var(--r-md); font: inherit; font-size: .9rem; background: var(--card-bg); color: var(--fg); min-width: 0; }
+    .cs-input:focus { outline: none; border-color: var(--couple); }
+    .cs-form { display: grid; grid-template-columns: 1fr; gap: .5rem; margin-top: .6rem; }
+    .cs-form > * { min-width: 0; }
+    @media (min-width: 640px) { .cs-form { grid-template-columns: repeat(3, 1fr); } .cs-form .cs-span2 { grid-column: span 2; } .cs-form .cs-full { grid-column: 1 / -1; } }
+    .cs-fold { margin-top: .9rem; }
+    .cs-fold > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; font-size: .88rem; font-weight: 700; color: var(--couple); }
+    .cs-fold > summary::-webkit-details-marker { display: none; }
+    .cs-fold[open] > summary { margin-bottom: .2rem; }
+    .cs-link { background: none; border: none; padding: 0; font: inherit; font-size: .8rem; color: var(--fg-muted); text-decoration: underline; cursor: pointer; }
+    .cs-icon-btn { background: none; border: none; color: var(--fg-subtle); cursor: pointer; padding: .25rem; border-radius: var(--r-sm); display: inline-flex; }
+    .cs-icon-btn:hover { color: var(--danger); background: var(--bg-alt); }
+    .cs-icon-btn .ks-ico { width: 16px; height: 16px; }
+
+    /* Monogrammes : deux cercles qui se croisent */
+    .cs-duo { display: inline-flex; }
+    .cs-avatar { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem; border: 3px solid var(--card-bg); background: var(--couple-soft); color: var(--couple); flex-shrink: 0; }
+    .cs-avatar--b { background: var(--gold-soft); color: var(--accent); margin-left: -.8rem; }
+    .cs-avatar--sm { width: 1.9rem; height: 1.9rem; font-size: .85rem; border-width: 2px; }
+    .cs-avatar--big { width: 4.2rem; height: 4.2rem; font-size: 1.7rem; border-width: 4px; }
+    .cs-avatar--big.cs-avatar--b { margin-left: -1.2rem; }
+
+    /* Pastilles de couleur couple */
+    .cs-pill { display: inline-flex; align-items: center; gap: .25rem; font-size: .72rem; font-weight: 700; padding: .15rem .55rem; border-radius: var(--r-full); background: var(--couple-soft); color: var(--couple); }
+    .cs-pill .ks-ico { width: 12px; height: 12px; }
+    .cs-pill--muted { background: var(--bg-alt); color: var(--fg-muted); }
+    .cs-pill--green { background: var(--primary-soft); color: var(--primary-dark); }
+    .cs-pill--gold { background: var(--gold-soft); color: var(--accent); }
+
+    /* Liste d'éléments */
+    .cs-item { border-top: 1px solid var(--bg-alt); padding: .9rem 0; display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+    .cs-item:first-of-type { border-top: none; }
+    .cs-item__body { flex: 1; min-width: 0; }
+    .cs-bar { height: 6px; border-radius: var(--r-full); background: var(--bg-alt); overflow: hidden; margin: .45rem 0 .2rem; max-width: 22rem; }
+    .cs-bar span { display: block; height: 100%; background: var(--couple); border-radius: var(--r-full); }
+
+    /* Souvenirs : le livre de bord */
+    .cs-memory { border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 var(--r-md) var(--r-md) 0; padding: .9rem 1.1rem; margin-top: .75rem; }
+    .cs-memory__text { margin: .45rem 0 .1rem; font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.6; color: var(--fg); }
+</style>

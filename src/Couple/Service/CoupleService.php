@@ -177,7 +177,7 @@ final class CoupleService
     private function notifyDream(CoupleItem $item, User $by, string $title, string $message, string $dedupeKey): void
     {
         if ($partner = $item->getCouple()->partnerOf($by)) {
-            $this->notifier->notify($partner, NotificationType::COUPLE_SANCTUARY, $title, $message, '/couple#reves', $dedupeKey);
+            $this->notifier->notify($partner, NotificationType::COUPLE_SANCTUARY, $title, $message, '/couple/atelier#reves', $dedupeKey);
         }
     }
 
@@ -239,7 +239,7 @@ final class CoupleService
         $this->em->flush();
         if ($partner = $couple->partnerOf($by)) {
             $this->notifier->notify($partner, NotificationType::MONTHLY_REVIEW_REMINDER, 'Revue de couple mise à jour',
-                $by->getDisplayName().' a complété votre revue de couple du mois. Prenez un moment pour la relire ensemble.', '/couple#revue', 'revue-couple '.$review->getId().' '.date('Y-m-d'));
+                $by->getDisplayName().' a complété votre revue de couple du mois. Prenez un moment pour la relire ensemble.', '/couple/salon#revue', 'revue-couple '.$review->getId().' '.date('Y-m-d'));
         }
 
         return $review;
