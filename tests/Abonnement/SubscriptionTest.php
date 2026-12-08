@@ -299,6 +299,32 @@ class SubscriptionTest extends WebTestCase
         $this->assertTrue($reminders->subscriptionEnding($user, $end->modify('-7 days')), 'Rappel 7 jours avant la fin (pas de renouvellement automatique)');
     }
 
+    /** Le lendemain de la fin de l'essai, sans abonnement : un seul e-mail « Votre essai PRO est terminé » (08/12/2026). */
+    public function testTrialEndedEmailTheDayAfterWithoutSubscription(): void
+    {
+        $user = $this->createUser();
+        $this->entitlements()->startTrial($user);
+        $end = new \DateTimeImmutable('-1 day');
+        $user->getSubscription()->setTrialEndAt(\DateTime::createFromImmutable($end));
+        $this->em()->flush();
+        $this->assertFalse($this->entitlements()->isPro($user), 'Essai fini, pas d\'abonnement');
+
+        $reminders = static::getContainer()->get(ReminderService::class);
+        $today = new \DateTimeImmutable('today');
+        $this->assertFalse($reminders->trialEnded($user, $today->modify('-1 day')), 'Pas le jour même');
+        $this->assertTrue($reminders->trialEnded($user, $today));
+        $email = $this->lastEmail();
+        $this->assertSame('Votre essai PRO est terminé', $email->getSubject());
+        $this->assertStringContainsString('est gardé', (string) $email->getHtmlBody());
+        $this->assertSame('trial_ended', \App\Notification\Service\EmailRules::keyForNotification(\App\Notification\Enum\NotificationType::TRIAL_ENDING, null, 'essai-termine '.$end->format('Y-m-d')));
+        $this->assertFalse($reminders->trialEnded($user, $today), 'Une seule fois');
+
+        $pro = $this->createUser(pro: true);
+        $pro->getSubscription()->setTrialEndAt(\DateTime::createFromImmutable($end));
+        $this->em()->flush();
+        $this->assertFalse($reminders->trialEnded($pro, $today), 'Rien pour qui a pris un abonnement');
+    }
+
     public function testPublicLandingShowsBothCurrencies(): void
     {
         $this->client->request('GET', '/');

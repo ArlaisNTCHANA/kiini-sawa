@@ -184,6 +184,33 @@ class TipSenderTest extends WebTestCase
         }
     }
 
+    /** Les fonctions récentes (Bible, Intendance, Agenda, Mes livres, couple, installation) sont présentées aussi (08/12/2026). */
+    public function testRecentFeaturesAreIntroducedToo(): void
+    {
+        static::createClient();
+        $before = $this->onlyTips(['bible', 'intendance', 'agenda', 'livres', 'couple', 'installer']);
+        try {
+            foreach (array_keys(TipCatalog::TIPS) as $code) {
+                foreach (['titre', 'texte', 'bouton'] as $part) {
+                    $this->assertArrayHasKey('astuce.'.$code.'.'.$part, TipCatalog::defaults(), 'Texte manquant pour '.$code);
+                }
+            }
+            $user = $this->createUser(pro: true);
+            foreach (['bible', 'intendance', 'agenda', 'livres', 'couple', 'installer'] as $code) {
+                $this->assertFalse($this->tips()->hasUsed($user, $code), $code);
+            }
+            $base = $this->base();
+            $this->assertTrue($this->tips()->sendFor($user, $base));
+            $this->assertSame(TipCatalog::defaults()['astuce.bible.titre'], $this->lastEmail()->getSubject());
+            $this->assertStringContainsString('Choisir un plan de lecture', (string) $this->lastEmail()->getHtmlBody());
+
+            $this->dateNotifications($user, NotificationType::TIP, $base);
+            $this->assertSame('intendance', $this->tips()->nextTip($user, $base->modify('+'.TipSender::INTERVAL_DAYS.' days')));
+        } finally {
+            $this->restoreTips($before);
+        }
+    }
+
     public function testAdminChoosesWhichTipsAreSent(): void
     {
         static::createClient();

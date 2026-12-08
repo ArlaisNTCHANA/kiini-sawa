@@ -23,6 +23,7 @@ Chaque email contient un lien signé de désabonnement en un clic (sans connexio
 | Revue hebdomadaire | Le jour choisi (dimanche par défaut), si la revue de la semaine n'est pas faite | Oui |
 | Revue mensuelle | Du 1er au 3 du mois, si la revue du mois précédent n'est pas faite | Oui |
 | Rituels oubliés | Aucun rituel quotidien coché depuis 3 jours (au plus une fois par semaine) | Oui |
+| Essai terminé (`trialEnded`, 08/12/2026) | Le lendemain de la fin de l'essai PRO (réglable), si pas d'abonnement ; e-mail `trial_ended` (type `TRIAL_ENDING`, clé « essai-termine AAAA-MM-JJ ») | Oui (Admin › Les e-mails) |
 | Échéances | 7 jours avant l'échéance d'un objectif, axe ou projet | Oui |
 | Partenaire inactif | Partenaire sans activité depuis 7 jours (une fois par semaine et par partenaire) | Oui |
 | Anniversaire (`BIRTHDAY`, `BirthdayGreeter`) | Le jour de l'anniversaire (29 février fêté le 28 les années non bissextiles) : e-mail + notification + téléphone « Une nouvelle année de vie commence… », lien vers le Plan de Vie ; clé `anniversaire AAAA` | Oui (`notifyBirthday`, lien de désabonnement) |
@@ -67,8 +68,11 @@ Gabarits : `templates/notification/email/onboarding/`. Envoi quotidien via `app:
 
 `Service/TipSender` (envoi) et `Service/TipCatalog` (liste, textes modifiables dans Admin › Textes du site, codes
 `astuce.*`). Une fonction que le membre **n'a jamais utilisée**, dans un e-mail court avec un seul bouton. Ordre :
-revue de la semaine, tests, Boussole 360, feedback nourricier, Partenaire de Redevabilité, journal, Académie (s'il y a
-un parcours publié), défis (s'il y a un défi publié et pas terminé).
+revue de la semaine, tests, Boussole 360, la Bible (plans de lecture), feedback nourricier, Partenaire de Redevabilité,
+journal, Académie (s'il y a un parcours publié), défis (s'il y a un défi publié et pas terminé), puis (ajoutés le
+08/12/2026) Plan d'Intendance, Agenda, Mes livres, espace couple, installer l'application. « Déjà utilisé » se lit dans
+les données : surlignage ou plan de lecture, élément d'intendance, tâche d'agenda, livre, espace couple, téléphone
+autorisé ou appli mobile connectée. Un nouveau message est actif par défaut (la configuration garde les codes décochés).
 
 - À partir du 15e jour après l'inscription (après les e-mails d'accueil), puis au plus un message tous les 14 jours ;
   jamais deux fois le même (clé « astuce <code> »).

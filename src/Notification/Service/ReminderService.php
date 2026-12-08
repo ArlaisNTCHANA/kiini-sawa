@@ -29,6 +29,7 @@ final class ReminderService
         private readonly OnboardingSequence $onboarding,
         private readonly \App\Defis\Service\ChallengeService $challenges,
         private readonly ?EmailSettings $emailSettings = null,
+        private readonly ?\App\Abonnement\Service\Entitlements $entitlements = null,
     ) {
     }
 
@@ -61,6 +62,7 @@ final class ReminderService
                 $sent['échéances'] += $this->deadlines($user, $today);
                 $sent['partenaires'] += $this->partners($user, $today);
                 $sent['fin d\'essai ou d\'abonnement'] += (int) $this->subscriptionEnding($user, $today);
+                $sent['fin d\'essai ou d\'abonnement'] += (int) $this->trialEnded($user, $today);
             }
             $lastId = (int) max($ids);
             $this->em->clear();
@@ -228,6 +230,27 @@ final class ReminderService
             : $this->notifier->notify($user, NotificationType::SUBSCRIPTION_ENDING, 'Votre abonnement PRO se termine dans '.$before.' jour'.($before > 1 ? 's' : ''),
                 'Votre accès PRO se termine le '.$end->format('d/m/Y').'. Pour continuer sans interruption, renouvelez dès maintenant depuis votre espace abonnement (virement, Mobile Money ou espèces) : les jours restants sont conservés.',
                 '/abonnement', 'fin '.$end->format('Y-m-d'));
+    }
+
+    /**
+     * Le lendemain de la fin de l'essai PRO (délai réglable), si le membre n'a pas pris d'abonnement : ce qu'il garde,
+     * ce qui passe en lecture limitée, comment continuer (08/12/2026). Une seule fois par essai (clé « essai-termine … »).
+     */
+    public function trialEnded(User $user, \DateTimeImmutable $today): bool
+    {
+        $sub = $user->getSubscription();
+        $end = $sub?->getTrialEndAt();
+        if (null === $end || \in_array('ROLE_ADMIN', $user->getRoles(), true) || $this->entitlements?->isPro($user)) {
+            return false;
+        }
+        $daysSince = (int) \DateTimeImmutable::createFromInterface($end)->setTime(0, 0)->diff($today->setTime(0, 0))->format('%r%a');
+        if ($daysSince !== $this->delay('trial_ended', 'jours', 1)) {
+            return false;
+        }
+
+        return $this->notifier->notify($user, NotificationType::TRIAL_ENDING, 'Votre essai PRO est terminé',
+            'Tout ce que vous avez écrit pendant l\'essai est gardé. Votre Plan de Vie et vos revues de la semaine restent gratuits. Vos plans de Croissance, Développement personnel, Hygiène de vie, Intendance et Transmission sont maintenant en lecture limitée : vous les retrouvez en entier avec une formule PRO, à partir de quelques centimes par jour (virement, Mobile Money ou espèces).',
+            '/abonnement', 'essai-termine '.$end->format('Y-m-d'));
     }
 
     /** Rappel du matin sur le téléphone : les rituels du jour (seulement si l'utilisateur a autorisé les notifications). */

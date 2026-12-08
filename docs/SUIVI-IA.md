@@ -27,6 +27,24 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — « Saviez-vous que… » : six nouvelles fonctions ; e-mail « Votre essai PRO est terminé » — pas encore déployé
+
+Demande du fondateur : une série « Saviez-vous… » pour les nouveautés et les fonctions peu utilisées ; savoir s'il y a
+des e-mails pour les comptes inactifs et à l'approche de la fin d'essai.
+- **Constat** : les « Saviez-vous que… » existaient (8 messages, 24/11, `TipSender`). Comptes inactifs : lettres d'Arlais
+  « 14 jours » et « 45 jours sans visite » (actives depuis le 04/12), plus de « Saviez-vous » après 60 jours. Essai :
+  e-mail J9 (pendant l'essai) et « se termine dans 3 jours » ; **rien quand l'essai se termine**.
+- **Fait** : `TipCatalog` + `TipSender::hasUsed` : `bible` (après la Boussole), `intendance`, `agenda`, `livres`,
+  `couple`, `installer` (textes `astuce.*` modifiables, cases dans Admin › Réglages de l'application, actives par défaut).
+  `ReminderService::trialEnded` : le lendemain de la fin de l'essai, sans abonnement, « Votre essai PRO est terminé »
+  (ce qui est gardé, ce qui passe en lecture limitée). E-mail `trial_ended` dans `EmailCatalog` et `EmailRules` (délai
+  réglable, coupable, réécrivable) ; même type `TRIAL_ENDING`, reconnu par sa clé « essai-termine ».
+- **Pièges** : le message `livres` suppose « Mes livres » en ligne (commits antérieurs au déploiement de la
+  Bibliothèque du 08/12, donc normalement déjà en production). Si le fondateur a créé dans l'admin
+  un e-mail automatique « Jours après la fin de l'essai », il ferait doublon : en couper un des deux.
+- Tests : `TipSenderTest::testRecentFeaturesAreIntroducedToo`, `SubscriptionTest::testTrialEndedEmailTheDayAfterWithoutSubscription`.
+- Reste ouvert (proposé, non décidé) : un encart « Saviez-vous que… » dans l'application, sur l'accueil.
+
 ## 08/12/2026 — Formation « Sous pression » : livret, deux présentations, manuel et guide — envoyés dans Admin › Bibliothèque
 
 Décision du fondateur : mêmes supports que la productivité (livret, Lunch & Learn 1 h, Master Class « Une journée »,

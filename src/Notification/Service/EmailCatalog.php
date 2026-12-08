@@ -93,6 +93,8 @@ final class EmailCatalog
 
             'trial' => ['group' => 'paiement', 'label' => 'Fin de l\'essai dans 3 jours', 'when' => 'Trois jours avant la fin de l\'essai PRO.']
                 + $notice('Votre essai PRO se termine dans 3 jours', 'Vos plans de Croissance, Développement personnel, Hygiène de vie, Intendance et Transmission passeront en lecture limitée. Gardez tout en choisissant une formule PRO, à partir de quelques centimes par jour. Rien ne vous sera prélevé automatiquement : sans choix de votre part, vous gardez simplement l\'accès gratuit.', '/abonnement'),
+            'trial_ended' => ['group' => 'paiement', 'label' => 'Essai terminé', 'when' => 'Le lendemain de la fin de l\'essai PRO, s\'il n\'a pas pris d\'abonnement.']
+                + $notice('Votre essai PRO est terminé', 'Tout ce que vous avez écrit pendant l\'essai est gardé. Votre Plan de Vie et vos revues de la semaine restent gratuits. Vos plans de Croissance, Développement personnel, Hygiène de vie, Intendance et Transmission sont maintenant en lecture limitée : vous les retrouvez en entier avec une formule PRO, à partir de quelques centimes par jour (virement, Mobile Money ou espèces).', '/abonnement'),
             'ending' => ['group' => 'paiement', 'label' => 'Fin d\'abonnement dans 7 jours', 'when' => 'Sept jours avant la fin d\'un abonnement PRO.']
                 + $notice('Votre abonnement PRO se termine dans 7 jours', 'Pour continuer sans interruption, renouvelez dès maintenant depuis votre espace abonnement (virement, Mobile Money ou espèces) : les jours restants sont conservés.', '/abonnement'),
             'paid' => ['group' => 'paiement', 'label' => 'Paiement validé', 'when' => 'Quand vous validez un paiement dans Admin › Paiements.']

@@ -73,6 +73,8 @@ final class EmailRules
             // Abonnement et paiements
             'trial' => ['editable' => true, 'fields' => self::NOTICE, 'button' => 'actionUrl', 'automatic' => true,
                 'params' => ['jours' => ['Jours avant la fin de l\'essai', 3, 1, 13]], 'when' => '{jours} jours avant la fin de l\'essai PRO.'],
+            'trial_ended' => ['editable' => true, 'fields' => self::NOTICE, 'button' => 'actionUrl', 'automatic' => true,
+                'params' => ['jours' => ['Jours après la fin de l\'essai', 1, 0, 30]], 'when' => '{jours} jour(s) après la fin de l\'essai PRO, s\'il n\'a pas pris d\'abonnement.'],
             'ending' => ['editable' => true, 'fields' => self::NOTICE, 'button' => 'actionUrl', 'automatic' => true,
                 'params' => ['jours' => ['Jours avant la fin de l\'abonnement', 7, 1, 30]], 'when' => '{jours} jours avant la fin d\'un abonnement PRO.'],
             'paid' => ['locked' => self::LOCK_PAYMENT, 'editable' => true, 'fields' => self::NOTICE, 'required' => ['message'], 'button' => 'actionUrl'],
@@ -162,6 +164,11 @@ final class EmailRules
         // Lettre d'Arlais (clé « lettre-<id>-… ») : même e-mail automatique, compté et visible dans les envois (04/12/2026)
         if (null !== $notificationKey && str_starts_with($notificationKey, 'lettre-')) {
             return 'auto_'.(int) substr($notificationKey, 7);
+        }
+
+        // Essai terminé (08/12/2026) : même type que « fin de l'essai dans 3 jours », e-mail distinct
+        if (NotificationType::TRIAL_ENDING === $type && null !== $notificationKey && str_starts_with($notificationKey, 'essai-termine')) {
+            return 'trial_ended';
         }
 
         return match ($type) {

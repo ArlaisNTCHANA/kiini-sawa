@@ -5,17 +5,25 @@ namespace App\Notification\Service;
 use App\Abonnement\Service\Entitlements;
 use App\Academie\Entity\Course;
 use App\Academie\Entity\CourseEnrollment;
+use App\Bible\Entity\BibleHighlight;
+use App\Bible\Entity\ReadingPlanProgress;
 use App\Bilan\Entity\WeeklyReview;
 use App\Boussole\Entity\BoussoleResult;
 use App\Compte\Entity\User;
+use App\Couple\Entity\Couple;
 use App\Contenu\Service\SiteTexts;
 use App\Defis\Entity\Challenge;
 use App\Defis\Entity\ChallengeParticipant;
 use App\Feedback\Entity\FeedbackRequest;
 use App\Journal\Entity\ReflectionNote;
+use App\Livres\Entity\Book;
+use App\Mobile\Entity\MobileToken;
 use App\Notification\Entity\Notification;
+use App\Notification\Entity\PushSubscription;
 use App\Notification\Enum\NotificationType;
 use App\Personnalite\Entity\Assessment;
+use App\PlanDIntendance\Entity\StewardshipItem;
+use App\Planner\Entity\PlannerTask;
 use App\Social\Entity\AccountabilityCommitment;
 use App\Social\Entity\Connection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -212,6 +220,12 @@ final class TipSender
             'journal' => $count(ReflectionNote::class, ['user' => $user]) > 0,
             'academie' => $count(CourseEnrollment::class, ['user' => $user]) > 0,
             'defis' => $count(ChallengeParticipant::class, ['user' => $user]) > 0,
+            'bible' => $count(ReadingPlanProgress::class, ['user' => $user]) + $count(BibleHighlight::class, ['user' => $user]) > 0,
+            'intendance' => $count(StewardshipItem::class, ['user' => $user]) > 0,
+            'agenda' => $count(PlannerTask::class, ['user' => $user]) > 0,
+            'livres' => $count(Book::class, ['user' => $user]) > 0,
+            'couple' => $count(Couple::class, ['partnerA' => $user]) + $count(Couple::class, ['partnerB' => $user]) > 0,
+            'installer' => $count(PushSubscription::class, ['user' => $user]) + $count(MobileToken::class, ['user' => $user]) > 0,
             default => true,
         };
     }
