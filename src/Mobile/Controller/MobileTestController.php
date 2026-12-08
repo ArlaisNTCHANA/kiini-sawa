@@ -5,6 +5,7 @@ namespace App\Mobile\Controller;
 use App\Abonnement\Service\Entitlements;
 use App\Compte\Entity\User;
 use App\Mobile\Service\MobileTestSerializer;
+use App\Personnalite\Entity\PersonalityQuestion;
 use App\Personnalite\Entity\Assessment;
 use App\Personnalite\Entity\ProfileTest;
 use App\Personnalite\Psychometrie\AssessmentService;
@@ -99,7 +100,17 @@ final class MobileTestController extends AbstractController
         // Auto-évaluations (EQUILIBRE / HYGIENE)
         if (\in_array($slug, ['equilibre', 'hygiene'], true)) {
             $type = strtoupper($slug);
-            $calculated = $this->scoreService->calculate($type, $answers);
+            // Anciennes versions de l'appli : « hygiene:12 » (identifiant de la question) au lieu de sa catégorie.
+            $normalized = [];
+            foreach ($answers as $key => $value) {
+                $key = (string) $key;
+                $bare = str_contains($key, ':') ? substr($key, strrpos($key, ':') + 1) : $key;
+                if (ctype_digit($bare) && ($q = $this->em->getRepository(PersonalityQuestion::class)->find((int) $bare)) && $q->getTestType() === $type) {
+                    $bare = (string) $q->getCategory();
+                }
+                $normalized[$bare] = $value;
+            }
+            $calculated = $this->scoreService->calculate($type, $normalized);
 
             $profileTest = new ProfileTest();
             $profileTest->setUser($user);

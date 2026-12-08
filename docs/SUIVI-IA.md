@@ -38,7 +38,9 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - Anciens résultats : gardés tels quels et lus avec `EQUILIBRE_HUIT_DOMAINES` (`equilibreKeysOf`) ; « Mon évolution »
   ne compare que des passations du même questionnaire. Le rapport dit « sept cercles » ou « huit domaines » selon le cas.
 - Bug corrigé au passage : les réponses envoyées par l'appli (« equilibre:dieu ») n'étaient pas reconnues (tout à 5).
-  Le test Hygiène de Vie dans l'appli (« hygiene:ID ») semble avoir le même défaut : non corrigé, à vérifier.
+  Même défaut pour Hygiène de Vie dans l'appli (« hygiene:ID » : aucune réponse comptée, tous les axes à 5), corrigé :
+  l'API envoie désormais « hygiene:<catégorie> », et le serveur traduit encore l'ancien « hygiene:<identifiant> »
+  (`MobileTestController::submit`). Test : `MobileTestTest::testSelfAssessmentAnswersFromTheAppAreScored`.
 - Tests : `ScaleAnswersTest` (sept cercles, réponses de l'appli, ancien résultat). Migration essayée sur la base locale.
 
 ## 08/12/2026 — Plan d'Intendance : les sept champs revus par le fondateur (chapitre 18 et site)

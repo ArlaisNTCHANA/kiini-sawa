@@ -177,6 +177,7 @@ class PersonalityScoreService
         $subthemeValues = [];
 
         foreach ($answers as $key => $val) {
+            $key = str_contains((string) $key, ':') ? substr((string) $key, strrpos((string) $key, ':') + 1) : (string) $key;
             $parts = explode('_', $key);
             if (count($parts) >= 2) {
                 $axis = $parts[0];

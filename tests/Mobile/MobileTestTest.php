@@ -217,4 +217,32 @@ class MobileTestTest extends WebTestCase
         $resB = $this->api('GET', '/api/mobile/v1/tests/dons-spirituels/rapport?id='.$assessmentIdA, null, $tokenB);
         $this->assertSame(404, $resB['status']);
     }
+
+    public function testSelfAssessmentAnswersFromTheAppAreScored(): void
+    {
+        $user = $this->createUser(pro: true);
+        $token = $this->login((string) $user->getEmail());
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $q = (new \App\Personnalite\Entity\PersonalityQuestion())->setTestType('HYGIENE')->setCategory('physique_sommeil_repos')->setQuestion('Sommeil')->setSortOrder(1);
+        $em->persist($q);
+        $em->flush();
+        $qId = $q->getId();
+
+        // Clé actuelle (catégorie) et clé d'une ancienne version de l'appli (identifiant) : toutes deux comptent.
+        foreach (['hygiene:physique_sommeil_repos' => 9, 'hygiene:'.$qId => 3] as $key => $value) {
+            $res = $this->api('POST', '/api/mobile/v1/tests/hygiene/reponses', ['answers' => [$key => $value]], $token);
+            $this->assertSame(201, $res['status']);
+            $test = $em->getRepository(\App\Personnalite\Entity\ProfileTest::class)->find($res['json']['id']);
+            $this->assertEquals($value, json_decode($test->getResult(), true)['axes']['physique']);
+        }
+
+        $res = $this->api('POST', '/api/mobile/v1/tests/equilibre/reponses', ['answers' => ['equilibre:dieu' => 9, 'equilibre:ministere' => 2]], $token);
+        $test = $em->getRepository(\App\Personnalite\Entity\ProfileTest::class)->find($res['json']['id']);
+        $scores = json_decode($test->getResult(), true);
+        $this->assertSame(9, $scores['dieu']);
+        $this->assertSame(2, $scores['ministere']);
+
+        $em->remove($em->getRepository(\App\Personnalite\Entity\PersonalityQuestion::class)->find($qId));
+        $em->flush();
+    }
 }

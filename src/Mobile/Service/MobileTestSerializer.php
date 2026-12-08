@@ -347,7 +347,7 @@ final class MobileTestSerializer
             $questions = $this->questions->findBy(['testType' => 'HYGIENE'], ['sortOrder' => 'ASC']);
             foreach ($questions as $q) {
                 $items[] = [
-                    'key' => 'hygiene:'.$q->getId(),
+                    'key' => 'hygiene:'.$q->getCategory(), // la catégorie porte l'axe (physique_sommeil_…) : c'est elle qui est notée
                     'type' => 'scale_10',
                     'category' => $q->getCategory(),
                     'text' => $q->getQuestion(),
