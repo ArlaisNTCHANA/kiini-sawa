@@ -3,12 +3,59 @@
 namespace App\Personnalite\Service;
 
 /**
- * Contenu des rapports d'auto-évaluation « Équilibre de Vie » (8 domaines) et « Hygiène de Vie » (6 axes).
+ * Contenu des rapports d'auto-évaluation « Équilibre de Vie » (sept cercles) et « Hygiène de Vie » (6 axes).
  * Niveaux sur 10 : bas (< 5), moyen (5 à 7), haut (≥ 7,5). Contenu original KIINI SAWA.
  */
 final class SelfAssessmentProfiles
 {
+    /** Les sept cercles de la vie (livre KIINI, chapitre 10, validés par le fondateur le 08/12/2026). */
     public const EQUILIBRE = [
+        'dieu' => ['label' => 'Dieu', 'color' => '#7C3AED', 'light' => '#EDE9FE', 'dark' => '#4C1D95', 'plan' => 'Plan de Croissance', 'read' => 'Matthieu 6.33 ; Jean 15.5',
+            'what' => 'Votre relation avec Dieu : la prière, la Parole, le culte avec votre Église.',
+            'low' => ['Votre relation avec Dieu semble en sommeil. Il ne demande pas la performance : un pas simple suffit pour revenir.', ['Lire un psaume chaque matin pendant une semaine', 'Reprendre le chemin du culte avec votre Église']],
+            'mid' => ['Votre relation avec Dieu est présente mais irrégulière ; un rythme simple vous aiderait.', ['Choisir un moment fixe de prière chaque jour', 'Rejoindre un petit groupe ou un partenaire de prière']],
+            'high' => ['Votre relation avec Dieu est vivante : laissez-la rayonner vers les autres.', ['Accompagner quelqu\'un dans sa foi', 'Approfondir un livre de la Bible']],
+            'question' => 'Où ai-je rencontré Dieu cette semaine ?'],
+        'moi' => ['label' => 'Moi', 'color' => '#E11D48', 'light' => '#FFE4E6', 'dark' => '#881337', 'plan' => 'Plan d\'Hygiène de vie et Plan de Développement personnel', 'read' => '1 Corinthiens 6.19–20 ; Marc 6.31',
+            'what' => 'Votre corps, vos émotions, votre esprit, votre repos et vos loisirs.',
+            'low' => ['Vous vous oubliez peut-être en ce moment. Prendre soin de vous n\'est pas de l\'égoïsme : c\'est la base de tout le reste.', ['Fixer une heure de coucher régulière', 'Bloquer une demi-journée de repos chaque semaine']],
+            'mid' => ['Vous tenez, mais votre corps, votre esprit ou votre repos réclament plus d\'attention.', ['Marcher 30 minutes trois fois par semaine', 'Lire 10 pages par jour']],
+            'high' => ['Vous prenez soin de vous : c\'est une force pour tout ce que Dieu vous confie.', ['Garder votre rythme de sommeil et de repos', 'Vous lancer un nouveau défi d\'apprentissage']],
+            'question' => 'Qu\'est-ce que mon corps et mon cœur essaient de me dire en ce moment ?'],
+        'famille' => ['label' => 'Famille', 'color' => '#DB2777', 'light' => '#FCE7F3', 'dark' => '#831843', 'plan' => 'Plan de Vie (Être et Donner)', 'read' => 'Psaume 127.1 ; Colossiens 3.12–14',
+            'what' => 'Ceux qui vivent sous votre toit (conjoint, enfants), vos parents, vos frères et sœurs, votre famille élargie.',
+            'low' => ['Vos relations familiales traversent peut-être une période difficile. Un petit pas sincère vaut mieux qu\'une grande résolution.', ['Prévoir un moment de qualité sans écran cette semaine', 'Demander de l\'aide à un conseiller si la tension est forte']],
+            'mid' => ['Vos relations familiales sont présentes, mais elles méritent peut-être plus de temps et d\'attention.', ['Instaurer un repas familial hebdomadaire', 'Appeler un parent, un frère ou une sœur cette semaine']],
+            'high' => ['Votre vie familiale est une source de joie : continuez à l\'entretenir.', ['Célébrer un moment familial', 'Transmettre une valeur ou une histoire à vos enfants']],
+            'question' => 'Qui, dans ma famille, a besoin de plus de ma présence ?'],
+        'amis' => ['label' => 'Amis', 'color' => '#D97706', 'light' => '#FEF3C7', 'dark' => '#78350F', 'plan' => 'Plan de Croissance (relations et réseau)', 'read' => 'Proverbes 17.17 ; Ecclésiaste 4.9–10',
+            'what' => 'Les personnes que vous choisissez et qui vous choisissent.',
+            'low' => ['Vous vous sentez peut-être isolé. Une seule amitié de confiance peut tout changer.', ['Reprendre contact avec un ami cette semaine', 'Rejoindre un groupe ou une activité régulière']],
+            'mid' => ['Vous avez des amis, mais ces amitiés mériteraient peut-être plus de profondeur.', ['Proposer un moment à un ami proche', 'Inviter quelqu\'un chez vous']],
+            'high' => ['Vos amitiés sont riches : elles sont une force à cultiver et à partager.', ['Présenter deux amis qui pourraient s\'entraider', 'Être attentif à une personne isolée de votre entourage']],
+            'question' => 'Qui pourrait compter sur moi, et sur qui puis-je compter ?'],
+        'societe' => ['label' => 'Société', 'color' => '#0891B2', 'light' => '#CFFAFE', 'dark' => '#164E63', 'plan' => 'Plan de Transmission', 'read' => 'Jérémie 29.7 ; Matthieu 5.14–16',
+            'what' => 'Votre quartier, votre pays, votre place de citoyen.',
+            'low' => ['Vous vivez peut-être à côté de votre quartier et de votre pays, sans y prendre part. Chercher le bien de la ville où l\'on vit fait partie de l\'appel.', ['Apprendre le nom de vos voisins', 'Vous informer sur un besoin concret de votre quartier']],
+            'mid' => ['Vous êtes présent dans la société, mais votre contribution pourrait être plus régulière.', ['Choisir une cause locale et lui donner un peu de temps chaque mois', 'Prier chaque semaine pour votre ville et votre pays']],
+            'high' => ['Vous êtes une lumière là où vous vivez : votre engagement compte.', ['Entraîner une autre personne dans votre engagement', 'Transmettre ce que vous avez appris à un plus jeune']],
+            'question' => 'Quel bien puis-je chercher pour la ville où je vis ?'],
+        'travail' => ['label' => 'Travail', 'color' => '#2563EB', 'light' => '#DBEAFE', 'dark' => '#1E3A8A', 'plan' => 'Plan de Développement personnel', 'read' => 'Colossiens 3.23 ; Éphésiens 2.10',
+            'what' => 'Votre métier, vos études ou votre entreprise.',
+            'low' => ['Votre travail vous pèse peut-être, ou ne fait pas sens. Avant toute décision, prenez le temps de comprendre ce qui manque.', ['Noter ce qui vous épuise et ce qui vous anime au travail', 'En parler à un mentor ou à un proche de confiance']],
+            'mid' => ['Votre travail vous convient en partie ; certains ajustements pourraient lui redonner du sens.', ['Identifier une compétence à développer', 'Demander un retour à votre responsable']],
+            'high' => ['Votre travail vous épanouit : c\'est une bénédiction à partager.', ['Accompagner un plus jeune dans son parcours', 'Fixer un nouvel objectif d\'apprentissage']],
+            'question' => 'En quoi mon travail est-il une manière de servir ?'],
+        'ministere' => ['label' => 'Ministère', 'color' => '#65A30D', 'light' => '#ECFCCB', 'dark' => '#365314', 'plan' => 'Plan de Transmission', 'read' => '1 Pierre 4.10 ; Marc 10.45',
+            'what' => 'Le service que vous rendez, dans votre Église ou ailleurs.',
+            'low' => ['Vous ne servez peut-être pas encore, ou vous avez cessé de servir. Le service commence petit : un don mis à la disposition des autres.', ['Demander à votre Église où elle a besoin d\'aide', 'Offrir une heure de votre temps à quelqu\'un ce mois-ci']],
+            'mid' => ['Vous servez, mais pas toujours avec vos dons ni à un rythme qui dure.', ['Relier votre service à un de vos dons', 'Fixer un rythme de service que vous pouvez tenir']],
+            'high' => ['Votre service porte du fruit : pensez à ceux qui le continueront après vous.', ['Former quelqu\'un pour servir à vos côtés', 'Prendre un temps de repos pour durer']],
+            'question' => 'Quel don ai-je reçu que je pourrais mettre au service des autres ?'],
+    ];
+
+    /** Les 8 domaines d'avant le 08/12/2026 : seulement pour afficher les anciens résultats. */
+    public const EQUILIBRE_HUIT_DOMAINES = [
         'sante' => ['label' => 'Santé et vitalité', 'color' => '#E11D48', 'light' => '#FFE4E6', 'dark' => '#881337', 'plan' => 'Plan d\'Hygiène de vie', 'read' => '1 Corinthiens 6.19–20 ; 1 Thessaloniciens 5.23',
             'what' => 'Votre corps, votre énergie, votre sommeil, votre alimentation.',
             'low' => ['Votre corps vous envoie peut-être des signaux de fatigue. Ce n\'est pas un luxe d\'en prendre soin : c\'est la base de tout le reste.', ['Consulter un médecin si la fatigue dure', 'Fixer une heure de coucher régulière']],
@@ -97,6 +144,12 @@ final class SelfAssessmentProfiles
             'high' => 'Votre environnement vous soutient : c\'est un appui discret mais réel.',
             'habits' => ['Ranger votre espace de travail chaque soir en 5 minutes', 'Ouvrir les volets et travailler près de la lumière', 'Passer 20 minutes dehors chaque jour']],
     ];
+
+    /** Le jeu de domaines d'un résultat : les sept cercles, ou les 8 domaines pour un ancien résultat. */
+    public static function equilibreKeysOf(array $scores): string
+    {
+        return isset($scores['dieu']) || !isset($scores['sante']) ? 'self.equilibre' : 'self.equilibre_huit';
+    }
 
     public static function level(float $score): string
     {

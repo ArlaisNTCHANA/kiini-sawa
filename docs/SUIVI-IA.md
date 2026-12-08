@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Test « Équilibre de Vie » aligné sur les sept cercles ; la saison est gardée
+
+- **Décision du fondateur : la notion de saison est gardée** dans le livre et sur le site (plus de remise en cause).
+- Le test « Équilibre de Vie / Roue de la vie » passe de 8 domaines aux sept cercles du chapitre 10 (dieu, moi,
+  famille, amis, societe, travail, ministere). Contenu des rapports : `SelfAssessmentProfiles::EQUILIBRE` (textes repris
+  des anciens domaines quand ils existaient ; Société et Ministère écrits à neuf, références LSG vérifiées : Jérémie
+  29.7, Matthieu 5.14-16, 1 Pierre 4.10, Marc 10.45). Questions du site : migration `Version20261208150000`
+  (remplace les questions EQUILIBRE) et `app:seed:personality`.
+- Anciens résultats : gardés tels quels et lus avec `EQUILIBRE_HUIT_DOMAINES` (`equilibreKeysOf`) ; « Mon évolution »
+  ne compare que des passations du même questionnaire. Le rapport dit « sept cercles » ou « huit domaines » selon le cas.
+- Bug corrigé au passage : les réponses envoyées par l'appli (« equilibre:dieu ») n'étaient pas reconnues (tout à 5).
+  Le test Hygiène de Vie dans l'appli (« hygiene:ID ») semble avoir le même défaut : non corrigé, à vérifier.
+- Tests : `ScaleAnswersTest` (sept cercles, réponses de l'appli, ancien résultat). Migration essayée sur la base locale.
+
 ## 08/12/2026 — Plan d'Intendance : les sept champs revus par le fondateur (chapitre 18 et site)
 
 - Liste du fondateur, dans son ordre : **Corps** (1 Corinthiens 6:19), **Dons, talents et ressources intellectuelles**,

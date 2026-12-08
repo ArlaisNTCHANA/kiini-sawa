@@ -28,7 +28,7 @@ final class MobileTestSerializer
         'equilibre' => [
             'name' => 'Équilibre de Vie',
             'subtitle' => 'Roue de la vie',
-            'description' => 'Mesurez vos 8 domaines de vie et identifiez les zones à rééquilibrer.',
+            'description' => 'Évaluez les sept cercles de votre vie et repérez celui qui est oublié.',
             'color' => '#3B6E8F',
             'bg' => '#EBF2F6',
             'icon' => 'activity',

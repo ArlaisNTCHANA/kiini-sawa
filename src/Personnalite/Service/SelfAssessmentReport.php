@@ -58,7 +58,7 @@ final class SelfAssessmentReport
 
     private function equilibre(array $scores): array
     {
-        $areas = $this->areas($scores, Content::get('self.equilibre'));
+        $areas = $this->areas($scores, Content::get(SelfAssessmentProfiles::equilibreKeysOf($scores)));
         foreach ($areas as $k => $a) {
             [$areas[$k]['text'], $areas[$k]['actions']] = $a[$a['level']];
         }

@@ -45,15 +45,15 @@ class SeedPersonalityCommand extends Command
     private function seedEquilibre(SymfonyStyle $io): void
     {
         $io->section('Équilibre de Vie Questions...');
+        // Les sept cercles de la vie (livre KIINI, chapitre 10)
         $domains = [
-            ['sante', 'Santé & Vitalité', 'Sur une échelle de 1 à 10, comment évaluez-vous votre santé physique et votre niveau de vitalité au quotidien ?'],
-            ['famille', 'Relations Familiales', 'Sur une échelle de 1 à 10, quel est votre niveau d’épanouissement dans vos relations familiales ?'],
-            ['finances', 'Finances & Sécurité', 'Sur une échelle de 1 à 10, comment évaluez-vous votre niveau de sérénité et de sécurité financière ?'],
-            ['carriere', 'Carrière & Projets', 'Sur une échelle de 1 à 10, quel est votre niveau d’accomplissement dans votre carrière et vos projets professionnels ?'],
-            ['spiritualite', 'Spiritualité & Alignement', 'Sur une échelle de 1 à 10, comment évaluez-vous votre relation avec Dieu et votre vie spirituelle ?'],
-            ['social', 'Vie Sociale & Amitié', 'Sur une échelle de 1 à 10, quel est votre niveau de satisfaction dans vos relations amicales et sociales ?'],
-            ['personnel', 'Croissance Personnelle', 'Sur une échelle de 1 à 10, comment évaluez-vous vos progrès dans votre développement personnel cette année ?'],
-            ['loisirs', 'Loisirs & Plaisir', 'Sur une échelle de 1 à 10, combien de temps de qualité consacrez-vous à vos loisirs et passions ?'],
+            ['dieu', 'Sur une échelle de 1 à 10, comment évaluez-vous votre relation avec Dieu : la prière, la Parole, le culte avec votre Église ?'],
+            ['moi', 'Sur une échelle de 1 à 10, comment allez-vous, vous-même : votre corps, vos émotions, votre esprit, votre repos et vos loisirs ?'],
+            ['famille', 'Sur une échelle de 1 à 10, quel est votre niveau d\'épanouissement dans votre famille : ceux qui vivent sous votre toit, vos parents, vos frères et sœurs ?'],
+            ['amis', 'Sur une échelle de 1 à 10, quelle est la qualité de vos amitiés : les personnes que vous choisissez et qui vous choisissent ?'],
+            ['societe', 'Sur une échelle de 1 à 10, dans quelle mesure prenez-vous part à la vie de votre quartier et de votre pays ?'],
+            ['travail', 'Sur une échelle de 1 à 10, quel est votre niveau d\'accomplissement dans votre métier, vos études ou votre entreprise ?'],
+            ['ministere', 'Sur une échelle de 1 à 10, dans quelle mesure servez-vous les autres, dans votre Église ou ailleurs ?'],
         ];
 
         $scaleAnswers = [];
@@ -61,7 +61,7 @@ class SeedPersonalityCommand extends Command
             $scaleAnswers[] = ['text' => (string)$n, 'value' => (string)$n];
         }
 
-        foreach ($domains as $i => [$cat, $title, $text]) {
+        foreach ($domains as $i => [$cat, $text]) {
             $q = (new PersonalityQuestion())->setTestType('EQUILIBRE')->setCategory($cat)->setQuestion($text)->setSortOrder($i + 1);
             $this->em->persist($q);
             foreach ($scaleAnswers as $j => $a) {

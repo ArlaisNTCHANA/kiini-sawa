@@ -104,12 +104,18 @@ class PersonalityScoreService
     }
 
     // ─────────────────────────────────────────────────────────────────────────
-    // EQUILIBRE DE VIE — 8 domaines (Roue de la vie)
+    // EQUILIBRE DE VIE — les sept cercles (Roue de la vie)
     // ─────────────────────────────────────────────────────────────────────────
     private function calcEquilibre(array $answers): array
     {
-        $domains = ['sante', 'famille', 'finances', 'carriere', 'spiritualite', 'social', 'personnel', 'loisirs'];
+        $domains = array_keys(SelfAssessmentProfiles::EQUILIBRE); // les sept cercles
         $scores = [];
+        // L'appli envoie « equilibre:dieu », le site « dieu » : on garde la partie après les deux-points.
+        $byKey = [];
+        foreach ($answers as $k => $v) {
+            $byKey[str_contains((string) $k, ':') ? substr((string) $k, strrpos((string) $k, ':') + 1) : (string) $k] = $v;
+        }
+        $answers = $byKey;
 
         foreach ($domains as $d) {
             $scores[$d] = isset($answers[$d]) ? (int)$answers[$d] : 5;

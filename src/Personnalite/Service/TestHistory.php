@@ -108,6 +108,12 @@ final class TestHistory
     {
         $entries = $this->entries($user, $series);
         $out = ['series' => $series, 'name' => self::SERIES[$series]['name'], 'entries' => $entries, 'enough' => \count($entries) >= 2];
+        if ('equilibre' === $series && $entries) {
+            // On ne compare que des passations du même questionnaire (sept cercles, ou les 8 domaines d'avant le 08/12/2026).
+            $set = SelfAssessmentProfiles::equilibreKeysOf(end($entries)['scores']);
+            $entries = array_values(array_filter($entries, fn ($e) => SelfAssessmentProfiles::equilibreKeysOf($e['scores']) === $set));
+            $out['enough'] = \count($entries) >= 2;
+        }
         if (!$out['enough']) {
             return $out;
         }
@@ -173,7 +179,7 @@ final class TestHistory
 
     private function self(string $series, array $entries, array $labels, array $first, array $last): array
     {
-        $profiles = Content::get('equilibre' === $series ? 'self.equilibre' : 'self.hygiene');
+        $profiles = Content::get('equilibre' === $series ? SelfAssessmentProfiles::equilibreKeysOf($last) : 'self.hygiene');
         $rows = [];
         $lines = [];
         foreach ($profiles as $key => $p) {

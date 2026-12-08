@@ -20,7 +20,7 @@ class ScaleAnswersTest extends WebTestCase
 {
     use AccountTestTrait;
 
-    private const DOMAINS = ['sante', 'famille', 'finances', 'carriere', 'spiritualite', 'social', 'personnel', 'loisirs'];
+    private const DOMAINS = ['dieu', 'moi', 'famille', 'amis', 'societe', 'travail', 'ministere'];
 
     private KernelBrowser $client;
     private User $user;
@@ -69,21 +69,41 @@ class ScaleAnswersTest extends WebTestCase
 
     public function testAnswersAreScoredAsGiven(): void
     {
-        $answers = array_combine(self::DOMAINS, ['6', '8', '5', '7', '8', '4', '6', '4']);
+        $answers = array_combine(self::DOMAINS, ['6', '8', '5', '7', '8', '4', '4']);
         $this->client->request('POST', '/mes-tests/equilibre/passer', ['answers' => $answers, '_csrf_token' => FixedCsrfTokenManager::VALUE]);
         $this->assertResponseRedirects('/mes-tests/equilibre/resultats');
 
         $scores = json_decode($this->tests()[0]->getResult(), true);
-        $this->assertSame(6, $scores['sante']);
-        $this->assertSame(4, $scores['loisirs']);
+        $this->assertSame(6, $scores['dieu']);
+        $this->assertSame(4, $scores['ministere']);
+        $this->assertCount(7, $scores);
     }
 
     public function testEmptyAnswersAreRefusedInsteadOfCountingAsZero(): void
     {
         $answers = array_fill_keys(self::DOMAINS, '');
-        $answers['sante'] = '7';
+        $answers['dieu'] = '7';
         $this->client->request('POST', '/mes-tests/equilibre/passer', ['answers' => $answers, '_csrf_token' => FixedCsrfTokenManager::VALUE]);
         $this->assertResponseRedirects('/mes-tests/equilibre/passer');
         $this->assertCount(0, $this->tests(), 'Rien n\'est enregistré avec des réponses manquantes');
+    }
+
+    public function testAppAnswersWithPrefixAreScored(): void
+    {
+        $scores = json_decode(static::getContainer()->get(\App\Personnalite\Service\PersonalityScoreService::class)
+            ->calculate('EQUILIBRE', ['equilibre:dieu' => 9, 'equilibre:ministere' => 3])['result'], true);
+        $this->assertSame(9, $scores['dieu']);
+        $this->assertSame(3, $scores['ministere']);
+    }
+
+    public function testAnOldEightDomainResultStillReads(): void
+    {
+        $old = ['sante' => 6, 'famille' => 8, 'finances' => 5, 'carriere' => 7, 'spiritualite' => 8, 'social' => 4, 'personnel' => 6, 'loisirs' => 4];
+        $test = (new ProfileTest())->setUser($this->user)->setType('EQUILIBRE')->setResult(json_encode($old))->setInsights('')->setDate(new \DateTime());
+        $this->em()->persist($test);
+        $this->em()->flush();
+        $report = static::getContainer()->get(\App\Personnalite\Service\SelfAssessmentReport::class)->build($test);
+        $this->assertCount(8, $report['areas']);
+        $this->assertSame('Vie spirituelle', $report['areas']['spiritualite']['label']);
     }
 }
