@@ -144,4 +144,22 @@ final class MobileLivresTest extends WebTestCase
         $this->assertSame(200, $this->api('DELETE', "/api/mobile/v1/livres/$id", bearer: $token)['status']);
         $this->assertSame(404, $this->api('GET', "/api/mobile/v1/livres/$id", bearer: $token)['status']);
     }
+    /** Test d'intrusion du 08/12/2026 : une liste à la place d'un texte, un nombre démesuré, une date impossible. */
+    public function testMalformedInputIsRefusedCleanly(): void
+    {
+        $token = $this->login($this->createUser(pro: true)->getEmail());
+        $this->assertSame(422, $this->api('POST', '/api/mobile/v1/livres', ['title' => ['a']], $token)['status']);
+        $this->assertSame(422, $this->api('POST', '/api/mobile/v1/livres', ['title' => ['x' => 1]], $token)['status']);
+
+        $created = $this->api('POST', '/api/mobile/v1/livres', ['title' => 'Robuste', 'year' => 1e30, 'tags' => [['a'], 'Foi']], $token);
+        $this->assertSame(201, $created['status']);
+        $this->assertNull($created['json']['book']['year']);
+        $id = $created['json']['book']['id'];
+
+        $this->assertSame(422, $this->api('POST', "/api/mobile/v1/livres/$id/notes", ['content' => ['a']], $token)['status']);
+        $this->assertSame(422, $this->api('POST', "/api/mobile/v1/livres/$id/actions", ['title' => ['a'], 'plan' => 'VIE'], $token)['status']);
+        $this->assertSame(422, $this->api('POST', "/api/mobile/v1/livres/$id/actions", ['title' => 'a', 'plan' => ['VIE']], $token)['status']);
+        $this->assertSame(422, $this->api('POST', "/api/mobile/v1/livres/$id/actions", ['title' => 'a', 'plan' => 'VIE', 'form' => 'AGENDA', 'date' => '2026-13-45'], $token)['status']);
+        $this->assertSame(201, $this->api('POST', "/api/mobile/v1/livres/$id/actions", ['title' => 'a', 'plan' => 'VIE', 'form' => 'AGENDA', 'date' => '2026-12-24'], $token)['status']);
+    }
 }

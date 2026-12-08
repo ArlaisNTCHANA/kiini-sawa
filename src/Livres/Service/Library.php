@@ -51,7 +51,7 @@ final class Library
     public function apply(Book $book, array $data): void
     {
         if (\array_key_exists('title', $data)) {
-            $title = trim((string) $data['title']);
+            $title = self::text($data['title']);
             if ('' === $title && '' !== $book->getTitle()) {
                 throw new \InvalidArgumentException('Le titre ne peut pas être vide.');
             }
@@ -77,7 +77,7 @@ final class Library
             $book->setPublisher(self::str($data['publisher']));
         }
         if (\array_key_exists('year', $data)) {
-            $book->setYear(is_numeric($data['year']) ? (int) $data['year'] : null);
+            $book->setYear(self::int($data['year']));
         }
         if (\array_key_exists('summary', $data)) {
             $book->setSummary(self::str($data['summary']));
@@ -86,7 +86,7 @@ final class Library
             $book->setStatus($data['status']);
         }
         if (\array_key_exists('rating', $data)) {
-            $book->setRating(is_numeric($data['rating']) ? (int) $data['rating'] : null);
+            $book->setRating(self::int($data['rating']));
         }
         foreach (['learned' => 'setLearned', 'willDo' => 'setWillDo', 'passOn' => 'setPassOn'] as $key => $setter) {
             if (\array_key_exists($key, $data)) {
@@ -94,7 +94,7 @@ final class Library
             }
         }
         if (\array_key_exists('tags', $data)) {
-            $this->setTags($book, \is_array($data['tags']) ? $data['tags'] : self::splitTags((string) $data['tags']));
+            $this->setTags($book, \is_array($data['tags']) ? $data['tags'] : self::splitTags(self::text($data['tags'])));
         }
     }
 
@@ -112,7 +112,7 @@ final class Library
         }
         $tags = [];
         foreach ($names as $name) {
-            $name = BookTag::normalize((string) $name);
+            $name = BookTag::normalize(self::text($name));
             if ('' === $name) {
                 continue;
             }
@@ -149,7 +149,7 @@ final class Library
     public function addNote(Book $book, array $data): BookNote
     {
         $kind = 'QUOTE' === ($data['kind'] ?? null) ? 'QUOTE' : 'NOTE';
-        $content = trim((string) ($data['content'] ?? ''));
+        $content = self::text($data['content'] ?? '');
         if ('' === $content) {
             throw new \InvalidArgumentException('QUOTE' === $kind ? 'Écrivez le passage que vous voulez garder.' : 'Écrivez votre note.');
         }
@@ -177,8 +177,8 @@ final class Library
     public function addAction(Book $book, array $data): BookAction
     {
         $user = $book->getUser();
-        $title = trim((string) ($data['title'] ?? ''));
-        $plan = (string) ($data['plan'] ?? '');
+        $title = self::text($data['title'] ?? '');
+        $plan = self::text($data['plan'] ?? '');
         if ('' === $title) {
             throw new \InvalidArgumentException('Écrivez l\'action en une phrase.');
         }
@@ -198,17 +198,19 @@ final class Library
             }
         }
 
-        $form = (string) ($data['form'] ?? 'A_FAIRE');
+        $form = self::text($data['form'] ?? 'A_FAIRE');
         if ('RITUEL' === $form) {
-            $frequency = HabitFrequency::tryFrom((string) ($data['frequency'] ?? 'DAILY')) ?? HabitFrequency::DAILY;
+            $frequency = HabitFrequency::tryFrom(self::text($data['frequency'] ?? 'DAILY')) ?? HabitFrequency::DAILY;
             $habit = (new Habit())->setUser($user)->setTitle($title)->setFrequency($frequency);
             // L'ancrage du rituel reste à écrire par la personne (page Rituels) : on n'y met rien d'office
             $this->linkHabit($habit, $goal['entity'] ?? null);
             $this->em->persist($habit);
             $action->setHabit($habit);
         } elseif ('AGENDA' === $form) {
-            $date = \DateTime::createFromFormat('!Y-m-d', (string) ($data['date'] ?? ''));
-            if (false === $date) {
+            $raw = self::text($data['date'] ?? '');
+            $date = \DateTime::createFromFormat('!Y-m-d', $raw);
+            // « 2026-13-45 » n'est pas une date (PHP en ferait le 14/02/2027)
+            if (false === $date || $date->format('Y-m-d') !== $raw) {
                 throw new \InvalidArgumentException('Choisissez la date à laquelle vous ferez cette action.');
             }
             $task = (new PlannerTask())->setUser($user)->setTitle($title)->setDate($date)->setIsAllDay(true)
@@ -245,6 +247,21 @@ final class Library
             // Le Plan d'Intendance n'a pas (encore) de lien direct avec les Rituels : l'action garde le lien
             default => null,
         };
+    }
+
+    /**
+     * Texte saisi : une liste ou un objet envoyé à la place (API) compte comme vide, au lieu de « Array »
+     * (test d'intrusion du 08/12/2026).
+     */
+    private static function text(mixed $value): string
+    {
+        return \is_scalar($value) ? trim((string) $value) : '';
+    }
+
+    /** Nombre entier raisonnable, ou null (1e30 n'est pas un entier PHP). */
+    private static function int(mixed $value): ?int
+    {
+        return is_numeric($value) && abs((float) $value) < 1e9 ? (int) $value : null;
     }
 
     private static function str(mixed $value): ?string
