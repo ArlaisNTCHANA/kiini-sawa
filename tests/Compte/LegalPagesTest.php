@@ -42,6 +42,9 @@ class LegalPagesTest extends WebTestCase
         $page = $client->getResponse()->getContent();
         $this->assertStringContainsString('Si vous demandez un feedback à vos proches', $page);
         $this->assertStringContainsString('Copie gardée sur votre appareil', $page);
+        // v5 (08/12/2026) : adresses des proches invités
+        $this->assertStringContainsString('Si vous invitez un proche', $page);
+        $this->assertStringContainsString('8 décembre 2026', $page);
     }
 
     public function testNoCompanyPlaceholderIsLeft(): void

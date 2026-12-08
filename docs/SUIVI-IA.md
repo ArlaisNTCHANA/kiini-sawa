@@ -27,6 +27,16 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Politique de confidentialité v5 : les proches invités — pas encore déployé
+
+Demande du fondateur : ajouter la ligne sur les adresses des proches invités. Nouveau code `legal.confidentialite_v5`
+(`content/textes/legal/confidentialite_v5.md`, copie de la v4 plus : une ligne du tableau, une section « Si vous invitez
+un proche » (Partenaire de Redevabilité, conjoint : prénom et e-mail, usage, refus possible, effacement), une durée de
+conservation), date « 8 décembre 2026 » (`legal.mise_a_jour_confidentialite_v5`). `LegalController::DOCS`, gabarits
+`legal/confidentialite.html.twig` et `legal/_layout.html.twig`. **Piège** : si le fondateur avait retouché la v4 dans
+Admin › Textes du site, ses retouches ne passent pas dans la v5 (même règle qu'aux versions précédentes).
+Test : `LegalPagesTest`. Suite complète : 800 OK.
+
 ## 08/12/2026 — Partenaire de Redevabilité : demande de partage gardée sans compte ; demandes en attente dans l'appli — déployé
 
 Demande du fondateur : « règle les deux limites ».
