@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 08/12/2026 — Espace couple : un espace à part, avec la photo du couple — pas encore déployé
+## 08/12/2026 — Espace couple : un espace à part, avec la photo du couple — déployé
 
 Demande du fondateur : en ouvrant l'espace couple, « un vrai shifting », comme quand on entre dans l'administration,
 « même s'il faut charger une photo de couple ». Proposition validée : « A, B, C, D OK, et la ligne de confidentialité OK ».
@@ -46,6 +46,8 @@ Demande du fondateur : en ouvrant l'espace couple, « un vrai shifting », comme
   fichier, effacement à la fermeture et à la suppression du compte), `LegalPagesTest`.
 - À savoir : `var/` n'est pas touché par le déploiement (rsync l'exclut) ; comme les preuves de paiement, les photos ne
   sont pas dans la sauvegarde de la base (`sauvegarde.sh` ne copie que la base).
+- Déployé le 08/12/2026 (« Oui, déploie ») : migration `Version20261208213735` jouée, accueil 200, `/confidentialite`
+  affiche la v6, `/couple` et `/couple/photo` renvoient vers la connexion, pas de journal d'erreurs du jour.
 
 ## 08/12/2026 — Espace couple : un vrai espace à deux (refonte) — déployé
 
