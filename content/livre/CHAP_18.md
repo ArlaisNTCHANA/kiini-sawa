@@ -79,7 +79,7 @@ Il est utile de voir comment le même don traverse plusieurs plans, chacun avec 
 
 ### Ce qui t'est confié : sept champs
 
-Au-delà de tes dons, Dieu t'a confié sept champs à cultiver. Ce ne sont pas les domaines de vie du chapitre 10 : ceux-là disent où tu veux aller ; ceux-ci, ce que tu as déjà entre les mains. Certains te paraîtront évidents, d'autres moins.
+Au-delà de tes dons, Dieu t'a confié sept champs à cultiver. Ce ne sont pas les sept cercles du chapitre 10 : ceux-là disent où se passe ta vie ; ceux-ci, ce que tu as déjà entre les mains. Certains te paraîtront évidents, d'autres moins.
 
 | Champ | Ce qu'il contient | La question de l'intendant |
 | --- | --- | --- |

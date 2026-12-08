@@ -41,19 +41,25 @@ L'Être vient d'abord parce que c'est lui qui rend le reste possible. Et le Donn
 
 Chaque dimension trouve ensuite son plan. L'Être se travaille dans le Plan de Croissance, le Faire dans le Plan de Développement personnel, l'Avoir dans le Plan d'Intendance, qui gère aussi bien ce que tu vas acquérir que ce que tu possèdes déjà, et le Donner dans le Plan de Transmission.
 
-### Couvrir tous les domaines de vie
+### Les sept cercles de ta vie
 
 Un plan de vie équilibré ne se limite pas à la carrière. L'erreur la plus courante est de concentrer 90 % de ses objectifs sur le travail et l'argent, en laissant le reste à l'improvisation. Une vie déséquilibrée peut produire du succès dans un domaine au prix d'une faillite dans tous les autres.
 
-| Domaine | Exemples d'objectifs |
-| --- | --- |
-| **Foi et vie spirituelle** | Prier 20 minutes chaque matin pendant 30 jours ; lire toute la Bible en 12 mois |
-| **Famille et relations** | Une sortie en famille par mois, sans téléphone ; une lettre à mon conjoint ou à un proche chaque trimestre |
-| **Vocation et carrière** | Obtenir une certification dans les 18 mois ; lancer un mentorat avec deux personnes dans les 6 mois |
-| **Santé** | 150 minutes d'activité physique par semaine ; un bilan médical par an |
-| **Finances** | Un fonds d'urgence de 3 mois de dépenses en 12 mois ; une épargne mensuelle dès ce mois-ci |
-| **Croissance intellectuelle** | Un livre par mois ; une formation par an dans mon domaine |
-| **Impact et service** | Un engagement régulier au service de ma communauté ; transmettre ce que j'apprends |
+Pour vérifier que rien n'est oublié, regarde ta vie comme sept cercles, avec Dieu au centre :
+
+- **Dieu** : ta relation avec lui, la prière, la Parole, le culte avec ton Église.
+- **Moi** : ton corps, tes émotions, ton esprit, ton repos et tes loisirs.
+- **Famille** : ceux qui vivent sous ton toit (conjoint, enfants), ainsi que tes parents, tes frères et sœurs et ta famille élargie.
+- **Amis** : les personnes que tu choisis et qui te choisissent.
+- **Société** : ton quartier, ton pays, ta place de citoyen.
+- **Travail** : ton métier, tes études ou ton entreprise.
+- **Ministère** : le service que tu rends, dans ton Église ou ailleurs.
+
+**Dieu au cœur, puis moi, ma famille, mes amis, la société, mon travail, mon ministère : les sept cercles de ma vie.**
+
+Tu n'as pas besoin d'un objectif pour chaque cercle. Les cercles ne sont pas une liste à remplir : ils servent de contrôle. Une fois tes objectifs écrits, passe-les devant chaque cercle et demande-toi lequel est oublié. Oublier un cercle pendant une saison n'est pas une faute. L'oublier pendant des années, c'est le laisser se rappeler à toi, souvent au pire moment.
+
+Tes finances ne forment pas un cercle : elles font partie de ce qui t'est confié, et tu les géreras au chapitre 18.
 
 ### SMART, et au-delà
 
@@ -69,15 +75,15 @@ Ajoutes-y deux questions que la méthode SMART ne pose pas. **Pourquoi** cet obj
 
 ### Le Sanctuaire : de la vision aux objectifs
 
-1. Relis ta vision. Pour chacun des sept domaines, note une intention pour les douze prochains mois. Puis entoure les trois domaines sur lesquels tu agiras vraiment cette saison.
+1. Relis ta vision. Note les objectifs des douze prochains mois qui t'en rapprocheraient le plus.
 2. Classe-les selon les quatre dimensions : Être, Faire, Avoir, Donner. Quelle dimension est vide ?
-3. Pour chacun des trois domaines entourés, écris un objectif SMART.
-4. Pour chacun, écris en une ligne *pourquoi* il compte et *qui* peut t'aider.
+3. Passe-les devant les sept cercles. Lequel est oublié ? Si cet oubli te coûte déjà, ajoute un objectif pour lui.
+4. Choisis les trois objectifs sur lesquels tu agiras vraiment cette saison. Écris-les au format SMART, et note pour chacun, en une ligne, *pourquoi* il compte et *qui* peut t'aider.
 5. Quel objectif attends-tu de réaliser « dans les conditions parfaites » ? Quelle est la première action, même imparfaite, que tu peux poser cette semaine ?
 
 ### Ce que j'écris dans mon Plan de Vie
 
-Dans la section **Objectifs** : un tableau avec, pour chacun des trois domaines entourés, l'objectif SMART, sa dimension (Être, Faire, Avoir ou Donner), son pourquoi, sa date et les personnes qui m'accompagnent. Pour les quatre autres domaines, garde ton intention : ils viendront aux saisons suivantes.
+Dans la section **Objectifs** : un tableau avec mes trois objectifs de la saison et, pour chacun, l'objectif SMART, sa dimension (Être, Faire, Avoir ou Donner), son pourquoi, sa date et les personnes qui m'accompagnent. En dessous, les autres objectifs notés : ils viendront aux saisons suivantes.
 
 ### À retenir
 
@@ -86,5 +92,5 @@ Dans la section **Objectifs** : un tableau avec, pour chacun des trois domaines 
 ### Pour les groupes
 
 1. Quel objectif repousses-tu en attendant le « bon moment » ?
-2. Quel domaine de vie est le plus absent de tes objectifs ? Pourquoi ?
+2. Quel cercle de ta vie est le plus absent de tes objectifs ? Pourquoi ?
 3. Pour quel objectif aurais-tu besoin de conseillers ? Qui pourraient-ils être ?

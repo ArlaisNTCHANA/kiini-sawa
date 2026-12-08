@@ -12,7 +12,7 @@ Une saison suffit pour écrire une première version de tes six plans et lancer 
 | 4 | 5 | Ta balance interne : convictions, valeurs, croyances recadrées |
 | 5 | 6, 7 | Tes passions, tes intérêts, tes dons confirmés par trois personnes |
 | 6 | 8, 9 | Ton profil de personnalité ; ta vision écrite |
-| 7 | 10, 11 | Tes objectifs par domaine ; ta saison et tes trois horizons |
+| 7 | 10, 11 | Tes trois objectifs de la saison ; ta saison et tes trois horizons |
 | 8 | 12 | Tes confirmations, et tes premières demandes de conseil envoyées |
 | 9 | 13, 14 | Ton radar Samson ; tes trois chantiers de caractère |
 | 10 | 15, 16 | Ta carte des cinq réseaux ; tes trois compétences prioritaires |
@@ -36,7 +36,7 @@ Recopie ces trames dans ton carnet, ou retrouve-les dans l'application KIINI.
 - [ ] Mes dons et talents
 - [ ] Ma personnalité et mes compléments
 - [ ] Ma vision (paragraphe et phrase)
-- [ ] Mes objectifs par domaine (Être, Faire, Avoir, Donner)
+- [ ] Mes objectifs (Être, Faire, Avoir, Donner), vérifiés par les sept cercles
 - [ ] Mon échéancier : saison, thème, trois horizons, jalons
 - [ ] Mes confirmations
 

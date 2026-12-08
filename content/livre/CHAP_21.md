@@ -22,7 +22,7 @@ La Carte stratégique rend visible la cohérence de ta vie. Elle montre le fil q
 
 1. **Le But de Dieu pour ta vie** : pour quoi tu existes.
 2. **Ta vision** : l'image de ton avenir.
-3. **Tes objectifs** : ce que tu dois accomplir, domaine par domaine.
+3. **Tes objectifs** : ce que tu dois accomplir pour t'en rapprocher.
 4. **Tes plans de soutien** : ce que tes Plans de Croissance, de Développement personnel, d'Hygiène de vie, d'Intendance et de Transmission apportent à chaque objectif.
 5. **Tes stratégies** : comment tu vas t'y prendre.
 6. **Tes habitudes et tes actions** : ce que tu fais aujourd'hui.

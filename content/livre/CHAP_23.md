@@ -57,7 +57,7 @@ C'est aussi ainsi que ta croissance personnelle commence à influencer les autre
 
 1. Bloque dans ton agenda ta prochaine revue hebdomadaire, ta revue mensuelle et ta prochaine journée de retraite annuelle.
 2. Fais maintenant une première revue : quelle note sur 10 donnes-tu à ton engagement de la semaine ? Quel signal : fluidité, résilience ou préparation ?
-3. Quel domaine de vie a le plus souffert le mois dernier ? Quelle décision courageuse as-tu repoussée ?
+3. Quel cercle de ta vie a le plus souffert le mois dernier ? Quelle décision courageuse as-tu repoussée ?
 4. Qui sont les trois personnes à qui tu donnes la permission de te dire la vérité ?
 5. Quelle a été la dernière critique reçue ? Qu'en as-tu fait ?
 6. Quel défi de croissance pourrais-tu lancer avec deux ou trois personnes ce mois-ci ?

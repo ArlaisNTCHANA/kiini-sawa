@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Les sept cercles de la vie remplacent les « domaines de vie » (chapitre 10)
+
+- Après l'avis de 7 relecteurs (comparé aux 7 domaines du séminaire de 2019 du fondateur), le fondateur a choisi :
+  **Dieu, Moi, Famille, Amis, Société, Travail, Ministère**, appelés « les sept cercles ». Phrase à retenir :
+  « Dieu au cœur, puis moi, ma famille, mes amis, la société, mon travail, mon ministère : les sept cercles de ma vie. »
+- Version B (allégée) : plus de tableau à remplir par domaine. Les cercles servent de contrôle (« lequel est oublié ? »)
+  après avoir écrit ses objectifs à partir de la vision ; on garde trois objectifs par saison. Les finances ne sont pas
+  un cercle (renvoi au ch. 18). Sauvegarde : `manuscrit.avant-sept-cercles-2026-12-08.md`.
+- Rappels adaptés : ch. 10 (Sanctuaire, Plan de Vie, groupes), ch. 18 (extrait `c18-au-dela-de-tes-dons`), ch. 21
+  (cascade : « ce que tu dois accomplir pour t'en rapprocher », aussi dans `BookFigures.php`), ch. 23, annexes A et B.
+- À suivre : valider les champs d'intendance (5 proposés) ; aligner plus tard le test « Roue de la vie » du site
+  (8 domaines, `SeedPersonalityCommand.php`) sur les sept cercles ; décision finale sur la notion de saison.
+  Le lot 4 (bdcdead) et ce changement ne sont pas encore déployés.
+
 ## 07/12/2026 — Plan de correction du livre (18 points restants), lot 1 : la Bible
 
 - Plan complet dans `livre-et-ressources/sources/livre/plan-corrections-2026-12-07.md` (4 lots : Bible, langue,
