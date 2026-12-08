@@ -27,6 +27,30 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Admin › Bibliothèque : le livre et le matériel de chaque parcours, avec leurs versions — pas encore déployé
+
+Demande du fondateur : voir depuis l'administration (pas seulement sur le Mac) le livre KIINI en Word et en PDF, et les
+supports (Lunch & Learn, Master Class, Formation, manuel de l'apprenant…), avec leurs versions, et emporter le matériel
+d'un parcours pour l'animer hors ligne. Structure validée : un dossier par thème (Livre KIINI, puis un par parcours),
+et dans chacun les mêmes 7 dossiers : 1 Livre, 2 Lunch & Learn, 3 Master Class, 4 Formation, 5 Manuel de l'apprenant,
+6 Guide de l'animateur, 7 Coaching.
+
+- Sur le Mac : `../livre-et-ressources/bibliotheque/` (10 thèmes, LISEZ-MOI.md). Livre KIINI rempli par copie (livre
+  du 17/11 et du 08/12, couverture, présentations et guides de coaching du 17/11) ; les originaux restent en place.
+- Sur le site : `var/bibliotheque/` (même arborescence ; var/ n'est pas touché par le déploiement). Pas de base de
+  données : le dossier est la seule source. Chaque fichier porte sa date à la fin de son nom ; le plus récent (même nom
+  de base, même format) est la « version en cours », les autres restent en historique.
+- Pages : `/admin/bibliotheque` (thèmes, création d'un thème avec ses 7 dossiers) et `/admin/bibliotheque/{thème}`
+  (fichiers par dossier, téléchargement, envoi d'une nouvelle version datée du jour, « Télécharger le kit » = ZIP des
+  versions en cours). Code : `Admin/Service/Bibliotheque.php`, `Admin/Controller/BibliothequeController.php`, gabarits
+  `admin/bibliotheque/`. Test : `BibliothequeTest` (racine de test `var/bibliotheque-test`, voir `services.yaml`).
+- Sécurité : les noms venus de l'URL ne construisent jamais un chemin, ils sont cherchés parmi les fichiers existants ;
+  formats acceptés en liste fermée (pas de .php) ; CSRF sur les deux formulaires ; ROLE_ADMIN.
+- Scripts : `bin/ops/envoyer-bibliotheque.sh` (Mac → serveur) et `bin/ops/recuperer-bibliotheque.sh` (serveur → Mac),
+  qui ne copient que les fichiers absents : rien n'est jamais effacé ni remplacé.
+- Reste : aucun manuel de l'apprenant n'existe encore ; les présentations datent du 17/11 (avant les sept cercles et
+  les sept champs) ; les autres thèmes sont vides, à remplir par le fondateur.
+
 ## 08/12/2026 — Le livre est figé : version du 08/12/2026, PDF de 176 pages
 
 - Copie figée du manuscrit : `livre-et-ressources/sources/livre/manuscrit-version-2026-12-08.md` (ne plus la modifier).

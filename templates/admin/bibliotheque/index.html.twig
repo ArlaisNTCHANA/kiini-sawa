@@ -1,0 +1,48 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Bibliothèque{% endblock %}
+{% block page_title %}Bibliothèque{% endblock %}
+{% block page_lead %}Le livre KIINI et le matériel de chaque parcours : livre, Lunch &amp; Learn, Master Class, Formation, manuel de l'apprenant, guide de l'animateur, coaching. Toutes les versions, et le kit complet à emporter pour animer hors ligne.{% endblock %}
+
+{% block content %}
+<div class="ks-stack">
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="library"></i> Les thèmes</h2>
+        {% if themes is empty %}
+            <p class="ks-help">La bibliothèque est vide. Créez un premier thème ci-dessous, ou envoyez le dossier du Mac.</p>
+        {% else %}
+            <ul class="lib-themes">
+                {% for t in themes %}
+                    <li>
+                        <a href="{{ path('admin_library_theme', {theme: t.slug}) }}">
+                            <i data-lucide="{{ t.name starts with 'Livre' ? 'book-open' : 'folder' }}" aria-hidden="true"></i>
+                            <strong>{{ t.name }}</strong>
+                            <span>{{ t.count ? t.count ~ (t.count > 1 ? ' fichiers' : ' fichier') : 'vide pour l\'instant' }}{% if t.latest %} · dernière version du {{ t.latest|date('d/m/Y') }}{% endif %}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="folder-plus"></i> Ajouter un thème</h2>
+        <p class="ks-help">Pour un nouveau parcours : le thème est créé avec ses sept dossiers, prêts à recevoir les fichiers.</p>
+        <form method="post" action="{{ path('admin_library_new_theme') }}" class="lib-row">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('library_theme') }}">
+            <label class="sr-only" for="lib-theme-name">Nom du thème</label>
+            <input class="ks-input" id="lib-theme-name" name="name" required maxlength="80" placeholder="Par exemple : Mon Plan de Vie">
+            <button type="submit" class="ks-btn ks-btn--secondary">Créer le thème</button>
+        </form>
+    </section>
+</div>
+<style>
+    .lib-themes { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .5rem; }
+    .lib-themes a { display: grid; grid-template-columns: auto 1fr; column-gap: .7rem; align-items: center; padding: .75rem .9rem; border: 1px solid var(--border); border-radius: var(--r-md); color: var(--fg); text-decoration: none; }
+    .lib-themes a:hover { border-color: var(--primary-light); background: var(--primary-soft); }
+    .lib-themes svg { grid-row: span 2; width: 20px; height: 20px; color: var(--primary); }
+    .lib-themes span { color: var(--fg-muted); font-size: .88rem; }
+    .lib-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .lib-row .ks-input { flex: 1 1 260px; }
+</style>
+{% endblock %}

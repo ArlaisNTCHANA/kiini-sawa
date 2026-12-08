@@ -1,0 +1,65 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ theme.name }} · Bibliothèque{% endblock %}
+{% block page_title %}{{ theme.name }}{% endblock %}
+{% block page_lead %}La version en cours de chaque document est en tête ; les anciennes restent dessous. Le kit réunit les versions en cours, rangées dossier par dossier.{% endblock %}
+{% block crumbs %}<span aria-hidden="true">›</span><span aria-current="page">{{ theme.name }}</span>{% endblock %}
+{% block page_actions %}<a class="ks-btn ks-btn--primary" href="{{ path('admin_library_kit', {theme: theme.slug}) }}" data-turbo="false"><i data-lucide="download"></i> Télécharger le kit</a>{% endblock %}
+
+{% macro size(b) %}{{ b >= 1048576 ? (b / 1048576)|number_format(1, ',', ' ') ~ ' Mo' : (b / 1024)|number_format(0, ',', ' ') ~ ' Ko' }}{% endmacro %}
+
+{% block content %}
+<div class="ks-stack">
+    {% for s in supports %}
+        <section class="ks-card">
+            <h2 class="ks-card__title"><i data-lucide="folder"></i> {{ s.name matches '/^\\d+ /' ? s.name|split(' ', 2)|last : s.name }}</h2>
+            {% if s.files is empty %}
+                <p class="ks-help">Rien pour l'instant.</p>
+            {% else %}
+                <ul class="lib-files">
+                    {% for f in s.files %}
+                        <li class="{{ f.current ? 'is-current' : 'is-old' }}">
+                            <a href="{{ path('admin_library_file', {theme: theme.slug, support: s.slug, file: f.name}) }}" data-turbo="false">
+                                <i data-lucide="{{ f.ext in ['pptx', 'ppt', 'key', 'odp'] ? 'presentation' : (f.ext in ['png', 'jpg', 'jpeg'] ? 'image' : (f.ext in ['mp4', 'mp3', 'm4a'] ? 'film' : 'file-text')) }}" aria-hidden="true"></i>
+                                <span class="lib-name">{{ f.label }}</span>
+                            </a>
+                            <span class="ks-badge ks-badge--muted">{{ f.ext|upper }}</span>
+                            <span class="lib-meta">{{ f.date ? f.date|date('d/m/Y') : 'sans date' }} · {{ _self.size(f.size) }}</span>
+                            {% if f.current %}<span class="ks-badge ks-badge--gold">en cours</span>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    {% endfor %}
+
+    <section class="ks-card" id="envoyer">
+        <h2 class="ks-card__title"><i data-lucide="upload"></i> Ajouter une version</h2>
+        <p class="ks-help">Le fichier reçoit la date du jour à la fin de son nom (sauf s'il en porte déjà une) et devient la version en cours. Formats acceptés : {{ extensions|join(', ') }}.</p>
+        <form method="post" action="{{ path('admin_library_upload', {theme: theme.slug}) }}" enctype="multipart/form-data" class="lib-upload" data-turbo="false">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('library_upload') }}">
+            <label>Dossier
+                <select class="ks-input" name="support" required>
+                    {% for s in supports %}<option value="{{ s.slug }}">{{ s.name }}</option>{% endfor %}
+                </select>
+            </label>
+            <label>Fichier
+                <input class="ks-input" type="file" name="file" required>
+            </label>
+            <button type="submit" class="ks-btn ks-btn--primary">Ranger le fichier</button>
+        </form>
+    </section>
+</div>
+<style>
+    .lib-files { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; }
+    .lib-files li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; padding: .55rem 0; border-top: 1px solid var(--bg-alt); }
+    .lib-files li:first-child { border-top: none; }
+    .lib-files a { display: inline-flex; align-items: center; gap: .5rem; flex: 1 1 240px; color: var(--primary); font-weight: 600; text-decoration: none; }
+    .lib-files a:hover .lib-name { text-decoration: underline; }
+    .lib-files svg { width: 18px; height: 18px; flex: none; }
+    .lib-files .is-old a { color: var(--fg-muted); font-weight: 400; }
+    .lib-meta { color: var(--fg-muted); font-size: .86rem; }
+    .lib-upload { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
+    .lib-upload label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+</style>
+{% endblock %}

@@ -42,3 +42,7 @@ when@test:
             autowire: true
             arguments:
                 $http: '@App\Tests\Support\BookApiMock'
+        # Bibliothèque de l'admin : un dossier à part pour les tests (vidé par BibliothequeTest)
+        App\Admin\Service\Bibliotheque:
+            arguments:
+                $root: '%kernel.project_dir%/var/bibliotheque-test'

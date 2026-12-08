@@ -35,6 +35,7 @@ final class AdminNavigationExtension extends AbstractExtension
         'content' => ['label' => 'Les contenus', 'items' => [
             ['L\'Académie', 'admin_academie', 'graduation-cap', ['admin_academie_new', 'admin_academie_course', 'admin_academie_status', 'admin_academie_cover', 'admin_academie_image', 'admin_academie_module', 'admin_academie_lesson', 'admin_academie_markdown', 'admin_academie_blocks', 'admin_academie_question', 'admin_academie_preview', 'admin_academie_export', '=admin_academie']],
             ['Atelier de schémas', 'admin_academie_diagrams', 'shapes', ['admin_academie_diagrams', 'admin_academie_diagram']],
+            ['Bibliothèque', 'admin_library', 'library', ['admin_library']],
             ['Textes du site', 'admin_site_texts', 'file-pen-line', ['admin_site_texts', 'admin_site_text'], 'drafts'],
             ['Citations du jour', 'admin_quotes', 'quote', ['admin_quotes']],
             ['Défis collectifs', 'admin_challenges', 'trophy', ['admin_challenges']],
