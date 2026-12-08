@@ -79,31 +79,31 @@ Il est utile de voir comment le même don traverse plusieurs plans, chacun avec 
 
 ### Ce qui t'est confié : sept champs
 
-Au-delà de tes dons, Dieu t'a confié sept champs à cultiver. Ce ne sont pas les sept cercles du chapitre 10 : ceux-là disent où se passe ta vie ; ceux-ci, ce que tu as déjà entre les mains. Certains te paraîtront évidents, d'autres moins.
+Dieu t'a confié sept champs à cultiver. Ce ne sont pas les sept cercles du chapitre 10 : ceux-là disent où se passe ta vie ; ceux-ci, ce que tu as déjà entre les mains. Certains te paraîtront évidents, d'autres moins.
 
 | Champ | Ce qu'il contient | La question de l'intendant |
 | --- | --- | --- |
-| **Finances et biens** | Tes revenus, ton épargne, tes dettes, ta maison, ton véhicule, tes outils de travail | Mon argent sert-il mon but, ou décide-t-il à ma place ? |
-| **Temps** | Tes heures, tes semaines, tes saisons | Où vont réellement mes heures ? |
+| **Corps** | Ta santé, ton énergie, ton sommeil, ta force de travail | Est-ce que je traite mon corps comme un temple, ou comme un outil qu'on use ? |
+| **Dons, talents et ressources intellectuelles** | Tes dons, tes talents, ton savoir, ton expérience, tes idées, tes contenus | Qu'est-ce que j'ai reçu ou appris qui ne sert encore à personne ? |
 | **Foyer et enfants** | Ton conjoint, tes enfants, ceux qui vivent sous ton toit | Qui grandit sous ma responsabilité, et comment est-ce que je le nourris ? |
-| **Ressources intellectuelles** | Ton savoir, ton expérience, tes idées, tes contenus | Qu'est-ce que je sais qui ne sert encore à personne ? |
-| **Influence et position** | Ton poste, ton autorité, ton nom, ta réputation, tes plateformes | Au service de quoi est-ce que je mets ma voix ? |
-| **Responsabilités confiées** | Une équipe, un ministère, un mandat, le bien ou le projet d'autrui | Est-ce que je gère ce qui est à autrui au moins aussi bien que ce qui est à moi ? |
-| **Opportunités et accès** | Les portes ouvertes, les invitations, les moments favorables | Quelle porte est ouverte aujourd'hui, que je risque de laisser se refermer ? |
+| **Ressources financières et matérielles** | Tes revenus, ton épargne, tes dettes, ta maison, ton véhicule, tes outils de travail | Mon argent sert-il mon but, ou décide-t-il à ma place ? |
+| **Temps** | Tes heures, tes semaines, tes saisons, et les occasions qui se présentent | Où vont réellement mes heures, et quelle porte ouverte risque de se refermer ? |
+| **Influence et positions** | Ce qui est à toi : ton poste, ton autorité, ton nom, ta réputation, tes plateformes | Au service de quoi est-ce que je mets ma voix ? |
+| **Responsabilités confiées** | Ce qui est à autrui et que tu gères pour lui : une équipe, un ministère, un mandat, le bien ou le projet de quelqu'un d'autre | Est-ce que je gère ce qui est à autrui au moins aussi bien que ce qui est à moi ? |
 
-**Les finances et les biens.** L'argent est le domaine où l'intendance se voit le plus vite. « De précieux trésors et de l'huile sont dans la demeure du sage ; mais l'homme insensé les engloutit » (Proverbes 21:20). Le sage n'est pas forcément celui qui gagne le plus. C'est celui qui sait où va ce qu'il gagne. L'Écriture met aussi en garde contre la dette : « celui qui emprunte est l'esclave de celui qui prête » (Proverbes 22:7). Une dette mal maîtrisée ne pèse pas seulement sur ton budget ; elle réduit ta liberté de répondre à l'appel de Dieu.
+**Le corps.** « Votre corps est le temple du Saint-Esprit » (1 Corinthiens 6:19) : tu l'as lu au chapitre 17. Ton corps ne t'appartient pas ; il t'est confié, et il porte tout le reste : sans lui, aucun autre champ ne se cultive. Le Plan d'Hygiène de vie te donne les pratiques du quotidien. Le Plan d'Intendance te demande de le gérer avec soin, comme un bien précieux dont tu rendras compte.
 
-**Le temps.** C'est la seule ressource que tout le monde reçoit chaque jour en quantité égale, et la seule qu'on ne récupère jamais. « Rachetez le temps, car les jours sont mauvais » (Éphésiens 5:16). Au chapitre 11, le psalmiste t'a appris à compter tes jours ; l'intendant cherche en plus à savoir où ils passent. Le Plan d'Intendance décide de la répartition de ton temps ; l'Organisateur, que tu découvriras au chapitre 22, t'aidera à l'exécuter au quotidien.
+**Les dons, les talents et les ressources intellectuelles.** Tes dons, tu les as découverts au chapitre 7. Ce que tu as appris au fil des années s'y ajoute : c'est un capital. Un don jamais exercé, une expérience jamais partagée, une idée jamais écrite, ce sont des talents enterrés. Le Plan de Développement personnel t'aide à acquérir de nouvelles compétences. Le Plan d'Intendance te demande de faire fructifier celles que tu as déjà.
 
 **Le foyer et les enfants.** « Voici, des fils sont un héritage de l'Éternel » (Psaume 127:3). Tes enfants ne t'appartiennent pas : ils te sont confiés pour une saison. « Instruis l'enfant selon la voie qu'il doit suivre ; et quand il sera vieux, il ne s'en détournera pas » (Proverbes 22:6). C'est un proverbe : il énonce une sagesse, pas une garantie. Mais ta part y est claire. Le Plan de Transmission te demandera ce que tu veux leur laisser. Le Plan d'Intendance te demande comment tu prends soin d'eux aujourd'hui : ton temps avec chacun, ta présence, leur éducation, l'atmosphère de ta maison.
 
-**Les ressources intellectuelles.** Ce que tu as appris au fil des années est un capital. Une expérience jamais partagée, une idée jamais écrite, une compétence jamais mise au service des autres, ce sont des talents enterrés. Le Plan de Développement personnel t'aide à acquérir de nouvelles compétences. Le Plan d'Intendance te demande de faire fructifier celles que tu as déjà.
+**Les ressources financières et matérielles.** L'argent est le domaine où l'intendance se voit le plus vite. « De précieux trésors et de l'huile sont dans la demeure du sage ; mais l'homme insensé les engloutit » (Proverbes 21:20). Le sage n'est pas forcément celui qui gagne le plus. C'est celui qui sait où va ce qu'il gagne. L'Écriture met aussi en garde contre la dette : « celui qui emprunte est l'esclave de celui qui prête » (Proverbes 22:7). Une dette mal maîtrisée ne pèse pas seulement sur ton budget ; elle réduit ta liberté de répondre à l'appel de Dieu.
 
-**L'influence et la position.** Ton poste, ta signature, ta réputation, ta présence sur les réseaux sociaux : tout cela est une forme de pouvoir. Mardochée dit à Esther : « Et qui sait si ce n'est pas pour un temps comme celui-ci que tu es parvenue à la royauté ? » (Esther 4:14). Esther n'avait pas cherché sa position. Mais une fois placée là, elle avait à en rendre compte. Et Jésus prévient : « on demandera beaucoup à qui l'on a beaucoup donné » (Luc 12:48).
+**Le temps.** C'est la seule ressource que tout le monde reçoit chaque jour en quantité égale, et la seule qu'on ne récupère jamais. « Rachetez le temps, car les jours sont mauvais » (Éphésiens 5:16). Au chapitre 11, le psalmiste t'a appris à compter tes jours ; l'intendant cherche en plus à savoir où ils passent. Le Plan d'Intendance décide de la répartition de ton temps ; l'Organisateur, que tu découvriras au chapitre 22, t'aidera à l'exécuter au quotidien. Le temps porte aussi les occasions. Une porte ouverte a une durée de vie : « Ainsi donc, pendant que nous en avons l'occasion, pratiquons le bien envers tous » (Galates 6:10). Une invitation non honorée, une rencontre non suivie, un moment favorable laissé passer : l'intendant apprend à reconnaître ce qui lui est ouvert et à y entrer au bon moment.
+
+**L'influence et les positions.** Ton poste, ta signature, ta réputation, ta présence sur les réseaux sociaux : tout cela est une forme de pouvoir. Mardochée dit à Esther : « Et qui sait si ce n'est pas pour un temps comme celui-ci que tu es parvenue à la royauté ? » (Esther 4:14). Esther n'avait pas cherché sa position. Mais une fois placée là, elle avait à en rendre compte. Et Jésus prévient : « on demandera beaucoup à qui l'on a beaucoup donné » (Luc 12:48).
 
 **Les responsabilités confiées.** Une équipe au travail, un groupe à l'église, la trésorerie d'une association, le projet d'un ami qui t'a fait confiance. Jésus pose une question redoutable : « si vous n'avez pas été fidèles dans ce qui est à autrui, qui vous donnera ce qui est à vous ? » (Luc 16:12). La manière dont tu gères ce qui ne t'appartient pas prépare ce qui te sera confié en propre.
-
-**Les opportunités et les accès.** Une porte ouverte est aussi un dépôt. Elle a une durée de vie. « Ainsi donc, pendant que nous en avons l'occasion, pratiquons le bien envers tous » (Galates 6:10). Une invitation non honorée, une rencontre non suivie, un moment favorable laissé passer : l'intendant apprend à reconnaître ce qui lui est ouvert et à y entrer au bon moment.
 
 ### Le cycle de l'intendant
 

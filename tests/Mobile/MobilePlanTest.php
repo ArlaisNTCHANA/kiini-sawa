@@ -191,7 +191,7 @@ class MobilePlanTest extends WebTestCase
 
         $itemData = $content['items'][0];
         $this->assertSame('Épargne de sécurité', $itemData['label']);
-        $this->assertSame('Finances et biens', $itemData['originLabel']);
+        $this->assertSame('Ressources financières et matérielles', $itemData['originLabel']);
         $this->assertSame('Il fructifie', $itemData['statusLabel']);
         $this->assertSame('Protéger', $itemData['decisionLabel']);
         $this->assertTrue($itemData['priority']);

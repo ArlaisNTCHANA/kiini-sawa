@@ -20,13 +20,13 @@ final class Stewardship
 
     /** Les sept champs de mon intendance (livre, chapitre 18). */
     public const DOMAINS = [
-        'FINANCES' => ['label' => 'Finances et biens', 'icon' => 'wallet', 'content' => 'Vos revenus, votre épargne, vos dettes, votre maison, votre véhicule, vos outils de travail', 'question' => 'Mon argent sert-il mon but, ou décide-t-il à ma place ?'],
-        'TEMPS' => ['label' => 'Temps', 'icon' => 'hourglass', 'content' => 'Vos heures, vos semaines, vos saisons', 'question' => 'Où vont réellement mes heures ?'],
+        'CORPS' => ['label' => 'Corps', 'icon' => 'heart-pulse', 'content' => 'Votre santé, votre énergie, votre sommeil, votre force de travail', 'question' => 'Est-ce que je traite mon corps comme un temple, ou comme un outil qu\'on use ?'],
+        'SAVOIR' => ['label' => 'Dons, talents et ressources intellectuelles', 'icon' => 'lightbulb', 'content' => 'Vos dons, vos talents, votre savoir, votre expérience, vos idées, vos contenus', 'question' => 'Qu\'est-ce que j\'ai reçu ou appris qui ne sert encore à personne ?'],
         'FOYER' => ['label' => 'Foyer et enfants', 'icon' => 'home', 'content' => 'Votre conjoint, vos enfants, ceux qui vivent sous votre toit', 'question' => 'Qui grandit sous ma responsabilité, et comment est-ce que je le nourris ?'],
-        'SAVOIR' => ['label' => 'Ressources intellectuelles', 'icon' => 'lightbulb', 'content' => 'Votre savoir, votre expérience, vos idées, vos contenus', 'question' => 'Qu\'est-ce que je sais qui ne sert encore à personne ?'],
-        'INFLUENCE' => ['label' => 'Influence et position', 'icon' => 'megaphone', 'content' => 'Votre poste, votre autorité, votre nom, votre réputation, vos plateformes', 'question' => 'Au service de quoi est-ce que je mets ma voix ?'],
-        'RESPONSABILITES' => ['label' => 'Responsabilités confiées', 'icon' => 'key-round', 'content' => 'Une équipe, un ministère, un mandat, le bien ou le projet d\'autrui', 'question' => 'Est-ce que je gère ce qui est à autrui au moins aussi bien que ce qui est à moi ?'],
-        'OPPORTUNITES' => ['label' => 'Opportunités et accès', 'icon' => 'door-open', 'content' => 'Les portes ouvertes, les invitations, les moments favorables', 'question' => 'Quelle porte est ouverte aujourd\'hui, que je risque de laisser se refermer ?'],
+        'FINANCES' => ['label' => 'Ressources financières et matérielles', 'icon' => 'wallet', 'content' => 'Vos revenus, votre épargne, vos dettes, votre maison, votre véhicule, vos outils de travail', 'question' => 'Mon argent sert-il mon but, ou décide-t-il à ma place ?'],
+        'TEMPS' => ['label' => 'Temps', 'icon' => 'hourglass', 'content' => 'Vos heures, vos semaines, vos saisons, et les occasions qui se présentent', 'question' => 'Où vont réellement mes heures, et quelle porte ouverte risque de se refermer ?'],
+        'INFLUENCE' => ['label' => 'Influence et positions', 'icon' => 'megaphone', 'content' => 'Ce qui est à vous : votre poste, votre autorité, votre nom, votre réputation, vos plateformes', 'question' => 'Au service de quoi est-ce que je mets ma voix ?'],
+        'RESPONSABILITES' => ['label' => 'Responsabilités confiées', 'icon' => 'key-round', 'content' => 'Ce qui est à autrui et que vous gérez pour lui : une équipe, un ministère, un mandat, le bien ou le projet de quelqu\'un d\'autre', 'question' => 'Est-ce que je gère ce qui est à autrui au moins aussi bien que ce qui est à moi ?'],
     ];
 
     /** L'état : un verdict honnête parmi trois. */

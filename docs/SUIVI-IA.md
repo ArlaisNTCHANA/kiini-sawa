@@ -27,6 +27,18 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Plan d'Intendance : les sept champs revus par le fondateur (chapitre 18 et site)
+
+- Liste du fondateur, dans son ordre : **Corps** (1 Corinthiens 6:19), **Dons, talents et ressources intellectuelles**,
+  **Foyer et enfants**, **Ressources financières et matérielles**, **Temps** (absorbe « Opportunités et accès », avec
+  Galates 6:10), **Influence et positions** (« ce qui est à toi »), **Responsabilités confiées** (« ce qui est à
+  autrui », Luc 16:12). La phrase d'ouverture perd « Au-delà de tes dons » (extrait `c18-au-dela-de-tes-dons`, clé gardée).
+  Sauvegarde : `manuscrit.avant-sept-champs-2026-12-08.md`.
+- Site : `Stewardship::DOMAINS` réordonné, clé `CORPS` ajoutée, `OPPORTUNITES` retirée ; clés `SAVOIR`, `FINANCES`
+  gardées (seuls les libellés changent). Migration `Version20261208120000` : les éléments `OPPORTUNITES` passent en
+  `TEMPS`. Tests `PlanDIntendanceControllerTest` et `MobilePlanTest` mis à jour. L'appli reçoit les libellés par l'API.
+- Vérifié en lecture seule : aucune leçon de l'Académie ne cite les anciens noms de champs.
+
 ## 08/12/2026 — Les sept cercles de la vie remplacent les « domaines de vie » (chapitre 10)
 
 - Après l'avis de 7 relecteurs (comparé aux 7 domaines du séminaire de 2019 du fondateur), le fondateur a choisi :

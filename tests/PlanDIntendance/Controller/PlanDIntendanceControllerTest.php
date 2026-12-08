@@ -54,7 +54,7 @@ class PlanDIntendanceControllerTest extends WebTestCase
         $this->client->request('GET', '/plan-d-intendance');
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Ce que je gère');
-        foreach (['Finances et biens', 'Temps', 'Foyer et enfants', 'Ressources intellectuelles', 'Influence et position', 'Responsabilités confiées', 'Opportunités et accès', 'Le But de Dieu pour ma vie', 'Mes dons et talents', 'Mon compte rendu'] as $text) {
+        foreach (['Corps', 'Dons, talents et ressources intellectuelles', 'Foyer et enfants', 'Ressources financières et matérielles', 'Temps', 'Influence et positions', 'Responsabilités confiées', 'Le But de Dieu pour ma vie', 'Mes dons et talents', 'Mon compte rendu'] as $text) {
             $this->assertSelectorTextContains('main', $text);
         }
         $this->assertSelectorTextContains('main', 'Mon argent sert-il mon but, ou décide-t-il à ma place ?');
