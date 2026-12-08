@@ -58,6 +58,12 @@ final class CoupleService
         return $this->couples->findFor($user);
     }
 
+    /** Invitation en attente adressée à ce membre (s'il n'a pas déjà son propre espace couple). */
+    public function pendingInvitationFor(User $user): ?Couple
+    {
+        return null === $this->coupleOf($user) ? $this->couples->findPendingInvitationFor($user) : null;
+    }
+
     /** L'espace couple est ouvert si les deux conjoints sont PRO. */
     public function canUse(Couple $couple): bool
     {
@@ -72,6 +78,15 @@ final class CoupleService
         $couple = new Couple($user, $invitedEmail ? mb_strtolower(trim($invitedEmail)) : null);
         $this->em->persist($couple);
         $this->em->flush();
+
+        // Le conjoint a déjà un compte : il voit l'invitation dans l'application (cloche, téléphone), sans second
+        // e-mail (l'invitation part déjà par e-mail). 08/12/2026.
+        $invitee = null !== $couple->getInvitedEmail()
+            ? $this->em->getRepository(User::class)->findOneBy(['email' => $couple->getInvitedEmail()]) : null;
+        if (null !== $invitee && $invitee !== $user && $invitee->isVerified()) {
+            $this->notifier->notify($invitee, NotificationType::CONNECTION_REQUEST, $user->getDisplayName().' vous invite à bâtir votre couple',
+                'Ouvrez votre espace couple pour accepter l\'invitation.', '/couple', 'couple-invitation '.$couple->getId(), ['send' => false]);
+        }
 
         return $couple;
     }

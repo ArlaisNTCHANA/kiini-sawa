@@ -70,6 +70,33 @@ class CoupleTest extends WebTestCase
         $this->assertFalse($couple->sharesTests($couple->getPartnerB()), 'Consentement respecté');
     }
 
+    /** Le conjoint qui a déjà un compte voit l'invitation sur sa page Couple et dans ses notifications (08/12/2026). */
+    public function testInviteeWithAccountSeesTheInvitationInTheirSpace(): void
+    {
+        $a = $this->createUser();
+        $b = $this->createUser();
+        $this->couples()->create($a, strtoupper($b->getEmail()));
+
+        $notification = static::getContainer()->get('doctrine')->getManager()->getRepository(\App\Notification\Entity\Notification::class)
+            ->findOneBy(['user' => $b, 'type' => \App\Notification\Enum\NotificationType::CONNECTION_REQUEST]);
+        $this->assertNotNull($notification, 'Notification dans l\'application');
+        $this->assertStringContainsString('vous invite à bâtir votre couple', $notification->getTitle());
+
+        $this->client->loginUser($b);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('h1', 'vous invite à bâtir votre couple');
+        $this->client->submitForm('Rejoindre notre espace couple');
+        $this->assertTrue($this->couples()->coupleOf($b)->isActive(), 'Rejoint depuis sa propre page');
+
+        // Une autre personne invitée peut quand même créer son propre espace
+        $c = $this->createUser();
+        $d = $this->createUser();
+        $this->couples()->create($c, $d->getEmail());
+        $this->client->loginUser($d);
+        $this->client->request('GET', '/couple?creer=1');
+        $this->assertSelectorExists('form[action$="/couple/creer"]');
+    }
+
     public function testSpaceLockedUntilBothProThenDuoUnlocksBoth(): void
     {
         [$couple, $a, $b] = $this->activeCouple(pro: false);

@@ -27,6 +27,22 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Espace couple : l'invitation apparaît dans l'espace de la personne invitée — pas encore déployé
+
+Constat du fondateur : une invitation couple envoyée, mais la personne ne la voyait pas dans son espace. Cause : on ne
+rejoignait que par le lien de l'e-mail ; sa page Couple montrait « Créer notre espace couple » (et la créer l'aurait
+empêchée de rejoindre). Correction validée (« Oui, corrige ») :
+- `CoupleRepository::findPendingInvitationFor` / `CoupleService::pendingInvitationFor` : invitation en attente adressée
+  à son e-mail (pas encore rejointe, d'un autre membre), si elle n'a pas déjà son espace.
+- `/couple` affiche alors la page d'invitation (`couple/join.html.twig`, formulaire posté vers `app_couple_join`) ;
+  lien « Créer mon propre espace couple » (`/couple?creer=1`) si l'invitation ne la concerne pas.
+- À la création, si l'adresse invitée a déjà un compte vérifié : notification dans l'application et sur le téléphone
+  (`CONNECTION_REQUEST`, sans second e-mail, clé « couple-invitation <id> »).
+- API mobile : code `no_couple` inchangé, mais message « X vous invite… Acceptez l'invitation sur le site » (l'appli
+  affiche le message du serveur ; aucune modification de l'appli).
+- Les invitations déjà envoyées s'affichent aussi (recherche par e-mail) ; seule la notification ne part pas pour elles.
+- Test : `CoupleTest::testInviteeWithAccountSeesTheInvitationInTheirSpace`.
+
 ## 08/12/2026 — « Saviez-vous que… » : six nouvelles fonctions ; e-mail « Votre essai PRO est terminé » — pas encore déployé
 
 Demande du fondateur : une série « Saviez-vous… » pour les nouveautés et les fonctions peu utilisées ; savoir s'il y a

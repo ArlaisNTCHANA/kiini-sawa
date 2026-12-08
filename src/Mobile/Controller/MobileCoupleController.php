@@ -42,6 +42,12 @@ final class MobileCoupleController extends AbstractController
         $couple = $this->coupleService->coupleOf($user);
 
         if (null === $couple) {
+            // Invitation en attente à son adresse : l'appli affiche ce message tel quel (08/12/2026)
+            $invitation = $this->coupleService->pendingInvitationFor($user);
+            if (null !== $invitation) {
+                return $this->jsonError($invitation->getPartnerA()->getDisplayName().' vous invite à bâtir votre couple. Acceptez l\'invitation sur le site KIINI SAWA, rubrique Couple.', Response::HTTP_FORBIDDEN, 'no_couple');
+            }
+
             return $this->jsonError('Aucun espace couple associé à votre compte.', Response::HTTP_FORBIDDEN, 'no_couple');
         }
         if (!$couple->isActive()) {

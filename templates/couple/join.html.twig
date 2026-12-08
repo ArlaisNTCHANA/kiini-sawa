@@ -8,7 +8,7 @@
         <p style="font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--couple);">Invitation</p>
         <h1 style="font-family: var(--font-serif); font-size: 1.8rem; margin: .4rem 0 .6rem;">{{ couple.partnerA.displayName }} vous invite à bâtir votre couple</h1>
         <p style="color: var(--fg-light); margin-bottom: 1.25rem;">Un espace commun pour votre vision, vos valeurs, vos projets et vos thèmes de croissance. Votre Plan de Vie et votre journal personnels restent privés.</p>
-        <form method="post">
+        <form method="post" action="{{ path('app_couple_join', {code: couple.inviteCode}) }}">
             <label style="display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; background: var(--bg); border-radius: var(--r-md); padding: 1rem;">
                 <input type="checkbox" name="shareTests" value="1" checked style="margin-top: .3rem; accent-color: var(--primary);">
                 <span><strong>Je partage mes résultats de tests</strong> avec mon conjoint, pour le rapport croisé de notre couple.<br><span style="font-size: .8rem; color: var(--fg-muted);">Modifiable à tout moment.</span></span>
@@ -16,6 +16,9 @@
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple_join') }}">
             <button type="submit" style="margin-top: 1.25rem; width: 100%; padding: .9rem; border: none; border-radius: var(--r-md); background: var(--primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer;">Rejoindre notre espace couple</button>
         </form>
+        {% if fromSpace|default(false) %}
+            <p style="margin-top: 1rem; font-size: .9rem; color: var(--fg-muted); text-align: center;">{{ t('couple.invitation.pas_pour_moi', 'Cette invitation ne vous concerne pas ?') }} <a href="{{ path('app_couple', {creer: 1}) }}">{{ t('couple.invitation.creer_le_mien', 'Créer mon propre espace couple') }}</a></p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

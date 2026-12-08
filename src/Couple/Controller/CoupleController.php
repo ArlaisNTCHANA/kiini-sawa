@@ -33,13 +33,19 @@ class CoupleController extends AbstractController
     }
 
     #[Route('/couple', name: 'app_couple', methods: ['GET'])]
-    public function index(SubscriptionManager $prices, \App\Couple\Service\CoupleSanctuaryService $sanctuary): Response
+    public function index(Request $request, SubscriptionManager $prices, \App\Couple\Service\CoupleSanctuaryService $sanctuary): Response
     {
         $user = $this->user();
         $couple = $this->couples->coupleOf($user);
         $duo = ['EUR' => $prices->price('DUO', 'EUR'), 'XAF' => $prices->price('DUO', 'XAF'), 'twoProEur' => 2 * $prices->price('YEARLY', 'EUR'), 'twoProXaf' => 2 * $prices->price('YEARLY', 'XAF')];
 
         if (!$couple) {
+            // Invitation adressée à son e-mail : on la montre ici, sans dépendre du lien de l'e-mail (08/12/2026)
+            $invitation = $this->couples->pendingInvitationFor($user);
+            if (null !== $invitation && !$request->query->getBoolean('creer')) {
+                return $this->render('couple/join.html.twig', ['couple' => $invitation, 'fromSpace' => true]);
+            }
+
             return $this->render('couple/start.html.twig', ['duo' => $duo, 'themes' => CoupleService::THEMES]);
         }
         if (!$couple->isActive()) {
