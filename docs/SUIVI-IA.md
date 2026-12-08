@@ -27,6 +27,35 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Test d'intrusion web et mobile (2e) : trois défauts corrigés, bibliothèques à jour — pas encore déployé
+
+- Rapport : `docs/securite/pentest-2026-12-08.md`. Ce qui a changé depuis le 04/12 a été vu en priorité : Mes livres
+  (site, API, appli avec caméra), tests de personnalité, Plan d'Intendance. **Aucun accès aux données d'autrui ni à
+  Mes livres sans PRO** : 16 tentatives croisées refusées (404), gratuit 403, CSRF refusé.
+- Corrigé, avec tests :
+  - l'envoi de 20 000 réponses à `/api/mobile/v1/tests/hygiene/reponses` épuisait la mémoire du serveur. Désormais :
+    100 réponses au plus, questions lues une seule fois (`MobileTestController::MAX_SELF_ANSWERS`) ;
+  - les notes des auto-évaluations sont ramenées entre 1 et 10, site compris (`PersonalityScoreService::onScale` ;
+    avant, un rapport pouvait afficher « 139/10 ») ;
+  - Mes livres refuse proprement une liste à la place d'un texte, un nombre démesuré et une date impossible
+    (`Library::text` / `int`).
+- Bibliothèques PHP : correctifs de Symfony 8.1, Twig 3.31.1, ux 3.8, pki-framework et jwt-library (gardée en 4.2.10,
+  car la 4.3 ajoute des paquets d'algorithmes faibles). `composer audit` ne signale plus rien. Le dossier par défaut
+  des sessions change, sans effet en production (sessions en base).
+- Comptes d'essai locaux créés : `pt-a@`, `pt-b@` (PRO d'essai), `pt-free@exemple.test`, base locale seulement.
+  Production : lectures passives seulement (TLS 1.2/1.3, en-têtes, réponses sans connexion).
+- **Pièges** :
+  - `cache:clear` en dev manque de mémoire à 128 Mo, et c'était déjà le cas avant la mise à jour. Utiliser
+    `php -d memory_limit=1G` ; le déploiement le fait déjà.
+  - La suite complète s'arrête encore sur `DosProtectionTest` (base de test trop grosse, voir § 5 d'`AGENTS.md`).
+    Lancée avec `--exclude-filter testRemindersAreProcessedInBatchesWithoutSkippingAnyone`, elle donne 787 tests
+    verts.
+- À décider (rapport, fin) :
+  - borner le téléchargement des couvertures ;
+  - plafonds de quantité dans Mes livres ;
+  - redirection de `www` vers `kiinisawa.com` (hPanel) ;
+  - `TRUSTED_PROXIES` et code administrateur, toujours ouverts depuis le 04/12.
+
 ## 08/12/2026 — « Mes livres » : le site et l'API (étape 1), puis l'appli (étape 2) — pas encore déployé
 
 - **Décisions du fondateur** (proposition `livre-et-ressources/propositions/module-mes-livres.md`) : nom « Mes livres » ;
