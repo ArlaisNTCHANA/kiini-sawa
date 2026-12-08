@@ -27,6 +27,16 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Le livre est figé : version du 08/12/2026, PDF de 176 pages
+
+- Copie figée du manuscrit : `livre-et-ressources/sources/livre/manuscrit-version-2026-12-08.md` (ne plus la modifier).
+- PDF et Word mis en page comme la version du 17/11 (même couverture, mêmes figures) :
+  `livre-et-ressources/livre/KIINI_Arlais_NTCHANA_2026-12-08.pdf` et `.docx`. Les fichiers du 17/11 sont gardés.
+- Repère git `livre-2026-12-08` (étiquette annotée, à pousser avec `git push origin livre-2026-12-08`) : le livre tel
+  qu'il est publié sur le site ce jour-là.
+- Scripts de fabrication sur Mac : `livre-et-ressources/sources/livre/pdf-mac/` (Word pour la conversion, PDFKit pour
+  la table des matières ; les balises d'extrait sont ignorées). Mode d'emploi dans `LISEZ-MOI.md`.
+
 ## 08/12/2026 — Test d'intrusion web et mobile (2e) : trois défauts corrigés, bibliothèques à jour — pas encore déployé
 
 - Rapport : `docs/securite/pentest-2026-12-08.md`. Ce qui a changé depuis le 04/12 a été vu en priorité : Mes livres
