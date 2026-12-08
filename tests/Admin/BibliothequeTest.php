@@ -108,4 +108,59 @@ class BibliothequeTest extends WebTestCase
         $this->assertSame('Livre KIINI/1 Livre/Livre_KIINI_2026-12-08.pdf', $zip->getNameIndex(0));
         $zip->close();
     }
+
+    public function testDescriptionsFollowTheDocumentAcrossVersions(): void
+    {
+        $this->asAdmin();
+        $this->client->request('POST', '/admin/bibliotheque/livre-kiini/description', ['support' => '1-livre', 'base' => 'Livre_KIINI', 'description' => "Le livre KIINI, 176 pages.", '_csrf_token' => FixedCsrfTokenManager::VALUE]);
+        $this->assertResponseRedirects('/admin/bibliotheque/livre-kiini');
+        $this->assertFileExists($this->root.'/Livre KIINI/1 Livre/Livre_KIINI.description.txt');
+
+        // Affichée sous la version en cours, absente de la liste des fichiers et du kit
+        $crawler = $this->client->request('GET', '/admin/bibliotheque/livre-kiini');
+        $this->assertSelectorTextContains('.is-current .lib-desc__text', 'Le livre KIINI, 176 pages.');
+        $this->assertSelectorCount(1, '.lib-desc__text');
+        $this->assertStringNotContainsString('description.txt', $crawler->filter('.lib-files')->text());
+        $this->client->request('GET', '/admin/bibliotheque/livre-kiini/kit.zip');
+        $copy = tempnam(sys_get_temp_dir(), 'kit');
+        file_put_contents($copy, $this->client->getInternalResponse()->getContent());
+        $zip = new \ZipArchive();
+        $zip->open($copy);
+        $this->assertSame(1, $zip->numFiles);
+        $zip->close();
+        $this->client->request('GET', '/admin/bibliotheque/livre-kiini/1-livre/Livre_KIINI.description.txt');
+        $this->assertResponseStatusCodeSame(404);
+
+        // Une nouvelle version garde la description ; un nouveau document reçoit celle du formulaire
+        $tmp = tempnam(sys_get_temp_dir(), 'up');
+        file_put_contents($tmp, '%PDF');
+        $this->client->request('POST', '/admin/bibliotheque/livre-kiini/envoyer', ['support' => '1-livre', '_csrf_token' => FixedCsrfTokenManager::VALUE],
+            ['file' => new UploadedFile($tmp, 'Livre_KIINI_2026-12-20.pdf', null, null, true)]);
+        $this->client->request('GET', '/admin/bibliotheque/livre-kiini');
+        $this->assertSelectorTextContains('.is-current', '20/12/2026');
+        $this->assertSelectorTextContains('.is-current .lib-desc__text', 'Le livre KIINI, 176 pages.');
+        $tmp = tempnam(sys_get_temp_dir(), 'up');
+        file_put_contents($tmp, 'diapos');
+        $this->client->request('POST', '/admin/bibliotheque/livre-kiini/envoyer', ['support' => '1-livre', 'description' => 'Une heure, sans atelier.', '_csrf_token' => FixedCsrfTokenManager::VALUE],
+            ['file' => new UploadedFile($tmp, 'Conference.pptx', null, null, true)]);
+        $this->assertStringEqualsFile($this->root.'/Livre KIINI/1 Livre/Conference.description.txt', "Une heure, sans atelier.\n");
+
+        // Texte vide : la description est retirée ; document inconnu ou chemin piégé : refusé, rien n'est écrit
+        $this->client->request('POST', '/admin/bibliotheque/livre-kiini/description', ['support' => '1-livre', 'base' => 'Livre_KIINI', 'description' => '  ', '_csrf_token' => FixedCsrfTokenManager::VALUE]);
+        $this->assertFileDoesNotExist($this->root.'/Livre KIINI/1 Livre/Livre_KIINI.description.txt');
+        foreach ([['1-livre', '../../secret'], ['1-livre', 'Inconnu'], ['inconnu', 'Livre_KIINI']] as [$support, $base]) {
+            $this->client->request('POST', '/admin/bibliotheque/livre-kiini/description', ['support' => $support, 'base' => $base, 'description' => 'x', '_csrf_token' => FixedCsrfTokenManager::VALUE]);
+            $this->assertResponseRedirects('/admin/bibliotheque/livre-kiini');
+        }
+        $this->assertSame([$this->root.'/Livre KIINI/1 Livre/Conference.description.txt'], glob($this->root.'/{,*/,*/*/}*.description.txt', \GLOB_BRACE));
+        $this->assertStringEqualsFile($this->root.'/secret.txt', 'hors bibliothèque');
+    }
+
+    public function testMembersCannotWriteDescriptions(): void
+    {
+        $this->client->loginUser($this->createUser(pro: true));
+        $this->client->request('POST', '/admin/bibliotheque/livre-kiini/description', ['support' => '1-livre', 'base' => 'Livre_KIINI', 'description' => 'x', '_csrf_token' => FixedCsrfTokenManager::VALUE]);
+        $this->assertResponseStatusCodeSame(403);
+        $this->assertFileDoesNotExist($this->root.'/Livre KIINI/1 Livre/Livre_KIINI.description.txt');
+    }
 }

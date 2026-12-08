@@ -26,6 +26,23 @@
                             <span class="ks-badge ks-badge--muted">{{ f.ext|upper }}</span>
                             <span class="lib-meta">{{ f.date ? f.date|date('d/m/Y') : 'sans date' }} · {{ _self.size(f.size) }}</span>
                             {% if f.current %}<span class="ks-badge ks-badge--gold">en cours</span>{% endif %}
+                            {% if f.describable %}
+                                <div class="lib-desc">
+                                    {% if f.description %}<p class="lib-desc__text">{{ f.description|nl2br }}</p>{% endif %}
+                                    <details>
+                                        <summary><i data-lucide="pencil" aria-hidden="true"></i> {{ f.description ? 'Modifier la description' : 'Ajouter une description' }}</summary>
+                                        <form method="post" action="{{ path('admin_library_description', {theme: theme.slug}) }}" data-turbo="false">
+                                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('library_description') }}">
+                                            <input type="hidden" name="support" value="{{ s.slug }}">
+                                            <input type="hidden" name="base" value="{{ f.base }}">
+                                            <label class="sr-only" for="desc-{{ s.slug }}-{{ loop.index }}">Description de {{ f.label }}</label>
+                                            <textarea class="ks-input" id="desc-{{ s.slug }}-{{ loop.index }}" name="description" rows="3" maxlength="{{ description_max }}">{{ f.description }}</textarea>
+                                            <p class="ks-help">Valable pour toutes les versions de ce document. Laissez vide pour retirer la description.</p>
+                                            <button type="submit" class="ks-btn ks-btn--secondary">Enregistrer</button>
+                                        </form>
+                                    </details>
+                                </div>
+                            {% endif %}
                         </li>
                     {% endfor %}
                 </ul>
@@ -35,7 +52,7 @@
 
     <section class="ks-card" id="envoyer">
         <h2 class="ks-card__title"><i data-lucide="upload"></i> Ajouter une version</h2>
-        <p class="ks-help">Le fichier reçoit la date du jour à la fin de son nom (sauf s'il en porte déjà une) et devient la version en cours. Formats acceptés : {{ extensions|join(', ') }}.</p>
+        <p class="ks-help">Le fichier reçoit la date du jour à la fin de son nom (sauf s'il en porte déjà une) et devient la version en cours. S'il s'agit d'une nouvelle version d'un document, il garde sa description. Formats acceptés : {{ extensions|join(', ') }}.</p>
         <form method="post" action="{{ path('admin_library_upload', {theme: theme.slug}) }}" enctype="multipart/form-data" class="lib-upload" data-turbo="false">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('library_upload') }}">
             <label>Dossier
@@ -45,6 +62,9 @@
             </label>
             <label>Fichier
                 <input class="ks-input" type="file" name="file" required>
+            </label>
+            <label class="lib-upload__wide">Description (facultatif)
+                <textarea class="ks-input" name="description" rows="2" maxlength="{{ description_max }}" placeholder="Durée ou nombre de pages, à quoi il sert, ce qu'il contient."></textarea>
             </label>
             <button type="submit" class="ks-btn ks-btn--primary">Ranger le fichier</button>
         </form>
@@ -61,5 +81,11 @@
     .lib-meta { color: var(--fg-muted); font-size: .86rem; }
     .lib-upload { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
     .lib-upload label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+    .lib-upload__wide { grid-column: 1 / -1; }
+    .lib-desc { flex: 1 1 100%; padding-left: 1.6rem; }
+    .lib-desc__text { margin: .1rem 0 .3rem; color: var(--fg); font-size: .92rem; line-height: 1.5; }
+    .lib-desc summary { cursor: pointer; color: var(--fg-muted); font-size: .85rem; display: inline-flex; align-items: center; gap: .3rem; }
+    .lib-desc summary svg { width: 14px; height: 14px; }
+    .lib-desc form { display: grid; gap: .4rem; margin-top: .4rem; max-width: 640px; }
 </style>
 {% endblock %}

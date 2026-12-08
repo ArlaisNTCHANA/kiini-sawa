@@ -12,12 +12,20 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
  * parcours), et dans chaque thème les mêmes sept supports. Chaque fichier porte sa date à la fin de son nom
  * (`Master_Class_2026-12-08.pptx`) : la plus récente est la version en cours, les autres forment l'historique.
  *
+ * Chaque document peut avoir une description (08/12/2026) : un petit fichier `<nom de base>.description.txt` rangé à
+ * côté de lui (`Master_Class.description.txt`), valable pour toutes ses versions et absent de la liste des fichiers.
+ * Un fichier par document, pour que l'envoi depuis le Mac (qui n'ajoute que ce qui manque) apporte les descriptions
+ * des nouveaux documents sans jamais écraser une description corrigée en ligne.
+ *
  * Pas de base de données : le dossier est la seule source (hors de public/, et hors de l'envoi du site, qui exclut var/).
  * Les noms venus de l'URL ne servent jamais à construire un chemin : on les cherche dans ce qui existe vraiment.
  */
 final class Bibliotheque
 {
     public const SUPPORTS = ['1 Livre', '2 Lunch & Learn', '3 Master Class', '4 Formation', '5 Manuel de l\'apprenant', '6 Guide de l\'animateur', '7 Coaching'];
+
+    public const DESCRIPTION_SUFFIX = '.description.txt';
+    public const DESCRIPTION_MAX = 1000;
 
     /** Formats acceptés à l'envoi. */
     public const EXTENSIONS = ['pdf', 'docx', 'doc', 'pptx', 'ppt', 'key', 'xlsx', 'odt', 'odp', 'png', 'jpg', 'jpeg', 'mp4', 'mp3', 'm4a', 'zip', 'md', 'txt'];
@@ -90,6 +98,17 @@ final class Bibliotheque
                 $seen[$key] = true;
             }
             unset($f);
+            // La description s'affiche une fois par document, sous sa version en cours la plus récente (PDF et Word d'un même livre : une seule fois)
+            $described = [];
+            foreach ($files as &$f) {
+                $f['description'] = null;
+                $f['describable'] = $f['current'] && !isset($described[$f['base']]);
+                if ($f['describable']) {
+                    $described[$f['base']] = true;
+                    $f['description'] = $this->readDescription($dir.'/'.$support, $f['base']);
+                }
+            }
+            unset($f);
             $out[] = ['name' => $support, 'slug' => self::slug($support), 'files' => $files];
         }
 
@@ -129,8 +148,22 @@ final class Bibliotheque
         return $name;
     }
 
+    /**
+     * Écrit (ou efface, si le texte est vide) la description d'un document. Le nom de base doit être celui d'un fichier
+     * qui existe vraiment dans ce support : il ne sert jamais à lui seul à construire un chemin.
+     */
+    public function saveDescription(string $themeSlug, string $supportSlug, string $base, string $text): void
+    {
+        $dir = $this->supportDir($themeSlug, $supportSlug) ?? throw new \InvalidArgumentException('Dossier inconnu.');
+        $bases = array_map(fn ($f) => self::describe($f)['base'], $this->entries($dir, false));
+        if (!\in_array($base, $bases, true)) {
+            throw new \InvalidArgumentException('Document inconnu.');
+        }
+        $this->writeDescription($dir, $base, $text);
+    }
+
     /** Range un fichier envoyé dans un support : son nom est nettoyé et reçoit la date du jour s'il n'en a pas. */
-    public function store(string $themeSlug, string $supportSlug, UploadedFile $upload): string
+    public function store(string $themeSlug, string $supportSlug, UploadedFile $upload, string $description = ''): string
     {
         $theme = $this->themeName($themeSlug) ?? throw new \InvalidArgumentException('Thème inconnu.');
         $support = null;
@@ -147,11 +180,13 @@ final class Bibliotheque
             throw new \InvalidArgumentException('Format non accepté : '.($ext ?: 'sans extension').'.');
         }
         $base = pathinfo($upload->getClientOriginalName(), \PATHINFO_FILENAME);
-        $base = (string) (new AsciiSlugger('fr'))->slug($base, '_');
-        $base = mb_substr($base ?: 'document', 0, 80);
-        if (!preg_match('/_\d{4}-\d{2}-\d{2}$/', $base)) {
-            $base .= '_'.date('Y-m-d');
+        // La date déjà présente à la fin du nom est gardée telle quelle (le nettoyage changerait ses tirets en « _ »)
+        $date = date('Y-m-d');
+        if (preg_match('/^(.*?)[_ -](\d{4}-\d{2}-\d{2})$/', $base, $m) && \DateTimeImmutable::createFromFormat('!Y-m-d', $m[2])) {
+            [$base, $date] = [$m[1], $m[2]];
         }
+        $base = (string) (new AsciiSlugger('fr'))->slug($base, '_');
+        $base = mb_substr($base ?: 'document', 0, 80).'_'.$date;
         $dir = $this->root.'/'.$theme.'/'.$support;
         if (!is_dir($dir)) {
             mkdir($dir, 0775, true);
@@ -161,6 +196,9 @@ final class Bibliotheque
             $name = $base.'-'.$i.'.'.$ext;
         }
         $upload->move($dir, $name);
+        if ('' !== trim($description)) {
+            $this->writeDescription($dir, self::describe($name)['base'], $description);
+        }
 
         return $name;
     }
@@ -201,6 +239,50 @@ final class Bibliotheque
         return ['name' => $file, 'base' => $stem, 'label' => str_replace('_', ' ', $stem), 'date' => $date, 'ext' => $ext];
     }
 
+    /** Dossier réel d'un support, retrouvé par son slug parmi ceux qui existent. */
+    private function supportDir(string $themeSlug, string $supportSlug): ?string
+    {
+        $theme = $this->themeName($themeSlug);
+        if (null === $theme) {
+            return null;
+        }
+        foreach ($this->dirs($this->root.'/'.$theme) as $support) {
+            if (self::slug($support) === $supportSlug) {
+                return $this->root.'/'.$theme.'/'.$support;
+            }
+        }
+
+        return null;
+    }
+
+    private function readDescription(string $dir, string $base): ?string
+    {
+        $path = $dir.'/'.$base.self::DESCRIPTION_SUFFIX;
+        if (!is_file($path)) {
+            return null;
+        }
+        $text = trim((string) file_get_contents($path));
+
+        return '' === $text ? null : $text;
+    }
+
+    private function writeDescription(string $dir, string $base, string $text): void
+    {
+        $text = trim(str_replace("\r\n", "\n", $text));
+        if (mb_strlen($text) > self::DESCRIPTION_MAX) {
+            throw new \InvalidArgumentException(sprintf('La description dépasse %d caractères.', self::DESCRIPTION_MAX));
+        }
+        $path = $dir.'/'.$base.self::DESCRIPTION_SUFFIX;
+        if ('' === $text) {
+            if (is_file($path)) {
+                unlink($path);
+            }
+
+            return;
+        }
+        file_put_contents($path, $text."\n");
+    }
+
     /** @return list<string> */
     private function dirs(string $dir): array
     {
@@ -218,7 +300,7 @@ final class Bibliotheque
             if ('.' === $e[0] || ($dirs !== is_dir($dir.'/'.$e))) {
                 continue;
             }
-            if (!$dirs && \in_array($e, ['LISEZ-MOI.md', 'Thumbs.db'], true)) {
+            if (!$dirs && (\in_array($e, ['LISEZ-MOI.md', 'Thumbs.db'], true) || str_ends_with($e, self::DESCRIPTION_SUFFIX))) {
                 continue;
             }
             $out[] = $e;

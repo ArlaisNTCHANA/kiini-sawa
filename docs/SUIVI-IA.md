@@ -27,7 +27,53 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 08/12/2026 — Admin › Bibliothèque : le livre et le matériel de chaque parcours, avec leurs versions — pas encore déployé
+## 08/12/2026 — Bibliothèque : une description par document (et date d'un fichier envoyé gardée) — pas encore déployé
+
+Demande du fondateur : sous chaque document de la Bibliothèque, une courte description (durée ou pages, usage, contenu).
+- `Admin/Service/Bibliotheque` : un fichier `<nom de base>.description.txt` à côté du document (sans date, donc valable
+  pour toutes les versions), lu par `supports()` et affiché une seule fois par document (PDF et Word d'un même livre :
+  une fois), sous sa version en cours ; jamais listé ni mis dans le kit ni téléchargeable. `saveDescription()` n'écrit
+  que pour un nom de base qui existe vraiment dans le dossier (le nom venu du formulaire ne construit pas de chemin) ;
+  texte vide = description retirée ; 1 000 caractères au plus.
+- Écran : « Ajouter / Modifier la description » (formulaire replié, sans JavaScript) sous chaque document en cours ;
+  champ « Description (facultatif) » dans « Ajouter une version » ; route `admin_library_description` (POST, CSRF).
+- Pourquoi un fichier par document et pas un fichier par thème : l'envoi depuis le Mac n'ajoute que les fichiers
+  absents ; ainsi un nouveau document arrive avec sa description, et une description corrigée en ligne n'est jamais
+  écrasée. En contrepartie, une correction faite sur le Mac après coup ne part pas : c'est le site qui fait foi.
+- Défaut corrigé au passage : un fichier envoyé avec une date dans son nom (`Livre_KIINI_2026-12-20.pdf`) la perdait (le
+  nettoyage changeait les tirets en « _ » et ajoutait la date du jour). La date est maintenant gardée.
+- Les douze descriptions du Livre KIINI sont écrites dans `livre-et-ressources/bibliotheque/Livre KIINI/*/` ; elles
+  partiront avec `bin/ops/envoyer-bibliotheque.sh`, après le déploiement.
+- Tests : `tests/Admin/BibliothequeTest.php` (2 tests ajoutés). Suite complète verte (795) après avoir recréé la base de
+  test, qui avait trop grossi (`DosProtectionTest` s'arrêtait).
+- Compte d'essai local créé pour vérifier l'écran : `verif-biblio@kiinisawa.local` (base locale seulement).
+
+## 08/12/2026 — Supports du Livre KIINI mis à jour (livre du 08/12), deux présentations, manuel et guide — dans Admin › Bibliothèque
+
+Demande du fondateur : mettre à jour les présentations, construire le manuel de l'apprenant, créer les présentations
+manquantes, pour le Livre KIINI d'abord (les parcours suivront). Tout se passe dans `../livre-et-ressources/`, rien
+dans `web/`.
+- **Mises à jour** (Lunch & Learn, Master Class, Formation, coaching individuel et de groupe) : alignées sur le livre
+  du 08/12 (nouvelle Équation du But et ses trois tests, sept cercles, saisons préparation / progression /
+  accomplissement / repos, réseau de redevabilité et Partenaire de Redevabilité, sept champs d'intendance, 1 Co 6:19-20,
+  « fils d'exhortation »). Versets revérifiés contre `content/bible/lsg`.
+- **Nouveaux** : Présentation du livre (≈ 25 min) et Conférence (≈ 1 h, quatre mouvements, sans atelier) ; manuel de
+  l'apprenant (Word + PDF, 48 p., ateliers de la Formation avec lignes d'écriture, réutilisable en Master Class) ;
+  guide de l'animateur (Word + PDF, 96 p., déroulé minuté et texte de l'orateur des trois formats) ; guide du coach
+  individuel régénéré.
+- Rangés, datés `_2026-12-08`, dans `bibliotheque/Livre KIINI/` (les deux nouvelles présentations dans « 1 Livre ») et
+  copiés dans `formation/` et `coaching/` (anciennes versions dans `_anciennes_versions/`). **Envoyés sur le serveur le
+  08/12** (`bin/ops/envoyer-bibliotheque.sh`, accord du fondateur), tailles vérifiées.
+- Tout est généré : texte dans `sources/formation/content_*.js`, générateurs `build_*.js`, mode d'emploi Mac dans
+  `sources/formation/outils-mac/LISEZ-MOI.md`. Sauvegardes `*.avant-2026-12-08.*` à côté des fichiers modifiés.
+- **Reste ouvert** : le PDF du livre figé le 08/12 contient encore les anciens schémas des saisons (Hiver / Semis…),
+  des réseaux et de la cascade ; les nouveaux sont dans `illustrations/` (anciens dans `_anciennes_versions/`).
+  **Fait le 08/12 avec son accord** : livre refait (même manuscrit figé, 176 pages, schémas pages 78, 102, 146), rangé
+  et envoyé comme `Livre_KIINI_2026-12-08-2.pdf/.docx`. Le fichier figé `livre/KIINI_Arlais_NTCHANA_2026-12-08.pdf`
+  garde les anciens schémas (non remplacé, sans décision du fondateur) ; la copie
+  durable du livre refait est celle de la bibliothèque.
+
+## 08/12/2026 — Admin › Bibliothèque : le livre et le matériel de chaque parcours, avec leurs versions — déployé (commit 045f515)
 
 Demande du fondateur : voir depuis l'administration (pas seulement sur le Mac) le livre KIINI en Word et en PDF, et les
 supports (Lunch & Learn, Master Class, Formation, manuel de l'apprenant…), avec leurs versions, et emporter le matériel

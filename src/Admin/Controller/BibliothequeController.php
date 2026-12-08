@@ -54,6 +54,7 @@ class BibliothequeController extends AbstractController
             'theme' => ['name' => $name, 'slug' => $theme],
             'supports' => $this->library->supports($name),
             'extensions' => Bibliotheque::EXTENSIONS,
+            'description_max' => Bibliotheque::DESCRIPTION_MAX,
         ]);
     }
 
@@ -68,11 +69,27 @@ class BibliothequeController extends AbstractController
             $this->addFlash('error', 'Aucun fichier reçu. Choisissez un fichier, puis recommencez.');
         } else {
             try {
-                $name = $this->library->store($theme, $request->request->getString('support'), $file);
+                $name = $this->library->store($theme, $request->request->getString('support'), $file, $request->request->getString('description'));
                 $this->addFlash('success', sprintf('« %s » est rangé. C\'est désormais la version en cours.', $name));
             } catch (\InvalidArgumentException $e) {
                 $this->addFlash('error', $e->getMessage());
             }
+        }
+
+        return $this->redirectToRoute('admin_library_theme', ['theme' => $theme]);
+    }
+
+    #[Route('/{theme}/description', name: 'admin_library_description', requirements: ['theme' => '[a-z0-9\-]+'], methods: ['POST'])]
+    public function description(string $theme, Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('library_description', $request->request->getString('_csrf_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+        try {
+            $this->library->saveDescription($theme, $request->request->getString('support'), $request->request->getString('base'), $request->request->getString('description'));
+            $this->addFlash('success', 'La description est enregistrée.');
+        } catch (\InvalidArgumentException $e) {
+            $this->addFlash('error', $e->getMessage());
         }
 
         return $this->redirectToRoute('admin_library_theme', ['theme' => $theme]);
