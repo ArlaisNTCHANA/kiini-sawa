@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 08/12/2026 — Politique de confidentialité v5 : les proches invités — pas encore déployé
+## 08/12/2026 — Politique de confidentialité v5 : les proches invités — déployé
 
 Demande du fondateur : ajouter la ligne sur les adresses des proches invités. Nouveau code `legal.confidentialite_v5`
 (`content/textes/legal/confidentialite_v5.md`, copie de la v4 plus : une ligne du tableau, une section « Si vous invitez
