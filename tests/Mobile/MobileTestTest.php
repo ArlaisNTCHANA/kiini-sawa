@@ -245,4 +245,29 @@ class MobileTestTest extends WebTestCase
         $em->remove($em->getRepository(\App\Personnalite\Entity\PersonalityQuestion::class)->find($qId));
         $em->flush();
     }
+    /** Test d'intrusion du 08/12/2026 : notes hors de l'échelle 1 à 10 et envoi de milliers de réponses. */
+    public function testSelfAssessmentAnswersStayOnTheScaleAndAreLimited(): void
+    {
+        $token = $this->login((string) $this->createUser()->getEmail());
+        $em = static::getContainer()->get('doctrine')->getManager();
+
+        $res = $this->api('POST', '/api/mobile/v1/tests/equilibre/reponses', ['answers' => ['equilibre:dieu' => 1000, 'equilibre:moi' => -50, 'equilibre:famille' => 'abc']], $token);
+        $this->assertSame(201, $res['status']);
+        $scores = json_decode($em->getRepository(\App\Personnalite\Entity\ProfileTest::class)->find($res['json']['id'])->getResult(), true);
+        $this->assertSame(10, $scores['dieu']);
+        $this->assertSame(1, $scores['moi']);
+        $this->assertSame(5, $scores['famille']);
+
+        $res = $this->api('POST', '/api/mobile/v1/tests/hygiene/reponses', ['answers' => ['hygiene:physique_sommeil_repos' => 1e300]], $token);
+        $this->assertSame(201, $res['status']);
+        $this->assertEquals(10, json_decode($em->getRepository(\App\Personnalite\Entity\ProfileTest::class)->find($res['json']['id'])->getResult(), true)['axes']['physique']);
+
+        $many = [];
+        for ($i = 1; $i <= 5000; ++$i) {
+            $many[(string) $i] = 5;
+        }
+        $res = $this->api('POST', '/api/mobile/v1/tests/hygiene/reponses', ['answers' => $many], $token);
+        $this->assertSame(400, $res['status']);
+        $this->assertSame('too_many_answers', $res['json']['code']);
+    }
 }

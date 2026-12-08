@@ -26,6 +26,17 @@ class PersonalityScoreService
 
 
 
+    /**
+     * Réponse d'une auto-évaluation ramenée sur l'échelle 1 à 10 (test d'intrusion du 08/12/2026 : une réponse
+     * « 1000 » envoyée à la main donnait un rapport à 139/10).
+     */
+    private static function onScale(mixed $value): float
+    {
+        $v = is_numeric($value) ? (float) $value : 5.0;
+
+        return is_finite($v) ? max(1.0, min(10.0, $v)) : 5.0;
+    }
+
     private function big5Label(string $dim): string
     {
         return match ($dim) {
@@ -118,7 +129,7 @@ class PersonalityScoreService
         $answers = $byKey;
 
         foreach ($domains as $d) {
-            $scores[$d] = isset($answers[$d]) ? (int)$answers[$d] : 5;
+            $scores[$d] = isset($answers[$d]) ? (int) self::onScale($answers[$d]) : 5;
         }
 
         $avg = array_sum($scores) / count($scores);
@@ -182,15 +193,15 @@ class PersonalityScoreService
             if (count($parts) >= 2) {
                 $axis = $parts[0];
                 if (isset($axes[$axis])) {
-                    $axes[$axis][] = (float)$val;
-                    
+                    $axes[$axis][] = self::onScale($val);
+
                     $subPrefix = $axis . '_' . $parts[1];
-                    $subthemeValues[$axis][$subPrefix][] = (float)$val;
+                    $subthemeValues[$axis][$subPrefix][] = self::onScale($val);
                 }
             } else {
                 foreach (array_keys($axes) as $axis) {
                     if (str_starts_with($key, $axis)) {
-                        $axes[$axis][] = (float)$val;
+                        $axes[$axis][] = self::onScale($val);
                         break;
                     }
                 }

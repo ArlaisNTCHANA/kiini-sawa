@@ -28,6 +28,9 @@ final class MobileTestController extends AbstractController
 {
     use MobileJsonTrait;
 
+    /** Équilibre de Vie : 7 questions ; Hygiène de Vie : une trentaine. Au-delà, l'envoi est refusé. */
+    private const MAX_SELF_ANSWERS = 100;
+
     public function __construct(
         private readonly MobileTestSerializer $serializer,
         private readonly AssessmentService $assessmentService,
@@ -100,13 +103,26 @@ final class MobileTestController extends AbstractController
         // Auto-évaluations (EQUILIBRE / HYGIENE)
         if (\in_array($slug, ['equilibre', 'hygiene'], true)) {
             $type = strtoupper($slug);
+            // Test d'intrusion du 08/12/2026 : quelques dizaines de questions au plus. Sans limite, un envoi de
+            // 20 000 réponses épuisait la mémoire du serveur (une recherche en base par réponse).
+            if (\count($answers) > self::MAX_SELF_ANSWERS) {
+                return $this->jsonError('Trop de réponses pour ce test.', Response::HTTP_BAD_REQUEST, 'too_many_answers');
+            }
             // Anciennes versions de l'appli : « hygiene:12 » (identifiant de la question) au lieu de sa catégorie.
+            // Les questions du test sont lues une seule fois.
+            $categories = [];
+            foreach ($this->em->getRepository(PersonalityQuestion::class)->findBy(['testType' => $type]) as $q) {
+                $categories[(string) $q->getId()] = (string) $q->getCategory();
+            }
             $normalized = [];
             foreach ($answers as $key => $value) {
+                if (!\is_scalar($value)) {
+                    continue;
+                }
                 $key = (string) $key;
                 $bare = str_contains($key, ':') ? substr($key, strrpos($key, ':') + 1) : $key;
-                if (ctype_digit($bare) && ($q = $this->em->getRepository(PersonalityQuestion::class)->find((int) $bare)) && $q->getTestType() === $type) {
-                    $bare = (string) $q->getCategory();
+                if (ctype_digit($bare) && isset($categories[$bare])) {
+                    $bare = $categories[$bare];
                 }
                 $normalized[$bare] = $value;
             }
