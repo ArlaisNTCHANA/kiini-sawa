@@ -40,6 +40,13 @@ final class MobileAccountabilityController extends AbstractController
                 'ownerName' => $c->getOwner()->getDisplayName(),
                 'targetLabel' => $c->getTargetLabel(),
             ], $this->service->commitmentsAsPartner($user)),
+            // Demandes en attente adressées à ce membre (08/12/2026) : il répond sur la page de la demande
+            'pendingAsPartner' => array_map(fn (AccountabilityCommitment $c) => [
+                'id' => $c->getId(),
+                'ownerName' => $c->getOwner()->getDisplayName(),
+                'targetLabel' => $c->getTargetLabel(),
+                'respondUrl' => $this->generateUrl('app_accountability_partner', ['token' => $c->getPartnerToken()], UrlGeneratorInterface::ABSOLUTE_URL),
+            ], $this->service->pendingAsPartner($user)),
             'canCreate' => $this->service->canCreate($user),
             'createUrl' => $this->generateUrl('app_accountability_new', [], UrlGeneratorInterface::ABSOLUTE_URL),
             // Point 6 : invitation unique d'un Partenaire de Redevabilité (sur le site, avec l'aperçu et le consentement)

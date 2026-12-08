@@ -177,7 +177,7 @@ Toutes ces routes demandent un couple actif et utilisable (les deux conjoints PR
 
 | Route | Corps | Réponse | Rôle |
 |---|---|---|---|
-| `GET /redevabilite` | — | `200 { commitments: [{ id, targetLabel, targetType, partnerName, status, createdAt, alerts: { habitDays, goalDays, inactiveDays }, nextHelpAllowedOn, stats: { messages, responses, responseRate, avgResponseHours, resumed }, history: [...] }], asPartner, canCreate, createUrl }` | Engagements de la personne et rôles de partenaire. La création se fait sur le site (`createUrl`), avec l'aperçu des e-mails et le consentement. |
+| `GET /redevabilite` | — | `200 { commitments: [{ id, targetLabel, targetType, partnerName, status, createdAt, alerts: { habitDays, goalDays, inactiveDays }, nextHelpAllowedOn, stats: { messages, responses, responseRate, avgResponseHours, resumed }, history: [...] }], asPartner, pendingAsPartner: [{ id, ownerName, targetLabel, respondUrl }], canCreate, createUrl }` | Engagements de la personne et rôles de partenaire. La création se fait sur le site (`createUrl`), avec l'aperçu des e-mails et le consentement. |
 | `POST /redevabilite/{id}/coup-de-main` | `{ message? }` | `200 { commitment }` ou `409 { error }` | « J'ai besoin d'un coup de main » : e-mail au partenaire, copie à la personne. Au plus un message tous les 7 jours (alertes comprises). |
 | `POST /redevabilite/{id}/pause\|reprendre\|arreter` | — | `200 { commitment }` ou `404` | Gestion par la personne (engagement d'un autre compte : `404`). |
 

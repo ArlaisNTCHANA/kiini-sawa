@@ -27,6 +27,26 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Partenaire de Redevabilité : demande de partage gardée sans compte ; demandes en attente dans l'appli — pas encore déployé
+
+Demande du fondateur : « règle les deux limites ».
+- **Partage à une adresse sans compte** : nouvelle table `connection_invitation` (entité `Social/Entity/ConnectionInvitation`,
+  migration `Version20261208190000`, création seule). `PartnerDirectory::requestConnection` la garde (une par adresse et
+  par membre) et envoie « X vous invite à devenir son Partenaire de Redevabilité » (`social/email/connection_invitation.html.twig`,
+  e-mail `partner_share_invite`, toujours envoyé, limite `accountability_invite` 3 par jour ; pas d'e-mail si un
+  engagement part en même temps). `claimInvitations()` la change en demande ordinaire (Connection en attente +
+  notification) à la vérification de l'e-mail (`RegistrationController::verifyEmail`), et à chaque ouverture de
+  `/social` et de `GET /api/mobile/v1/partenaires`. La réponse reste la même qu'un compte existe ou non.
+- Une demande gardée **compte dans la limite gratuite** de Partenaires, comme une demande en attente à un membre.
+- `POST /api/mobile/v1/partenaires/invitation` passe désormais par `PartnerDirectory` (même logique que le site).
+- **Appli** : `GET /api/mobile/v1/redevabilite` renvoie `pendingAsPartner` (`respondUrl` : page publique de réponse) ;
+  `mobile-v1/app/partenaires/index.tsx` affiche « On vous demande d'être Partenaire de Redevabilité » et ouvre la page.
+  Il faut une nouvelle version de l'appli pour le voir.
+- **À décider par le fondateur** : la politique de confidentialité ne parle pas des adresses de proches gardées pour
+  une invitation (déjà le cas des engagements) ; une ligne serait à ajouter (nouvelle version).
+- Tests : `PartnersPageTest::testShareRequestToAnAddressWithoutAccountWaitsForTheSignUp`, `AccountabilityTest`
+  (partie appli), `MobileLot5Test` (membre PRO).
+
 ## 08/12/2026 — Partenaire de Redevabilité : la demande apparaît dans l'espace de la personne choisie — déployé
 
 Demande du fondateur : « même principe que le couple ». Deux façons d'inviter :

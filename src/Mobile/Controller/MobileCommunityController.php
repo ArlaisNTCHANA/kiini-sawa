@@ -33,6 +33,7 @@ final class MobileCommunityController extends AbstractController
         private readonly CoupleRepository $coupleRepo,
         private readonly Notifier $notifier,
         private readonly Entitlements $entitlements,
+        private readonly \App\Social\Service\PartnerDirectory $directory,
     ) {
     }
 
@@ -40,6 +41,10 @@ final class MobileCommunityController extends AbstractController
     public function listPartners(): JsonResponse
     {
         $user = $this->currentMobileUser();
+        // Demandes faites à son adresse avant son inscription (08/12/2026)
+        if ($this->directory->claimInvitations($user) > 0) {
+            $this->em->refresh($user);
+        }
 
         $active = [];
         $pendingReceived = [];
@@ -124,55 +129,17 @@ final class MobileCommunityController extends AbstractController
             return $this->jsonError('Vous ne pouvez pas vous inviter vous-même.', Response::HTTP_UNPROCESSABLE_ENTITY, 'SELF_INVITE');
         }
 
-        $activeCount = \count(array_filter(
-            array_merge($user->getConnections()->toArray(), $user->getConnectedTo()->toArray()),
-            fn ($c) => 'REJECTED' !== $c->getStatus()
-        ));
-
-        $limit = $this->entitlements->limit($user, 'connections');
-        if (null !== $limit && $activeCount >= $limit) {
-            return $this->jsonError(
-                'Limite de Partenaires de Redevabilité atteinte pour votre formule actuelle.',
-                Response::HTTP_FORBIDDEN,
-                'PARTNER_LIMIT_REACHED'
-            );
+        // Même logique que le site (PartnerDirectory) : limite de l'offre, demande gardée pour une adresse sans compte
+        // (08/12/2026), et réponse identique qu'un compte existe ou non.
+        try {
+            $error = $this->directory->requestConnection($user, $email);
+        } catch (\App\Abonnement\Exception\ProRequiredException) {
+            return $this->jsonError('Limite de Partenaires de Redevabilité atteinte pour votre formule actuelle.', Response::HTTP_FORBIDDEN, 'PARTNER_LIMIT_REACHED');
         }
-
-        $receiver = $this->em->getRepository(User::class)->findOneBy(['email' => $email]);
-        if (!$receiver) {
-            // Même réponse que si succès pour ne pas divulguer l'existence d'un compte
-            return $this->jsonNoStore(['success' => true]);
-        }
-
-        // Vérification de connexion existante
-        $existing = $this->connectionRepo->findOneBy(['requester' => $user, 'receiver' => $receiver]);
-        if (!$existing) {
-            $existing = $this->connectionRepo->findOneBy(['requester' => $receiver, 'receiver' => $user]);
-        }
-
-        if ($existing) {
+        if (null !== $error) {
             return $this->jsonError('Une demande existe déjà avec cet utilisateur.', Response::HTTP_CONFLICT, 'ALREADY_EXISTS');
         }
 
-        $connection = new Connection();
-        $connection->setRequester($user);
-        $connection->setReceiver($receiver);
-        $connection->setStatus('PENDING');
-        $connection->setType('FRIEND');
-        $connection->setShareScope(ShareScope::TITLES_ONLY);
-
-        $this->em->persist($connection);
-        $this->em->flush();
-
-        $this->notifier->notify(
-            $receiver,
-            NotificationType::CONNECTION_REQUEST,
-            'Nouvelle demande de partenariat',
-            sprintf('%s souhaite devenir votre Partenaire de Redevabilité.', $user->getDisplayName()),
-            '/social'
-        );
-
-        // 200 comme pour une adresse sans compte : la réponse ne révèle pas si un compte existe (même règle que le site)
         return $this->jsonNoStore(['success' => true]);
     }
 

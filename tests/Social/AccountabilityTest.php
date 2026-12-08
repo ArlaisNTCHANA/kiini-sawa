@@ -147,6 +147,16 @@ class AccountabilityTest extends WebTestCase
         $this->client->request('GET', '/social');
         $this->assertStringContainsString('vous demande de l\'accompagner pour « Lire un chapitre par jour »', (string) $this->client->getResponse()->getContent());
 
+        // Dans l'appli : la demande en attente, avec l'adresse pour répondre
+        $this->client->request('POST', '/api/mobile/v1/connexion', [], [], ['CONTENT_TYPE' => 'application/json'], json_encode(['email' => $partner->getEmail(), 'password' => 'mot-de-passe-solide', 'appareil' => 'Test Phone']));
+        $token = json_decode((string) $this->client->getResponse()->getContent(), true)['accessToken'] ?? null;
+        $this->assertNotNull($token);
+        $this->client->request('GET', '/api/mobile/v1/redevabilite', [], [], ['HTTP_AUTHORIZATION' => 'Bearer '.$token]);
+        $pending = json_decode((string) $this->client->getResponse()->getContent(), true)['pendingAsPartner'] ?? [];
+        $this->assertCount(1, $pending);
+        $this->assertSame('Lire un chapitre par jour', $pending[0]['targetLabel']);
+        $this->assertStringContainsString('/redevabilite/', $pending[0]['respondUrl']);
+
         // Demande faite avant l'inscription du partenaire : rattachée à son compte quand il arrive
         $email = 'futur-'.uniqid().'@exemple.org';
         $this->client->loginUser($this->findUser((string) $owner->getEmail()));

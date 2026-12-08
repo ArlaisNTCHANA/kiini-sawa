@@ -8,8 +8,14 @@ use App\Notification\Enum\NotificationType;
 use App\Notification\Service\Notifier;
 use App\Social\Entity\AccountabilityCommitment;
 use App\Social\Entity\Connection;
+use App\Social\Entity\ConnectionInvitation;
 use App\Social\Enum\ShareScope;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Address;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * Point 6 (26/11/2026) : une seule rubrique « Mes Partenaires de Redevabilité ». Un Partenaire de Redevabilité est une
@@ -24,6 +30,10 @@ final class PartnerDirectory
         private readonly EntityManagerInterface $em,
         private readonly Entitlements $entitlements,
         private readonly Notifier $notifier,
+        private readonly ?MailerInterface $mailer = null,
+        private readonly ?UrlGeneratorInterface $urls = null,
+        private readonly ?\App\Shared\Security\RateLimits $limits = null,
+        #[Autowire('%app.mailer_from%')] private readonly string $from = 'bonjour@kiinisawa.com',
     ) {
     }
 
@@ -33,10 +43,11 @@ final class PartnerDirectory
      *
      * @return string|null message d'erreur, ou null si la demande est partie (ou si l'adresse n'a pas de compte)
      */
-    public function requestConnection(User $user, string $email): ?string
+    public function requestConnection(User $user, string $email, bool $emailIfNoAccount = true): ?string
     {
         $email = mb_strtolower(trim($email));
-        $active = \count(array_filter(array_merge($user->getConnections()->toArray(), $user->getConnectedTo()->toArray()), fn ($c) => 'REJECTED' !== $c->getStatus()));
+        $active = \count(array_filter(array_merge($user->getConnections()->toArray(), $user->getConnectedTo()->toArray()), fn ($c) => 'REJECTED' !== $c->getStatus()))
+            + $this->em->getRepository(ConnectionInvitation::class)->count(['requester' => $user]);
         $this->entitlements->requireBelowLimit($user, 'connections', $active, 'Limite de Partenaires de Redevabilité de l\'offre gratuite atteinte : passez à PRO pour en inviter d\'autres.');
 
         if ('' === $email) {
@@ -47,6 +58,8 @@ final class PartnerDirectory
         }
         $receiver = $this->em->getRepository(User::class)->findOneBy(['email' => $email]);
         if (!$receiver instanceof User) {
+            $this->invite($user, $email, $emailIfNoAccount);
+
             return null;
         }
         $repo = $this->em->getRepository(Connection::class);
@@ -67,6 +80,66 @@ final class PartnerDirectory
             sprintf('%s souhaite que vous soyez son Partenaire de Redevabilité.', $user->getDisplayName()), '/social');
 
         return null;
+    }
+
+    /**
+     * Adresse sans compte (08/12/2026) : la demande est gardée, et la personne reçoit une invitation à créer son compte
+     * (sauf si un engagement part en même temps : son e-mail suffit, pas deux e-mails à la fois).
+     * Au plus une demande par adresse et par membre ; l'e-mail suit la limite des invitations (3 par jour).
+     */
+    private function invite(User $user, string $email, bool $sendEmail = true): void
+    {
+        $repo = $this->em->getRepository(ConnectionInvitation::class);
+        if (null !== $repo->findOneBy(['requester' => $user, 'email' => $email])) {
+            return;
+        }
+        $this->em->persist(new ConnectionInvitation($user, $email));
+        $this->em->flush();
+        if (!$sendEmail || null === $this->mailer || null === $this->urls || !($this->limits?->allow('accountability_invite', (string) $user->getId()) ?? true)) {
+            return;
+        }
+        $this->mailer->send((new TemplatedEmail())->from(Address::create($this->from))->to($email)
+            ->subject($user->getDisplayName().' vous invite à devenir son Partenaire de Redevabilité')
+            ->htmlTemplate('social/email/connection_invitation.html.twig')
+            ->context([
+                'inviter' => $user->getDisplayName(),
+                'url' => $this->urls->generate('app_register', [], UrlGeneratorInterface::ABSOLUTE_URL),
+            ]));
+    }
+
+    /**
+     * À l'inscription (et à chaque visite de la page Partenaires) : les demandes faites à son adresse avant qu'elle ait
+     * un compte deviennent des demandes ordinaires, avec une notification. @return int nombre de demandes reçues
+     */
+    public function claimInvitations(User $user): int
+    {
+        $email = mb_strtolower(trim((string) $user->getEmail()));
+        if ('' === $email || !$user->isVerified()) {
+            return 0;
+        }
+        $invitations = $this->em->getRepository(ConnectionInvitation::class)->findBy(['email' => $email]);
+        if ([] === $invitations) {
+            return 0;
+        }
+        $connections = $this->em->getRepository(Connection::class);
+        $created = [];
+        foreach ($invitations as $invitation) {
+            $requester = $invitation->getRequester();
+            $this->em->remove($invitation);
+            if ($requester === $user || $connections->findOneBy(['requester' => $requester, 'receiver' => $user]) || $connections->findOneBy(['requester' => $user, 'receiver' => $requester])) {
+                continue;
+            }
+            $connection = (new Connection())->setRequester($requester)->setReceiver($user)->setStatus('PENDING')->setType('FRIEND')->setShareScope(ShareScope::TITLES_ONLY);
+            $this->em->persist($connection);
+            $created[] = $requester;
+        }
+        $this->em->flush();
+        foreach ($created as $requester) {
+            $this->notifier->notify($user, NotificationType::CONNECTION_REQUEST, 'Nouvelle demande de partage',
+                sprintf('%s souhaite que vous soyez son Partenaire de Redevabilité.', $requester->getDisplayName()), '/social');
+        }
+
+        return \count($created);
     }
 
     /** Le premier pas « Inviter un Partenaire de Redevabilité » : un partage entre membres ou un engagement. */

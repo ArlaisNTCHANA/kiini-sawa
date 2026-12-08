@@ -35,6 +35,9 @@ class SocialController extends AbstractController
         /** @var User $user */
         $user = $this->getUser();
 
+        // Demandes faites à son adresse avant son inscription (08/12/2026)
+        $directory->claimInvitations($user);
+
         // Standard Symfony form rendering support
         $form = $this->createForm(AddConnectionType::class);
 
@@ -181,7 +184,7 @@ class SocialController extends AbstractController
             if ([] === $errors) {
                 if ($data['share']) {
                     try {
-                        $error = $directory->requestConnection($user, $data['email']);
+                        $error = $directory->requestConnection($user, $data['email'], !$data['engagement']);
                     } catch (ProRequiredException $e) {
                         // Limite de l'offre gratuite : l'engagement reste possible, le partage non
                         $error = $e->getMessage();
@@ -198,12 +201,12 @@ class SocialController extends AbstractController
                         // L'adresse passe par la session, jamais par l'adresse de la page
                         $request->getSession()->set('partner_invite', ['partnerName' => $data['name'], 'partnerEmail' => $data['email']]);
                         if ($data['share']) {
-                            $this->addFlash('success', 'Si '.$data['email'].' a un compte KIINI SAWA, une demande de partage lui a été envoyée. Choisissez maintenant sur quoi '.$data['name'].' vous interpellera.');
+                            $this->addFlash('success', 'Demande de partage envoyée à '.$data['email'].' (si cette personne n\'a pas encore de compte, elle la trouvera en s\'inscrivant). Choisissez maintenant sur quoi '.$data['name'].' vous interpellera.');
                         }
 
                         return $this->redirectToRoute('app_accountability_new');
                     }
-                    $this->addFlash('success', 'Si '.$data['email'].' a un compte KIINI SAWA, une demande de partage lui a été envoyée. Elle apparaîtra ici dès qu\'elle sera acceptée.');
+                    $this->addFlash('success', 'Demande de partage envoyée à '.$data['email'].'. Si cette personne n\'a pas encore de compte, elle la trouvera en s\'inscrivant. Elle apparaîtra ici dès qu\'elle sera acceptée.');
 
                     return $this->redirectToRoute('app_social');
                 }

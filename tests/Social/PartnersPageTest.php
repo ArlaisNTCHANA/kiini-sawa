@@ -100,12 +100,39 @@ class PartnersPageTest extends WebTestCase
         $this->client->request('POST', '/social/inviter', ['_csrf_token' => FixedCsrfTokenManager::VALUE, 'name' => 'Inconnu', 'email' => 'personne-'.uniqid().'@exemple.org', 'share' => '1']);
         $this->assertResponseRedirects('/social');
         $this->client->followRedirect();
-        $this->assertSelectorTextContains('[role="status"]', 'Si ');
+        $this->assertSelectorTextContains('[role="status"]', 'Si cette personne n\'a pas encore de compte');
         $this->assertSame(0, $this->em()->getRepository(Connection::class)->count(['requester' => $owner->getId()]));
 
         // Aucune des deux façons cochée : rien ne part
         $this->client->request('POST', '/social/inviter', ['_csrf_token' => FixedCsrfTokenManager::VALUE, 'name' => 'Paul', 'email' => 'paul@exemple.org']);
         $this->assertResponseStatusCodeSame(422);
+    }
+
+    /** Adresse sans compte : la demande est gardée, une invitation part, et la demande l'attend à son inscription (08/12/2026). */
+    public function testShareRequestToAnAddressWithoutAccountWaitsForTheSignUp(): void
+    {
+        $owner = $this->createUser();
+        $email = 'bientot-'.uniqid().'@exemple.org';
+        $this->client->loginUser($owner);
+        $this->client->request('POST', '/social/inviter', ['_csrf_token' => FixedCsrfTokenManager::VALUE, 'name' => 'Lydie', 'email' => $email, 'share' => '1']);
+        $this->assertResponseRedirects('/social');
+        $this->assertSame($owner->getDisplayName().' vous invite à devenir son Partenaire de Redevabilité', $this->lastEmail()->getSubject());
+        $this->assertSame(1, $this->em()->getRepository(\App\Social\Entity\ConnectionInvitation::class)->count(['email' => $email]));
+
+        // Une seconde demande à la même adresse ne renvoie rien
+        $this->client->request('POST', '/social/inviter', ['_csrf_token' => FixedCsrfTokenManager::VALUE, 'name' => 'Lydie', 'email' => $email, 'share' => '1']);
+        $this->assertEmailCount(0);
+
+        // La personne s'inscrit : la demande l'attend dans sa page Partenaires
+        $newcomer = (new \App\Compte\Entity\User())->setEmail($email)->setRoles([])->setIsVerified(true)->setPassword('x');
+        $this->em()->persist($newcomer);
+        $this->em()->flush();
+        $this->client->loginUser($newcomer);
+        $this->client->request('GET', '/social');
+        $this->assertNotNull($this->em()->getRepository(Connection::class)->findOneBy(['requester' => $owner->getId(), 'receiver' => $newcomer->getId(), 'status' => 'PENDING']));
+        $this->assertStringContainsString($owner->getDisplayName(), (string) $this->client->getResponse()->getContent());
+        $this->assertSame(0, $this->em()->getRepository(\App\Social\Entity\ConnectionInvitation::class)->count(['email' => $email]));
+        $this->assertSame(0, static::getContainer()->get(PartnerDirectory::class)->claimInvitations($newcomer), 'Une seule fois');
     }
 
     public function testMenuHasASingleEntry(): void

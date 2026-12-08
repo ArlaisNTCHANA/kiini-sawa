@@ -233,7 +233,8 @@ class MobileLot5Test extends WebTestCase
     }
     public function testPartnerInvitationDoesNotRevealAccountsAndRejectAllowsReinvite(): void
     {
-        $userA = $this->createUser();
+        // PRO : depuis le 08/12/2026, une demande gardée pour une adresse sans compte compte aussi dans la limite gratuite
+        $userA = $this->createUser(pro: true);
         $userB = $this->createUser();
         $tokenA = $this->login((string) $userA->getEmail());
         $tokenB = $this->login((string) $userB->getEmail());

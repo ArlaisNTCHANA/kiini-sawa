@@ -1,0 +1,11 @@
+{% extends 'compte/email/_layout.html.twig' %}
+{# Demande de partage à une adresse sans compte (PartnerDirectory::invite, 08/12/2026). #}
+{% block content %}
+  <p>Bonjour,</p>
+  <p><strong>{{ inviter }}</strong> aimerait que vous soyez son <strong>Partenaire de Redevabilité</strong> sur KIINI SAWA : une personne de confiance qui encourage, et qui demande avec bienveillance où en sont les projets qui comptent.</p>
+  <p>Créez votre compte avec cette adresse e-mail : sa demande vous attendra dans la rubrique Partenaires.</p>
+  <p style="text-align:center;margin:28px 0;"><a href="{{ url }}" style="background:#2E6B53;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:bold;display:inline-block;">Créer mon compte</a></p>
+  <p style="font-size:13px;color:#66706A;">Créer votre compte est gratuit. Vous choisissez ensuite ce que vous partagez, et votre journal reste toujours privé.</p>
+  <p style="font-size:13px;color:#66706A;">KIINI SAWA est une application chrétienne qui aide chacun à discerner le But de Dieu pour sa vie, à bâtir son Plan de Vie et à le vivre au quotidien. <a href="https://kiinisawa.com/" style="color:#2E6B53;">Découvrir KIINI SAWA</a></p>
+{% endblock %}
+{% block footer %}Vous recevez cet e-mail parce que {{ inviter }} a saisi votre adresse pour vous inviter. Sans action de votre part, vous ne recevrez rien d'autre.{% endblock %}

@@ -157,7 +157,7 @@ class RegistrationController extends AbstractController
     }
 
     #[Route('/verification-email', name: 'app_verify_email', methods: ['GET', 'POST'])]
-    public function verifyEmail(Request $request, EntityManagerInterface $em, \App\Notification\Service\OnboardingSequence $onboarding, \App\Media\Service\ReferralService $referrals): Response
+    public function verifyEmail(Request $request, EntityManagerInterface $em, \App\Notification\Service\OnboardingSequence $onboarding, \App\Media\Service\ReferralService $referrals, \App\Social\Service\PartnerDirectory $partners): Response
     {
         $user = $this->getUser();
         if (!$user instanceof User) {
@@ -176,6 +176,8 @@ class RegistrationController extends AbstractController
                 $em->flush();
                 $onboarding->welcome($user);
                 $referrals->reward($user);
+                // Demandes de Partenaire de Redevabilité faites à cette adresse avant l'inscription (08/12/2026)
+                $partners->claimInvitations($user);
                 $this->addFlash('success', 'Votre adresse e-mail est vérifiée. Bienvenue !');
 
                 // Invitation en attente, sinon ce que la personne voulait faire en s'inscrivant (SignupIntent), sinon l'accueil
