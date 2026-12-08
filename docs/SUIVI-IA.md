@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 08/12/2026 — Espace couple : un vrai espace à deux (refonte) — pas encore déployé
+## 08/12/2026 — Espace couple : un vrai espace à deux (refonte) — déployé
 
 Constat du fondateur : l'espace couple est « très plat ». Proposition validée : « A à F OK, avec C2 ».
 - **A. Accueil du couple** (`/couple`, `couple/dashboard.html.twig`) : deux monogrammes, prénoms, « ensemble depuis »,
@@ -50,7 +50,8 @@ Constat du fondateur : l'espace couple est « très plat ». Proposition validé
 - Rien de supprimé : tous les champs et actions de l'ancienne page sont dans L'Atelier ou Le Salon.
 - Tests : `CoupleTest` et `CoupleSanctuaryWebTest` adaptés, plus `testTodayCardFollowsTheChallengeAndTheWordAppearsBetweenUs`
   et le signal retrouvé dans « Entre nous ». Vérifié dans le navigateur local (ordinateur et téléphone) avec deux comptes
-  d'essai locaux. Suite complète : 801 OK.
+  d'essai locaux. Suite complète : 801 OK. Déployé (« Oui, déploie ») : migration jouée, accueil 200, pages couple
+  protégées (302 vers la connexion), aucun journal d'erreurs du jour.
 - **Pièges** : la date d'un mot laissé dans un défi est approchée (pas d'heure par conjoint : jour validé à deux, sinon
   jour prévu du défi). Au déploiement, la migration crée la table `couple_signal` ; les signaux envoyés avant ne sont
   pas dans le fil.
