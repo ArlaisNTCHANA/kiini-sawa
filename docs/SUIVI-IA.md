@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Mes livres : chercher ou changer la couverture d'un livre — pas encore déployé
+## 10/12/2026 — Mes livres : chercher ou changer la couverture d'un livre — déployé
 
 - Constat du fondateur : « The Let Them Theory » sans couverture. Ajouté avant la mise à jour du 09/12 (13 h 40), la
   couverture vue dans les résultats n'avait pas été gardée, et rien ne permettait d'en chercher une ensuite.
