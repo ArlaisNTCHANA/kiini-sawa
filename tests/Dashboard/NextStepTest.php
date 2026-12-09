@@ -97,7 +97,8 @@ class NextStepTest extends WebTestCase
         $client->loginUser($user);
         $client->request('GET', '/dashboard');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('[data-next-step="foundation"]', 'Ma prochaine étape');
+        // Premiers pas pas encore faits : la carte s'annonce « Commencer ici » et passe avant « Bonjour » (09/12/2026)
+        $this->assertSelectorTextContains('[data-next-step="foundation"]', 'Commencer ici');
         $this->assertSelectorTextContains('[data-next-step="foundation"]', 'Poser vos fondations');
         $this->assertSelectorNotExists('[data-journey-invite]', 'Plus de second encart : le parcours est proposé dans « Ma prochaine étape »');
     }

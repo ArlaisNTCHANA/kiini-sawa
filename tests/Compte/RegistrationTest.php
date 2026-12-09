@@ -110,6 +110,10 @@ class RegistrationTest extends WebTestCase
         $this->assertSelectorTextContains('.welcome-card', 'Vos fondations sont posées');
         $this->assertSelectorTextContains('.welcome-card', 'Servir ma génération avec sagesse et courage.');
         $this->assertSelectorTextContains('.welcome-card', 'Famille');
+        // Un seul chemin (09/12/2026) : la carte « Bravo » renvoie à « Commencer ici », juste en dessous, sans second bouton
+        $this->assertSelectorTextContains('.welcome-card', 'Commencer ici');
+        $this->assertSelectorNotExists('.welcome-card .ks-btn--primary');
+        $this->assertSelectorExists('#commencer-ici');
         // L'analyse de cohérence reste à un clic
         $this->client->request('GET', '/plan-de-vie?onglet=analysis');
         $this->assertSelectorTextContains('#tab-analysis .analysis-score-badge', 'Score de cohérence');

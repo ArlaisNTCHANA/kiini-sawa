@@ -39,7 +39,7 @@
     .ob-btn { padding: .85rem 1.5rem; border-radius: 12px; border: none; font: inherit; font-weight: 700; cursor: pointer; background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(46, 107, 83, .25); min-height: 3rem; }
     .ob-btn:hover { background: var(--primary-dark); }
     .ob-btn:disabled { background: var(--bg-alt); color: var(--fg-muted); box-shadow: none; cursor: not-allowed; }
-    .ob-link { background: none; border: none; color: var(--fg-muted); font: inherit; font-size: .9rem; cursor: pointer; padding: .5rem 0; text-decoration: underline; text-underline-offset: 2px; }
+    .ob-link { background: none; border: none; color: var(--fg-muted); font: inherit; font-size: .9rem; cursor: pointer; padding: .5rem 0; white-space: nowrap; flex-shrink: 0; min-height: 44px; /* 09/12/2026 : « ← Retour » sur une ligne */ text-decoration: underline; text-underline-offset: 2px; }
     .ob-link:hover { color: var(--primary); }
     /* Pendant l'accueil, la barre du bas est masquée : on finit les 4 étapes avant de partir explorer */
     #ks-bottom-nav { display: none !important; }

@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Bibliothèque : supports complets « Choix et engagement » — local (non envoyé)
+## 09/12/2026 — Bibliothèque : supports complets « Choix et engagement » — envoyé en production
 
 Demande du fondateur : produire les ressources manquantes de la bibliothèque en commençant par le dernier parcours thématique (« Choix et engagement »), avec autorisation de créer des illustrations.
 - **Sources** : `sources/formation/parcours-choix-et-engagement.json` (converti depuis `web/content/academie/choix-et-engagement.yaml` + les 6 schémas exacts `choix-trois-puissances`, `choix-graine-recolte`, `motivation-vs-engagement`, `sentimental-vs-finisseur`, `cycle-engagement`, `trois-cles-finisseur`), `livret_choix_et_engagement.js`, `content_ll_choix_et_engagement.js`, `content_mc_choix_et_engagement.js`, `build_manuel_choix_et_engagement.js`, `build_guide_choix_et_engagement.js`, `outils-mac/apply_theme_kiini.js`, `outils-mac/build_choix_et_engagement.sh`.
@@ -39,9 +39,27 @@ Demande du fondateur : produire les ressources manquantes de la bibliothèque en
   - `5 Manuel de l'apprenant/` : `Manuel_de_l_apprenant_2026-12-09.docx` et `.pdf` (export Word)
   - `6 Guide de l'animateur/` : `Guide_de_l_animateur_2026-12-09.docx` et `.pdf` (export Word, sommaire à jour)
   - `4 Formation/` et `7 Coaching/` laissés vides comme pour les deux autres parcours thématiques.
-- **Vérification** : intégrité ZIP/XML contrôlée sur les 5 fichiers `.pptx`/`.docx`, export PDF via Microsoft Word réussi, aucun verset ajouté (uniquement les 7 versets Louis Segond du parcours), vouvoiement et écriture neutre. Reste à envoyer sur le serveur après accord explicite (« Oui, envoie ») via `bash bin/ops/envoyer-bibliotheque.sh`.
+- **Relecture & envoi** : relecture linguistique complète (21 corrections : grammaire, calques, « Ce avec quoi vous repartez », écriture neutre, régénération complète + ré-export PDF du Manuel et du Guide). Envoyé sur Hostinger par `bash bin/ops/envoyer-bibliotheque.sh` (15 fichiers vérifiés par SSH dans `var/bibliotheque/Choix et engagement/`).
 
-## 09/12/2026 — Tour sur téléphone : quatre pages et les liens de retour — pas encore déployé
+## 09/12/2026 — Parcours d'un nouveau membre : « Commencer ici » — pas encore déployé
+Retour reçu par le fondateur : un nouveau membre s'est dit perdu jusqu'à la lettre d'Arlais, qui lui disait par quoi
+commencer. Parcours refait (inscription, code, 4 étapes de bienvenue, accueil) : tout marche, mais l'accueil proposait
+huit portes d'entrée, dont deux « pour commencer » vers deux endroits différents. Accord : « Oui, fais 1 à 4 ».
+1. **Accueil** : tant que les premiers pas ne sont pas faits, la carte « Ma prochaine étape » passe avant « Bonjour » et
+   s'annonce par un badge « Commencer ici » (`startFirst`, `#commencer-ici`).
+2. **Un seul chemin** : la carte « Vos fondations sont posées » n'a plus de bouton principal vers « Par où commencer ? » ;
+   elle renvoie à « Commencer ici », juste en dessous (la page de choix reste dans La Méthode).
+3. **Menu** : « Commencer ici » en premier dans le menu du téléphone ; sur ordinateur, bandeau sous le menu sur les autres
+   pages (`start_here()`, `src/Dashboard/Twig/StartHereExtension.php`). Disparaît quand les premiers pas sont faits.
+4. Bienvenue, dernière étape : « ← Retour » ne se coupe plus en deux lignes.
+- Textes modifiables : `accueil.commencer_ici`, `accueil.bravo.suite`, `menu.commencer_ici`, `menu.commencer_ici.aller`.
+- À faire par le fondateur s'il le souhaite (Admin › E-mails) : bouton de la lettre de bienvenue « Poser mes fondations »
+  → « Commencer ici ».
+- Piège : `tests/Dashboard` lancé seul échoue si des parcours de test sont restés publiés dans la base de test (la suite
+  complète les repasse en brouillon d'abord, `PlanRubricsTest`).
+- Test : `tests/Dashboard/StartHereTest.php` (+ `RegistrationTest`, `NextStepTest`).
+
+## 09/12/2026 — Tour sur téléphone : quatre pages et les liens de retour — déployé
 Tour de 46 pages à 375 px (accord : « Les 4 et les retours »).
 - **Mon profil** : les champs dépassaient (largeur propre de la case de date) → `minmax(0, 1fr)`, champs `width: 100%`.
 - **Mes plans** : le bouton « Prochaine étape » ne passait pas à la ligne (`.pc__next`) ; il écrivait « but de dieu »

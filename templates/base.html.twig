@@ -324,6 +324,20 @@
         .ks-sheet__link { display: flex; align-items: center; gap: .55rem; padding: .7rem .75rem; border-radius: 12px; background: var(--bg-alt); color: var(--fg); text-decoration: none; font-size: .85rem; font-weight: 600; }
         .ks-sheet__link.current { background: var(--primary); color: #fff; }
         .ks-sheet__link svg { width: 16px; height: 16px; flex: none; }
+        /* « Commencer ici » (09/12/2026) */
+        .ks-sheet__start { display: flex; align-items: center; gap: .7rem; margin-top: .9rem; padding: .8rem .9rem; border-radius: 14px; background: var(--gold-soft); border: 1px solid var(--gold); color: var(--fg); text-decoration: none; }
+        .ks-sheet__start svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
+        .ks-sheet__start strong { display: block; color: var(--accent); font-size: .95rem; }
+        .ks-sheet__start small { display: block; color: var(--fg-muted); font-size: .8rem; }
+        /* Ordinateur : bandeau sous le menu, sur toutes les pages sauf l'accueil (qui a sa carte « Commencer ici ») */
+        .ks-start-bar { display: none; }
+        @media (min-width: 1024px) {
+            .ks-start-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem 1rem; padding: .55rem 1.5rem; background: var(--gold-soft); border-bottom: 1px solid var(--gold); color: var(--fg); text-decoration: none; font-size: .9rem; }
+            .ks-start-bar:hover .ks-start-bar__go { text-decoration: underline; }
+        }
+        .ks-start-bar__badge { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .7rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; font-size: .82rem; }
+        .ks-start-bar__badge svg { width: 14px; height: 14px; }
+        .ks-start-bar__go { color: var(--accent); font-weight: 700; }
 
         /* ── Main content ── */
         .ks-main {
@@ -533,6 +547,10 @@
                             <strong style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--fg);">Menu</strong>
                             <button type="button" @click="o = false" aria-label="Fermer" style="border:none;background:var(--bg-alt);border-radius:50%;width:2.2rem;height:2.2rem;display:flex;align-items:center;justify-content:center;"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
                         </div>
+                        {% set startHere = start_here() %}
+                        {% if startHere %}
+                            <a href="{{ startHere.url }}" class="ks-sheet__start" @click="o = false"><i data-lucide="map-pin" aria-hidden="true"></i><span><strong>{{ t('menu.commencer_ici', 'Commencer ici') }}</strong><small>{{ startHere.label }} · {{ startHere.position }} sur {{ startHere.total }}</small></span></a>
+                        {% endif %}
                         {% for key, sec in nav_sections() %}
                             <p class="ks-sheet__title">{{ sec.label }}</p>
                             {% if sec.desc is defined %}<p style="font-size: .75rem; color: var(--fg-muted); margin: -.2rem .25rem .45rem;">{{ sec.desc }}</p>{% endif %}
@@ -567,6 +585,13 @@
        CONTENU PRINCIPAL
     ══════════════════════════════════════════════════════════════════════ #}
     <main class="ks-main">
+        {# « Commencer ici » (09/12/2026) : tant que les premiers pas ne sont pas faits, rappelé en haut de chaque page (ordinateur) #}
+        {% if app.user and app.request.attributes.get('_route') != 'app_dashboard' %}
+            {% set startHere = start_here() %}
+            {% if startHere %}
+                <a href="{{ startHere.url }}" class="ks-start-bar"><span class="ks-start-bar__badge"><i data-lucide="map-pin" aria-hidden="true"></i>{{ t('menu.commencer_ici', 'Commencer ici') }}</span><span>{{ startHere.label }} · {{ startHere.position }} sur {{ startHere.total }}</span><span class="ks-start-bar__go">{{ t('menu.commencer_ici.aller', 'J\'y vais') }} →</span></a>
+            {% endif %}
+        {% endif %}
         {% include 'shared/_flashes.html.twig' %}
         {% block body %}{% endblock %}
     </main>

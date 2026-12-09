@@ -84,6 +84,85 @@
 </style>
 <div class="dash-wrap">
     {% if app.user %}
+    {# « Commencer ici » (09/12/2026) : les premiers pas pas encore faits, la carte « Ma prochaine étape » passe avant « Bonjour » #}
+    {% set startFirst = nextStep|default(null) and nextSteps|default([])|length > 0 %}
+    {% set nextStepCard %}
+    {# Ma prochaine étape : une seule action en tête (NextStep), puis deux « ensuite » #}
+    {% if nextStep|default(null) %}
+        <section class="ks-card ks-card--accent next-step{{ startFirst ? ' next-step--start' }}" data-next-step="{{ nextStep.kind }}"{% if nextStep.kind == 'journey' %} data-journey-reminder{% elseif nextStep.kind == 'journey-start' %} data-journey-invite{% endif %} {% if startFirst %} id="commencer-ici"{% endif %} style="max-width: 1100px; margin: {{ startFirst ? '0 auto 1.25rem' : '1.25rem auto 0' }};">
+            {% if startFirst %}
+            {# « Commencer ici » (09/12/2026) : tant que les premiers pas ne sont pas faits, cette carte passe en tête #}
+            <p class="next-step__start"><span class="next-step__badge"><i data-lucide="map-pin" aria-hidden="true"></i>{{ t('accueil.commencer_ici', 'Commencer ici') }}</span><span class="next-step__where">{{ nextStep.eyebrow }}</span></p>
+            {% else %}
+            <p class="ks-eyebrow" style="margin: 0;"><i data-lucide="{{ nextStep.icon }}" class="ks-ico" aria-hidden="true"></i> Ma prochaine étape · {{ nextStep.eyebrow }}</p>
+            {% endif %}
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.25rem; margin-top: .35rem;">
+                <div style="flex: 1 1 320px; min-width: 0;">
+                    <p class="next-step__title">{{ nextStep.title }}</p>
+                    <p class="next-step__text">{{ nextStep.text }}</p>
+                </div>
+                <a href="{{ path(nextStep.route, nextStep.params) }}{{ nextStep.fragment ? '#' ~ nextStep.fragment : '' }}" class="ks-btn ks-btn--primary">{{ nextStep.cta }}</a>
+            </div>
+            {% if nextSteps|length %}
+                {# Les premiers pas, dans la même carte : plus de doublon avec « Ma prochaine étape » (27/11/2026) #}
+                {% set doneCount = nextSteps|filter(s => s.done)|length %}
+                {% set firstUndone = nextSteps|filter(s => not s.done)|first %}
+                <div class="next-step__first">
+                    <div class="next-step__first-head"><span>Vos premiers pas</span><span>{{ doneCount }} {{ doneCount > 1 ? "faits" : "fait" }} sur {{ nextSteps|length }}</span></div>
+                    <div class="next-step__bar" aria-hidden="true"><div style="width: {{ (doneCount / nextSteps|length * 100)|round }}%;"></div></div>
+                    <ol class="next-step__list">
+                        {% for step in nextSteps %}
+                            {% set isNext = step == firstUndone %}
+                            <li data-first-step="{{ step.key|default('') }}" class="{{ step.done ? 'is-done' : (isNext ? 'is-next' : '') }}">
+                                <a href="{{ step.url }}">
+                                    <span class="next-step__num">{% if step.done %}<i data-lucide="check" aria-hidden="true"></i><span class="sr-only">Fait :</span>{% else %}{{ loop.index }}{% endif %}</span>
+                                    <span class="next-step__label">{{ step.label }}</span>
+                                    {% if isNext %}<span class="dash-step-cta">{{ step.cta|default('Commencer') }} →</span>{% endif %}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                    {% if is_trialing() and pro_until() %}
+                        <p class="next-step__trial"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Votre essai PRO est actif jusqu'au <strong>{{ pro_until()|date('d/m/Y') }}</strong> : profitez-en pour bâtir aussi vos plans de Croissance, Développement personnel, Hygiène de vie, Intendance et Transmission. <a href="{{ path('app_subscription') }}">En savoir plus</a></p>
+                    {% endif %}
+                </div>
+            {% elseif nextStep.then|length %}
+                <p class="next-step__then"><span>Ensuite :</span>
+                    {% for t in nextStep.then %}<a href="{{ path(t.route, t.params) }}">{{ t.title }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}
+                </p>
+            {% endif %}
+        </section>
+        <style>
+            .next-step__title { font-family: var(--font-serif); font-size: 1.35rem; line-height: 1.25; margin: 0; color: var(--fg); }
+            .next-step__text { margin: .3rem 0 0; color: var(--fg-muted); }
+            .next-step__then { margin: .9rem 0 0; font-size: .88rem; color: var(--fg-muted); }
+            .next-step__then span { font-weight: 700; margin-right: .25rem; }
+            .next-step__then a { color: var(--primary); font-weight: 600; text-decoration: none; }
+            @media (max-width: 560px) { .next-step .ks-btn { width: 100%; justify-content: center; } }
+            .next-step__first { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+            .next-step__first-head { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
+            .next-step__bar { height: 5px; background: var(--border); border-radius: 99px; margin: .5rem 0 .6rem; overflow: hidden; }
+            .next-step__bar div { height: 5px; background: var(--primary); }
+            .next-step__list { list-style: none; padding: 0; margin: 0; display: grid; gap: .15rem; }
+            .next-step__list a { display: flex; align-items: center; gap: .65rem; padding: .4rem .5rem; border-radius: var(--r-md); text-decoration: none; color: var(--fg); font-size: .92rem; }
+            .next-step__list a:hover { background: var(--bg-alt); }
+            .next-step__list .is-next a { font-weight: 600; }
+            .next-step__list .is-done .next-step__label { color: var(--fg-muted); text-decoration: line-through; }
+            .next-step__num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; border: 2px solid var(--border-strong); color: var(--fg-muted); }
+            .next-step__num svg { width: 13px; height: 13px; }
+            .next-step__list .is-done .next-step__num { background: var(--primary); border-color: var(--primary); color: var(--card-bg); }
+            .next-step__label { flex: 1; min-width: 0; }
+            .next-step .dash-step-cta { flex-shrink: 0; font-size: .82rem; font-weight: 700; color: var(--primary); }
+            .next-step__trial { margin: .8rem 0 0; font-size: .85rem; color: var(--fg-light); background: var(--warning-soft); border-radius: var(--r-md); padding: .55rem .85rem; }
+            .next-step__trial a { color: var(--primary); font-weight: 600; }
+            .next-step--start { border-left-color: var(--gold) !important; scroll-margin-top: 6rem; }
+            .next-step__start { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin: 0 0 .35rem; }
+            .next-step__badge { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; font-size: .9rem; letter-spacing: .02em; }
+            .next-step__badge svg { width: 16px; height: 16px; }
+            .next-step__where { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
+        </style>
+    {% endif %}
+    {% endset %}
 
     {# Carte « Bravo » juste après l'accueil des nouveaux inscrits (contre-audit visuel du 25/11/2026) #}
     {% set welcome = app.flashes('welcome')|first %}
@@ -99,7 +178,11 @@
         <p class="welcome-card__text">{{ t('accueil.bravo.texte', 'C\'est le cœur de votre Plan de Vie. Prenez le temps de le relire : la suite, vos plans et vos rituels, en découle.') }}</p>
         <div class="welcome-card__actions">
             {# Parcours guidés (26/11/2026) : à la fin de l'accueil, proposer de remplir ses plans par un parcours #}
-            {% if nextStep|default(null) and nextStep.kind in ['plan-journey-start', 'first-step'] %}
+            {% if startFirst %}
+            {# Un seul chemin (09/12/2026) : la suite est la carte « Commencer ici », juste en dessous #}
+            <p class="welcome-card__next"><i data-lucide="arrow-down" class="ks-ico" aria-hidden="true"></i> {{ t('accueil.bravo.suite', 'La suite : « Commencer ici », juste en dessous.') }}</p>
+            <a href="{{ path('app_plan_de_vie') }}" class="welcome-card__link">{{ t('accueil.bravo.action', 'Voir mon Plan de Vie') }}</a>
+            {% elseif nextStep|default(null) and nextStep.kind == 'plan-journey-start' %}
             <a href="{{ path('app_academie_start') }}" class="ks-btn ks-btn--primary">{{ t('accueil.bravo.parcours', 'Choisir mon parcours guidé') }}</a>
             <a href="{{ path('app_plan_de_vie') }}" class="welcome-card__link">{{ t('accueil.bravo.action', 'Voir mon Plan de Vie') }}</a>
             {% else %}
@@ -117,9 +200,12 @@
         .welcome-card__values li { background: var(--primary-soft); color: var(--primary-dark); border-radius: 999px; padding: .35rem .85rem; font-size: .88rem; font-weight: 600; }
         .welcome-card__text { color: var(--fg-muted); margin: 0 0 1.25rem; line-height: 1.6; }
         .welcome-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+        .welcome-card__next { margin: 0; font-weight: 700; color: var(--accent); display: inline-flex; align-items: center; gap: .4rem; }
         .welcome-card__link { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     </style>
     {% endif %}
+
+    {% if startFirst %}{{ nextStepCard }}{% endif %}
 
     {# ══════════════════════════════════════════════════════
        SECTION 1 — HERO (DashboardSummary)
@@ -215,71 +301,7 @@
         </div>
     </section>
 
-    {# Ma prochaine étape : une seule action en tête (NextStep), puis deux « ensuite » #}
-    {% if nextStep|default(null) %}
-        <section class="ks-card ks-card--accent next-step" data-next-step="{{ nextStep.kind }}"{% if nextStep.kind == 'journey' %} data-journey-reminder{% elseif nextStep.kind == 'journey-start' %} data-journey-invite{% endif %} style="max-width: 1100px; margin: 1.25rem auto 0;">
-            <p class="ks-eyebrow" style="margin: 0;"><i data-lucide="{{ nextStep.icon }}" class="ks-ico" aria-hidden="true"></i> Ma prochaine étape · {{ nextStep.eyebrow }}</p>
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.25rem; margin-top: .35rem;">
-                <div style="flex: 1 1 320px; min-width: 0;">
-                    <p class="next-step__title">{{ nextStep.title }}</p>
-                    <p class="next-step__text">{{ nextStep.text }}</p>
-                </div>
-                <a href="{{ path(nextStep.route, nextStep.params) }}{{ nextStep.fragment ? '#' ~ nextStep.fragment : '' }}" class="ks-btn ks-btn--primary">{{ nextStep.cta }}</a>
-            </div>
-            {% if nextSteps|length %}
-                {# Les premiers pas, dans la même carte : plus de doublon avec « Ma prochaine étape » (27/11/2026) #}
-                {% set doneCount = nextSteps|filter(s => s.done)|length %}
-                {% set firstUndone = nextSteps|filter(s => not s.done)|first %}
-                <div class="next-step__first">
-                    <div class="next-step__first-head"><span>Vos premiers pas</span><span>{{ doneCount }} {{ doneCount > 1 ? "faits" : "fait" }} sur {{ nextSteps|length }}</span></div>
-                    <div class="next-step__bar" aria-hidden="true"><div style="width: {{ (doneCount / nextSteps|length * 100)|round }}%;"></div></div>
-                    <ol class="next-step__list">
-                        {% for step in nextSteps %}
-                            {% set isNext = step == firstUndone %}
-                            <li data-first-step="{{ step.key|default('') }}" class="{{ step.done ? 'is-done' : (isNext ? 'is-next' : '') }}">
-                                <a href="{{ step.url }}">
-                                    <span class="next-step__num">{% if step.done %}<i data-lucide="check" aria-hidden="true"></i><span class="sr-only">Fait :</span>{% else %}{{ loop.index }}{% endif %}</span>
-                                    <span class="next-step__label">{{ step.label }}</span>
-                                    {% if isNext %}<span class="dash-step-cta">{{ step.cta|default('Commencer') }} →</span>{% endif %}
-                                </a>
-                            </li>
-                        {% endfor %}
-                    </ol>
-                    {% if is_trialing() and pro_until() %}
-                        <p class="next-step__trial"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Votre essai PRO est actif jusqu'au <strong>{{ pro_until()|date('d/m/Y') }}</strong> : profitez-en pour bâtir aussi vos plans de Croissance, Développement personnel, Hygiène de vie, Intendance et Transmission. <a href="{{ path('app_subscription') }}">En savoir plus</a></p>
-                    {% endif %}
-                </div>
-            {% elseif nextStep.then|length %}
-                <p class="next-step__then"><span>Ensuite :</span>
-                    {% for t in nextStep.then %}<a href="{{ path(t.route, t.params) }}">{{ t.title }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}
-                </p>
-            {% endif %}
-        </section>
-        <style>
-            .next-step__title { font-family: var(--font-serif); font-size: 1.35rem; line-height: 1.25; margin: 0; color: var(--fg); }
-            .next-step__text { margin: .3rem 0 0; color: var(--fg-muted); }
-            .next-step__then { margin: .9rem 0 0; font-size: .88rem; color: var(--fg-muted); }
-            .next-step__then span { font-weight: 700; margin-right: .25rem; }
-            .next-step__then a { color: var(--primary); font-weight: 600; text-decoration: none; }
-            @media (max-width: 560px) { .next-step .ks-btn { width: 100%; justify-content: center; } }
-            .next-step__first { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-            .next-step__first-head { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
-            .next-step__bar { height: 5px; background: var(--border); border-radius: 99px; margin: .5rem 0 .6rem; overflow: hidden; }
-            .next-step__bar div { height: 5px; background: var(--primary); }
-            .next-step__list { list-style: none; padding: 0; margin: 0; display: grid; gap: .15rem; }
-            .next-step__list a { display: flex; align-items: center; gap: .65rem; padding: .4rem .5rem; border-radius: var(--r-md); text-decoration: none; color: var(--fg); font-size: .92rem; }
-            .next-step__list a:hover { background: var(--bg-alt); }
-            .next-step__list .is-next a { font-weight: 600; }
-            .next-step__list .is-done .next-step__label { color: var(--fg-muted); text-decoration: line-through; }
-            .next-step__num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; border: 2px solid var(--border-strong); color: var(--fg-muted); }
-            .next-step__num svg { width: 13px; height: 13px; }
-            .next-step__list .is-done .next-step__num { background: var(--primary); border-color: var(--primary); color: var(--card-bg); }
-            .next-step__label { flex: 1; min-width: 0; }
-            .next-step .dash-step-cta { flex-shrink: 0; font-size: .82rem; font-weight: 700; color: var(--primary); }
-            .next-step__trial { margin: .8rem 0 0; font-size: .85rem; color: var(--fg-light); background: var(--warning-soft); border-radius: var(--r-md); padding: .55rem .85rem; }
-            .next-step__trial a { color: var(--primary); font-weight: 600; }
-        </style>
-    {% endif %}
+    {% if not startFirst %}{{ nextStepCard }}{% endif %}
 
     {# La Bible : verset du jour, lecture du jour (02/12/2026) #}
     {% include 'bible/_today.html.twig' with {verseOfDay: verseOfDay|default(null), readings: readings|default([])} %}

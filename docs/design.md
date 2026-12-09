@@ -91,6 +91,12 @@ Une seule définition pour l'ordinateur et le téléphone : `App\Shared\Twig\Nav
 - Ajouter une page : l'inscrire dans `NavigationExtension::SECTIONS` (et son préfixe d'adresse dans `match`) ;
   `tests/Shared/NavigationTest.php` vérifie que chaque page du menu s'ouvre.
 
+### « Commencer ici » (09/12/2026)
+Tant que « Vos premiers pas » ne sont pas faits, le premier non fait (`start_here()`, `App\Dashboard\Twig\StartHereExtension`)
+est montré : carte en tête de l'accueil, avant « Bonjour » (badge or foncé `--accent`, `#commencer-ici`) ; en premier dans
+le menu du téléphone (`.ks-sheet__start`) ; sur ordinateur, bandeau sous le menu sur toutes les pages sauf l'accueil
+(`.ks-start-bar`, pas dans la barre du haut : elle déborde dès 1280 px). Tout disparaît quand les premiers pas sont faits.
+
 ## Administration (23/11/2026)
 
 Même système visuel que l'application. Gabarit `templates/admin/layout.html.twig` (menu latéral, tiroir sur téléphone,
