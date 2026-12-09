@@ -27,7 +27,14 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Mes livres : la recherche par titre ne trouvait rien en ligne — pas encore déployé
+## 09/12/2026 — Mes livres : le bon éditeur, et la couverture, pour un livre choisi — pas encore déployé
+La recherche Open Library mêle les éditeurs de toutes les éditions (« ΔΙΟΠΤΡΑ » pour The Let Them Theory).
+- Liste des résultats : premier éditeur en lettres latines (`BookLookup::publisher`).
+- Livre choisi (champ caché `choisi`) : `LivresController::create` lit la fiche de son ISBN (`byIsbn`, gardée en base)
+  et prend son éditeur ; la couverture suit (BookReference). Une saisie à la main garde l'éditeur tapé.
+- Test : `testChosenResultTakesThePublisherOfItsIsbn`.
+
+## 09/12/2026 — Mes livres : la recherche par titre ne trouvait rien en ligne — déployé (vérifié par le fondateur : le livre est trouvé)
 Signalé par le fondateur (« The Let Them Theory »). Constats :
 - Google Books répond 429 à toute demande sans clé (quota nul), du serveur comme d'ici.
 - Open Library trouve le livre, depuis le serveur en ligne de commande. Sur le site lui-même (LiteSpeed), la cause exacte

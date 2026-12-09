@@ -100,10 +100,19 @@ class LivresController extends AbstractController
             return $expired;
         }
         $form = $request->request;
+        // Livre choisi dans les résultats (09/12/2026) : la fiche de son ISBN donne l'éditeur de cette édition-là
+        // (la recherche mêle ceux de toutes les traductions) et, souvent, la couverture
+        $publisher = $form->getString('publisher');
+        if ('1' === $form->getString('choisi') && null !== Isbn::normalize($form->getString('isbn')) && $this->lookup->allow((int) $user->getId())) {
+            $card = $this->lookup->byIsbn($form->getString('isbn'));
+            if (null !== ($card['publisher'] ?? null)) {
+                $publisher = $card['publisher'];
+            }
+        }
         try {
             $book = $this->library->create($user, [
                 'title' => $form->getString('title'), 'author' => $form->getString('author'), 'isbn' => $form->getString('isbn'),
-                'publisher' => $form->getString('publisher'), 'year' => $form->getString('year'), 'summary' => $form->getString('summary'),
+                'publisher' => $publisher, 'year' => $form->getString('year'), 'summary' => $form->getString('summary'),
                 'status' => $form->getString('status') ?: 'TO_READ',
             ]);
             $this->em->flush();

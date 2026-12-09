@@ -131,6 +131,21 @@ class LivresControllerTest extends WebTestCase
         $this->assertSelectorTextContains('main', 'Le Petit Prince (édition illustrée)');
     }
 
+    /** 09/12/2026 : un livre choisi dans les résultats prend l'éditeur de la fiche de son ISBN ; une saisie à la main garde le sien. */
+    public function testChosenResultTakesThePublisherOfItsIsbn(): void
+    {
+        $user = $this->createUser(pro: true);
+        $this->client->loginUser($user);
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        $books = $em->getRepository(\App\Livres\Entity\Book::class);
+
+        $this->client->request('POST', '/mes-livres/ajouter', ['_csrf_token' => self::TOKEN, 'title' => 'Le Petit Prince', 'isbn' => '9782070612758', 'publisher' => 'ΔΙΟΠΤΡΑ', 'choisi' => '1']);
+        $this->assertSame('Gallimard', $books->findOneBy(['user' => $user, 'title' => 'Le Petit Prince'])->getPublisher());
+
+        $this->client->request('POST', '/mes-livres/ajouter', ['_csrf_token' => self::TOKEN, 'title' => 'Mon édition', 'isbn' => '9782070612758', 'publisher' => 'Folio']);
+        $this->assertSame('Folio', $books->findOneBy(['user' => $user, 'title' => 'Mon édition'])->getPublisher());
+    }
+
     /** 09/12/2026 : « The Let Them Theory » introuvable en ligne ; Open Library est demandé en premier. */
     public function testSearchAsksOpenLibraryFirst(): void
     {
@@ -139,6 +154,7 @@ class LivresControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSame(1, $this->client->getCrawler()->filter('.lv-result')->count());
         $this->assertSelectorTextContains('.lv-result', 'Mel Robbins');
+        $this->assertSelectorTextContains('.lv-result', 'Hay House LLC', 'Éditeur en lettres latines de préférence');
     }
 
     public function testInvalidIsbnAndEmptyTitleAreRefused(): void

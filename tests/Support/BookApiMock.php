@@ -32,7 +32,7 @@ final class BookApiMock extends MockHttpClient
                 $query = mb_strtolower(urldecode((string) parse_url($url, \PHP_URL_QUERY)));
 
                 return str_contains($query, 'let them theory')
-                    ? $json(['docs' => [['title' => 'The Let Them Theory', 'author_name' => ['Mel Robbins'], 'isbn' => ['9781401971373'], 'first_publish_year' => 2024, 'publisher' => ['Hay House LLC']]]])
+                    ? $json(['docs' => [['title' => 'The Let Them Theory', 'author_name' => ['Mel Robbins'], 'isbn' => ['9781401971373'], 'first_publish_year' => 2024, 'publisher' => ['ΔΙΟΠΤΡΑ', 'Hay House LLC']]]])
                     : $json(['docs' => []]);
             }
             if (str_starts_with($url, 'https://covers.openlibrary.org/')) {

@@ -101,7 +101,7 @@ final class BookLookup
             }
             $results[] = [
                 'isbn' => $isbn, 'title' => $title, 'author' => self::names($doc['author_name'] ?? []),
-                'publisher' => isset($doc['publisher'][0]) ? (string) $doc['publisher'][0] : null,
+                'publisher' => self::publisher($doc['publisher'] ?? []),
                 'year' => isset($doc['first_publish_year']) ? (int) $doc['first_publish_year'] : null, 'source' => 'OPEN_LIBRARY',
             ];
         }
@@ -268,6 +268,28 @@ final class BookLookup
 
             return $response;
         }
+    }
+
+    /**
+     * Open Library mêle les éditeurs de toutes les éditions (09/12/2026 : « ΔΙΟΠΤΡΑ » pour un livre anglais) :
+     * le premier écrit en lettres latines, sinon le premier tout court.
+     *
+     * @param iterable<mixed> $publishers
+     */
+    private static function publisher(iterable $publishers): ?string
+    {
+        $first = null;
+        foreach ($publishers as $p) {
+            if ('' === ($p = trim((string) $p))) {
+                continue;
+            }
+            $first ??= $p;
+            if (preg_match('/^[\p{Latin}\p{N}\p{P}\p{S}\s]+$/u', $p)) {
+                return $p;
+            }
+        }
+
+        return $first;
     }
 
     /** @param iterable<mixed> $names */
