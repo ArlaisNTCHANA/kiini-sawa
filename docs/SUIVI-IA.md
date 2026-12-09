@@ -27,7 +27,21 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 08/12/2026 — Espace couple (web) : refonte visuelle éditoriale & chaleureuse — local (non déployé)
+## 09/12/2026 — Espace couple : colonne de gauche et pièces vivantes — déployé
+
+Sur la refonte d'Antigravity (vérifiée et enregistrée telle quelle, commit 67cffe1), proposition validée « A, B, C OK » ;
+couleurs du site gardées (décision du fondateur sur proposition : une pièce de la même maison).
+- **A.** Sur ordinateur, menu en colonne à gauche (`couple/_layout.html.twig`, `#ks-top-nav.cn-side`) : photo, prénoms,
+  « Ensemble depuis », flamme, pièces avec leur nom entier, « Quitter » en bas. Téléphone inchangé.
+- **B.** Indications vivantes : `Couple/Service/CoupleNavigation`, `Couple/Twig/CoupleNavigationExtension`
+  (`couple_nav_hints`), codes `couple.cadre.indice.*` ; point sur la barre du bas du téléphone.
+- **C.** « Aujourd'hui, à deux » reste en vue (sticky) à côté d'« Entre nous » ; doubles colonnes de l'accueil à partir de
+  1140/1240 px (place prise par la colonne) ; « sera prévenu(e) » → `couple.defis.aucun` « nous préviendrons {prenom} ».
+- Tests : `CouplePhotoTest::testMenuShowsWhatWaitsInEachRoom` (+ sélecteurs `cn-side`).
+- Piège : la suite complète échoue parfois sur un test d'import de l'Académie (`AcademyImportTest`,
+  `SousPressionCourseTest`), différent à chaque fois ; `tests/Academie` passe relancé seul (82 tests). À examiner à part.
+
+## 08/12/2026 — Espace couple (web) : refonte visuelle éditoriale & chaleureuse — enregistré (67cffe1), pas encore déployé
 
 Demande du fondateur : présentation de l'espace couple jugée trop utilitaire ; direction choisie « Éditorial & chaleureux » (papier crème, terre cuite, filets d'or, typographie Playfair mise en valeur, respiration) sur le web (`web/`) d'abord, sans régression fonctionnelle.
 - **Système visuel unifié** (`templates/couple/_styles.html.twig`) : en-tête de pièce éditorial (`.cs-room-head`), cartes différenciées (`.cs-card`, `--featured`, `--warm`, `--quiet`), encadrés Parole (`.cs-scripture`), appels au partage (`.cs-callout`), indicateurs de présence à deux (`.cs-who`), souvenirs de livre de bord (`.cs-memory`). Aucune couleur en dur : uniquement les variables de `_design_tokens.html.twig` et `color-mix()`.

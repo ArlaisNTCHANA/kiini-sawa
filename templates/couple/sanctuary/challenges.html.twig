@@ -95,7 +95,7 @@
                 {% endif %}
             {% endif %}
         {% else %}
-            <p class="cs-sub" style="margin-bottom: 0;">Aucun défi en cours. Choisissez-en un ci-dessous ; {{ partner ? partner.displayName : 'votre conjoint' }} sera prévenu(e).</p>
+            <p class="cs-sub" style="margin-bottom: 0;">{{ t('couple.defis.aucun', 'Aucun défi en cours. Choisissez-en un ci-dessous : nous préviendrons {prenom}.', 'text', {prenom: partner ? partner.displayName : 'votre conjoint'}) }}</p>
         {% endif %}
     </section>
 

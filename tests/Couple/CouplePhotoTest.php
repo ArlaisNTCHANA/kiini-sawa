@@ -72,7 +72,7 @@ class CouplePhotoTest extends WebTestCase
         $this->client->loginUser($a);
         $this->client->request('GET', '/couple');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorExists('#ks-top-nav.cn-top');
+        $this->assertSelectorExists('#ks-top-nav.cn-side');
         $this->assertSelectorExists('#ks-bottom-nav.cn-bottom');
         $this->assertSelectorTextContains('#ks-top-nav', 'Quitter l\'espace couple');
         $this->assertSelectorExists('#cn-welcome');
@@ -80,11 +80,36 @@ class CouplePhotoTest extends WebTestCase
         // Les autres pièces gardent le même cadre ; le reste du site garde le menu habituel.
         foreach (['/couple/atelier', '/couple/salon'] as $url) {
             $this->client->request('GET', $url);
-            $this->assertSelectorExists('#ks-top-nav.cn-top', $url);
+            $this->assertSelectorExists('#ks-top-nav.cn-side', $url);
         }
         $this->client->request('GET', '/abonnement');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorNotExists('.cn-top');
+        $this->assertSelectorNotExists('.cn-side');
+    }
+
+    public function testMenuShowsWhatWaitsInEachRoom(): void
+    {
+        [$couple, $a, $b] = $this->activeCouple();
+        $sanctuary = static::getContainer()->get(\App\Couple\Service\CoupleSanctuaryService::class);
+        $code = array_key_first(\App\Couple\Service\CoupleSanctuaryCatalog::CHALLENGES);
+        $sanctuary->startChallenge($couple, $a, $code);
+        $sanctuary->checkChallengeDay($couple, $b);
+        $sanctuary->sendPing($couple, $b, array_key_first(\App\Couple\Service\CoupleSanctuaryCatalog::PING_PRESETS));
+
+        $this->client->loginUser($a);
+        $this->client->request('GET', '/couple/atelier');
+        $menu = $this->client->getCrawler()->filter('#ks-top-nav .cn-rooms')->text();
+        $this->assertStringContainsString('Un mot de '.$b->getDisplayName(), $menu);
+        $this->assertStringContainsString($b->getDisplayName().' a validé, à vous', $menu);
+        $this->assertStringContainsString('Vision à écrire', $menu);
+        $this->assertSelectorExists('#ks-bottom-nav .cn-dot');
+
+        // Pour le conjoint qui a déjà validé, rien ne presse dans le Jardin.
+        $this->client->loginUser($b);
+        $this->client->request('GET', '/couple/atelier');
+        $menu = $this->client->getCrawler()->filter('#ks-top-nav .cn-rooms')->text();
+        $this->assertStringContainsString('Jour 1 sur', $menu);
+        $this->assertStringNotContainsString('à vous', $menu);
     }
 
     public function testPhotoIsSharedByTheTwoOnlyAndCanBeRemoved(): void

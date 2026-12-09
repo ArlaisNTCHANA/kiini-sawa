@@ -102,5 +102,5 @@ Détail : `docs/modules/admin.md`.
 ## Espace couple (08/12/2026)
 
 Seule autre exception au menu unique : l'espace couple a son propre cadre (`templates/couple/_layout.html.twig`,
-bloc `app_nav` de `base.html.twig`), avec la barre du couple et « Quitter l'espace couple ». Mêmes variables de
+bloc `app_nav` de `base.html.twig`), avec sa colonne de gauche sur ordinateur (barre du bas sur téléphone) et « Quitter l'espace couple ». Mêmes variables de
 palette ; la terre cuite et l'or du couple sont définis dans `couple/_styles.html.twig`. Détail : `docs/modules/couple.md`.
