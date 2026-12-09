@@ -18,7 +18,7 @@
         <p style="font-size: .82rem; color: var(--fg-muted);">Son engagement</p>
         {% set sharedBook = commitment_book(c) %}
         {% if sharedBook and c.open %}
-            <div style="margin: .4rem 0 .8rem;">{% include 'livres/_shared_progress.html.twig' with {book: sharedBook, cover: app.user is not null} only %}
+            <div style="margin: .4rem 0 .8rem;">{% include 'livres/_shared_progress.html.twig' with {book: sharedBook, cover: true} only %}
                 {% if sharedBook.notesForPartner and c.active %}{% include 'livres/_shared_notes.html.twig' with {book: sharedBook, owner: owner} only %}{% endif %}</div>
         {% else %}
         <p style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; margin: .2rem 0 .6rem;">{{ c.targetLabel }}</p>

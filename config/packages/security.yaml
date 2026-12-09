@@ -16,6 +16,11 @@ security:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler|_wdt|assets|build)/
             security: false
+        # Couvertures de « Mes livres » (10/12/2026) : sans session ni utilisateur, donc sans base de données
+        # (une vingtaine d'images à la fois dépassait la limite de connexions de l'hébergeur). Voir Livres/Controller/CoverController.
+        livres_couvertures:
+            pattern: ^/mes-livres/couverture/[a-f0-9]{32}\.(jpg|png|webp)$
+            security: false
         mobile_api:
             pattern: ^/api/mobile
             stateless: true

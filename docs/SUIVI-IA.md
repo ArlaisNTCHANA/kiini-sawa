@@ -27,6 +27,26 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Mes livres : couvertures servies sans connexion ni base de données — pas encore déployé
+
+Constat (journal de production du 09/12/2026, 21:22, 21:25 et 21:34 UTC) : des couvertures cassées dans Mes livres.
+Chaque couverture était une demande complète (session rangée en base, utilisateur chargé) ; une page en demande une
+vingtaine à la fois et l'hébergeur refuse une partie des connexions à la base (« SQLSTATE[HY000] [2002] Operation not
+permitted »), parfois aussi pour une autre page ouverte au même instant (deux erreurs sur `app_login`). Le
+navigateur gardant les images reçues, un rechargement semblait tout réparer.
+- **Route à part** `Livres/Controller/CoverController` (`/mes-livres/couverture/{nom}`, même nom de route
+  `app_livres_cover`), **pare-feu `livres_couvertures` sans sécurité** (`config/packages/security.yaml`) : ni session
+  ni utilisateur, donc aucune requête à la base. Réponse publique, gardée un an (`immutable`) : le contenu d'un nom ne
+  change jamais.
+- Conséquence assumée (accord du fondateur) : une couverture est visible par qui connaît son adresse (32 caractères
+  au hasard). Le Partenaire de Redevabilité sans compte voit donc maintenant la couverture du livre suivi (page de
+  suivi, page d'accord).
+- Deux écouteurs lisaient la session sur toute demande : `BoussolePendingSubscriber` (regarde l'utilisateur d'abord)
+  et `PreviewBannerSubscriber` (regarde d'abord si la réponse est une page HTML). Corrigés.
+- Test : `tests/Livres/CoverServingTest.php` (aucune requête à la base, aucun cookie, même connecté).
+- Reste possible : la vignette de recherche `/mes-livres/apercu/{id}` (page d'ajout) passe encore par la connexion ;
+  6 résultats au plus, non changée.
+
 ## 10/12/2026 — Mes livres : présentation de l'éditeur, « Compléter », fiche à lire d'abord, « Ajouter à ma bibliothèque » — déployé
 
 Demandes : aller chercher une description du livre (ou la quatrième de couverture) ; dans la fiche, voir les

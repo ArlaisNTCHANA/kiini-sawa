@@ -34,12 +34,14 @@ final class BoussolePendingSubscriber implements EventSubscriberInterface
         if (!$event->isMainRequest() || !$request->hasPreviousSession() || str_starts_with($request->getPathInfo(), '/api/')) {
             return;
         }
-        $session = $request->getSession();
-        if (!$session->has(BoussoleRecorder::PENDING_KEY)) {
-            return;
-        }
+        // L'utilisateur d'abord (10/12/2026) : sans pare-feu (couvertures de « Mes livres »), il n'y en a pas, et la
+        // session n'est pas ouverte (elle est rangée dans la base de données)
         $user = $this->security->getUser();
         if (!$user instanceof User || !$user->isVerified()) {
+            return;
+        }
+        $session = $request->getSession();
+        if (!$session->has(BoussoleRecorder::PENDING_KEY)) {
             return;
         }
         if (null !== $this->recorder->flushPending($session, $user) && $session instanceof FlashBagAwareSessionInterface) {

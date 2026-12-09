@@ -734,21 +734,6 @@ class LivresController extends AbstractController
         return $this->redirectToRoute('app_livres_show', ['id' => $bookId, 'onglet' => 'actions']);
     }
 
-    /** Vignette de couverture (copiée sur notre serveur depuis une base ouverte). */
-    #[Route('/couverture/{name}', name: '_cover', methods: ['GET'])] // nom vérifié par CoverStore::path (404 sinon)
-    public function cover(string $name, CoverStore $covers): Response
-    {
-        $path = $covers->path($name);
-        if (null === $path) {
-            throw $this->createNotFoundException();
-        }
-        $response = new BinaryFileResponse($path, 200, ['Content-Type' => CoverStore::mimeType($name)]);
-        $response->setPrivate();
-        $response->setMaxAge(2592000);
-
-        return $response;
-    }
-
     private function pro(): User
     {
         /** @var User $user */

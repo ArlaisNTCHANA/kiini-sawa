@@ -36,7 +36,7 @@ class SecurityGuardsTest extends WebTestCase
         'app_feedback_thanks', // remerciement après la réponse d'un proche
         'app_confirmation_form', // confirmation d'un résultat de test par les proches
         'app_confirmation_thanks', // remerciement après la confirmation d'un proche
-        'app_accountability_partner', 'app_accountability_respond', 'app_partner_follow', // partenaire de redevabilité : lien personnel reçu par e-mail, sans compte
+        'app_accountability_partner', 'app_accountability_respond', 'app_partner_follow', 'app_livres_cover', // partenaire de redevabilité : lien personnel reçu par e-mail, sans compte
         'app_challenges', 'app_challenge', 'app_challenge_join', // défis collectifs : pages publiques ; inscription sans compte (renvoie vers la création de compte)
         'app_methode_index', 'app_methode_chapter', // premiers chapitres en libre lecture, la suite verrouillée dans la page
         'app_bible_index', 'app_bible_search', 'app_bible_about', 'app_bible_book', 'app_bible_chapter', 'app_bible_passage', 'app_bible_links_js', 'app_bible_offline', 'app_bible_offline_data', 'app_bible_plans', // la Bible, gratuite et sans compte (01/12/2026)

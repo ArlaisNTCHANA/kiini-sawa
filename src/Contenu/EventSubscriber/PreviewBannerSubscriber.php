@@ -23,8 +23,9 @@ final class PreviewBannerSubscriber implements EventSubscriberInterface
     {
         $request = $event->getRequest();
         $response = $event->getResponse();
-        if (!$event->isMainRequest() || !$request->hasSession() || !$request->getSession()->has(SiteTexts::PREVIEW_KEY) || $request->isXmlHttpRequest()
-            || !str_contains((string) $response->headers->get('Content-Type'), 'text/html') || str_starts_with($request->getPathInfo(), '/admin') || !$this->texts->isPreview()) {
+        // Le type de page d'abord (10/12/2026) : lire la session ouvre la base de données, inutile pour une image
+        if (!$event->isMainRequest() || !str_contains((string) $response->headers->get('Content-Type'), 'text/html') || $request->isXmlHttpRequest()
+            || !$request->hasPreviousSession() || !$request->getSession()->has(SiteTexts::PREVIEW_KEY) || str_starts_with($request->getPathInfo(), '/admin') || !$this->texts->isPreview()) {
             return;
         }
         $content = (string) $response->getContent();

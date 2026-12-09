@@ -38,7 +38,7 @@
                 {% elseif c.paused %}<span class="ks-badge ks-badge--muted">{{ t('partenaire.suivi.en_pause', 'En pause') }}</span>{% endif %}
             </div>
             {% if card.book %}
-                <div style="margin: .3rem 0 .2rem;">{% include 'livres/_shared_progress.html.twig' with {book: card.book, cover: app.user is not null} only %}</div>
+                <div style="margin: .3rem 0 .2rem;">{% include 'livres/_shared_progress.html.twig' with {book: card.book, cover: true} only %}</div>
                 {% if card.book.notesForPartner and c.active %}{% include 'livres/_shared_notes.html.twig' with {book: card.book, owner: owner} only %}{% endif %}
             {% else %}
                 <p class="pf-label">{{ c.targetLabel }}</p>
