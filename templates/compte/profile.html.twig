@@ -9,9 +9,11 @@
     .p-card { background: var(--card-bg); border-radius: var(--r-lg); box-shadow: var(--card-shadow); padding: 1.75rem; margin-bottom: 1.5rem; }
     .p-card h2 { font-family: var(--font-serif); font-size: 1.3rem; color: var(--fg); margin-bottom: .25rem; display: flex; align-items: center; gap: .5rem; }
     .p-card .p-sub { color: var(--fg-muted); font-size: .875rem; margin-bottom: 1.25rem; }
-    .p-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    @media (min-width: 640px) { .p-grid { grid-template-columns: 1fr 1fr; } }
-    .p-field { display: flex; flex-direction: column; gap: .35rem; }
+    .p-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    @media (min-width: 640px) { .p-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .p-field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+    /* Téléphone (09/12/2026) : la case de date avait une largeur propre plus grande que l'écran */
+    .p-field input:not([type=radio]):not([type=checkbox]), .p-field select, .p-field textarea { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
     .p-field.full { grid-column: 1 / -1; }
     .p-field label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); }
     .p-field input, .p-field textarea, .p-field select { padding: .7rem .9rem; border: 1.5px solid var(--border); border-radius: var(--r-md); font: inherit; font-size: .95rem; background: #fff; color: var(--fg); }

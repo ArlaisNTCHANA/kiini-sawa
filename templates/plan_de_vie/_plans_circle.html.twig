@@ -50,7 +50,7 @@
                 {% if locked %}
                     <a class="ks-btn ks-btn--primary ks-btn--sm" href="{{ path('app_subscription', {fonction: key|lower}) }}">Découvrir PRO</a>
                 {% elseif pr.next %}
-                    <a class="ks-btn ks-btn--primary ks-btn--sm" href="{{ path(pr.next.route, pr.next.params) }}">Prochaine étape : {{ pr.next.label|lower }}</a>
+                    <a class="ks-btn ks-btn--primary ks-btn--sm pc__next" href="{{ path(pr.next.route, pr.next.params) }}">Prochaine étape : {{ pr.next.label|slice(0, 1)|lower ~ pr.next.label|slice(1) }}</a>
                 {% else %}
                     <a class="ks-btn ks-btn--secondary ks-btn--sm" href="{{ path(plans[key].route) }}">Ouvrir ce plan</a>
                 {% endif %}
@@ -60,8 +60,10 @@
 </section>
 
 <style>
-    .pc { display: grid; gap: 1rem; background: #fff; border-radius: 22px; padding: 1.25rem; box-shadow: var(--card-shadow); margin: 0 0 1.5rem; }
-    @media (min-width: 900px) { .pc { grid-template-columns: 1.25fr 1fr; align-items: center; } }
+    .pc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; background: var(--card-bg); border-radius: 22px; padding: 1.25rem; box-shadow: var(--card-shadow); margin: 0 0 1.5rem; }
+    @media (min-width: 900px) { .pc { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; } }
+    /* Le texte de l'étape passe à la ligne au lieu de sortir de l'écran ; « But de Dieu » garde ses majuscules (09/12/2026) */
+    .pc__next { white-space: normal; text-align: left; max-width: 100%; height: auto; }
     .pc__svg { width: 100%; height: auto; max-width: 620px; margin: 0 auto; display: block; }
     .pc__system { fill: var(--primary-soft); stroke: var(--sage); stroke-width: 2; stroke-dasharray: 8 7; }
     @media (max-width: 560px) { .pc__system-label { display: none; } }

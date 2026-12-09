@@ -93,6 +93,8 @@
 /* En-tête de page : surtitre, titre, introduction, actions */
 .ks-header { margin-bottom: 2rem; }
 .ks-header__back { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-muted); text-decoration: none; margin-bottom: .6rem; }
+/* Zone à toucher de 44 px de haut sur téléphone, sans rien changer à l'apparence (09/12/2026) */
+.ks-header__back { padding: .7rem .6rem .7rem 0; margin-top: -.7rem; margin-bottom: -.1rem; }
 .ks-header__back:hover { color: var(--primary); }
 .ks-header__eyebrow { display: inline-flex; align-items: center; gap: .4rem; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--primary); margin-bottom: .5rem; }
 .ks-header__title { font-family: var(--font-serif); font-weight: 600; color: var(--primary); font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.2; }

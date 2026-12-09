@@ -345,6 +345,16 @@
         .toast-notify.show {
             transform: translateY(0);
         }
+    
+        /* Téléphone (09/12/2026) : titre sur une ligne, en-tête empilé, boutons du bas sur deux lignes dans l'écran */
+        @media screen and (max-width: 600px) {
+            .header-table, .header-table tbody, .header-table tr, .header-table td { display: block; width: 100%; text-align: left !important; }
+            .header-table td + td { padding-top: 4px; }
+            .header-table h1 { font-size: 1.6rem !important; letter-spacing: .02em !important; }
+            .toolbar { left: 10px; right: 10px; bottom: 12px; transform: none; padding: 8px 10px; gap: 8px; border-radius: 20px; flex-wrap: wrap; justify-content: center; }
+            .btn-toolbar { padding: 10px 14px; font-size: .85rem; min-height: 44px; }
+            body { padding-bottom: 150px; }
+        }
     </style>
 </head>
 <body>

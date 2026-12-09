@@ -27,7 +27,35 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Mes livres : le bon éditeur, et la couverture, pour un livre choisi — pas encore déployé
+## 09/12/2026 — Bibliothèque : supports complets « Choix et engagement » — local (non envoyé)
+
+Demande du fondateur : produire les ressources manquantes de la bibliothèque en commençant par le dernier parcours thématique (« Choix et engagement »), avec autorisation de créer des illustrations.
+- **Sources** : `sources/formation/parcours-choix-et-engagement.json` (converti depuis `web/content/academie/choix-et-engagement.yaml` + les 6 schémas exacts `choix-trois-puissances`, `choix-graine-recolte`, `motivation-vs-engagement`, `sentimental-vs-finisseur`, `cycle-engagement`, `trois-cles-finisseur`), `livret_choix_et_engagement.js`, `content_ll_choix_et_engagement.js`, `content_mc_choix_et_engagement.js`, `build_manuel_choix_et_engagement.js`, `build_guide_choix_et_engagement.js`, `outils-mac/apply_theme_kiini.js`, `outils-mac/build_choix_et_engagement.sh`.
+- **Illustrations** (`sources/formation/img-choix-et-engagement/`) : 5 peintures éditoriales aux couleurs du livre KIINI (`carrefour`, `pierre-lac`, `seuil`, `montee`, `sommet-partage`) et couverture `cover.png` (1200 × 1800 px, relue visuellement et ajustée sur deux lignes pour le sous-titre).
+- **Livrables rangés dans `livre-et-ressources/bibliotheque/Choix et engagement/`** (chacun avec son `.description.txt`, datés `2026-12-09`) :
+  - `1 Livre/` : `Couverture_2026-12-09.png`, `Livret_2026-12-09.docx` et `.pdf` (export Word)
+  - `2 Lunch & Learn/` : `Lunch_and_Learn_2026-12-09.pptx` (17 diapositives, 59,5 min, 2 ateliers)
+  - `3 Master Class/` : `Master_Class_2026-12-09.pptx` (29 diapositives, 5 h 55 hors pauses, 4 ateliers)
+  - `5 Manuel de l'apprenant/` : `Manuel_de_l_apprenant_2026-12-09.docx` et `.pdf` (export Word)
+  - `6 Guide de l'animateur/` : `Guide_de_l_animateur_2026-12-09.docx` et `.pdf` (export Word, sommaire à jour)
+  - `4 Formation/` et `7 Coaching/` laissés vides comme pour les deux autres parcours thématiques.
+- **Vérification** : intégrité ZIP/XML contrôlée sur les 5 fichiers `.pptx`/`.docx`, export PDF via Microsoft Word réussi, aucun verset ajouté (uniquement les 7 versets Louis Segond du parcours), vouvoiement et écriture neutre. Reste à envoyer sur le serveur après accord explicite (« Oui, envoie ») via `bash bin/ops/envoyer-bibliotheque.sh`.
+
+## 09/12/2026 — Tour sur téléphone : quatre pages et les liens de retour — pas encore déployé
+Tour de 46 pages à 375 px (accord : « Les 4 et les retours »).
+- **Mon profil** : les champs dépassaient (largeur propre de la case de date) → `minmax(0, 1fr)`, champs `width: 100%`.
+- **Mes plans** : le bouton « Prochaine étape » ne passait pas à la ligne (`.pc__next`) ; il écrivait « but de dieu »
+  (`|lower`) → seule la première lettre passe en minuscule.
+- **Agenda** : sur téléphone, ouverture sur la vue **Jour** (mois et semaine trop serrés, toujours accessibles) ;
+  flèches de 44 px avec un nom (« Période précédente / suivante ») ; marges de la vue Jour (classes Tailwind `p-5`, `p-6`
+  absentes du CSS construit : ne pas compter dessus dans l'agenda).
+- **Aperçus à imprimer** (5 plans, `visualize.html.twig`) : titre réduit, en-tête empilé, barre de boutons sur deux lignes.
+- **Liens de retour** : zone à toucher de 44 px (`.ks-header__back` dans `app.css`, `.back-btn`, `.cs-room-head__back`).
+- Pas touché : pages longues (La Méthode, Plan d'Intendance, parcours de 90 jours, couple), boutons d'icônes de
+  l'Atelier du couple (27 px).
+- Test : `tests/Shared/PhoneLayoutTest.php`.
+
+## 09/12/2026 — Mes livres : le bon éditeur, et la couverture, pour un livre choisi — déployé
 La recherche Open Library mêle les éditeurs de toutes les éditions (« ΔΙΟΠΤΡΑ » pour The Let Them Theory).
 - Liste des résultats : premier éditeur en lettres latines (`BookLookup::publisher`).
 - Livre choisi (champ caché `choisi`) : `LivresController::create` lit la fiche de son ISBN (`byIsbn`, gardée en base)
