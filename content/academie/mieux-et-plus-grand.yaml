@@ -6,7 +6,7 @@
 
 slug: mieux-et-plus-grand
 title: Mieux et plus grand
-subtitle: Sortir du plafond de ce qui a déjà été fait et grandir de saison en saison
+subtitle: Dépasser ce qui a déjà été fait et grandir de saison en saison
 place: CROISSANCE
 plans: [VIE, DEVELOPPEMENT, TRANSMISSION]
 kind: THEME
@@ -14,9 +14,9 @@ access: PRO
 cover_word: Horizons
 cover: mieux-et-plus-grand/couverture.jpg
 description: |
-  Peu importe vos réussites passées ou vos défis présents, il existe toujours une manière de faire mieux, d'aller plus loin et d'accomplir davantage avec Dieu. La Bible montre que chaque génération, chaque saison et chaque personne peuvent dépasser ce qui a été fait auparavant : de l'arche de Noé aux eaux fendues puis foulées aux pieds, de la course d'Élie au déplacement de Philippe, jusqu'à la promesse de Jésus dans Jean 14:12.
+  Peu importe vos réussites passées ou vos défis présents, il existe toujours une manière de faire mieux, d'aller plus loin et d'accomplir davantage avec Dieu. La Bible montre que chaque génération, chaque saison et chaque personne peuvent dépasser ce qui a été fait auparavant : de l'arche de Noé aux eaux fendues puis traversées à pied, de la course d'Élie au déplacement de Philippe, jusqu'à la promesse de Jésus dans Jean 14:12.
 
-  En sept séances courtes, ce parcours vous aide à briser le plafond du déjà-vu, à renouveler votre manière d'avancer et à déployer une vision plus vaste dans vos quatre horizons : personnel, familial, professionnel et communautaire. Chaque séance débouche sur une décision concrète inscrite dans vos plans.
+  En sept séances courtes, ce parcours vous aide à briser le plafond du déjà-vu, à changer votre manière d'avancer et à déployer une vision plus vaste dans vos quatre horizons : personnel, familial, professionnel et communautaire. Chaque séance débouche sur une décision concrète inscrite dans vos plans.
 
 diagrams:
   - code: mieux-plafond-vision
@@ -32,7 +32,7 @@ diagrams:
       - icon: compass
         tone: vivant
         title: La vision qui élargit
-        text: "On écoute ce que Dieu appelle à bâtir aujourd'hui\nOn traite chaque étape comme un tremplin, non un plafond\nOn obéit pas à pas même sans précédent"
+        text: "On écoute ce que Dieu appelle à bâtir aujourd'hui\nOn traite chaque étape comme un tremplin, non un plafond\nOn obéit pas à pas, même sans modèle préalable"
         detail: "Noé bâtit l'arche (Genèse 6:22)"
   - code: mieux-fendre-marcher
     title: De la répétition à l'innovation dans la foi
@@ -48,7 +48,7 @@ diagrams:
   - code: mieux-vitesse-echelle
     title: Courir plus vite ou changer d'échelle
     model: compare
-    note: "Faire mieux ne signifie pas s'épuiser à courir toujours plus vite, mais changer de niveau de clarté et de dépendance à l'Esprit."
+    note: "Faire mieux ne signifie pas s'épuiser à courir toujours plus vite, mais changer de niveau de clarté et s'appuyer sur le Saint-Esprit."
     items:
       - icon: timer
         tone: froid
@@ -58,7 +58,7 @@ diagrams:
       - icon: sparkles
         tone: or
         title: Changer d'échelle
-        text: "On cherche l'orientation juste avant d'accélérer\nOn s'appuie sur la sagesse, les bons leviers et l'Esprit\nL'impact grandit sans détruire la paix intérieure"
+        text: "On cherche l'orientation juste avant d'accélérer\nOn s'appuie sur la sagesse, les bons leviers et le Saint-Esprit\nL'impact grandit sans détruire la paix intérieure"
         detail: "D'Élie (1 Rois 18:46) à Philippe (Actes 8:39-40)"
   - code: mieux-quatre-horizons
     title: Quatre horizons pour grandir de saison en saison
@@ -83,7 +83,7 @@ diagrams:
       - icon: globe
         tone: vivant
         title: Plan associatif et communautaire
-        text: "Élargir sa vision, accroître sa portée et bâtir des collaborations à impact durable."
+        text: "Élargir sa vision, accroître sa portée et bâtir des collaborations qui laissent un impact durable."
         detail: "La transmission"
   - code: mieux-boucle-progres
     title: La dynamique « Mieux et plus grand »
@@ -105,7 +105,7 @@ modules:
       - title: Il y a toujours un « mieux » et un « plus grand »
         duration: 6
         content: |
-          Il existe un moment subtil dans toute vie où l'on cesse discrètement de grandir. Cela arrive parfois après un échec : on baisse la tête et l'on réduit ses attentes pour ne plus souffrir. Mais cela arrive aussi après une réussite : on s'installe dans ce qui fonctionne déjà, et le confort devient un plafond invisible.
+          Il existe un moment subtil dans toute vie où l'on cesse de grandir sans s'en rendre compte. Cela arrive parfois après un échec : on baisse la tête et l'on réduit ses attentes pour ne plus souffrir. Mais cela arrive aussi après une réussite : on s'installe dans ce qui fonctionne déjà, et le confort devient un plafond invisible.
 
           Pourtant, la foi chrétienne porte un élan d'amélioration continue qui ne se confond jamais avec l'agitation. Peu importe vos réussites passées ou vos défis présents, il existe toujours une manière de faire mieux, d'aller plus loin et d'accomplir davantage avec Dieu.
 
@@ -123,7 +123,7 @@ modules:
 
           ## Repérer le plafond invisible
 
-          Chaque personne finit par adopter, sans même s'en rendre compte, une limite intérieure dans un domaine de sa vie : « C'est déjà bien ainsi », « Dans ma famille on n'a jamais fait autrement », ou « À mon âge, c'est trop tard ». Mettre en lumière ce plafond est le premier pas pour en sortir.
+          Chaque personne finit par adopter, sans même s'en rendre compte, une limite intérieure dans un domaine de sa vie : « C'est déjà bien ainsi », « Dans ma famille on n'a jamais fait autrement », ou « À mon âge, c'est trop tard ». Mettre en lumière ce plafond est le premier pas pour le briser.
 
           :::retenir
           Vos réussites passées sont un tremplin, jamais un plafond. Vos défis actuels sont un point de départ, jamais une limite définitive.
@@ -134,13 +134,13 @@ modules:
           :::mediter
           > « Nous tous qui, le visage découvert, contemplons comme dans un miroir la gloire du Seigneur, nous sommes transformés en la même image, de gloire en gloire, comme par le Seigneur, l'Esprit. » 2 Corinthiens 3:18
 
-          Remerciez Dieu pour le chemin déjà parcouru, puis demandez-lui avec simplicité : « Dans quel domaine de ma vie m'appelles-tu à sortir d'un plafond trop bas dans cette saison ? »
+          Remerciez Dieu pour le chemin déjà parcouru, puis demandez-lui avec simplicité : « Dans quel domaine de ma vie m'appelles-tu à dépasser une limite trop basse dans cette saison ? »
           :::
 
           ## Réfléchir
 
           :::avous Un regard honnête sur votre saison
-          1. Dans quel domaine de votre vie vous êtes-vous installé dans le « déjà suffisant » ?
+          1. Dans quel domaine de votre vie avez-vous pris l'habitude du « déjà suffisant » ?
           2. Dans quel autre domaine avez-vous baissé vos attentes après une déception ?
           :::
         questions:
@@ -168,7 +168,7 @@ modules:
 
           ## Bâtir une arche avant d'avoir vu le déluge
 
-          Dans Genèse 6, Dieu confie à Noé une entreprise sans aucun précédent :
+          Dans Genèse 6, Dieu confie à Noé une entreprise jamais vue jusque-là :
 
           > « Fais-toi une arche de bois de gopher; tu disposeras cette arche en cellules, et tu l'enduiras de poix en dedans et en dehors. » (Genèse 6:14)
 
@@ -180,7 +180,7 @@ modules:
 
           ## Trois leçons de l'arche pour vos projets
 
-          1. **L'absence de précédent n'est pas une preuve d'impossibilité.** Ce que Dieu met dans votre cœur peut dépasser ce que votre entourage a l'habitude de voir.
+          1. **Ce qui ne s'est jamais fait n'est pas impossible.** Ce que Dieu met dans votre cœur peut dépasser ce que votre entourage a l'habitude de voir.
           2. **Une grande vision se bâtit par des gestes précis.** Dieu ne donne pas à Noé un slogan vague : il lui donne le bois, les cellules, les mesures. Rêver plus grand commence par un plan concret.
           3. **La constance l'emporte sur l'approbation immédiate.** Noé n'a pas attendu que tout le monde comprenne son projet pour poser la première planche.
 
@@ -202,18 +202,18 @@ modules:
           Quelle idée utile, créative ou audacieuse avez-vous mise de côté simplement parce que personne autour de vous ne l'a encore tentée ?
           :::
         questions:
-          - question: Que montre l'attitude de Noé dans Genèse 6 face à une vision sans précédent ?
+          - question: Que montre l'attitude de Noé dans Genèse 6 face à une vision jamais vue auparavant ?
             answers:
               - Qu'il faut attendre l'accord unanime de son entourage avant de commencer
               - Qu'une grande vision se bâtit par une obéissance concrète et précise, même sans modèle préalable
               - Que seuls les projets faciles viennent de Dieu
             correct: [1]
-            explanation: "Noé n'a pas attendu de voir un précédent : il a suivi fidèlement les instructions précises reçues de Dieu."
+            explanation: "Noé n'a pas attendu de voir un exemple semblable : il a suivi fidèlement les instructions précises reçues de Dieu."
         practice:
           target: VIE
           action: add_life_goal
           prompt: |
-            Formulez un objectif ambitieux et juste que vous n'osiez pas encore poser par manque de précédent, et inscrivez-le dans votre Plan de Vie avec une première étape concrète.
+            Formulez un objectif ambitieux et juste que vous n'osiez pas encore poser faute d'exemple autour de vous, et inscrivez-le dans votre Plan de Vie avec une première étape concrète.
 
       - title: De fendre les eaux à marcher dessus
         duration: 8
@@ -244,10 +244,10 @@ modules:
 
           Jésus ne supprime pas la mer : il marche dessus. Ce qui paraissait infranchissable devient le support même de son avancée.
 
-          Dans votre vie personnelle, professionnelle ou communautaire, il est bon d'honorer ce qui a fonctionné hier — comme Élisée honore le manteau d'Élie. Mais il arrive un moment où répéter la même méthode ne suffit plus : Dieu vous invite à **renouveler votre manière de faire**, à apprendre, à innover et à transformer une difficulté en terrain de croissance.
+          Dans votre vie personnelle, professionnelle ou communautaire, il est bon d'honorer ce qui a fonctionné hier — comme Élisée honore le manteau d'Élie. Mais il arrive un moment où répéter la même méthode ne suffit plus : Dieu vous invite à **changer votre manière de faire**, à apprendre, à innover et à transformer une difficulté en terrain de croissance.
 
           :::exemple Dans le quotidien
-          Une équipe rencontre depuis des années le même blocage d'organisation. Jusqu'ici, la seule réponse consistait à travailler plus tard le soir pour « fendre l'obstacle » à la force du poignet. Renouveler la méthode consiste à revoir le processus, à se former à un nouvel outil ou à collaborer autrement : la contrainte devient alors un levier de progrès durable.
+          Une équipe rencontre depuis des années le même blocage d'organisation. Jusqu'ici, la seule réponse consistait à travailler plus tard le soir pour « fendre l'obstacle » à la force du poignet. Changer de méthode consiste à revoir le processus, à se former à un nouvel outil ou à collaborer autrement : la contrainte devient alors un levier de progrès durable.
           :::
 
           :::retenir
@@ -268,7 +268,7 @@ modules:
               - Il existe toujours des manières nouvelles et plus hautes de traverser un obstacle, au-delà des méthodes déjà connues
               - Seul Moïse avait reçu la bonne méthode
             correct: [1]
-            explanation: Élie et Élisée ont agi avec foi dans la continuité de Moïse, mais Jésus a montré que la créativité de Dieu ne s'arrête pas aux précédents connus.
+            explanation: Élie et Élisée ont agi avec foi dans la continuité de Moïse, mais Jésus a montré que la créativité de Dieu ne s'arrête pas à ce qui a déjà été vu.
         practice:
           target: DEVELOPPEMENT
           action: add_skill_goal
@@ -282,7 +282,7 @@ modules:
 
           ![Lumière du matin et vent sur une crête verdoyante](mieux-et-plus-grand/elan-esprit.jpg)
 
-          ## Courir plus vite qu'un char… ou être transporté par l'Esprit
+          ## Courir plus vite qu'un char… ou être transporté par le Saint-Esprit
 
           Dans l'Ancien Testament, après le mont Carmel, Élie accomplit un exploit physique extraordinaire :
 
@@ -300,10 +300,10 @@ modules:
 
           1. **Chercher l'orientation avant l'effort.** Une heure de discernement et de prière évite parfois des mois de course dans la mauvaise direction.
           2. **Choisir les bons leviers plutôt que tout porter à bout de bras.** S'entourer, déléguer, structurer ses outils et ses priorités multiplie l'impact sans briser votre paix.
-          3. **Rester disponible à la conduite de l'Esprit.** Philippe n'avait pas programmé son itinéraire par orgueil : il était attentif, obéissant et prêt à servir là où il arrivait.
+          3. **Rester disponible à la conduite du Saint-Esprit.** Philippe n'avait pas programmé son itinéraire par orgueil : il était attentif, obéissant et prêt à servir là où il arrivait.
 
           :::retenir
-          Faire mieux ne veut pas dire s'épuiser à courir deux fois plus vite. C'est accepter de changer de méthode, de levier et de dépendance à l'Esprit de Dieu.
+          Faire mieux ne veut pas dire s'épuiser à courir deux fois plus vite. C'est changer sa méthode, choisir de meilleurs leviers et s'appuyer davantage sur le Saint-Esprit.
           :::
 
           ## Méditer
@@ -317,10 +317,10 @@ modules:
           - question: Quel enseignement pratique tirer du contraste entre la course d'Élie (1 Rois 18:46) et le déplacement de Philippe (Actes 8:39-40) ?
             answers:
               - Qu'il faut toujours courir plus vite pour obtenir des résultats
-              - Que le progrès ne vient pas seulement de l'intensité de l'effort, mais d'un changement d'échelle sous la conduite de l'Esprit
+              - Que le progrès ne vient pas seulement de l'intensité de l'effort, mais d'un changement d'échelle sous la conduite du Saint-Esprit
               - Que l'effort humain n'a plus aucune utilité
             correct: [1]
-            explanation: Au-delà de l'accélération pure, Dieu invite à renouveler ses leviers, sa clarté et sa dépendance à l'Esprit.
+            explanation: Au-delà de l'accélération pure, Dieu invite à retrouver de la clarté, à choisir de meilleurs leviers et à s'appuyer sur le Saint-Esprit.
         practice:
           target: CROISSANCE
           action: add_principle
@@ -369,10 +369,10 @@ modules:
           - question: Sur quoi repose la promesse de Jésus dans Jean 14:12 ?
             answers:
               - Sur l'épuisement et la compétition permanente
-              - Sur la foi en Christ et son retour auprès du Père, qui ouvre l'action de l'Esprit
+              - Sur la foi en Christ et son retour auprès du Père, qui ouvre l'action du Saint-Esprit
               - Uniquement sur des talents exceptionnels dès la naissance
             correct: [1]
-            explanation: Jésus relie directement les « plus grandes œuvres » à la foi en lui et à son départ auprès du Père (qui inaugure la présence de l'Esprit).
+            explanation: Jésus relie directement les « plus grandes œuvres » à la foi en lui et à son départ auprès du Père (qui inaugure la présence du Saint-Esprit).
         practice:
           target: RITUEL
           action: add_habit
@@ -393,7 +393,7 @@ modules:
           On imagine souvent le « plus grand » uniquement dans la carrière ou les chiffres. Pourtant, bâtir un foyer solide est l'un des plus grands exploits d'une vie. Viser mieux sur le plan familial, c'est chercher :
 
           - **Une harmonie plus profonde**, où l'on s'écoute vraiment et où l'on règle les tensions avec grâce.
-          - **Des moments précieux et intentionnels** avec ses proches, protégés des distractions et de l'urgence permanente.
+          - **Des moments précieux, choisis et protégés** avec ses proches, à l'abri des distractions et de l'urgence permanente.
           - **Des relations encore plus solides**, fondées sur la fidélité, le pardon et l'encouragement mutuel.
 
           ## Sur le plan professionnel : excellence et transformation
@@ -443,7 +443,7 @@ modules:
 
           1. **Une vision élargie.** Regarder au-delà de son seul cercle habituel pour discerner les besoins réels autour de soi.
           2. **Une portée accrue.** Structurer son engagement, partager ses compétences ou ses ressources afin que le bien accompli touche davantage de vies.
-          3. **Des collaborations fécondes.** Personne ne bâtit un impact durable seul : s'associer à d'autres personnes animées de valeurs communes multiplie les fruits et assure la relève.
+          3. **Des collaborations fécondes.** Personne ne laisse un impact durable en avançant en solitaire : s'associer à d'autres personnes animées de valeurs communes multiplie les fruits et assure la relève.
 
           [[schema:mieux-boucle-progres]]
 
@@ -453,7 +453,7 @@ modules:
 
           :::avous Votre engagement pour cette saison
           Pour clore ce parcours et passer du désir à la vie réelle, répondez par écrit à ces trois questions :
-          1. Quel plafond du déjà-vu décidez-vous de quitter dès aujourd'hui ?
+          1. Quel plafond du déjà-vu décidez-vous de briser dès aujourd'hui ?
           2. Dans lequel des quatre horizons (personnel, familial, professionnel, communautaire) voulez-vous poser votre premier pas concret cette semaine ?
           3. Avec qui pouvez-vous collaborer ou partager cet élan pour inspirer d'autres personnes autour de vous ?
           :::
