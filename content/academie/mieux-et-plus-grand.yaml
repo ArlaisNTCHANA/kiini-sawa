@@ -1,0 +1,484 @@
+# Parcours thématique de l'Académie : « Mieux et plus grand ».
+# Créé le 09/12/2026 à partir de l'entrée du fondateur (amélioration continue chrétienne : Noé, Moïse/Élie/Élisée/Jésus,
+# Élie/Philippe, Jean 14:12, et les quatre horizons : personnel, familial, professionnel, associatif).
+# Chargé en brouillon par : php bin/console app:academie:import content/academie/mieux-et-plus-grand.yaml
+# Versets : Louis Segond 1910 (vérifiés mot pour mot dans content/bible/lsg/).
+
+slug: mieux-et-plus-grand
+title: Mieux et plus grand
+subtitle: Sortir du plafond de ce qui a déjà été fait et grandir de saison en saison
+place: CROISSANCE
+plans: [VIE, DEVELOPPEMENT, TRANSMISSION]
+kind: THEME
+access: PRO
+cover_word: Horizons
+cover: mieux-et-plus-grand/couverture.jpg
+description: |
+  Peu importe vos réussites passées ou vos défis présents, il existe toujours une manière de faire mieux, d'aller plus loin et d'accomplir davantage avec Dieu. La Bible montre que chaque génération, chaque saison et chaque personne peuvent dépasser ce qui a été fait auparavant : de l'arche de Noé aux eaux fendues puis foulées aux pieds, de la course d'Élie au déplacement de Philippe, jusqu'à la promesse de Jésus dans Jean 14:12.
+
+  En sept séances courtes, ce parcours vous aide à briser le plafond du déjà-vu, à renouveler votre manière d'avancer et à déployer une vision plus vaste dans vos quatre horizons : personnel, familial, professionnel et communautaire. Chaque séance débouche sur une décision concrète inscrite dans vos plans.
+
+diagrams:
+  - code: mieux-plafond-vision
+    title: Rester dans le déjà-vu ou oser l'inédit avec Dieu
+    model: compare
+    note: "La foi ne copie pas seulement le passé : elle accueille ce que Dieu prépare pour cette saison."
+    items:
+      - icon: lock
+        tone: froid
+        title: Le plafond du déjà-vu
+        text: "On mesure l'avenir à ce qui s'est déjà fait\nOn s'installe après une réussite ou on se résigne après un échec\nOn attend que tout soit prouvé avant d'avancer"
+        detail: "« Cela ne s'est jamais fait. »"
+      - icon: compass
+        tone: vivant
+        title: La vision qui élargit
+        text: "On écoute ce que Dieu appelle à bâtir aujourd'hui\nOn traite chaque étape comme un tremplin, non un plafond\nOn obéit pas à pas même sans précédent"
+        detail: "Noé bâtit l'arche (Genèse 6:22)"
+  - code: mieux-fendre-marcher
+    title: De la répétition à l'innovation dans la foi
+    model: steps
+    note: "Ce qui semblait un obstacle infranchissable peut devenir un terrain d'accomplissement."
+    items:
+      - title: "1. Ouvrir une première brèche (Moïse)"
+        text: "Dans Exode 14:21, les eaux de la mer Rouge se fendent pour ouvrir un passage là où il n'y en avait aucun."
+      - title: "2. Transmettre et reproduire (Élie et Élisée)"
+        text: "Dans 2 Rois 2:8 et 2:14, Élie puis Élisée frappent le Jourdain avec foi : la méthode éprouvée continue de porter du fruit."
+      - title: "3. Dépasser la méthode connue (Jésus)"
+        text: "Dans Matthieu 14:25, Jésus ne fend plus la mer : il marche sur les eaux. L'obstacle devient le chemin lui-même."
+  - code: mieux-vitesse-echelle
+    title: Courir plus vite ou changer d'échelle
+    model: compare
+    note: "Faire mieux ne signifie pas s'épuiser à courir toujours plus vite, mais changer de niveau de clarté et de dépendance à l'Esprit."
+    items:
+      - icon: timer
+        tone: froid
+        title: Courir plus vite
+        text: "On ajoute des heures et de la pression\nOn répète la même méthode en forçant davantage\nL'énergie finit par plafonner"
+        detail: "Effort intense, même plafond"
+      - icon: sparkles
+        tone: or
+        title: Changer d'échelle
+        text: "On cherche l'orientation juste avant d'accélérer\nOn s'appuie sur la sagesse, les bons leviers et l'Esprit\nL'impact grandit sans détruire la paix intérieure"
+        detail: "D'Élie (1 Rois 18:46) à Philippe (Actes 8:39-40)"
+  - code: mieux-quatre-horizons
+    title: Quatre horizons pour grandir de saison en saison
+    model: cards
+    note: "La croissance véritable reste équilibrée : elle touche l'être, le foyer, le travail et la communauté."
+    items:
+      - icon: heart
+        tone: vivant
+        title: Plan personnel
+        text: "Grandir dans la foi, la sagesse et la paix intérieure ; accomplir des œuvres qui reflètent qui vous êtes vraiment."
+        detail: "Les racines"
+      - icon: users
+        tone: or
+        title: Plan familial
+        text: "Cultiver une harmonie plus profonde, des moments précieux et des relations encore plus solides."
+        detail: "Le foyer"
+      - icon: briefcase
+        tone: neutre
+        title: Plan professionnel
+        text: "Oser des idées nouvelles, des projets utiles et devenir un catalyseur de transformation et de progrès."
+        detail: "La vocation"
+      - icon: globe
+        tone: vivant
+        title: Plan associatif et communautaire
+        text: "Élargir sa vision, accroître sa portée et bâtir des collaborations à impact durable."
+        detail: "La transmission"
+  - code: mieux-boucle-progres
+    title: La dynamique « Mieux et plus grand »
+    model: steps
+    note: "L'amélioration continue devient durable quand elle reste enracinée dans la grâce et partagée avec d'autres."
+    items:
+      - title: "1. Regarder plus haut"
+        text: "Refuser la résignation comme la suffisance ; demander à Dieu ce qu'il veut faire germer dans cette saison."
+      - title: "2. Oser un pas neuf"
+        text: "Sortir de la simple répétition par une initiative concrète, même modeste."
+      - title: "3. Apprendre et ajuster"
+        text: "Évaluer avec honnêteté ce qui a porté du fruit et ce qui demande d'être affiné."
+      - title: "4. Partager et inspirer"
+        text: "Entraîner d'autres personnes autour de soi à viser plus haut avec paix et excellence."
+
+modules:
+  - title: Dépasser le plafond du déjà-vu
+    lessons:
+      - title: Il y a toujours un « mieux » et un « plus grand »
+        duration: 6
+        content: |
+          Il existe un moment subtil dans toute vie où l'on cesse discrètement de grandir. Cela arrive parfois après un échec : on baisse la tête et l'on réduit ses attentes pour ne plus souffrir. Mais cela arrive aussi après une réussite : on s'installe dans ce qui fonctionne déjà, et le confort devient un plafond invisible.
+
+          Pourtant, la foi chrétienne porte un élan d'amélioration continue qui ne se confond jamais avec l'agitation. Peu importe vos réussites passées ou vos défis présents, il existe toujours une manière de faire mieux, d'aller plus loin et d'accomplir davantage avec Dieu.
+
+          ## Grandir de gloire en gloire, sans s'épuiser
+
+          Dans 2 Corinthiens 3:18, l'apôtre Paul décrit cette transformation progressive :
+
+          > « Nous tous qui, le visage découvert, contemplons comme dans un miroir la gloire du Seigneur, nous sommes transformés en la même image, de gloire en gloire, comme par le Seigneur, l'Esprit. » (2 Corinthiens 3:18)
+
+          Remarquez deux mots essentiels : **de gloire en gloire**. La vie avec Dieu n'est pas un plateau figé. Chaque saison est appelée à porter un fruit plus mûr que la précédente.
+
+          :::attention Ne pas confondre « mieux et plus grand » avec l'orgueil ou l'activisme
+          Viser mieux et plus grand ne signifie pas courir après le prestige, se comparer sans cesse aux autres ni sacrifier sa santé et sa famille. L'ambition saine naît de la gratitude et de l'appel de Dieu : elle fait grandir en même temps votre foi, votre sagesse et votre paix intérieure.
+          :::
+
+          ## Repérer le plafond invisible
+
+          Chaque personne finit par adopter, sans même s'en rendre compte, une limite intérieure dans un domaine de sa vie : « C'est déjà bien ainsi », « Dans ma famille on n'a jamais fait autrement », ou « À mon âge, c'est trop tard ». Mettre en lumière ce plafond est le premier pas pour en sortir.
+
+          :::retenir
+          Vos réussites passées sont un tremplin, jamais un plafond. Vos défis actuels sont un point de départ, jamais une limite définitive.
+          :::
+
+          ## Méditer
+
+          :::mediter
+          > « Nous tous qui, le visage découvert, contemplons comme dans un miroir la gloire du Seigneur, nous sommes transformés en la même image, de gloire en gloire, comme par le Seigneur, l'Esprit. » 2 Corinthiens 3:18
+
+          Remerciez Dieu pour le chemin déjà parcouru, puis demandez-lui avec simplicité : « Dans quel domaine de ma vie m'appelles-tu à sortir d'un plafond trop bas dans cette saison ? »
+          :::
+
+          ## Réfléchir
+
+          :::avous Un regard honnête sur votre saison
+          1. Dans quel domaine de votre vie vous êtes-vous installé dans le « déjà suffisant » ?
+          2. Dans quel autre domaine avez-vous baissé vos attentes après une déception ?
+          :::
+        questions:
+          - question: Qu'est-ce qui distingue la démarche « mieux et plus grand » de l'activisme ou de l'orgueil ?
+            answers:
+              - Elle consiste à travailler toujours plus d'heures pour dépasser les autres
+              - Elle naît de la foi, de la sagesse et de la paix intérieure, sans comparaison ni épuisement
+              - Elle rejette les réussites passées comme étant sans valeur
+            correct: [1]
+            explanation: Viser mieux et plus grand avec Dieu s'enracine dans la grâce et fait grandir la foi, la sagesse et la paix intérieure, loin de l'agitation.
+        practice:
+          target: JOURNAL
+          action: add_note
+          prompt: |
+            Nommez un domaine de votre vie où vous sentez qu'un plafond invisible s'est installé (par confort ou par découragement), et écrivez en quelques lignes ce que « faire mieux » signifierait concrètement dans cette saison.
+
+      - title: "Noé : oser ce qui n'a jamais été fait"
+        duration: 7
+        content: |
+          L'une des phrases qui freinent le plus la croissance humaine tient en cinq mots : « Cela ne s'est jamais fait. » Lorsque personne autour de nous n'a encore tenté un projet, notre premier réflexe est de conclure qu'il est impossible ou déraisonnable.
+
+          La Bible commence pourtant par renverser cette logique. Chaque génération peut recevoir de Dieu une vision qui dépasse tout ce qui a existé auparavant.
+
+          ![L'arche en construction sur une colline ensoleillée](mieux-et-plus-grand/arche.jpg)
+
+          ## Bâtir une arche avant d'avoir vu le déluge
+
+          Dans Genèse 6, Dieu confie à Noé une entreprise sans aucun précédent :
+
+          > « Fais-toi une arche de bois de gopher; tu disposeras cette arche en cellules, et tu l'enduiras de poix en dedans et en dehors. » (Genèse 6:14)
+
+          À cette époque, personne n'avait jamais imaginé ni construit un tel navire. Les dimensions semblaient démesurées, le travail s'étendait sur des années, et l'entourage ne voyait aucun signe extérieur justifiant un tel chantier. Pourtant, le récit conclut par une phrase sobre et puissante :
+
+          > « C'est ce que fit Noé: il exécuta tout ce que Dieu lui avait ordonné. » (Genèse 6:22)
+
+          [[schema:mieux-plafond-vision]]
+
+          ## Trois leçons de l'arche pour vos projets
+
+          1. **L'absence de précédent n'est pas une preuve d'impossibilité.** Ce que Dieu met dans votre cœur peut dépasser ce que votre entourage a l'habitude de voir.
+          2. **Une grande vision se bâtit par des gestes précis.** Dieu ne donne pas à Noé un slogan vague : il lui donne le bois, les cellules, les mesures. Rêver plus grand commence par un plan concret.
+          3. **La constance l'emporte sur l'approbation immédiate.** Noé n'a pas attendu que tout le monde comprenne son projet pour poser la première planche.
+
+          :::retenir
+          Ne réduisez pas votre vision à la taille de ce qui s'est déjà fait. Quand une idée juste et fidèle vous est confiée, commencez à la bâtir avec précision, étape après étape.
+          :::
+
+          ## Méditer
+
+          :::mediter
+          > « C'est ce que fit Noé: il exécuta tout ce que Dieu lui avait ordonné. » Genèse 6:22
+
+          Confiez à Dieu une idée ou un projet qui vous semble trop grand pour vos seuls moyens. Demandez-lui la clarté sur la toute première étape concrète à poser.
+          :::
+
+          ## Réfléchir
+
+          :::avous Votre « arche » de cette saison
+          Quelle idée utile, créative ou audacieuse avez-vous mise de côté simplement parce que personne autour de vous ne l'a encore tentée ?
+          :::
+        questions:
+          - question: Que montre l'attitude de Noé dans Genèse 6 face à une vision sans précédent ?
+            answers:
+              - Qu'il faut attendre l'accord unanime de son entourage avant de commencer
+              - Qu'une grande vision se bâtit par une obéissance concrète et précise, même sans modèle préalable
+              - Que seuls les projets faciles viennent de Dieu
+            correct: [1]
+            explanation: "Noé n'a pas attendu de voir un précédent : il a suivi fidèlement les instructions précises reçues de Dieu."
+        practice:
+          target: VIE
+          action: add_life_goal
+          prompt: |
+            Formulez un objectif ambitieux et juste que vous n'osiez pas encore poser par manque de précédent, et inscrivez-le dans votre Plan de Vie avec une première étape concrète.
+
+      - title: De fendre les eaux à marcher dessus
+        duration: 8
+        content: |
+          Lorsqu'une méthode a fonctionné dans le passé, nous avons tendance à croire qu'elle représente la seule façon d'avancer. La Bible raconte une progression remarquable autour d'un même obstacle — l'eau — qui brise cette habitude.
+
+          ![Un sentier de lumière dorée traversant des eaux calmes](mieux-et-plus-grand/marcher-eaux.jpg)
+
+          ## Une méthode éprouvée… puis dépassée
+
+          Devant la mer Rouge, Israël se retrouve bloqué. Dans Exode 14:21, Dieu ouvre une voie inédite :
+
+          > « Moïse étendit sa main sur la mer. Et l'Éternel refoula la mer par un vent d'orient, qui souffla avec impétuosité toute la nuit; il mit la mer à sec, et les eaux se fendirent. » (Exode 14:21)
+
+          Des siècles plus tard, devant le Jourdain, Élie fait appel à Dieu de manière semblable :
+
+          > « Alors Élie prit son manteau, le roula, et en frappa les eaux, qui se partagèrent çà et là, et ils passèrent tous deux à sec. » (2 Rois 2:8)
+
+          Puis Élisée reprend le manteau de son maître et répète cet acte avec foi (2 Rois 2:14) : les eaux se partagent de nouveau.
+
+          À ce stade, on aurait pu conclure que la seule manière de traverser une étendue d'eau, c'était de la fendre. Mais des siècles plus tard, dans la nuit, Jésus arrive et révèle qu'il existe une autre dimension :
+
+          > « A la quatrième veille de la nuit, Jésus alla vers eux, marchant sur la mer. » (Matthieu 14:25)
+
+          [[schema:mieux-fendre-marcher]]
+
+          ## Transformer l'obstacle en terrain d'accomplissement
+
+          Jésus ne supprime pas la mer : il marche dessus. Ce qui paraissait infranchissable devient le support même de son avancée.
+
+          Dans votre vie personnelle, professionnelle ou communautaire, il est bon d'honorer ce qui a fonctionné hier — comme Élisée honore le manteau d'Élie. Mais il arrive un moment où répéter la même méthode ne suffit plus : Dieu vous invite à **renouveler votre manière de faire**, à apprendre, à innover et à transformer une difficulté en terrain de croissance.
+
+          :::exemple Dans le quotidien
+          Une équipe rencontre depuis des années le même blocage d'organisation. Jusqu'ici, la seule réponse consistait à travailler plus tard le soir pour « fendre l'obstacle » à la force du poignet. Renouveler la méthode consiste à revoir le processus, à se former à un nouvel outil ou à collaborer autrement : la contrainte devient alors un levier de progrès durable.
+          :::
+
+          :::retenir
+          Honorez les méthodes qui ont porté du fruit hier, mais ne les transformez pas en prison. Avec Dieu, ce qui semblait infranchissable peut devenir un terrain d'accomplissement.
+          :::
+
+          ## Méditer
+
+          :::mediter
+          > « A la quatrième veille de la nuit, Jésus alla vers eux, marchant sur la mer. » Matthieu 14:25
+
+          Présentez à Dieu un obstacle devant lequel vous avez l'impression de tourner en rond. Demandez-lui non seulement la force de tenir, mais aussi la sagesse de voir une voie nouvelle.
+          :::
+        questions:
+          - question: Quelle leçon ressort de la progression entre Moïse, Élie, Élisée et Jésus face aux eaux ?
+            answers:
+              - Il ne faut jamais reprendre une méthode qui a fonctionné pour les générations précédentes
+              - Il existe toujours des manières nouvelles et plus hautes de traverser un obstacle, au-delà des méthodes déjà connues
+              - Seul Moïse avait reçu la bonne méthode
+            correct: [1]
+            explanation: Élie et Élisée ont agi avec foi dans la continuité de Moïse, mais Jésus a montré que la créativité de Dieu ne s'arrête pas aux précédents connus.
+        practice:
+          target: DEVELOPPEMENT
+          action: add_skill_goal
+          prompt: |
+            Identifiez une compétence ou une méthode nouvelle que vous voulez acquérir pour dépasser un blocage récurrent au lieu de répéter toujours la même approche, et ajoutez-la à votre Plan de Développement personnel.
+
+      - title: "D'Élie à Philippe : changer d'échelle, pas seulement de vitesse"
+        duration: 7
+        content: |
+          Lorsque nous entendons l'invitation à faire « mieux et plus grand », notre réflexe immédiat est souvent d'accélérer : courir plus vite, remplir davantage son agenda, serrer les dents. Pourtant, la Bible met côte à côte deux récits saisissants qui invitent à réfléchir autrement.
+
+          ![Lumière du matin et vent sur une crête verdoyante](mieux-et-plus-grand/elan-esprit.jpg)
+
+          ## Courir plus vite qu'un char… ou être transporté par l'Esprit
+
+          Dans l'Ancien Testament, après le mont Carmel, Élie accomplit un exploit physique extraordinaire :
+
+          > « Et la main de l'Éternel fut sur Élie, qui se ceignit les reins et courut devant Achab jusqu'à l'entrée de Jizreel. » (1 Rois 18:46)
+
+          Courir plus vite qu'un char royal est déjà impressionnant. On pourrait imaginer qu'il est impossible de se déplacer plus efficacement. Pourtant, dans le Nouveau Testament, après le baptême de l'officier éthiopien, Philippe vit une tout autre expérience :
+
+          > « Quand ils furent sortis de l'eau, l'Esprit du Seigneur enleva Philippe, et l'eunuque ne le vit plus. Tandis que, joyeux, il poursuivait sa route, Philippe se trouva dans Azot, d'où il alla jusqu'à Césarée, en évangélisant toutes les villes par lesquelles il passait. » (Actes 8:39-40)
+
+          [[schema:mieux-vitesse-echelle]]
+
+          ## Trois façons concrètes de changer d'échelle
+
+          Passer de la logique de la vitesse à celle du changement d'échelle ne repose pas sur la magie : cela se vit très concrètement dans la conduite de sa vie :
+
+          1. **Chercher l'orientation avant l'effort.** Une heure de discernement et de prière évite parfois des mois de course dans la mauvaise direction.
+          2. **Choisir les bons leviers plutôt que tout porter à bout de bras.** S'entourer, déléguer, structurer ses outils et ses priorités multiplie l'impact sans briser votre paix.
+          3. **Rester disponible à la conduite de l'Esprit.** Philippe n'avait pas programmé son itinéraire par orgueil : il était attentif, obéissant et prêt à servir là où il arrivait.
+
+          :::retenir
+          Faire mieux ne veut pas dire s'épuiser à courir deux fois plus vite. C'est accepter de changer de méthode, de levier et de dépendance à l'Esprit de Dieu.
+          :::
+
+          ## Méditer
+
+          :::mediter
+          > « Quand ils furent sortis de l'eau, l'Esprit du Seigneur enleva Philippe, et l'eunuque ne le vit plus. » Actes 8:39
+
+          Demandez à Dieu de vous montrer où vous vous épuisez à « courir plus vite » alors qu'il vous invite à ralentir pour changer d'échelle et marcher sous sa conduite.
+          :::
+        questions:
+          - question: Quel enseignement pratique tirer du contraste entre la course d'Élie (1 Rois 18:46) et le déplacement de Philippe (Actes 8:39-40) ?
+            answers:
+              - Qu'il faut toujours courir plus vite pour obtenir des résultats
+              - Que le progrès ne vient pas seulement de l'intensité de l'effort, mais d'un changement d'échelle sous la conduite de l'Esprit
+              - Que l'effort humain n'a plus aucune utilité
+            correct: [1]
+            explanation: Au-delà de l'accélération pure, Dieu invite à renouveler ses leviers, sa clarté et sa dépendance à l'Esprit.
+        practice:
+          target: CROISSANCE
+          action: add_principle
+          prompt: |
+            Formulez un principe personnel pour privilégier la justesse et le bon levier plutôt que la simple vitesse (par exemple : « Avant d'accélérer, je prends le temps de vérifier ma direction et les appuis dont j'ai besoin »).
+
+  - title: Viser plus haut dans ses quatre horizons
+    lessons:
+      - title: "« De plus grandes œuvres » : la promesse et ses racines"
+        duration: 7
+        content: |
+          Au cœur de tout ce parcours se trouve une parole directe de Jésus, qui résume à elle seule cette vérité éternelle : il y a toujours moyen de faire mieux, et il y a toujours de plus grands sommets à atteindre.
+
+          > « En vérité, en vérité, je vous le dis, celui qui croit en moi fera aussi les œuvres que je fais, et il en fera de plus grandes, parce que je m'en vais au Père; » (Jean 14:12)
+
+          ## Une promesse, jamais un fardeau
+
+          Cette phrase peut impressionner, voire intimider, si on la lit comme une obligation de performance. Regardez pourtant le cœur du verset : Jésus ne dit pas « celui qui se surmène », ni « celui qui écrase les autres ». Il dit : **« celui qui croit en moi… parce que je m'en vais au Père »**.
+
+          La grandeur promise ne vient pas d'une pression surhumaine. Elle jaillit d'une relation vivante avec Christ et de la présence du Saint-Esprit.
+
+          ## Le premier horizon : votre croissance personnelle
+
+          Avant de transformer un métier, une famille ou une communauté, la démarche « mieux et plus grand » commence à l'intérieur. Elle s'enracine dans trois fondations personnelles :
+
+          - **Une foi plus vivante**, qui ose faire confiance à Dieu au-delà des calculs étroits.
+          - **Une sagesse plus mûre**, qui apprend de chaque expérience et choisit l'essentiel.
+          - **Une paix intérieure plus stable**, qui vous permet d'accomplir des œuvres alignées sur qui vous êtes vraiment, sans agitation ni peur.
+
+          :::avous Mesurer la vraie grandeur
+          Un exploit qui détruit votre paix, votre intégrité ou votre proximité avec Dieu n'est pas « plus grand » : il est plus lourd. La vraie grandeur unit fécondité extérieure et solidité intérieure.
+          :::
+
+          :::retenir
+          La promesse de Jean 14:12 n'est pas un poids sur vos épaules : c'est une invitation à grandir d'abord dans la foi, la sagesse et la paix intérieure, pour porter des fruits qui vous dépassent.
+          :::
+
+          ## Méditer
+
+          :::mediter
+          > « En vérité, en vérité, je vous le dis, celui qui croit en moi fera aussi les œuvres que je fais, et il en fera de plus grandes, parce que je m'en vais au Père; » Jean 14:12
+
+          Accueillez cette parole sans crainte. Demandez à Dieu de fortifier votre foi, votre sagesse et votre paix intérieure comme socle de tout ce que vous entreprendrez.
+          :::
+        questions:
+          - question: Sur quoi repose la promesse de Jésus dans Jean 14:12 ?
+            answers:
+              - Sur l'épuisement et la compétition permanente
+              - Sur la foi en Christ et son retour auprès du Père, qui ouvre l'action de l'Esprit
+              - Uniquement sur des talents exceptionnels dès la naissance
+            correct: [1]
+            explanation: Jésus relie directement les « plus grandes œuvres » à la foi en lui et à son départ auprès du Père (qui inaugure la présence de l'Esprit).
+        practice:
+          target: RITUEL
+          action: add_habit
+          prompt: |
+            Créez un rituel simple et fidèle (prière, lecture biblique, temps de silence ou relecture de la semaine) pour nourrir votre foi, votre sagesse et votre paix intérieure.
+
+      - title: Mieux et plus grand en famille et dans son travail
+        duration: 8
+        content: |
+          Une belle vision qui reste abstraite ne transforme rien. Si l'appel à faire mieux et à rêver plus grand est réel, il doit se voir là où nous passons l'essentiel de nos journées : dans notre **foyer** et dans notre **travail**.
+
+          ![Une terrasse ensoleillée dominant une maison, des vergers et des collines](mieux-et-plus-grand/quatre-horizons.jpg)
+
+          [[schema:mieux-quatre-horizons]]
+
+          ## Sur le plan familial : profondeur et solidité
+
+          On imagine souvent le « plus grand » uniquement dans la carrière ou les chiffres. Pourtant, bâtir un foyer solide est l'un des plus grands exploits d'une vie. Viser mieux sur le plan familial, c'est chercher :
+
+          - **Une harmonie plus profonde**, où l'on s'écoute vraiment et où l'on règle les tensions avec grâce.
+          - **Des moments précieux et intentionnels** avec ses proches, protégés des distractions et de l'urgence permanente.
+          - **Des relations encore plus solides**, fondées sur la fidélité, le pardon et l'encouragement mutuel.
+
+          ## Sur le plan professionnel : excellence et transformation
+
+          Dans votre travail, votre entreprise ou vos études, Dieu vous appelle également à ne pas vous contenter du minimum. Viser mieux et plus grand sur le plan professionnel, c'est :
+
+          - **Oser des idées nouvelles** plutôt que répéter mécaniquement les habitudes d'hier.
+          - **Porter des projets utiles et soignés**, qui servent réellement les personnes et dépassent vos attentes prudentes.
+          - **Devenir un catalyseur de transformation et de progrès** dans votre environnement : quelqu'un dont la présence élève la qualité, l'intégrité et l'espérance autour de soi.
+
+          :::attention Garder les deux ailes équilibrées
+          Réussir au travail en négligeant sa famille, ou se replier sur le confort en renonçant à son appel professionnel, crée un déséquilibre durable. Mieux et plus grand se construit sur les deux terrains à la fois, au rythme juste de votre saison.
+          :::
+
+          :::retenir
+          L'excellence chrétienne se mesure autant à la qualité de nos relations familiales qu'à la fécondité de notre travail.
+          :::
+
+          ## Réfléchir
+
+          :::avous Vos deux terrains du quotidien
+          1. **Famille** : quel moment précieux ou quelle attention concrète ferait passer vos relations familiales à un niveau plus profond dès ce mois-ci ?
+          2. **Travail** : quelle idée neuve ou quelle amélioration concrète pouvez-vous proposer pour devenir un catalyseur de progrès là où vous travaillez ?
+          :::
+        questions:
+          - question: Que signifie être un « catalyseur de transformation et de progrès » dans sa vie professionnelle ?
+            answers:
+              - Tout faire à la place de ses collègues
+              - Apporter des idées neuves, de l'excellence et de l'intégrité qui élèvent la qualité autour de soi
+              - Sacrifier sa vie familiale pour obtenir une promotion
+            correct: [1]
+            explanation: Un catalyseur élève son environnement par la qualité de son travail, sa créativité et son intégrité, sans sacrifier ses racines familiales.
+        practice:
+          target: CROISSANCE
+          action: add_growth_goal
+          prompt: |
+            Choisissez une avancée concrète « mieux et plus grand » pour votre vie familiale OU votre vie professionnelle dans les 90 prochains jours, et inscrivez-la dans votre Plan de Croissance.
+
+      - title: Élargir sa portée et inspirer ceux qui nous entourent
+        duration: 7
+        content: |
+          Une vie qui vise « mieux et plus grand » uniquement pour son propre confort finit par rétrécir. Le quatrième horizon — **associatif, ecclésial et communautaire** — donne tout son souffle à la démarche : ce que Dieu fait grandir en vous est destiné à bénir bien au-delà de vous.
+
+          ## Passer de la réussite personnelle à l'impact durable
+
+          Sur le plan associatif et communautaire, viser mieux et plus grand prend trois visages très concrets :
+
+          1. **Une vision élargie.** Regarder au-delà de son seul cercle habituel pour discerner les besoins réels autour de soi.
+          2. **Une portée accrue.** Structurer son engagement, partager ses compétences ou ses ressources afin que le bien accompli touche davantage de vies.
+          3. **Des collaborations fécondes.** Personne ne bâtit un impact durable seul : s'associer à d'autres personnes animées de valeurs communes multiplie les fruits et assure la relève.
+
+          [[schema:mieux-boucle-progres]]
+
+          ## Inspirer silencieusement par sa constance
+
+          Vous n'avez pas besoin d'une tribune pour inspirer votre entourage. Quand vos proches, vos collègues ou les jeunes de votre communauté vous voient progresser avec humilité, oser des projets utiles, soigner votre foyer et servir généreusement, votre exemple élargit silencieusement leur propre horizon.
+
+          :::avous Votre engagement pour cette saison
+          Pour clore ce parcours et passer du désir à la vie réelle, répondez par écrit à ces trois questions :
+          1. Quel plafond du déjà-vu décidez-vous de quitter dès aujourd'hui ?
+          2. Dans lequel des quatre horizons (personnel, familial, professionnel, communautaire) voulez-vous poser votre premier pas concret cette semaine ?
+          3. Avec qui pouvez-vous collaborer ou partager cet élan pour inspirer d'autres personnes autour de vous ?
+          :::
+
+          :::retenir
+          Ne vous limitez pas à ce qui a déjà été fait. Embrassez une vision plus haute dans vos quatre horizons, avancez avec foi et paix, et inspirez ceux qui vous entourent à viser toujours plus haut.
+          :::
+
+          ## Méditer
+
+          :::mediter
+          > « En vérité, en vérité, je vous le dis, celui qui croit en moi fera aussi les œuvres que je fais, et il en fera de plus grandes, parce que je m'en vais au Père; » Jean 14:12
+
+          Remerciez Dieu pour les personnes qu'il place sur votre route. Demandez-lui de faire de votre vie une source d'encouragement et d'impact durable pour votre communauté et au-delà.
+          :::
+        questions:
+          - question: Pourquoi le quatrième horizon (associatif et communautaire) est-il essentiel à la démarche « mieux et plus grand » ?
+            answers:
+              - Parce qu'il remplace la vie familiale et professionnelle
+              - Parce qu'une croissance tournée vers le service et la collaboration produit un impact durable et inspire les autres
+              - Parce qu'il faut absolument diriger une grande organisation pour avoir de l'impact
+            correct: [1]
+            explanation: Élargir sa portée et collaborer avec d'autres transforme une croissance personnelle en bénédiction durable pour toute une communauté.
+        practice:
+          target: TRANSMISSION
+          action: add_transmission_action
+          prompt: |
+            Posez une action concrète ou une collaboration au service de votre église, d'une association ou de votre communauté qui élargit votre impact au-delà de vous-même, et inscrivez-la dans votre Plan de Transmission.

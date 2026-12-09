@@ -63,6 +63,20 @@ Demande du fondateur (« Lots 1 et 2 ») : mieux présenter Mes livres, suivre s
   le livre choisi garde la couverture de son ISBN.
 - Reste : groupes de lecture d'organisation (plus tard) ; écrans mobiles pour la page et le partage.
 
+## 09/12/2026 — Nouveau parcours « Mieux et plus grand » (Académie + Bibliothèque) — déployé et envoyé en production
+
+Demande du fondateur : développer un parcours complet à partir de son texte « Better and Greater — Mieux et plus grand » (sans mention de l'année 2025 ni du détail personnel, parcours intemporel).
+- **Parcours Académie** (`web/content/academie/mieux-et-plus-grand.yaml`) : 2 modules, 7 leçons (≈ 50 min), 5 schémas déclaratifs (`mieux-plafond-vision`, `mieux-fendre-marcher`, `mieux-vitesse-echelle`, `mieux-quatre-horizons`, `mieux-boucle-progres`), 7 quiz, encadrés `:::mediter`/`:::retenir`/`:::avous`, 7 exercices reliés aux vrais plans (`JOURNAL`, `VIE`, `DEVELOPPEMENT`, `CROISSANCE`, `RITUEL`, `TRANSMISSION`), versets exacts Louis Segond 1910 (`content/bible/lsg/`). Importé en brouillon en local (`app:academie:import`), 96 tests PHPUnit (`tests/Academie` + `DesignRulesTest` + `LexiconTest`) OK (1318 assertions).
+- **Illustrations** (`web/content/academie/mieux-et-plus-grand/` et `sources/formation/img-mieux-et-plus-grand/`) : 5 peintures éditoriales aux couleurs du livre KIINI (`horizons`, `arche`, `marcher-eaux`, `elan-esprit`, `quatre-horizons`) + couverture `cover.png` (1200 × 1800 px, vérifiée visuellement).
+- **Supports Bibliothèque** (`livre-et-ressources/bibliotheque/Mieux et plus grand/`, datés `2026-12-09`, avec `.description.txt` et script `outils-mac/build_mieux_et_plus_grand.sh`) :
+  - `1 Livre/` : `Couverture_2026-12-09.png`, `Livret_2026-12-09.docx` et `.pdf`
+  - `2 Lunch & Learn/` : `Lunch_and_Learn_2026-12-09.pptx` (15 diapositives, 58 min, 2 ateliers)
+  - `3 Master Class/` : `Master_Class_2026-12-09.pptx` (42 diapositives, 5 h 18 hors pauses, 5,3 min/diapo en moyenne hors ateliers, 4 ateliers, notes détaillées)
+  - `5 Manuel de l'apprenant/` : `Manuel_de_l_apprenant_2026-12-09.docx` et `.pdf`
+  - `6 Guide de l'animateur/` : `Guide_de_l_animateur_2026-12-09.docx` et `.pdf`
+- **Choix et engagement** : Master Class étoffée en `Master_Class_2026-12-09-2.pptx` (38 diapositives, 5 h 04 hors pauses, 5,6 min/diapo en moyenne hors ateliers, notes détaillées) et `Guide_de_l_animateur_2026-12-09-2.docx` / `.pdf` (envoyés par `envoyer-bibliotheque.sh` sans écraser la version précédente).
+- **Mise en ligne** : bibliothèque envoyée (`envoyer-bibliotheque.sh`, 15 fichiers pour *Mieux et plus grand* + 3 fichiers v2 pour *Choix et engagement*), site déployé (`envoyer-hostinger.sh`) et parcours chargé en brouillon en production (`app:academie:import`, à relire et publier dans Admin › Académie). Accueil `https://kiinisawa.com/` → 200 OK, 0 erreur dans `var/log/prod-2026-12-09.log`.
+
 ## 09/12/2026 — Bibliothèque : supports complets « Choix et engagement » — envoyé en production
 
 Demande du fondateur : produire les ressources manquantes de la bibliothèque en commençant par le dernier parcours thématique (« Choix et engagement »), avec autorisation de créer des illustrations.
