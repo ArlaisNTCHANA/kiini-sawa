@@ -6,8 +6,10 @@ use App\Livres\Entity\BookReference;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpClient\NativeHttpClient;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * Trouve le titre, l'auteur, l'éditeur, l'année et la couverture d'un livre dans des bases ouvertes et gratuites :
@@ -22,6 +24,8 @@ final class BookLookup
     private const MISS_TTL = '-30 days';
     /** Couvertures acceptées : seulement depuis ces adresses (jamais une adresse fournie par la personne). */
     private const COVER_HOSTS = ['covers.openlibrary.org', 'books.google.com', 'books.googleusercontent.com'];
+
+    private ?HttpClientInterface $native = null;
 
     public function __construct(
         private readonly HttpClientInterface $http,
@@ -81,31 +85,32 @@ final class BookLookup
         if (mb_strlen($query) < 2) {
             return [];
         }
+        // Open Library d'abord (09/12/2026) : Google Books refuse les demandes sans clé venant du serveur (quota nul)
         $results = [];
-        $json = $this->getJson('https://www.googleapis.com/books/v1/volumes', ['q' => $query, 'maxResults' => $max, 'printType' => 'books']);
-        foreach ($json['items'] ?? [] as $item) {
-            if (null !== ($r = self::fromGoogle($item['volumeInfo'] ?? []))) {
-                $results[] = ['isbn' => self::googleIsbn13($item['volumeInfo'] ?? [])] + self::public($r);
+        $json = $this->getJson('https://openlibrary.org/search.json', ['q' => $query, 'limit' => $max, 'fields' => 'title,author_name,isbn,first_publish_year,publisher']);
+        foreach ($json['docs'] ?? [] as $doc) {
+            $title = trim((string) ($doc['title'] ?? ''));
+            if ('' === $title) {
+                continue;
             }
+            $isbn = null;
+            foreach ($doc['isbn'] ?? [] as $candidate) {
+                if (null !== ($isbn = Isbn::normalize((string) $candidate))) {
+                    break;
+                }
+            }
+            $results[] = [
+                'isbn' => $isbn, 'title' => $title, 'author' => self::names($doc['author_name'] ?? []),
+                'publisher' => isset($doc['publisher'][0]) ? (string) $doc['publisher'][0] : null,
+                'year' => isset($doc['first_publish_year']) ? (int) $doc['first_publish_year'] : null, 'source' => 'OPEN_LIBRARY',
+            ];
         }
         if ([] === $results) {
-            $json = $this->getJson('https://openlibrary.org/search.json', ['q' => $query, 'limit' => $max, 'fields' => 'title,author_name,isbn,first_publish_year,publisher']);
-            foreach ($json['docs'] ?? [] as $doc) {
-                $title = trim((string) ($doc['title'] ?? ''));
-                if ('' === $title) {
-                    continue;
+            $json = $this->getJson('https://www.googleapis.com/books/v1/volumes', ['q' => $query, 'maxResults' => $max, 'printType' => 'books']);
+            foreach ($json['items'] ?? [] as $item) {
+                if (null !== ($r = self::fromGoogle($item['volumeInfo'] ?? []))) {
+                    $results[] = ['isbn' => self::googleIsbn13($item['volumeInfo'] ?? [])] + self::public($r);
                 }
-                $isbn = null;
-                foreach ($doc['isbn'] ?? [] as $candidate) {
-                    if (null !== ($isbn = Isbn::normalize((string) $candidate))) {
-                        break;
-                    }
-                }
-                $results[] = [
-                    'isbn' => $isbn, 'title' => $title, 'author' => self::names($doc['author_name'] ?? []),
-                    'publisher' => isset($doc['publisher'][0]) ? (string) $doc['publisher'][0] : null,
-                    'year' => isset($doc['first_publish_year']) ? (int) $doc['first_publish_year'] : null, 'source' => 'OPEN_LIBRARY',
-                ];
             }
         }
 
@@ -196,7 +201,7 @@ final class BookLookup
             return null;
         }
         try {
-            $response = $this->http->request('GET', $url, ['timeout' => 5, 'max_redirects' => 2, 'max_duration' => 8]);
+            $response = $this->send($url, ['timeout' => 5, 'max_redirects' => 2, 'max_duration' => 8]);
             if (200 !== $response->getStatusCode()) {
                 return null;
             }
@@ -221,7 +226,7 @@ final class BookLookup
     private function getJson(string $url, array $query): array
     {
         try {
-            $response = $this->http->request('GET', $url, [
+            $response = $this->send($url, [
                 'query' => $query, 'timeout' => 5, 'max_duration' => 8,
                 'headers' => ['Accept' => 'application/json', 'User-Agent' => 'KIINI-SAWA-livres/1.0'],
             ]);
@@ -232,9 +237,36 @@ final class BookLookup
 
             return \is_array($data) ? $data : [];
         } catch (\Throwable $e) {
-            $this->logger->info('Mes livres : base de livres injoignable', ['url' => $url, 'error' => $e->getMessage()]);
+            // Erreur et non simple information (09/12/2026) : une recherche muette donnait « aucun livre trouvé »
+            $this->logger->error('Mes livres : base de livres injoignable', ['host' => parse_url($url, \PHP_URL_HOST), 'error' => $e::class.' : '.$e->getMessage()]);
 
             return [];
+        }
+    }
+
+    /**
+     * Demande à une base ouverte. Si le client HTTP du site échoue avant toute réponse (ce qui arrivait sur le serveur
+     * web et pas en ligne de commande, 09/12/2026), on réessaie une fois avec le client PHP de base (flux).
+     *
+     * @param array<string, mixed> $options
+     */
+    private function send(string $url, array $options): ResponseInterface
+    {
+        try {
+            $response = $this->http->request('GET', $url, $options);
+            $response->getStatusCode(); // force la demande ici, pour pouvoir réessayer
+
+            return $response;
+        } catch (\Throwable $e) {
+            if ($e instanceof \Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface) {
+                throw $e;
+            }
+            $this->logger->warning('Mes livres : nouvel essai avec le client PHP de base', ['host' => parse_url($url, \PHP_URL_HOST), 'error' => $e::class.' : '.$e->getMessage()]);
+            $this->native ??= new NativeHttpClient();
+            $response = $this->native->request('GET', $url, $options);
+            $response->getStatusCode();
+
+            return $response;
         }
     }
 

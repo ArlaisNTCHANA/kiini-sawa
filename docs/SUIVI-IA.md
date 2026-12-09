@@ -27,7 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Cinq retouches de design (« 1 à 5 ») — pas encore déployé
+## 09/12/2026 — Mes livres : la recherche par titre ne trouvait rien en ligne — pas encore déployé
+Signalé par le fondateur (« The Let Them Theory »). Constats :
+- Google Books répond 429 à toute demande sans clé (quota nul), du serveur comme d'ici.
+- Open Library trouve le livre, depuis le serveur en ligne de commande. Sur le site lui-même (LiteSpeed), la cause exacte
+  n'a pas pu être vue : `BookLookup::getJson` avalait toute erreur au niveau « info », jamais écrit dans le journal de
+  production (fingers_crossed au niveau error). D'où « Aucun livre trouvé » sans trace.
+Corrections (`src/Livres/Service/BookLookup.php`) :
+- recherche par titre : Open Library d'abord, Google Books ensuite ;
+- `send()` : si le client HTTP du site échoue avant toute réponse, nouvel essai avec `NativeHttpClient` ;
+- une base injoignable est maintenant écrite au niveau error (hôte et message, jamais la personne).
+À faire après déploiement : refaire la recherche ; si elle échoue encore, lire `var/log/prod-AAAA-MM-JJ.log`.
+Test : `LivresControllerTest::testSearchAsksOpenLibraryFirst`.
+
+## 09/12/2026 — Cinq retouches de design (« 1 à 5 ») — déployé
 - **Mon profil** : un seul formulaire « Mes informations » (`#mes-informations`) avec date de naissance et « Vous êtes »,
   un seul bouton. `ProfileController::updateInfo` enregistre aussi la date (mêmes contrôles) et le genre. Les adresses
   `/profil/date-de-naissance` et `/profil/vous-etes` restent (encadrés de l'accueil).

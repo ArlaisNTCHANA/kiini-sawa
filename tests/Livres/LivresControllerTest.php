@@ -131,6 +131,16 @@ class LivresControllerTest extends WebTestCase
         $this->assertSelectorTextContains('main', 'Le Petit Prince (édition illustrée)');
     }
 
+    /** 09/12/2026 : « The Let Them Theory » introuvable en ligne ; Open Library est demandé en premier. */
+    public function testSearchAsksOpenLibraryFirst(): void
+    {
+        $this->client->loginUser($this->createUser(pro: true));
+        $this->client->request('GET', '/mes-livres/ajouter', ['q' => 'The Let Them Theory']);
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(1, $this->client->getCrawler()->filter('.lv-result')->count());
+        $this->assertSelectorTextContains('.lv-result', 'Mel Robbins');
+    }
+
     public function testInvalidIsbnAndEmptyTitleAreRefused(): void
     {
         $user = $this->createUser(pro: true);
