@@ -35,7 +35,7 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - Régénération locale de tous les `.pptx`, `.docx`, `parcours-mieux-et-plus-grand.json` et export PDF via Word ; validation XML OK ; 96 tests PHPUnit (`tests/Academie`, `DesignRulesTest`, `LexiconTest`, 1318 assertions) OK.
 - En attente de validation du fondateur avant envoi sur Hostinger (`envoyer-bibliotheque.sh`) et mise à jour de `mieux-et-plus-grand.yaml` en production.
 
-## 09/12/2026 — Admin › Marketing : deuxième mois de publications — pas encore déployé
+## 09/12/2026 — Admin › Marketing : deuxième mois de publications — déployé
 
 - `content/marketing/publications.yaml` : idées 31 à 60 (mois 2). 30 publications Facebook, Instagram, WhatsApp et
   vidéo courte, 4 plans YouTube (sept cercles, saisons, système et volonté, sous pression), 7 carrousels. Sources :
