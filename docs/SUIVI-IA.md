@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Mes livres : présentation de l'éditeur, « Compléter », fiche à lire d'abord, « Ajouter à ma bibliothèque » — pas encore déployé
+## 10/12/2026 — Mes livres : présentation de l'éditeur, « Compléter », fiche à lire d'abord, « Ajouter à ma bibliothèque » — déployé
 
 Demandes : aller chercher une description du livre (ou la quatrième de couverture) ; dans la fiche, voir les
 informations avant le formulaire ; pouvoir ajouter dans sa bibliothèque un livre vu chez son conjoint ou son
