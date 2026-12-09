@@ -82,6 +82,10 @@ sans HTML brut, proposés en un clic dans l'éditeur de leçon (panneau « Rendr
   remplace ; comprise dans la sauvegarde nocturne `bin/ops/sauvegarde.sh`). Servies sans connexion par
   `/academie/images/<parcours>/<nom>.webp` (`AcademyImageController`, route publique dans `security.yaml`, pour
   l'application mobile aussi). Dans le texte : `![description](/academie/images/…)` ; toute autre image est retirée.
+  Les images suivent le parcours (`Academie/EventListener/CourseImagesListener`, 09/12/2026) : effacées quand le parcours
+  est supprimé (par n'importe quel chemin), et un nouveau parcours part d'un dossier vide (une base recréée reprend des
+  numéros déjà utilisés). Dossier réglé par le paramètre `app.academie_images_dir` ; les tests ont le leur
+  (`var/test/academie-images`).
   Suppression refusée tant qu'une leçon l'utilise ; images supprimées avec le parcours.
 - `LessonRenderer` rend le tout (filtre Twig `lecon_markdown`, aperçu du studio, API mobile avec adresses d'images
   absolues). Dans l'application mobile, encadrés et schémas arrivent en HTML sans les styles du site : **à styler

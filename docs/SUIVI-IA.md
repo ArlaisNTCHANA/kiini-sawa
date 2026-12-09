@@ -27,6 +27,21 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 09/12/2026 — Académie : tests d'import instables, cause trouvée et corrigée — déployé
+
+Symptôme : la suite complète échouait parfois sur `AcademyImportTest` (« un brouillon jamais publié peut être remplacé »)
+ou `SousPressionCourseTest` (2 images au lieu de 1), jamais quand on les relançait seuls.
+- **Cause** : les images d'un parcours sont rangées par numéro de parcours (`var/academie-images/<numéro>/`). Ce dossier
+  était partagé par le site local et les tests, et un parcours supprimé autrement que par le bouton du studio laissait ses
+  images. La base de test ayant été recréée, ses numéros repartaient de 1 : un nouveau parcours tombait sur un dossier
+  orphelin (133 dossiers, jusqu'au numéro 4500+) et « héritait » d'images qui n'étaient pas les siennes.
+- **Correction** : `Academie/EventListener/CourseImagesListener` (images effacées à toute suppression d'un parcours ;
+  dossier vidé à la création d'un parcours) ; paramètre `app.academie_images_dir`, dossier propre aux tests
+  (`var/test/academie-images`). En production, protège d'une base restaurée qui reprendrait des numéros.
+- Test : `tests/Academie/CourseImagesFolderTest.php` (échoue sans le correctif, passe avec ; `tests/Academie` 3 fois de
+  suite OK). Piège : MySQL 8 garde en cache le prochain numéro (`information_schema`) ; le test le lit à jour.
+- Les dossiers orphelins de `var/academie-images` (sur cet ordinateur) n'ont pas été supprimés : ils ne gênent plus.
+
 ## 09/12/2026 — Espace couple : colonne de gauche et pièces vivantes — déployé
 
 Sur la refonte d'Antigravity (vérifiée et enregistrée telle quelle, commit 67cffe1), proposition validée « A, B, C OK » ;
@@ -38,8 +53,7 @@ couleurs du site gardées (décision du fondateur sur proposition : une pièce d
 - **C.** « Aujourd'hui, à deux » reste en vue (sticky) à côté d'« Entre nous » ; doubles colonnes de l'accueil à partir de
   1140/1240 px (place prise par la colonne) ; « sera prévenu(e) » → `couple.defis.aucun` « nous préviendrons {prenom} ».
 - Tests : `CouplePhotoTest::testMenuShowsWhatWaitsInEachRoom` (+ sélecteurs `cn-side`).
-- Piège : la suite complète échoue parfois sur un test d'import de l'Académie (`AcademyImportTest`,
-  `SousPressionCourseTest`), différent à chaque fois ; `tests/Academie` passe relancé seul (82 tests). À examiner à part.
+- La suite complète échouait parfois sur un test d'import de l'Académie : corrigé le 09/12/2026 (entrée ci-dessus).
 
 ## 08/12/2026 — Espace couple (web) : refonte visuelle éditoriale & chaleureuse — enregistré (67cffe1), pas encore déployé
 

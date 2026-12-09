@@ -20,7 +20,7 @@ final class AcademyImages
     public const MAX_PIXELS = 30_000_000;
     private const PATH = '#^/academie/images/(\d+)/([a-f0-9]{16})\.webp$#';
 
-    public function __construct(#[Autowire('%kernel.project_dir%/var/academie-images')] private readonly string $dir)
+    public function __construct(#[Autowire('%app.academie_images_dir%')] private readonly string $dir)
     {
     }
 

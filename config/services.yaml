@@ -7,6 +7,9 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Images de l'Académie (AcademyImages). Les tests ont leur propre dossier (when@test) : leur base numérote les
+    # parcours à part, ils ne doivent ni voir ni effacer les images du site local (09/12/2026).
+    app.academie_images_dir: '%kernel.project_dir%/var/academie-images'
     # Expéditeur des emails de l'application
     app.mailer_from: '%env(default:app.mailer_from_default:MAILER_FROM)%'
     app.mailer_from_default: 'KIINI SAWA <bonjour@kiinisawa.com>'
@@ -31,6 +34,8 @@ services:
     # please note that last definitions always *replace* previous ones
 
 when@test:
+    parameters:
+        app.academie_images_dir: '%kernel.project_dir%/var/test/academie-images'
     services:
         # Jeton CSRF connu et unique pour les tests (voir tests/Support/FixedCsrfTokenManager.php)
         security.csrf.token_manager:
