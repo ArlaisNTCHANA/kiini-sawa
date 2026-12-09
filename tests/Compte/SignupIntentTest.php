@@ -26,7 +26,7 @@ class SignupIntentTest extends WebTestCase
         $crawler = $this->client->request('GET', '/inscription?commencer='.$intent.'&utm_source=feedback&utm_content=merci-'.$intent);
         $form = $crawler->selectButton('Créer mon compte')->form();
         $form['acceptTerms']->tick();
-        $this->client->submit($form, ['firstName' => 'Lydie', 'email' => $email, 'password' => 'une phrase assez longue', 'dateOfBirth' => '1990-05-12']);
+        $this->client->submit($form, ['firstName' => 'Lydie', 'email' => $email, 'password' => 'une phrase assez longue', 'dateOfBirth' => '1990-05-12', 'gender' => 'FEMME']);
         $this->assertResponseRedirects('/verification-email');
         $code = $this->codeFrom($this->lastEmail());
         $crawler = $this->client->request('GET', '/verification-email');

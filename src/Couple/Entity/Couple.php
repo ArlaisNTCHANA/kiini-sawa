@@ -90,6 +90,23 @@ class Couple
     public function getId(): ?int { return $this->id; }
     public function getPartnerA(): User { return $this->partnerA; }
     public function getPartnerB(): ?User { return $this->partnerB; }
+
+    /**
+     * Ordre d'affichage des deux prénoms (09/12/2026, demande du fondateur) : celui de la femme en premier quand le
+     * profil le dit ; sinon l'ordre d'arrivée (la personne qui a créé l'espace d'abord).
+     *
+     * @return array{0: User, 1: ?User}
+     */
+    public function shownInOrder(): array
+    {
+        $a = $this->partnerA;
+        $b = $this->partnerB;
+        if (null !== $b && true === $b->getUserProfile()?->isWoman() && true !== $a->getUserProfile()?->isWoman()) {
+            return [$b, $a];
+        }
+
+        return [$a, $b];
+    }
     public function getInvitedEmail(): ?string { return $this->invitedEmail; }
     public function setInvitedEmail(?string $email): static { $this->invitedEmail = $email; return $this; }
     public function getInviteCode(): string { return $this->inviteCode; }

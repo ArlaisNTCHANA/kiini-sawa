@@ -1,0 +1,16 @@
+{#
+    « Vous êtes : une femme / un homme » (09/12/2026, demande du fondateur) : inscription, profil, invitation de l'accueil.
+    Sert à afficher le prénom de la femme en premier dans l'espace couple. Paramètres : selected, prefix (identifiants), required.
+#}
+<style>
+    .ks-gender { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 0; }
+    .ks-gender label { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .95rem; border: 1px solid var(--border-strong); border-radius: var(--r-full); cursor: pointer; font-size: .92rem; color: var(--fg); background: var(--card-bg); text-transform: none; letter-spacing: 0; font-weight: 500; }
+    .ks-gender label:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; }
+    .ks-gender label:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .ks-gender input { accent-color: var(--primary); margin: 0; }
+</style>
+<div class="ks-gender" role="radiogroup" aria-labelledby="{{ prefix }}GenderLabel">
+    {% for value, label in {FEMME: t('profil.genre.femme', 'Une femme'), HOMME: t('profil.genre.homme', 'Un homme')} %}
+        <label for="{{ prefix }}Gender{{ value }}"><input type="radio" name="gender" id="{{ prefix }}Gender{{ value }}" value="{{ value }}" {{ selected == value ? 'checked' }} {{ required|default(false) ? 'required' }}> {{ label }}</label>
+    {% endfor %}
+</div>

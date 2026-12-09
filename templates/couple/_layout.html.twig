@@ -13,8 +13,9 @@
         <img src="{{ photoUrl }}" alt="" class="cn-photo">
     {% else %}
         <span class="cs-duo" aria-hidden="true">
-            <span class="cs-avatar{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}">{{ couple.partnerA.displayName|first|upper }}</span>
-            <span class="cs-avatar cs-avatar--b{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}" style="{{ big ? '' : 'margin-left: -.5rem;' }}">{{ couple.partnerB ? couple.partnerB.displayName|first|upper }}</span>
+            {% set duo = couple.shownInOrder %}
+            <span class="cs-avatar{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}">{{ duo[0].displayName|first|upper }}</span>
+            <span class="cs-avatar cs-avatar--b{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}" style="{{ big ? '' : 'margin-left: -.5rem;' }}">{{ duo[1] ? duo[1].displayName|first|upper }}</span>
         </span>
     {% endif %}
 {% endmacro %}
@@ -22,8 +23,8 @@
 {% block app_nav %}
 {% include 'couple/_styles.html.twig' %}
 {% set route = app.request.attributes.get('_route') %}
-{% set a = couple.partnerA %}
-{% set b = couple.partnerB %}
+{% set a = couple.shownInOrder[0] %}
+{% set b = couple.shownInOrder[1] %}
 {% set names = a.displayName ~ ' & ' ~ (b ? b.displayName : '') %}
 {% set photoUrl = couple.photo ? path('app_couple_photo', {v: couple.photoUpdatedAt ? couple.photoUpdatedAt.timestamp : 0}) : null %}
 {% set rooms = [

@@ -92,6 +92,16 @@ class MobileAccountController extends AbstractController
         if (true === ($data['birthDatePromptDismissed'] ?? null)) {
             $profile->setBirthDatePromptDismissedAt(new \DateTimeImmutable());
         }
+        // « Vous êtes » : FEMME ou HOMME (null : effacé) ; « Plus tard » : l'invitation ne revient plus
+        if (\array_key_exists('gender', $data)) {
+            if (null !== $data['gender'] && !isset(\App\Compte\Entity\UserProfile::GENDERS[$data['gender']])) {
+                return $this->jsonError('Choisissez « Une femme » ou « Un homme ».', Response::HTTP_UNPROCESSABLE_ENTITY);
+            }
+            $profile->setGender($data['gender']);
+        }
+        if (true === ($data['genderPromptDismissed'] ?? null)) {
+            $profile->setGenderPromptDismissedAt(new \DateTimeImmutable());
+        }
 
         if (null === $user->getUserProfile()) {
             $user->setUserProfile($profile);

@@ -66,6 +66,18 @@
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('profile_birth_date') }}">
             <div class="p-actions"><button type="submit" class="p-btn secondary">{{ t('profil.naissance.enregistrer', 'Enregistrer la date') }}</button></div>
         </form>
+
+        <div class="p-sep"></div>
+
+        <form method="post" action="{{ path('app_profile_gender') }}" id="vous-etes">
+            <div class="p-field">
+                <label id="profileGenderLabel">{{ t('profil.genre.libelle', 'Vous êtes') }}</label>
+                {% include 'compte/_gender_choice.html.twig' with {selected: profile ? profile.gender : null, prefix: 'profile'} only %}
+                <span class="p-hint">{{ t('profil.genre.aide', 'Dans l\'espace couple, le prénom de la femme s\'affiche en premier.') }}</span>
+            </div>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('profile_gender') }}">
+            <div class="p-actions"><button type="submit" class="p-btn secondary">{{ t('profil.genre.enregistrer', 'Enregistrer') }}</button></div>
+        </form>
     </section>
 
     {# ── Sécurité : email et mot de passe ───────────────────── #}

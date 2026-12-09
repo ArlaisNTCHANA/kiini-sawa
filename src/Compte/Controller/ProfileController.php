@@ -175,6 +175,53 @@ class ProfileController extends AbstractController
         return $this->redirectToRoute('app_dashboard');
     }
 
+    /** « Vous êtes : une femme / un homme » : depuis « Mon profil » ou l'invitation de l'accueil (`retour=accueil`). */
+    #[Route('/vous-etes', name: '_gender', methods: ['POST'])]
+    public function updateGender(Request $request, \App\Contenu\Service\SiteTexts $texts): Response
+    {
+        $payload = $request->getPayload();
+        $back = 'accueil' === $payload->getString('retour') ? $this->redirectToRoute('app_dashboard') : $this->redirectToRoute('app_profile', ['_fragment' => 'vous-etes']);
+        if (!$this->isCsrfTokenValid('profile_gender', $payload->getString('_csrf_token'))) {
+            return $this->expired();
+        }
+        $value = $payload->getString('gender');
+        if (!isset(UserProfile::GENDERS[$value])) {
+            $this->addFlash('error', $texts->get('profil.genre.erreur', 'Choisissez « Une femme » ou « Un homme ».'));
+
+            return $back;
+        }
+        $this->profileOf($this->currentUser())->setGender($value);
+        $this->em->flush();
+        $this->addFlash('success', $texts->get('profil.genre.enregistre', 'C\'est enregistré.'));
+
+        return $back;
+    }
+
+    /** « Plus tard » sur l'invitation de l'accueil : elle ne revient plus (la réponse reste possible dans « Mon profil »). */
+    #[Route('/vous-etes/plus-tard', name: '_gender_dismiss', methods: ['POST'])]
+    public function dismissGender(Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('profile_gender_dismiss', $request->getPayload()->getString('_csrf_token'))) {
+            return $this->expired();
+        }
+        $this->profileOf($this->currentUser())->setGenderPromptDismissedAt(new \DateTimeImmutable());
+        $this->em->flush();
+
+        return $this->redirectToRoute('app_dashboard');
+    }
+
+    private function profileOf(\App\Compte\Entity\User $user): UserProfile
+    {
+        $profile = $user->getUserProfile();
+        if (null === $profile) {
+            $profile = new UserProfile();
+            $user->setUserProfile($profile);
+            $this->em->persist($profile);
+        }
+
+        return $profile;
+    }
+
     #[Route('/notifications', name: '_notifications', methods: ['POST'])]
     public function updateNotifications(Request $request, Notifier $notifier): Response
     {

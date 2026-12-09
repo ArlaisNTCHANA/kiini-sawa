@@ -10,6 +10,11 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\HasLifecycleCallbacks]
 class UserProfile
 {
+    public const WOMAN = 'FEMME';
+    public const MAN = 'HOMME';
+    /** Valeurs acceptées pour `gender` (libellés d'origine ; à l'écran, codes `profil.genre.*`). */
+    public const GENDERS = [self::WOMAN => 'Une femme', self::MAN => 'Un homme'];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -35,8 +40,13 @@ class UserProfile
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $birthDatePromptDismissedAt = null;
 
+    /** « Vous êtes : une femme / un homme » (09/12/2026) : sert à afficher le prénom de la femme en premier dans le couple. */
     #[ORM\Column(length: 20, nullable: true)]
     private ?string $gender = null;
+
+    /** « Plus tard » sur l'invitation de l'accueil à répondre à « Vous êtes… » : elle ne revient plus. */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $genderPromptDismissedAt = null;
 
     #[ORM\Column(length: 50, nullable: true)]
     private ?string $maritalStatus = null;
@@ -198,9 +208,31 @@ class UserProfile
 
     public function setGender(?string $gender): static
     {
-        $this->gender = $gender;
+        $this->gender = isset(self::GENDERS[$gender ?? '']) ? $gender : null;
 
         return $this;
+    }
+
+    public function isWoman(): bool
+    {
+        return self::WOMAN === $this->gender;
+    }
+
+    public function getGenderPromptDismissedAt(): ?\DateTimeImmutable
+    {
+        return $this->genderPromptDismissedAt;
+    }
+
+    public function setGenderPromptDismissedAt(?\DateTimeImmutable $at): static
+    {
+        $this->genderPromptDismissedAt = $at;
+
+        return $this;
+    }
+
+    public function shouldAskGender(): bool
+    {
+        return null === $this->gender && null === $this->genderPromptDismissedAt;
     }
 
     public function getMaritalStatus(): ?string

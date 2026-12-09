@@ -41,6 +41,18 @@ profil, droits RGPD (export, suppression), consentement, onboarding court et pag
   partenaires…) : ne l'élargir qu'avec une bonne raison.
 - **Anniversaire** : voir `docs/modules/notification.md`.
 
+## Femme ou homme (09/12/2026)
+
+Demande du fondateur (revient sur « pas de question sur le sexe » du 24/11/2026) : « Vous êtes : une femme / un homme ».
+- `UserProfile.gender` (`FEMME`, `HOMME`, sinon null ; `UserProfile::GENDERS`, `isWoman()`), choix commun
+  `templates/compte/_gender_choice.html.twig`.
+- Inscription : obligatoire. Profil (`#vous-etes`, route `app_profile_gender`) : modifiable.
+- Comptes existants : encadré de l'accueil `[data-gender-prompt]`, une seule fois (« Plus tard » →
+  `genderPromptDismissedAt`), jamais en même temps que celui de la date de naissance.
+- Application mobile : `profile.gender` et `profile.askGender` dans `/moi` ; PATCH `gender` et `genderPromptDismissed`.
+- Usage : prénom de la femme en premier dans l'espace couple (`Couple::shownInOrder()`). Jamais montré à quelqu'un
+  d'autre. Politique de confidentialité v7.
+
 ## Règles à respecter
 
 - **Suppression** : `AccountDeleter` supprime la ligne `user` et s'appuie sur les clés étrangères `ON DELETE CASCADE`. Toute nouvelle relation vers `User`, ou vers une entité qui appartient à un utilisateur, doit déclarer `onDelete: 'CASCADE'` sur sa `JoinColumn`. Le test `ProfileTest::testDeleteRemovesEveryTraceOfTheUser` échoue sinon.

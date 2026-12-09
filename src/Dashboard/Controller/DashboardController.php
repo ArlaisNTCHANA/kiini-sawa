@@ -80,6 +80,7 @@ class DashboardController extends AbstractController
             'growthGoal' => $user->getPlanDeCroissance(),
             'planDeVie' => $user->getPlanDeVie(),
             'askBirthDate' => null === $user->getUserProfile() || $user->getUserProfile()->shouldAskBirthDate(),
+            'askGender' => null === $user->getUserProfile() || $user->getUserProfile()->shouldAskGender(),
         ]);
     }
 }

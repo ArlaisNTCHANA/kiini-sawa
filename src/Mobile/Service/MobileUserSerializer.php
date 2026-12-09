@@ -85,6 +85,8 @@ final class MobileUserSerializer
                 // Privée : renvoyée seulement à la personne elle-même (cet objet ne sert qu'à /moi, /connexion et /jeton)
                 'dateOfBirth' => $profile?->getDateOfBirth()?->format('Y-m-d'),
                 'askBirthDate' => null === $profile || $profile->shouldAskBirthDate(),
+                'gender' => $profile?->getGender(), // FEMME, HOMME ou null
+                'askGender' => null === $profile || $profile->shouldAskGender(),
             ],
             'entitlements' => [
                 'isPro' => $isPro,

@@ -473,8 +473,8 @@
 </style>
 {% set token = csrf_token('couple') %}
 {% set me = app.user %}
-{% set a = couple.partnerA %}
-{% set b = couple.partnerB %}
+{% set a = couple.shownInOrder[0] %}
+{% set b = couple.shownInOrder[1] %}
 {% set partnerName = partner ? partner.displayName : 'votre conjoint' %}
 
 <div class="cs-wrap">

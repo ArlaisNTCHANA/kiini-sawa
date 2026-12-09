@@ -27,7 +27,18 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Espace organisation : un espace à part, découpé en pièces — pas encore déployé
+## 09/12/2026 — « Vous êtes : une femme / un homme » et prénom de la femme en premier dans le couple — pas encore déployé
+Accord du fondateur : « Ajouter la question » (revient sur la décision du 24/11/2026 de ne pas la poser).
+- Question obligatoire à l'inscription, modifiable dans le profil, encadré unique sur l'accueil pour les comptes existants
+  (après celui de la date de naissance). Migration `Version20261209052114` (`genderPromptDismissedAt`).
+- Couple : `Couple::shownInOrder()`. Mobile : champs `gender` / `askGender` (l'application ne les affiche pas encore).
+- Politique de confidentialité **v7** (`content/textes/legal/confidentialite_v7.md`) : ligne du tableau et section
+  « Femme ou homme ».
+- Tests : `tests/Compte/GenderTest.php` ; les 13 tests qui créent un compte par le formulaire envoient `gender`.
+- Piège : les comptes existants ne sont pas remplis par l'IA (pas d'accès à la base de production) : chacun répond.
+- **Reste** : afficher la question dans l'application mobile.
+
+## 09/12/2026 — Espace organisation : un espace à part, découpé en pièces — déployé
 Accord du fondateur : « A à E OK » (le logo de l'organisation, F, n'est pas retenu).
 - **Cadre** : `templates/organisation/_layout.html.twig` sur le cadre commun `templates/shared/space/_nav.html.twig`
   (réutilisable, prévu ensuite pour l'Académie, accord du fondateur le 09/12/2026).

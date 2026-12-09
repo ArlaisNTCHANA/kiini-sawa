@@ -77,6 +77,7 @@ class RegistrationController extends AbstractController
                 'acceptTerms' => $payload->getBoolean('acceptTerms'),
                 'dateOfBirth' => trim($payload->getString('dateOfBirth')),
                 'parentalConsent' => $payload->getBoolean('parentalConsent'),
+                'gender' => $payload->getString('gender'),
             ];
             $password = $payload->getString('password');
 
@@ -111,6 +112,9 @@ class RegistrationController extends AbstractController
                     $errors['parentalConsent'] = BirthdayTexts::text($texts, 'naissance.erreur.accord_parents');
                 }
             }
+            if (!isset(UserProfile::GENDERS[$data['gender']])) {
+                $errors['gender'] = $texts->get('inscription.genre.erreur', 'Indiquez si vous êtes une femme ou un homme.');
+            }
             if (!$data['acceptTerms']) {
                 $errors['acceptTerms'] = 'Vous devez accepter les conditions pour créer un compte.';
             }
@@ -132,7 +136,7 @@ class RegistrationController extends AbstractController
                     ->setRoles([])
                     ->setTermsAcceptedAt(new \DateTimeImmutable());
                 $user->setPassword($hasher->hashPassword($user, $password));
-                $user->setUserProfile((new UserProfile())->setFirstName($data['firstName'])->setDateOfBirth(\DateTime::createFromImmutable($birth)));
+                $user->setUserProfile((new UserProfile())->setFirstName($data['firstName'])->setGender($data['gender'])->setDateOfBirth(\DateTime::createFromImmutable($birth)));
                 $em->persist($user);
                 $em->persist($origins->originFor($user, $request));
                 $entitlements->startTrial($user);

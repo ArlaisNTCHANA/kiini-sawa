@@ -12,8 +12,8 @@
     </header>
     <section class="cs-card cs-card--warm cs-card--featured">
         <div class="cs-duo" aria-hidden="true" style="margin-bottom: 1rem;">
-            <span class="cs-avatar">{{ couple.partnerA.displayName|first|upper }}</span>
-            <span class="cs-avatar cs-avatar--b">{{ couple.partnerB.displayName|first|upper }}</span>
+            <span class="cs-avatar">{{ couple.shownInOrder[0].displayName|first|upper }}</span>
+            <span class="cs-avatar cs-avatar--b">{{ couple.shownInOrder[1].displayName|first|upper }}</span>
         </div>
         <p style="font-family: var(--font-serif); font-size: 1.85rem; color: var(--fg); margin-bottom: .25rem;">{{ duo.EUR|money('EUR') }} <small class="cs-mini" style="font-family: var(--font-sans); font-size: .9rem;">{{ t('couple.verrou.prix', 'ou {xaf} par an, pour vous deux', 'text', {xaf: duo.XAF|money('XAF')}) }}</small></p>
         <p class="cs-sub" style="margin: .35rem 0 1.25rem;">{{ t('couple.verrou.economie', 'Au lieu de {eur} ou {xaf} pour deux abonnements PRO. Un seul paiement suffit : vous devenez PRO tous les deux.', 'text', {eur: duo.twoProEur|money('EUR'), xaf: duo.twoProXaf|money('XAF')}) }}</p>

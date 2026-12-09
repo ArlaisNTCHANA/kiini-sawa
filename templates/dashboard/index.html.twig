@@ -581,6 +581,27 @@
         </section>
     {% endif %}
 
+    {# Comptes créés avant que la question soit posée (09/12/2026) : une seule fois, et pas en même temps que la date de naissance #}
+    {% if askGender|default(false) and not askBirthDate|default(false) %}
+        <section class="ks-card ks-card--flat dash-birth" data-gender-prompt>
+            <form method="post" action="{{ path('app_profile_gender') }}" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .8rem;">
+                <div style="flex: 1 1 260px;">
+                    <label id="homeGenderLabel" style="display: block; font-weight: 700;">{{ t('accueil.genre.titre', 'Vous êtes') }}</label>
+                    <p style="margin: .15rem 0 .5rem; color: var(--fg-muted); font-size: .9rem;">{{ t('accueil.genre.aide', 'Dans l\'espace couple, le prénom de la femme s\'affiche en premier.') }}</p>
+                    {% include 'compte/_gender_choice.html.twig' with {selected: null, prefix: 'home', required: true} only %}
+                </div>
+                <input type="hidden" name="retour" value="accueil">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('profile_gender') }}">
+                <div style="display: flex; gap: .5rem; flex-wrap: wrap;">
+                    <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">{{ t('accueil.genre.enregistrer', 'Enregistrer') }}</button>
+                    <button type="submit" form="genderLater" formnovalidate class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('accueil.genre.plus_tard', 'Plus tard') }}</button>
+                </div>
+            </form>
+            <form method="post" action="{{ path('app_profile_gender_dismiss') }}" id="genderLater">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('profile_gender_dismiss') }}">
+            </form>
+        </section>
+    {% endif %}
 
     {% endif %}
 </div>

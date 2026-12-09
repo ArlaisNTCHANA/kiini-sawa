@@ -36,7 +36,7 @@ final class BirthDateTest extends WebTestCase
     {
         $form = $this->client->request('GET', '/inscription')->selectButton('Créer mon compte')->form();
         $form['acceptTerms']->tick();
-        $values = ['firstName' => 'Noé', 'email' => $email, 'password' => 'une phrase assez longue', 'dateOfBirth' => $birth];
+        $values = ['firstName' => 'Noé', 'email' => $email, 'password' => 'une phrase assez longue', 'dateOfBirth' => $birth, 'gender' => 'FEMME'];
         if ($parentalConsent) {
             // la case n'existe dans le formulaire qu'après un premier envoi : on envoie directement les champs
             $this->client->request('POST', '/inscription', $values + [
@@ -91,7 +91,7 @@ final class BirthDateTest extends WebTestCase
         $crawler = $this->client->request('GET', '/inscription');
         $this->assertSelectorExists('input[type=date][name=dateOfBirth]');
         $this->assertStringContainsString('Pour vérifier l\'âge requis.', $crawler->filter('#dateOfBirthHint')->text());
-        $this->assertSelectorNotExists('input[name=gender]', 'Pas de question sur le sexe');
+        // « Vous êtes : une femme / un homme » est demandé depuis le 09/12/2026 (décision du fondateur) : voir GenderTest
 
         // Sans date : refus
         $email = $this->uniqueEmail('naissance');

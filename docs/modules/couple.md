@@ -25,6 +25,11 @@ communs font partie de **« Nos rêves à deux »** avec les voyages et les exp�
 - **« Bienvenue chez vous »** : voile d'accueil une fois par jour et par appareil (`localStorage` `ks-couple-bienvenue-{id}`), jamais si l'appareil demande moins d'animations.
 - **Photo du couple** (facultative) : `Couple::photo` / `photoUpdatedAt` (migration `Version20261208213735`), service `CouplePhotos` (JPEG, PNG ou WebP, 8 Mo et 40 mégapixels au plus, réenregistrée en WebP 1600 px sans métadonnées, rangée dans `var/photos-couple/<couple>/`). `GET /couple/photo` la sert aux deux seulement (cache privé) ; `POST /couple/photo` la met, la change ou la retire (`action=remove`), limite `couple_photo` (10 par heure). Effacée à la fermeture (`CoupleService::dissolve`) et avec le compte d'un conjoint (`AccountDeleter`). Politique de confidentialité v6. Tests : `tests/Couple/CouplePhotoTest.php`.
 
+## Ordre des prénoms (09/12/2026)
+
+Le prénom de la femme s'affiche en premier quand le profil le dit (`Couple::shownInOrder()`, utilisé par le cadre,
+l'accueil et la page de l'abonnement Duo) ; sinon, l'ordre d'arrivée. La logique A / B (qui valide quoi) ne change pas.
+
 ## Règles
 
 - **Accès** : les deux conjoints doivent être PRO. L'abonnement **Duo** (par défaut 119,99 € ou 78 500 FCFA par an) rend les deux PRO en un seul paiement, validé dans `/admin/paiements` (`SubscriptionManager`, période `DUO`).
