@@ -37,6 +37,8 @@ class DashboardController extends AbstractController
             // Prix d'une place au plus grand pack (remise maximale)
             'orgSeatEur' => round($entitlements->config()->getOrgSeatYearlyPriceEur() * (1 - max(\App\Organisation\Service\OrganisationService::PACKS)), 2),
             'orgSeatXaf' => round($entitlements->config()->getOrgSeatYearlyPriceXaf() * (1 - max(\App\Organisation\Service\OrganisationService::PACKS)), -2),
+            // Remise maximale des packs, en pour cent (10/12/2026 : n'est plus écrite en dur dans la vitrine)
+            'orgMaxDiscount' => (int) round(100 * max(\App\Organisation\Service\OrganisationService::PACKS)),
         ]);
     }
 

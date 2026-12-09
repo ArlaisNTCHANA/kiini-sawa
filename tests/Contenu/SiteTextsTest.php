@@ -201,4 +201,21 @@ class SiteTextsTest extends WebTestCase
         }
         $this->assertSame([], array_values(array_unique($conflicts)), 'Identifiants de texte utilisés avec deux textes différents');
     }
+
+    /** Offre Organisation (10/12/2026) : prix et remise calculés, phrase modifiable dans Admin › Textes du site. */
+    public function testOrganisationPriceSentenceIsComputedAndEditable(): void
+    {
+        $client = static::createClient();
+        $catalog = static::getContainer()->get(SiteTextCatalog::class);
+        $this->assertNotNull($catalog->find('vitrine.s8.prix_orga'), 'La phrase est dans Admin › Textes du site');
+
+        $config = static::getContainer()->get(\App\Abonnement\Service\Entitlements::class)->config();
+        $max = max(\App\Organisation\Service\OrganisationService::PACKS);
+        $eur = round($config->getOrgSeatYearlyPriceEur() * (1 - $max), 2);
+        $client->request('GET', '/');
+        $this->assertResponseIsSuccessful();
+        $text = $client->getCrawler()->filter('body')->text();
+        $this->assertStringContainsString('jusqu\'à −'.(int) round(100 * $max).' % selon le nombre de places', $text);
+        $this->assertStringContainsString(number_format($eur, 2, ',', ' '), str_replace(["\u{202F}", "\u{A0}"], ' ', $text));
+    }
 }

@@ -322,7 +322,8 @@
         <div class="card" style="margin-top: 2rem; max-width: 860px; border: 2px dashed #C8D6CD;">
             <h3 style="font-size: 1.3rem;">{{ t('vitrine.s8.23', 'Église, association, entreprise : l\'offre Organisation') }}</h3>
             <p style="margin: .4rem 0 1rem;">{{ t('vitrine.s8.24', 'Offrez KIINI SAWA PRO à tous vos membres. Vous suivez l\'engagement du groupe, vous confiez chacun à un accompagnateur ; chaque membre choisit ce qu\'il partage, et son journal reste toujours privé.') }}</p>
-            <p style="color: var(--fg); font-weight: 600;">Dès {{ orgSeatEur|money('EUR') }} ou {{ orgSeatXaf|money('XAF') }} par membre et par an, jusqu'à −35 % selon le nombre de places.</p>
+            {# Prix calculés (réglages de l'administration et remise maximale des packs) ; phrase modifiable dans Admin › Textes du site (10/12/2026) #}
+            <p style="color: var(--fg); font-weight: 600;">{{ t('vitrine.s8.prix_orga', 'Dès {prix_eur} ou {prix_fcfa} par membre et par an, jusqu\'à −{remise} % selon le nombre de places.', 'text', {prix_eur: orgSeatEur|money('EUR'), prix_fcfa: orgSeatXaf|money('XAF'), remise: orgMaxDiscount}) }}</p>
             <a href="{{ path('app_register') }}" class="btn btn-primary" style="margin-top: 1rem;">{{ t('vitrine.s8.25', 'Créer l\'espace de mon organisation') }}</a>
         </div>
     </div>
