@@ -2,7 +2,9 @@
 
 namespace App\Social\Service;
 
+use App\Abonnement\Service\Entitlements;
 use App\Compte\Entity\User;
+use App\Livres\Entity\Book;
 use App\Notification\Enum\NotificationType;
 use App\Notification\Service\Notifier;
 use App\Social\Entity\AccountabilityCommitment;
@@ -31,6 +33,7 @@ final class PartnerFollowPages
         private readonly AccountabilityService $accountability,
         private readonly Notifier $notifier,
         private readonly MailerInterface $mailer,
+        private readonly Entitlements $entitlements,
         #[Autowire('%app.mailer_from%')] private readonly string $from,
     ) {
     }
@@ -47,6 +50,12 @@ final class PartnerFollowPages
         }
 
         return $page;
+    }
+
+    /** La page de ce partenaire si elle existe déjà (sans la créer). */
+    public function existing(AccountabilityCommitment $c): ?PartnerFollowPage
+    {
+        return $this->em->getRepository(PartnerFollowPage::class)->findOneBy(['owner' => $c->getOwner(), 'partnerEmail' => mb_strtolower(trim($c->getPartnerEmail()))]);
     }
 
     public function url(AccountabilityCommitment $c): string
@@ -97,6 +106,45 @@ final class PartnerFollowPages
         return $this->notifier->notify($page->getOwner(), NotificationType::ACCOUNTABILITY, $partnerName.' vous encourage',
             '' !== $note ? '« '.$note.' »' : 'Un signe d\'encouragement de votre Partenaire de Redevabilité.', '/social#partenaires',
             'encouragement-'.$page->getId().'-'.(new \DateTimeImmutable())->format('Y-m-d'));
+    }
+
+    /**
+     * « Mes lectures » (lot D, 10/12/2026) : la personne montre (ou non) ses lectures à ce Partenaire de Redevabilité.
+     * Il faut « Mes livres » et un engagement ouvert avec lui. La première fois, un partenaire qui a un compte est prévenu
+     * dans l'application ; celui qui n'en a pas le voit sur sa page de suivi.
+     */
+    public function setReadings(AccountabilityCommitment $c, User $owner, bool $on): void
+    {
+        if ($c->getOwner() !== $owner || !$c->isOpen() || !$this->entitlements->can($owner, 'livres')) {
+            throw new \DomainException('Engagement introuvable.');
+        }
+        $first = $this->forCommitment($c)->setShowReadings($on);
+        $this->em->flush();
+        $partner = $c->getPartnerUser();
+        if ($first && null !== $partner && $partner->isVerified()) {
+            $this->notifier->notify($partner, NotificationType::ACCOUNTABILITY, $owner->getDisplayName().' vous montre ses lectures',
+                'Les livres en cours et lus, avec leur avancement. Retrouvez-les dans la page Partenaires.', '/social#lectures-'.$owner->getId(),
+                'lectures-'.$owner->getId().'-'.$partner->getId(), ['send' => false]);
+        }
+    }
+
+    /**
+     * Les lectures montrées par cette page : livres en cours (les plus récemment avancés d'abord) et les 5 derniers lus.
+     * Rien si l'interrupteur est éteint ou si la personne n'a plus « Mes livres ».
+     *
+     * @return array{reading: list<Book>, read: list<Book>}|null
+     */
+    public function readings(?PartnerFollowPage $page): ?array
+    {
+        if (null === $page || !$page->showsReadings() || !$this->entitlements->can($page->getOwner(), 'livres')) {
+            return null;
+        }
+        $repo = $this->em->getRepository(Book::class);
+
+        return [
+            'reading' => $repo->findBy(['user' => $page->getOwner(), 'status' => 'READING'], ['progressAt' => 'DESC', 'startedAt' => 'DESC'], 8),
+            'read' => $repo->findBy(['user' => $page->getOwner(), 'status' => 'READ'], ['finishedAt' => 'DESC'], 5),
+        ];
     }
 
     /** La personne renouvelle le lien (s'il a été transféré par erreur) : l'ancien ne marche plus, le partenaire reçoit le nouveau. */

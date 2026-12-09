@@ -27,6 +27,21 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Partenaires, lot D : « Mes lectures » par Partenaire de Redevabilité — pas encore déployé
+
+- **Interrupteur par partenaire, éteint au départ** : `PartnerFollowPage.showReadings` (+ `readingsSharedAt`,
+  migration `Version20261209220643`), donc par personne et par adresse du partenaire, comme le lien de suivi. Dans
+  `/social`, fiche de chaque Partenaire de Redevabilité, bloc « Mes lectures » (« Montrer mes lectures » / « Ne plus
+  montrer mes lectures »), affiché seulement avec « Mes livres » (PRO) et un engagement ouvert avec lui. Route
+  `POST /social/redevabilite/{id}/lectures` (`app_accountability_readings`), service `PartnerFollowPages::setReadings`.
+- **Ce que voit le partenaire** (`PartnerFollowPages::readings`, gabarit `social/_readings.html.twig`) : livres en
+  cours (8 au plus, les plus récemment avancés d'abord) avec page et avancement, et les 5 derniers lus. Jamais les
+  livres « À lire », les notes, citations ni fiches de fin de lecture. Sans compte : section « Les lectures de … » sur
+  sa page de suivi. Avec un compte : repli « Les lectures de … » dans « Je suis Partenaire de Redevabilité de… »
+  (une fois par personne), et une notification la première fois seulement.
+- Rien n'est montré si la personne n'a plus « Mes livres ».
+- Tests : `tests/Social/PartnerReadingsTest.php` (3). Vérifié au format téléphone sur la page de suivi locale.
+
 ## 10/12/2026 — Mes livres : couvertures servies sans connexion ni base de données — déployé
 
 Constat (journal de production du 09/12/2026, 21:22, 21:25 et 21:34 UTC) : des couvertures cassées dans Mes livres.

@@ -79,6 +79,14 @@
         </section>
     {% endfor %}
 
+    {# « Mes lectures » (lot D, 10/12/2026) : seulement si la personne l'a choisi pour ce partenaire #}
+    {% if readings %}
+        <section class="ks-card pf-card" id="lectures">
+            <h2 class="ks-section-title" style="margin-top: 0;">{{ t('partenaire.lectures.titre', 'Les lectures de {nom}', 'text', {nom: owner}) }}</h2>
+            {% include 'social/_readings.html.twig' with {r: readings, owner: owner} only %}
+        </section>
+    {% endif %}
+
     {% if cards|filter(card => card.c.active)|length > 0 %}
         <section class="ks-card pf-encourage" id="encourager">
             <h2 class="ks-section-title" style="margin-top: 0;">{{ t('partenaire.suivi.encourager_titre', 'Envoyer un encouragement') }}</h2>

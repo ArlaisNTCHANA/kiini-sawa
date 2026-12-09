@@ -187,6 +187,24 @@ class AccountabilityController extends AbstractController
         return $this->redirectToRoute('app_social', ['_fragment' => 'engagement-'.$commitment->getId()]);
     }
 
+    /** « Mes lectures » (lot D) : montrer ou non ses lectures à ce Partenaire de Redevabilité. */
+    #[Route('/social/redevabilite/{id}/lectures', name: 'app_accountability_readings', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function readings(AccountabilityCommitment $commitment, Request $request): Response
+    {
+        $this->checkCsrf($request);
+        $on = $request->request->getBoolean('montrer');
+        try {
+            $this->followPages->setReadings($commitment, $this->user(), $on);
+        } catch (\DomainException) {
+            throw $this->createNotFoundException();
+        }
+        $this->addFlash('success', $on
+            ? $commitment->getPartnerName().' voit maintenant vos lectures : titres et avancement, jamais vos notes.'
+            : $commitment->getPartnerName().' ne voit plus vos lectures.');
+
+        return $this->redirectToRoute('app_social', ['_fragment' => 'lectures-partenaire-'.$commitment->getId()]);
+    }
+
     #[Route('/social/redevabilite/{id}/{action}', name: 'app_accountability_manage', requirements: ['id' => '\d+', 'action' => 'pause|resume|stop'], methods: ['POST'])]
     public function manage(AccountabilityCommitment $commitment, string $action, Request $request): Response
     {
@@ -253,6 +271,7 @@ class AccountabilityController extends AbstractController
             'partnerName' => $partnerName,
             'cards' => $cards,
             'reasons' => AccountabilityNudge::REASONS,
+            'readings' => $this->followPages->readings($page),
         ]);
     }
 

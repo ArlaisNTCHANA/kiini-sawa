@@ -111,3 +111,10 @@ Plan de Vie, un rituel ou un engagement libre.
   `POST /social/redevabilite/{id}/nouveau-lien` (`app_accountability_renew_link`) ; l'ancien lien cesse de marcher et
   le nouveau part par e-mail.
 
+## « Mes lectures » par Partenaire de Redevabilité (lot D, 10/12/2026)
+
+- Interrupteur `PartnerFollowPage.showReadings`, éteint au départ, réglé depuis la fiche du partenaire dans `/social`
+  (`app_accountability_readings`). Il faut « Mes livres » et un engagement ouvert avec ce partenaire.
+- Le partenaire voit les livres en cours (avancement) et les 5 derniers lus : sur sa page de suivi (sans compte) ou
+  dans `/social` (avec compte). Jamais les notes. Notification au partenaire avec compte la première fois.
+

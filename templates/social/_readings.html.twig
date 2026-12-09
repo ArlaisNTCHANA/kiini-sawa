@@ -1,0 +1,20 @@
+{# « Mes lectures » vues par un Partenaire de Redevabilité (lot D, 10/12/2026) : livres en cours avec leur avancement,
+   et les derniers lus. Jamais les notes, citations ni fiches de fin de lecture. Paramètres : r (PartnerFollowPages::readings), owner. #}
+<div class="pf-readings">
+    {% if r.reading is empty and r.read is empty %}
+        <p style="margin: 0; color: var(--fg-muted); font-size: .9rem;">{{ t('partenaire.lectures.vide', '{nom} n\'a pas de livre en cours pour l\'instant.', 'text', {nom: owner}) }}</p>
+    {% endif %}
+    {% if r.reading is not empty %}
+        <p class="pf-readings__label">{{ t('partenaire.lectures.en_cours', 'En cours') }}</p>
+        {% for b in r.reading %}<div class="pf-readings__item">{% include 'livres/_shared_progress.html.twig' with {book: b, cover: true} only %}</div>{% endfor %}
+    {% endif %}
+    {% if r.read is not empty %}
+        <p class="pf-readings__label">{{ t('partenaire.lectures.lus', 'Derniers livres lus') }}</p>
+        {% for b in r.read %}<div class="pf-readings__item">{% include 'livres/_shared_progress.html.twig' with {book: b, cover: true} only %}</div>{% endfor %}
+    {% endif %}
+</div>
+<style>
+    .pf-readings__label { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); margin: .9rem 0 .4rem; }
+    .pf-readings__label:first-child { margin-top: .3rem; }
+    .pf-readings__item { padding: .5rem 0; border-top: 1px solid var(--border); }
+</style>

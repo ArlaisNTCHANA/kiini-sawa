@@ -358,6 +358,23 @@
                             </div>
                         {% endif %}
 
+                        {# « Mes lectures » (lot D, 10/12/2026) : un interrupteur par Partenaire de Redevabilité, éteint au départ #}
+                        {% set openC = person.commitments|filter(x => x.open)|first %}
+                        {% if openC and can('livres') %}
+                            {% set showing = partner_shows_readings(openC) %}
+                            <div class="pr-part" id="lectures-partenaire-{{ openC.id }}">
+                                <p class="pr-part__title">{{ t('social.lectures.titre', 'Mes lectures') }}</p>
+                                <form method="post" action="{{ path('app_accountability_readings', {id: openC.id}) }}" style="display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between;">
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('accountability') }}">
+                                    <input type="hidden" name="montrer" value="{{ showing ? '0' : '1' }}">
+                                    <p class="ac-mini" style="margin: 0; flex: 1 1 16rem;">{{ showing
+                                        ? t('social.lectures.oui', '{nom} voit vos livres en cours et lus, avec leur avancement. Jamais vos notes.', 'text', {nom: person.name})
+                                        : t('social.lectures.non', 'Montrer à {nom} vos livres en cours et lus, avec leur avancement ? Vos notes restent privées.', 'text', {nom: person.name}) }}</p>
+                                    <button type="submit" class="ks-btn {{ showing ? 'ks-btn--ghost' : 'ks-btn--secondary' }} ks-btn--sm" aria-pressed="{{ showing ? 'true' : 'false' }}">{{ showing ? t('social.lectures.arreter', 'Ne plus montrer mes lectures') : t('social.lectures.montrer', 'Montrer mes lectures') }}</button>
+                                </form>
+                            </div>
+                        {% endif %}
+
                         <div class="pr-part">
                             <p class="pr-part__title">Ce sur quoi {{ person.name }} m'interpelle</p>
                             {% for c in person.commitments %}
@@ -400,6 +417,7 @@
                         <span class="social-heading-icon" style="background: var(--primary-glow); color: var(--primary);"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
                         Je suis Partenaire de Redevabilité de…
                     </h2>
+                    {% set readingsShown = [] %}
                     {% for c in asPartner %}
                         <div class="social-card-inner" style="margin-bottom: .75rem;">
                             <p><strong>{{ c.owner.displayName }}</strong> compte sur vous pour « {{ c.targetLabel }} ».</p>
@@ -407,6 +425,16 @@
                             {% if sharedBook %}<div style="margin: .6rem 0;">{% include 'livres/_shared_progress.html.twig' with {book: sharedBook, cover: true} only %}
                                 {% include 'livres/_copy_button.html.twig' with {book: sharedBook} only %}
                                 {% if sharedBook.notesForPartner and c.active %}{% include 'livres/_shared_notes.html.twig' with {book: sharedBook, owner: c.owner.displayName} only %}{% endif %}</div>{% endif %}
+                            {% if c.owner.id not in readingsShown and c.open %}
+                                {% set r = partner_readings(c) %}
+                                {% if r %}
+                                    {% set readingsShown = readingsShown|merge([c.owner.id]) %}
+                                    <details class="pf-readings-box" id="lectures-{{ c.owner.id }}" style="margin: .6rem 0;">
+                                        <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">{{ t('partenaire.lectures.titre', 'Les lectures de {nom}', 'text', {nom: c.owner.displayName}) }}</summary>
+                                        {% include 'social/_readings.html.twig' with {r: r, owner: c.owner.displayName} only %}
+                                    </details>
+                                {% endif %}
+                            {% endif %}
                             <p class="ac-mini">Vous recevez ses demandes par e-mail. <a href="{{ path('app_accountability_partner', {token: c.partnerToken}) }}" style="color: var(--primary);">Gérer mon rôle</a></p>
                         </div>
                     {% endfor %}

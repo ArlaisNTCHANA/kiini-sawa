@@ -37,6 +37,13 @@ class PartnerFollowPage
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $renewedAt = null;
 
+    /** « Mes lectures » (lot D, 10/12/2026) : ce partenaire voit les livres en cours et lus (titres, avancement ; jamais les notes). Éteint au départ. */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $showReadings = false;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $readingsSharedAt = null;
+
     public function __construct(User $owner, string $partnerEmail)
     {
         $this->owner = $owner;
@@ -51,6 +58,21 @@ class PartnerFollowPage
     public function getToken(): string { return $this->token; }
     public function getCreatedAt(): \DateTimeImmutable { return $this->createdAt; }
     public function getRenewedAt(): ?\DateTimeImmutable { return $this->renewedAt; }
+
+    public function showsReadings(): bool { return $this->showReadings; }
+    public function getReadingsSharedAt(): ?\DateTimeImmutable { return $this->readingsSharedAt; }
+
+    /** @return bool vrai la première fois que l'interrupteur est allumé (pour prévenir le partenaire une seule fois) */
+    public function setShowReadings(bool $on): bool
+    {
+        $first = $on && null === $this->readingsSharedAt;
+        $this->showReadings = $on;
+        if ($first) {
+            $this->readingsSharedAt = new \DateTimeImmutable();
+        }
+
+        return $first;
+    }
 
     /** Nouveau lien : l'ancien ne marche plus. */
     public function renew(): void
