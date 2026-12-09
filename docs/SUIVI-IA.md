@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Mes livres : « Écrire une note » en haut, notes montrées au choix — pas encore déployé
+## 09/12/2026 — Mes livres : « Écrire une note » en haut, notes montrées au choix — déployé
 
 - Demande du fondateur : en ouvrant un livre, pouvoir écrire tout de suite ; les boutons « À lire / En cours / Lu /
   Mis de côté » en tête de page ne servaient pas. Page réorganisée (`templates/livres/show.html.twig`) : bouton
