@@ -1,0 +1,29 @@
+{# Un livre vu par ceux à qui la personne l'a confié (conjoint, Partenaire de Redevabilité), 09/12/2026 :
+   titre, auteur, statut et avancement ; jamais les notes ni les citations. Paramètres : book, cover (bool, membres
+   connectés seulement : les couvertures ne sont servies qu'à eux). #}
+<style>
+    .lv-shared { display: flex; gap: .8rem; align-items: flex-start; }
+    .lv-shared .lv-cover { flex: 0 0 auto; width: 48px; height: 70px; border-radius: 5px; object-fit: cover; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+    .lv-shared__body { flex: 1; min-width: 0; }
+    .lv-shared__title { font-family: var(--font-serif); font-weight: 600; color: var(--fg); margin: 0; line-height: 1.3; }
+    .lv-shared__author { font-size: .82rem; color: var(--fg-muted); margin: .1rem 0 0; }
+    .lv-shared__status { font-size: .82rem; color: var(--fg-light, var(--fg-muted)); margin: .3rem 0 0; }
+    .lv-progress { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: .45rem; }
+    .lv-progress div { height: 6px; background: var(--primary); border-radius: 99px; }
+</style>
+{% set pct = book.progressPercent %}
+<div class="lv-shared">
+    {% if cover|default(false) %}{% include 'livres/_cover.html.twig' with {book: book} only %}{% endif %}
+    <div class="lv-shared__body">
+        <p class="lv-shared__title">{{ book.title }}</p>
+        {% if book.author %}<p class="lv-shared__author">{{ book.author }}</p>{% endif %}
+        <p class="lv-shared__status">
+            {{ book.statusLabel }}
+            {%- if book.status == 'READING' and book.currentPage and book.pageCount %} · {{ t('livres.partage.page_sur', 'page {page} sur {total}', 'text', {page: book.currentPage, total: book.pageCount}) }}{% elseif book.status == 'READING' and book.currentPage %} · {{ t('livres.partage.page', 'page {page}', 'text', {page: book.currentPage}) }}{% endif %}
+            {%- if book.status == 'READ' and book.finishedAt %} · {{ t('livres.partage.fini_le', 'fini le {date}', 'text', {date: book.finishedAt|date('d/m/Y')}) }}{% elseif book.startedAt and book.status != 'TO_READ' %} · {{ t('livres.partage.commence_le', 'commencé le {date}', 'text', {date: book.startedAt|date('d/m/Y')}) }}{% endif %}
+        </p>
+        {% if pct is not null %}
+            <div class="lv-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="{{ pct }} % lu"><div style="width: {{ pct }}%;"></div></div>
+        {% endif %}
+    </div>
+</div>

@@ -25,6 +25,10 @@ final class BookSerializer
             'status' => $book->getStatus(),
             'statusLabel' => $book->getStatusLabel(),
             'rating' => $book->getRating(),
+            // Suivi de lecture (09/12/2026) : champs ajoutés, les anciens restent inchangés
+            'pageCount' => $book->getPageCount(),
+            'currentPage' => $book->getCurrentPage(),
+            'progressPercent' => $book->getProgressPercent(),
             'cover' => $this->cover($book->getCover()),
             'tags' => array_map(fn (BookTag $t) => ['id' => $t->getId(), 'name' => $t->getName()], $book->getTags()->toArray()),
             'notesCount' => \count($book->getPlainNotes()),

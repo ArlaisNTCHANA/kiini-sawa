@@ -403,6 +403,8 @@
                     {% for c in asPartner %}
                         <div class="social-card-inner" style="margin-bottom: .75rem;">
                             <p><strong>{{ c.owner.displayName }}</strong> compte sur vous pour « {{ c.targetLabel }} ».</p>
+                            {% set sharedBook = commitment_book(c) %}
+                            {% if sharedBook %}<div style="margin: .6rem 0;">{% include 'livres/_shared_progress.html.twig' with {book: sharedBook, cover: true} only %}</div>{% endif %}
                             <p class="ac-mini">Vous recevez ses demandes par e-mail. <a href="{{ path('app_accountability_partner', {token: c.partnerToken}) }}" style="color: var(--primary);">Gérer mon rôle</a></p>
                         </div>
                     {% endfor %}

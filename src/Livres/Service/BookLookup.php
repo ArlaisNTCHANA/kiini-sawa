@@ -33,6 +33,7 @@ final class BookLookup
         private readonly CoverStore $covers,
         private readonly LoggerInterface $logger,
         #[Autowire(service: 'limiter.book_lookup')] private readonly RateLimiterFactory $limiter,
+        #[Autowire(service: 'cache.app')] private readonly \Psr\Cache\CacheItemPoolInterface $cache,
     ) {
     }
 
@@ -87,7 +88,7 @@ final class BookLookup
         }
         // Open Library d'abord (09/12/2026) : Google Books refuse les demandes sans clé venant du serveur (quota nul)
         $results = [];
-        $json = $this->getJson('https://openlibrary.org/search.json', ['q' => $query, 'limit' => $max, 'fields' => 'title,author_name,isbn,first_publish_year,publisher']);
+        $json = $this->getJson('https://openlibrary.org/search.json', ['q' => $query, 'limit' => $max, 'fields' => 'title,author_name,isbn,first_publish_year,publisher,number_of_pages_median,cover_i']);
         foreach ($json['docs'] ?? [] as $doc) {
             $title = trim((string) ($doc['title'] ?? ''));
             if ('' === $title) {
@@ -103,6 +104,8 @@ final class BookLookup
                 'isbn' => $isbn, 'title' => $title, 'author' => self::names($doc['author_name'] ?? []),
                 'publisher' => self::publisher($doc['publisher'] ?? []),
                 'year' => isset($doc['first_publish_year']) ? (int) $doc['first_publish_year'] : null, 'source' => 'OPEN_LIBRARY',
+                'pages' => self::pages($doc['number_of_pages_median'] ?? null),
+                'coverId' => isset($doc['cover_i']) && is_numeric($doc['cover_i']) ? (int) $doc['cover_i'] : null,
             ];
         }
         if ([] === $results) {
@@ -135,6 +138,7 @@ final class BookLookup
             'author' => self::names(array_column($book['authors'] ?? [], 'name')),
             'publisher' => isset($book['publishers'][0]['name']) ? (string) $book['publishers'][0]['name'] : null,
             'year' => self::year($book['publish_date'] ?? null),
+            'pages' => self::pages($book['number_of_pages'] ?? null),
             'source' => 'OPEN_LIBRARY',
             'coverUrl' => 'https://covers.openlibrary.org/b/isbn/'.$isbn.'-M.jpg?default=false',
         ];
@@ -169,6 +173,7 @@ final class BookLookup
             'author' => self::names($info['authors'] ?? []),
             'publisher' => isset($info['publisher']) ? (string) $info['publisher'] : null,
             'year' => self::year($info['publishedDate'] ?? null),
+            'pages' => self::pages($info['pageCount'] ?? null),
             'source' => 'GOOGLE_BOOKS',
             'coverUrl' => \is_string($cover) ? preg_replace('#^http://#', 'https://', $cover) : null,
         ];
@@ -305,6 +310,31 @@ final class BookLookup
         return [] === $list ? null : implode(', ', \array_slice($list, 0, 3));
     }
 
+    private static function pages(mixed $n): ?int
+    {
+        return is_numeric($n) && (int) $n > 0 && (int) $n <= \App\Livres\Entity\Book::MAX_PAGES ? (int) $n : null;
+    }
+
+    /**
+     * Vignette d'un résultat de recherche (09/12/2026) : Open Library donne un numéro de couverture ; on la copie sur notre
+     * serveur (le site refuse les images venues d'ailleurs) et on retient le nom du fichier 30 jours.
+     */
+    public function searchCover(int $coverId): ?string
+    {
+        if ($coverId <= 0) {
+            return null;
+        }
+        $item = $this->cache->getItem('livres_cover_'.$coverId);
+        if ($item->isHit()) {
+            return $item->get() ?: null;
+        }
+        $name = $this->downloadCover('https://covers.openlibrary.org/b/id/'.$coverId.'-S.jpg?default=false');
+        $item->set($name ?? '')->expiresAfter(null !== $name ? 2592000 : 86400);
+        $this->cache->save($item);
+
+        return $name;
+    }
+
     private static function year(mixed $date): ?int
     {
         return preg_match('/\b(1[5-9]\d\d|20\d\d)\b/', (string) $date, $m) ? (int) $m[1] : null;
@@ -316,6 +346,7 @@ final class BookLookup
         return [
             'isbn' => $ref->getIsbn(), 'title' => (string) $ref->getTitle(), 'author' => $ref->getAuthor(),
             'publisher' => $ref->getPublisher(), 'year' => $ref->getYear(), 'cover' => $ref->getCover(), 'source' => $ref->getSource(),
+            'pages' => $ref->getPageCount(),
         ];
     }
 }

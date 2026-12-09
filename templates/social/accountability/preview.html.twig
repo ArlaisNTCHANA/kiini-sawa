@@ -25,6 +25,7 @@
             {% set alerts = [] %}
             {% if targetType == 'HABIT' and data.alertHabitDays > 0 %}{% set alerts = alerts|merge(['vous ne validez pas ce rituel pendant ' ~ data.alertHabitDays ~ ' jours de suite']) %}{% endif %}
             {% if targetType == 'GOAL' and data.alertGoalDays > 0 %}{% set alerts = alerts|merge(['votre objectif n\'avance pas pendant ' ~ data.alertGoalDays ~ ' jours']) %}{% endif %}
+            {% if targetType == 'BOOK' and data.alertGoalDays > 0 %}{% set alerts = alerts|merge(['vous n\'avancez pas dans ce livre pendant ' ~ data.alertGoalDays ~ ' jours']) %}{% endif %}
             {% if data.alertInactiveDays > 0 %}{% set alerts = alerts|merge(['vous ne vous connectez plus à KIINI SAWA pendant ' ~ data.alertInactiveDays ~ ' jours']) %}{% endif %}
             {% if alerts is not empty %}
                 <li><strong>Sans que vous ayez à le demander</strong>, {{ partnerName }} recevra un message si {{ alerts|join(', ou si ') }}.</li>
@@ -33,6 +34,9 @@
             {% endif %}
             <li>Vous pourrez aussi, à tout moment, lui demander un coup de main. <strong>Au plus un message tous les {{ minDays }} jours</strong>, et <strong>vous recevrez une copie</strong> de chacun.</li>
             <li>{{ partnerName }} indiquera en un clic ce qui a été fait (appel, message, rencontre, prière). Vous serez prévenu(e) et vous le verrez dans « Mes Partenaires de Redevabilité ».</li>
+            {% if targetType == 'BOOK' %}
+            <li>{{ t('redevabilite.apercu.livre', '{prenom} verra le titre du livre et votre avancement (la page notée), et recevra un mot quand vous le commencez et quand vous le finissez. Jamais vos notes ni vos citations.', 'text', {prenom: partnerName}) }}</li>
+            {% endif %}
             <li>{{ partnerName }} ne verra que cet engagement : <strong>ni votre journal, ni vos autres plans, ni vos tests</strong>.</li>
             <li>Vous pouvez mettre en pause ou arrêter à tout moment ; {{ partnerName }} aussi.</li>
         </ol>
@@ -46,9 +50,11 @@
     {% if alerts is not empty %}
         {% set sampleFact = targetType == 'HABIT' and data.alertHabitDays > 0
             ? owner ~ ' n\'a pas validé son rituel « ' ~ label ~ ' » depuis ' ~ data.alertHabitDays ~ ' jours.'
+            : (targetType == 'BOOK' and data.alertGoalDays > 0
+                ? owner ~ ' n\'a pas avancé dans le livre « ' ~ label ~ ' » depuis ' ~ data.alertGoalDays ~ ' jours.'
             : (targetType == 'GOAL' and data.alertGoalDays > 0
                 ? 'L\'objectif « ' ~ label ~ ' » de ' ~ owner ~ ' n\'a pas avancé depuis ' ~ data.alertGoalDays ~ ' jours.'
-                : owner ~ ' ne s\'est pas connecté(e) à KIINI SAWA depuis ' ~ data.alertInactiveDays ~ ' jours.') %}
+                : owner ~ ' ne s\'est pas connecté(e) à KIINI SAWA depuis ' ~ data.alertInactiveDays ~ ' jours.')) %}
         <p class="ac-step">Exemple d'alerte automatique</p>
         <div class="ac-mail">
             {% include 'social/accountability/_nudge_body.html.twig' with {owner: owner, partnerName: partnerName, label: label, why: data.why, message: null, actions: actions, respondUrl: null, fact: sampleFact} %}

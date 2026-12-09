@@ -58,6 +58,55 @@
                 <a href="{{ path('app_livres') }}" class="ks-btn ks-btn--secondary">Voir tous mes livres</a>
             {% endif %}
         </div>
+    {% elseif filters.statut is null and filters.etiquette is null and filters.plan is null %}
+        {# Étagères (09/12/2026) : « En cours » d'abord, avec l'avancement ; puis à lire, lus, mis de côté, en couvertures #}
+        {% set shelves = [
+            ['READING', t('livres.etagere.en_cours', 'En cours')],
+            ['TO_READ', t('livres.etagere.a_lire', 'À lire')],
+            ['READ', t('livres.etagere.lus', 'Lus')],
+            ['PAUSED', t('livres.etagere.de_cote', 'Mis de côté')],
+        ] %}
+        {% for shelf in shelves %}
+            {% set onShelf = books|filter(b => b.status == shelf[0]) %}
+            {% if onShelf is not empty %}
+            <section class="lv-section" aria-labelledby="lv-shelf-{{ shelf[0]|lower }}">
+                <h2 class="lv-section__title" id="lv-shelf-{{ shelf[0]|lower }}">{{ shelf[1] }} <small>{{ onShelf|length }}</small></h2>
+                {% if shelf[0] == 'READING' %}
+                    <div class="lv-reading">
+                        {% for book in onShelf %}
+                            {% set pct = book.progressPercent %}
+                            <a href="{{ path('app_livres_show', {id: book.id}) }}" class="ks-card ks-card--link lv-reading__card">
+                                {% include 'livres/_cover.html.twig' with {book: book} only %}
+                                <div style="min-width: 0; flex: 1;">
+                                    <p class="lv-book__title">{{ book.title }}</p>
+                                    {% if book.author %}<p class="lv-book__author">{{ book.author }}</p>{% endif %}
+                                    {% if pct is not null %}
+                                        <div class="lv-progress" aria-hidden="true"><div style="width: {{ pct }}%;"></div></div>
+                                        <p class="lv-reading__where">{{ t('livres.etagere.page_sur', 'Page {page} sur {total} · {pct} %', 'text', {page: book.currentPage, total: book.pageCount, pct: pct}) }}</p>
+                                    {% elseif book.currentPage %}
+                                        <p class="lv-reading__where">{{ t('livres.etagere.page', 'Page {page}', 'text', {page: book.currentPage}) }}</p>
+                                    {% else %}
+                                        <p class="lv-reading__where">{{ t('livres.etagere.noter_page', 'Notez votre page pour suivre votre avancement') }}</p>
+                                    {% endif %}
+                                    {% if book.sharedWithCouple %}<span class="lv-shared-tag"><i data-lucide="heart" aria-hidden="true"></i>{{ t('livres.etagere.partage_couple', 'Partagé en couple') }}</span>{% endif %}
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="lv-covers">
+                        {% for book in onShelf %}
+                            <a href="{{ path('app_livres_show', {id: book.id}) }}" class="lv-covers__item">
+                                {% include 'livres/_cover.html.twig' with {book: book, large: true} only %}
+                                <span class="lv-covers__title">{{ book.title }}</span>
+                                {% if book.rating %}<span class="lv-stars" role="img" aria-label="{{ book.rating }} sur 5">{% for i in 1..book.rating %}<i data-lucide="star" aria-hidden="true" style="width: 11px; height: 11px; fill: currentColor;"></i>{% endfor %}</span>{% endif %}
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </section>
+            {% endif %}
+        {% endfor %}
     {% else %}
         <div class="lv-shelf">
             {% for book in books %}

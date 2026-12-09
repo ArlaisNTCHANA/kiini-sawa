@@ -11,7 +11,8 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Un livre de la bibliothèque personnelle (« Mes livres », décision du fondateur du 08/12/2026).
- * Privé : jamais montré à un autre membre. Le résumé (quatrième de couverture) est un aide-mémoire personnel.
+ * Privé : jamais montré à un autre membre, sauf choix de la personne (09/12/2026) : son conjoint (« Nous lisons ») ou un
+ * Partenaire de Redevabilité à qui elle confie ce livre (titre, auteur, avancement ; jamais les notes). Le résumé (quatrième de couverture) est un aide-mémoire personnel.
  */
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 #[ORM\Table(name: 'book')]
@@ -68,6 +69,26 @@ class Book
 
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $finishedAt = null;
+
+    /** Suivi de lecture (09/12/2026) : nombre de pages du livre et page où la personne en est. */
+    #[ORM\Column(type: Types::SMALLINT, nullable: true)]
+    private ?int $pageCount = null;
+
+    #[ORM\Column(type: Types::SMALLINT, nullable: true)]
+    private ?int $currentPage = null;
+
+    /** Dernière fois que la page a été notée (alerte « le livre n'avance pas » d'un Partenaire de Redevabilité). */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $progressAt = null;
+
+    /** Rituel « Lire chaque jour » créé depuis ce livre (le rituel reste si le livre est retiré). */
+    #[ORM\ManyToOne(targetEntity: \App\Rituels\Entity\Habit::class)]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
+    private ?\App\Rituels\Entity\Habit $readingHabit = null;
+
+    /** « Nous lisons » (09/12/2026) : le conjoint voit ce livre et l'avancement dans l'espace couple. */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $sharedWithCouple = false;
 
     /** Fiche de fin de lecture : « Qu'est-ce que ce livre m'a appris ? » */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -239,11 +260,89 @@ class Book
         if ('READ' === $status) {
             $this->startedAt ??= $now;
             $this->finishedAt ??= $now;
+            if (null !== $this->pageCount) {
+                $this->currentPage = $this->pageCount;
+            }
         } else {
             $this->finishedAt = null;
         }
 
         return $this->touch();
+    }
+
+    public const MAX_PAGES = 20000;
+
+    public function getPageCount(): ?int
+    {
+        return $this->pageCount;
+    }
+
+    public function setPageCount(?int $pages): static
+    {
+        $this->pageCount = null !== $pages && $pages > 0 ? min($pages, self::MAX_PAGES) : null;
+        if (null !== $this->pageCount && null !== $this->currentPage && $this->currentPage > $this->pageCount) {
+            $this->currentPage = $this->pageCount;
+        }
+
+        return $this;
+    }
+
+    public function getCurrentPage(): ?int
+    {
+        return $this->currentPage;
+    }
+
+    public function setCurrentPage(?int $page): static
+    {
+        $page = null !== $page ? max(0, min($page, $this->pageCount ?? self::MAX_PAGES)) : null;
+        if ($page !== $this->currentPage) {
+            $this->currentPage = $page;
+            $this->progressAt = new \DateTimeImmutable();
+        }
+
+        return $this;
+    }
+
+    public function getProgressAt(): ?\DateTimeImmutable
+    {
+        return $this->progressAt;
+    }
+
+    /** Part lue, en pour cent (null si on ne connaît pas le nombre de pages ou la page). Un livre lu est à 100 %. */
+    public function getProgressPercent(): ?int
+    {
+        if ('READ' === $this->status) {
+            return 100;
+        }
+        if (null === $this->pageCount || null === $this->currentPage) {
+            return null;
+        }
+
+        return (int) min(100, floor(100 * $this->currentPage / $this->pageCount));
+    }
+
+    public function getReadingHabit(): ?\App\Rituels\Entity\Habit
+    {
+        return $this->readingHabit;
+    }
+
+    public function setReadingHabit(?\App\Rituels\Entity\Habit $habit): static
+    {
+        $this->readingHabit = $habit;
+
+        return $this;
+    }
+
+    public function isSharedWithCouple(): bool
+    {
+        return $this->sharedWithCouple;
+    }
+
+    public function setSharedWithCouple(bool $shared): static
+    {
+        $this->sharedWithCouple = $shared;
+
+        return $this;
     }
 
     public function getRating(): ?int

@@ -148,6 +148,32 @@
     </section>
 
     {# ── Revue de couple ───────────────────── #}
+    {# « Nous lisons » (09/12/2026) : les livres que chacun montre à l'autre, depuis « Mes livres » #}
+    <section class="cs-card" id="nous-lisons">
+        <div class="cs-rule"><h2 style="margin: 0;"><i data-lucide="library-big" class="ks-ico" aria-hidden="true"></i> {{ t('couple.lisons.titre', 'Nous lisons') }}</h2></div>
+        {% if readings is empty %}
+            <p style="color: var(--fg-muted); font-size: .9rem;">{{ t('couple.lisons.vide', 'Aucun livre partagé pour l\'instant. Dans « Mes livres », ouvrez un livre et choisissez « Partager » : votre conjoint verra le titre et votre avancement, jamais vos notes.') }}</p>
+        {% else %}
+            {% set titles = {} %}
+            {% for b in readings %}{% set key = b.title|lower|trim %}{% set titles = titles|merge({(key): (titles[key]|default(0)) + 1}) %}{% endfor %}
+            <div class="cs-reading">
+                {% for b in readings %}
+                    <div class="cs-reading__item">
+                        <p class="cs-reading__who">{{ b.user == app.user ? t('couple.lisons.moi', 'Moi') : b.user.displayName }}{% if titles[b.title|lower|trim] > 1 %} · <span style="color: var(--accent);">{{ t('couple.lisons.ensemble', 'Lu ensemble') }}</span>{% endif %}</p>
+                        {% if b.user == app.user %}<a href="{{ path('app_livres_show', {id: b.id}) }}" style="text-decoration: none; color: inherit;">{% endif %}
+                        {% include 'livres/_shared_progress.html.twig' with {book: b, cover: true} only %}
+                        {% if b.user == app.user %}</a>{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+    <style>
+        .cs-reading { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-top: .75rem; }
+        .cs-reading__item { padding: .85rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card-bg); }
+        .cs-reading__who { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-muted); margin: 0 0 .5rem; }
+    </style>
+
     <section class="cs-card cs-card--featured" id="revue">
         <h2><i data-lucide="calendar" class="ks-ico" aria-hidden="true"></i> {{ t('couple.revue.titre', 'Notre revue de {mois}', 'text', {mois: month|format_date(pattern: 'MMMM', locale: 'fr')}) }}</h2>
         <p class="cs-sub">{{ t('couple.revue.intro', 'À faire ensemble, une fois par mois, dans un moment calme. Chacun peut la compléter.') }}</p>

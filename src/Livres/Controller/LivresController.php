@@ -42,6 +42,8 @@ class LivresController extends AbstractController
         private readonly BookLookup $lookup,
         private readonly Entitlements $entitlements,
         private readonly EntityManagerInterface $em,
+        private readonly \App\Livres\Service\ReadingNews $news,
+        private readonly \App\Couple\Service\CoupleService $couples,
     ) {
     }
 
@@ -103,6 +105,7 @@ class LivresController extends AbstractController
         // Livre choisi dans les résultats (09/12/2026) : la fiche de son ISBN donne l'éditeur de cette édition-là
         // (la recherche mêle ceux de toutes les traductions) et, souvent, la couverture
         $publisher = $form->getString('publisher');
+        $card = null;
         if ('1' === $form->getString('choisi') && null !== Isbn::normalize($form->getString('isbn')) && $this->lookup->allow((int) $user->getId())) {
             $card = $this->lookup->byIsbn($form->getString('isbn'));
             if (null !== ($card['publisher'] ?? null)) {
@@ -114,7 +117,7 @@ class LivresController extends AbstractController
                 'title' => $form->getString('title'), 'author' => $form->getString('author'), 'isbn' => $form->getString('isbn'),
                 'publisher' => $publisher, 'year' => $form->getString('year'), 'summary' => $form->getString('summary'),
                 'status' => $form->getString('status') ?: 'TO_READ',
-            ]);
+            ] + array_filter(['pageCount' => $form->getString('pageCount') ?: ($card['pages'] ?? null)], static fn ($v) => null !== $v && '' !== $v));
             $this->em->flush();
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('warning', $e->getMessage());
@@ -143,6 +146,8 @@ class LivresController extends AbstractController
             'tagSuggestions' => BookTag::SUGGESTIONS,
             'quoteMax' => \App\Livres\Entity\BookNote::QUOTE_MAX,
             'sourceId' => $request->query->getInt('depuis') ?: null,
+            'spouse' => $this->spouse($user),
+            'followers' => $this->news->commitments($book),
         ]);
     }
 
@@ -155,7 +160,7 @@ class LivresController extends AbstractController
             return $expired;
         }
         $data = [];
-        foreach (['title', 'author', 'isbn', 'publisher', 'year', 'summary', 'status', 'rating', 'learned', 'willDo', 'passOn', 'tags'] as $key) {
+        foreach (['title', 'author', 'isbn', 'publisher', 'year', 'summary', 'status', 'rating', 'learned', 'willDo', 'passOn', 'tags', 'pageCount'] as $key) {
             if ($request->request->has($key)) {
                 $data[$key] = $request->request->getString($key);
             }
@@ -178,6 +183,93 @@ class LivresController extends AbstractController
         $this->addFlash('success', 'Enregistré.');
 
         return $this->redirectToRoute('app_livres_show', ['id' => $id, 'onglet' => $request->request->getString('onglet') ?: 'fiche']);
+    }
+
+    /** « J'en suis à la page… » (09/12/2026), et le nombre de pages s'il manquait. */
+    #[Route('/{id}/page', name: '_progress', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function progress(int $id, Request $request): RedirectResponse
+    {
+        $book = $this->own($id);
+        $tab = $request->request->getString('onglet') ?: 'notes';
+        if ($expired = $this->expired($request, 'app_livres_show', ['id' => $id, 'onglet' => $tab])) {
+            return $expired;
+        }
+        try {
+            if ($request->request->has('pageCount') && '' !== $request->request->getString('pageCount')) {
+                $this->library->apply($book, ['pageCount' => $request->request->getString('pageCount')]);
+            }
+            $raw = trim($request->request->getString('currentPage'));
+            if ('' === $raw || !ctype_digit($raw)) {
+                throw new \InvalidArgumentException('Indiquez la page où vous en êtes.');
+            }
+            $this->library->setProgress($book, (int) $raw);
+            $this->em->flush();
+        } catch (\InvalidArgumentException $e) {
+            $this->addFlash('warning', $e->getMessage());
+
+            return $this->redirectToRoute('app_livres_show', ['id' => $id, 'onglet' => $tab]);
+        }
+        $pct = $book->getProgressPercent();
+        $this->addFlash('success', null !== $pct && $pct >= 100
+            ? 'Dernière page ! Vous pouvez marquer ce livre comme lu.'
+            : 'Page '.$book->getCurrentPage().' notée'.(null !== $pct ? ' : '.$pct.' % du livre.' : '.'));
+
+        return $this->redirectToRoute('app_livres_show', ['id' => $id, 'onglet' => $tab]);
+    }
+
+    /** Rituel « Lire chaque jour » (09/12/2026). */
+    #[Route('/{id}/rituel', name: '_habit', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function readingHabit(int $id, Request $request): RedirectResponse
+    {
+        $book = $this->own($id);
+        if ($expired = $this->expired($request, 'app_livres_show', ['id' => $id])) {
+            return $expired;
+        }
+        $this->library->createReadingHabit($book, $request->request->getInt('minutes', 20));
+        $this->em->flush();
+        $this->addFlash('success', 'Rituel ajouté : « '.$book->getReadingHabit()?->getTitle().' ». Choisissez quand et où le vivre depuis la page Rituels.');
+
+        return $this->redirectToRoute('app_livres_show', ['id' => $id]);
+    }
+
+    /** « Nous lisons » (09/12/2026) : montrer ce livre et son avancement à son conjoint, ou ne plus le montrer. */
+    #[Route('/{id}/partage-couple', name: '_share_couple', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function shareWithCouple(int $id, Request $request): RedirectResponse
+    {
+        $book = $this->own($id);
+        if ($expired = $this->expired($request, 'app_livres_show', ['id' => $id])) {
+            return $expired;
+        }
+        $spouse = $this->spouse($book->getUser());
+        if (null === $spouse) {
+            $this->addFlash('warning', 'Le partage se fait avec votre conjoint, dans l\'espace couple.');
+
+            return $this->redirectToRoute('app_livres_show', ['id' => $id]);
+        }
+        $share = $request->request->getBoolean('share');
+        $book->setSharedWithCouple($share);
+        $this->em->flush();
+        $this->addFlash('success', $share
+            ? $spouse->getDisplayName().' voit maintenant ce livre et votre avancement dans l\'espace couple (jamais vos notes).'
+            : 'Ce livre n\'est plus montré à '.$spouse->getDisplayName().'.');
+
+        return $this->redirectToRoute('app_livres_show', ['id' => $id]);
+    }
+
+    /** Vignette d'un résultat de recherche (09/12/2026), copiée sur notre serveur depuis Open Library. */
+    #[Route('/apercu/{coverId}', name: '_search_cover', requirements: ['coverId' => '\d{1,12}'], methods: ['GET'])]
+    public function searchCover(int $coverId, CoverStore $covers): Response
+    {
+        $this->pro();
+        $path = $covers->path($this->lookup->searchCover($coverId));
+        if (null === $path) {
+            throw $this->createNotFoundException();
+        }
+        $response = new BinaryFileResponse($path, 200, ['Content-Type' => CoverStore::mimeType(basename($path))]);
+        $response->setPrivate();
+        $response->setMaxAge(2592000);
+
+        return $response;
     }
 
     #[Route('/{id}/supprimer', name: '_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
@@ -318,6 +410,14 @@ class LivresController extends AbstractController
         $this->entitlements->require($user, 'livres');
 
         return $user;
+    }
+
+    /** Le conjoint, si la personne a un espace couple actif qu'elle peut utiliser. */
+    private function spouse(?User $user): ?User
+    {
+        $couple = null !== $user ? $this->couples->coupleOf($user) : null;
+
+        return null !== $couple && $couple->isActive() && $this->couples->canUse($couple) ? $couple->partnerOf($user) : null;
     }
 
     private function own(int $id): Book

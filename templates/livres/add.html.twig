@@ -13,6 +13,7 @@
         <input type="hidden" name="isbn" value="{{ r.isbn }}">
         <input type="hidden" name="publisher" value="{{ r.publisher }}">
         <input type="hidden" name="year" value="{{ r.year }}">
+        <input type="hidden" name="pageCount" value="{{ r.pages|default('') }}">
         <input type="hidden" name="choisi" value="1">
         <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">{{ label }}</button>
     </form>
@@ -62,9 +63,14 @@
             <div class="lv-results">
                 {% for r in results %}
                     <div class="ks-card ks-card--flat lv-result">
-                        <div>
+                        {% if r.coverId|default(null) %}
+                            <img class="lv-result__cover" src="{{ path('app_livres_search_cover', {coverId: r.coverId}) }}" alt="" loading="lazy" width="44" height="64" onerror="this.replaceWith(Object.assign(document.createElement('span'), {className: 'lv-result__cover'}))">
+                        {% else %}
+                            <span class="lv-result__cover" aria-hidden="true"></span>
+                        {% endif %}
+                        <div style="flex: 1; min-width: 0;">
                             <p class="lv-book__title">{{ r.title }}</p>
-                            <p class="lv-book__author" style="margin: 0;">{{ r.author ?: 'Auteur inconnu' }}{{ r.year ? ' · ' ~ r.year }}{{ r.publisher ? ' · ' ~ r.publisher }}</p>
+                            <p class="lv-book__author" style="margin: 0;">{{ r.author ?: 'Auteur inconnu' }}{{ r.year ? ' · ' ~ r.year }}{{ r.publisher ? ' · ' ~ r.publisher }}{{ r.pages|default(null) ? ' · ' ~ r.pages ~ ' pages' }}</p>
                         </div>
                         {{ _self.add_form(r, statuses, 'Choisir') }}
                     </div>

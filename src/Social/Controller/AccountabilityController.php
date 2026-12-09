@@ -50,8 +50,8 @@ class AccountabilityController extends AbstractController
         // Arrivée depuis une leçon de l'Académie (?cible=HABIT:12 ou GOAL:7) : le rituel ou l'objectif est déjà choisi,
         // seulement s'il appartient bien à la personne
         $data = [];
-        if (preg_match('/^(HABIT|GOAL):(\d+)$/', $request->query->getString('cible'), $m)
-            && \in_array((int) $m[2], array_column($targets['HABIT' === $m[1] ? 'habits' : 'goals'], 'id'), true)) {
+        if (preg_match('/^(HABIT|GOAL|BOOK):(\d+)$/', $request->query->getString('cible'), $m)
+            && \in_array((int) $m[2], array_column($targets[['HABIT' => 'habits', 'GOAL' => 'goals', 'BOOK' => 'books'][$m[1]]], 'id'), true)) {
             $data['target'] = $m[0];
         }
         // Le partenaire est déjà choisi : depuis l'invitation unique (prénom et e-mail gardés en session), depuis la
@@ -93,7 +93,7 @@ class AccountabilityController extends AbstractController
         $partners = $this->service->partnersOf($user);
 
         $label = $data['freeLabel'];
-        foreach (['GOAL' => 'goals', 'HABIT' => 'habits'] as $prefix => $key) {
+        foreach (['GOAL' => 'goals', 'HABIT' => 'habits', 'BOOK' => 'books'] as $prefix => $key) {
             foreach ($targets[$key] as $t) {
                 if ($data['target'] === $prefix.':'.$t['id']) {
                     $label = $t['label'];
@@ -128,7 +128,7 @@ class AccountabilityController extends AbstractController
             'owner' => $user->getDisplayName(),
             'actions' => AccountabilityNudge::ACTIONS,
             'minDays' => AccountabilityCommitment::DEFAULT_MIN_DAYS,
-            'targetType' => str_starts_with($data['target'], 'HABIT:') ? 'HABIT' : (str_starts_with($data['target'], 'GOAL:') ? 'GOAL' : 'FREE'),
+            'targetType' => preg_match('/^(HABIT|GOAL|BOOK):/', $data['target'], $tm) ? $tm[1] : 'FREE',
         ]);
     }
 

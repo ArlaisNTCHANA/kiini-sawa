@@ -27,6 +27,42 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 09/12/2026 — Mes livres : suivi de lecture et partage (Lots 1 et 2) — pas encore déployé
+
+Demande du fondateur (« Lots 1 et 2 ») : mieux présenter Mes livres, suivre sa lecture, et pouvoir dire à un proche
+« j'ai commencé tel livre ».
+- **Suivi de lecture** : `Book` gagne `pageCount`, `currentPage`, `progressAt` (migration `Version20261209113004`,
+  aussi `book_reference.page_count`). « J'en suis à la page… » (`/mes-livres/{id}/page`, `Library::setProgress`) :
+  noter une page passe un livre « à lire » ou « mis de côté » en « en cours » ; une page au-delà du livre est refusée ;
+  « Lu » met la page à la fin (100 %). Nombre de pages pris dans Open Library / Google Books quand il est connu,
+  sinon tapé.
+- **Présentation** : étagères sur `/mes-livres` (En cours avec barre d'avancement, puis À lire, Lus, Mis de côté en
+  couvertures, 3 par ligne sur téléphone ; la liste filtrée d'avant reste dès qu'un filtre est choisi). Page du livre :
+  statut en boutons, carte « J'en suis à la page », bouton « Noter » flottant (hors onglet Notes), la page en cours
+  pré-remplie dans les notes et citations. Couvertures et nombre de pages dans les résultats de recherche
+  (`/mes-livres/apercu/{coverId}`, vignette Open Library copiée sur le serveur, gardée 30 jours en cache).
+- **Lire chaque jour** : `/mes-livres/{id}/rituel` crée un rituel quotidien « Lire « titre » (20 min) » relié au livre
+  (`Book::readingHabit`, un seul par livre).
+- **Partenaire de Redevabilité** : nouvelle cible `AccountabilityCommitment::TARGET_BOOK` (« BOOK:id »), proposée dans
+  le formulaire (groupe « Mes livres ») et depuis la page du livre (`?cible=BOOK:id`). Le partenaire voit titre,
+  couverture (s'il est connecté) et avancement (`templates/livres/_shared_progress.html.twig`), jamais les notes.
+  Alerte « n'avance pas dans ce livre depuis N jours » (réutilise `alertGoalDays`, date = `progressAt`).
+- **Couple, « Nous lisons »** : `Book::sharedWithCouple`, bouton sur la page du livre ; section `#nous-lisons` du
+  Salon (livres partagés des deux, « Lu ensemble » si même titre).
+- **Mots de début et de fin** : `App\Livres\Service\ReadingNews` (appelé par `Library` au changement de statut) :
+  notification dans l'application au conjoint (type `COUPLE_SANCTUARY`, coupable dans ses préférences) et au
+  partenaire qui a un compte (`ACCOUNTABILITY`) ; court e-mail au partenaire sans compte
+  (`livres/email/news.html.twig`, ajouté au catalogue d'Admin › E-mails, lien « ne plus recevoir »). Une seule fois
+  par livre et par événement (clé anti-doublon).
+- Décisions prises par défaut (le fondateur n'a pas tranché) : « Mes livres » reste dans le menu du compte ; voir un
+  livre partagé ne demande pas PRO au Partenaire de Redevabilité (le conjoint, lui, est dans l'espace couple, qui
+  demande déjà PRO aux deux) ; mots sobres et arrêtables.
+- API mobile : `pageCount`, `currentPage`, `progressPercent` ajoutés au livre (rien de retiré).
+- Tests : `tests/Livres/ReadingTrackTest.php` (6), `BookApiMock` (pages et couverture). Suite complète : 831 tests.
+- Piège : Open Library donne parfois la couverture d'une autre édition (traduction) dans les résultats de recherche ;
+  le livre choisi garde la couverture de son ISBN.
+- Reste : groupes de lecture d'organisation (plus tard) ; écrans mobiles pour la page et le partage.
+
 ## 09/12/2026 — Bibliothèque : supports complets « Choix et engagement » — envoyé en production
 
 Demande du fondateur : produire les ressources manquantes de la bibliothèque en commençant par le dernier parcours thématique (« Choix et engagement »), avec autorisation de créer des illustrations.
@@ -41,7 +77,7 @@ Demande du fondateur : produire les ressources manquantes de la bibliothèque en
   - `4 Formation/` et `7 Coaching/` laissés vides comme pour les deux autres parcours thématiques.
 - **Relecture & envoi** : relecture linguistique complète (21 corrections : grammaire, calques, « Ce avec quoi vous repartez », écriture neutre, régénération complète + ré-export PDF du Manuel et du Guide). Envoyé sur Hostinger par `bash bin/ops/envoyer-bibliotheque.sh` (15 fichiers vérifiés par SSH dans `var/bibliotheque/Choix et engagement/`).
 
-## 09/12/2026 — Parcours d'un nouveau membre : « Commencer ici » — pas encore déployé
+## 09/12/2026 — Parcours d'un nouveau membre : « Commencer ici » — déployé
 Retour reçu par le fondateur : un nouveau membre s'est dit perdu jusqu'à la lettre d'Arlais, qui lui disait par quoi
 commencer. Parcours refait (inscription, code, 4 étapes de bienvenue, accueil) : tout marche, mais l'accueil proposait
 huit portes d'entrée, dont deux « pour commencer » vers deux endroits différents. Accord : « Oui, fais 1 à 4 ».

@@ -3,6 +3,7 @@
 namespace App\Livres\Entity;
 
 use App\Livres\Repository\BookReferenceRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -36,6 +37,10 @@ class BookReference
     #[ORM\Column(length: 40, nullable: true)]
     private ?string $cover = null;
 
+    /** Nombre de pages, quand la base le connaît (09/12/2026). */
+    #[ORM\Column(type: Types::SMALLINT, nullable: true)]
+    private ?int $pageCount = null;
+
     /** OPEN_LIBRARY ou GOOGLE_BOOKS. */
     #[ORM\Column(length: 15, nullable: true)]
     private ?string $source = null;
@@ -67,6 +72,8 @@ class BookReference
         $this->author = Book::clean($data['author'], 255);
         $this->publisher = Book::clean($data['publisher'], 255);
         $this->year = $data['year'];
+        $pages = $data['pages'] ?? null;
+        $this->pageCount = \is_int($pages) && $pages > 0 && $pages <= Book::MAX_PAGES ? $pages : null;
         $this->source = $data['source'];
         $this->fetchedAt = new \DateTimeImmutable();
 
@@ -111,6 +118,11 @@ class BookReference
         $this->cover = $cover;
 
         return $this;
+    }
+
+    public function getPageCount(): ?int
+    {
+        return $this->pageCount;
     }
 
     public function getSource(): ?string

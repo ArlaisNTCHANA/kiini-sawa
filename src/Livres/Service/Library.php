@@ -25,11 +25,12 @@ final class Library
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly PlanGoals $goals,
+        private readonly ?ReadingNews $news = null,
     ) {
     }
 
     /**
-     * @param array<string, mixed> $data title, author, isbn, publisher, year, summary, status, rating
+     * @param array<string, mixed> $data title, author, isbn, publisher, year, summary, status, rating, pageCount
      */
     public function create(User $user, array $data): Book
     {
@@ -72,6 +73,9 @@ final class Library
             if (null !== $ref?->getCover()) {
                 $book->setCover($ref->getCover());
             }
+            if (null !== $ref?->getPageCount() && null === $book->getPageCount()) {
+                $book->setPageCount($ref->getPageCount());
+            }
         }
         if (\array_key_exists('publisher', $data)) {
             $book->setPublisher(self::str($data['publisher']));
@@ -82,8 +86,20 @@ final class Library
         if (\array_key_exists('summary', $data)) {
             $book->setSummary(self::str($data['summary']));
         }
+        if (\array_key_exists('pageCount', $data)) {
+            $pages = self::int($data['pageCount']);
+            if (null !== $pages && ($pages < 1 || $pages > Book::MAX_PAGES)) {
+                throw new \InvalidArgumentException('Indiquez un nombre de pages entre 1 et '.Book::MAX_PAGES.'.');
+            }
+            $book->setPageCount($pages);
+        }
+        if (\array_key_exists('currentPage', $data)) {
+            $this->setProgress($book, self::int($data['currentPage']));
+        }
         if (\array_key_exists('status', $data) && \is_string($data['status'])) {
+            $before = $book->getStatus();
             $book->setStatus($data['status']);
+            $this->statusChanged($book, $before);
         }
         if (\array_key_exists('rating', $data)) {
             $book->setRating(self::int($data['rating']));
@@ -95,6 +111,52 @@ final class Library
         }
         if (\array_key_exists('tags', $data)) {
             $this->setTags($book, \is_array($data['tags']) ? $data['tags'] : self::splitTags(self::text($data['tags'])));
+        }
+    }
+
+    /**
+     * « J'en suis à la page… » (09/12/2026). Noter une page, c'est être en train de lire : un livre « à lire » ou « mis de
+     * côté » passe « en cours ».
+     */
+    public function setProgress(Book $book, ?int $page): void
+    {
+        if (null !== $page && ($page < 0 || $page > ($book->getPageCount() ?? Book::MAX_PAGES))) {
+            throw new \InvalidArgumentException(null !== $book->getPageCount()
+                ? 'Ce livre a '.$book->getPageCount().' pages : indiquez une page entre 0 et '.$book->getPageCount().'.'
+                : 'Indiquez un numéro de page.');
+        }
+        $book->setCurrentPage($page);
+        if (null !== $page && $page > 0 && \in_array($book->getStatus(), ['TO_READ', 'PAUSED'], true)) {
+            $before = $book->getStatus();
+            $book->setStatus('READING');
+            $this->statusChanged($book, $before);
+        }
+        $book->touch();
+    }
+
+    /**
+     * Rituel « Lire chaque jour » (09/12/2026) : un rituel quotidien relié au livre, à ancrer ensuite depuis la page Rituels.
+     */
+    public function createReadingHabit(Book $book, int $minutes): \App\Rituels\Entity\Habit
+    {
+        if (null !== $book->getReadingHabit()) {
+            return $book->getReadingHabit();
+        }
+        $minutes = \in_array($minutes, [10, 15, 20, 30, 45, 60], true) ? $minutes : 20;
+        $title = mb_substr('Lire « '.$book->getTitle().' » ('.$minutes.' min)', 0, 255);
+        $habit = (new Habit())->setUser($book->getUser())->setTitle($title)->setFrequency(HabitFrequency::DAILY);
+        $this->em->persist($habit);
+        $book->setReadingHabit($habit);
+        $book->touch();
+
+        return $habit;
+    }
+
+    /** Commencer ou finir un livre : prévenir ceux à qui la personne l'a confié (conjoint, Partenaire de Redevabilité). */
+    private function statusChanged(Book $book, string $before): void
+    {
+        if ($before !== $book->getStatus() && null !== $this->news) {
+            $this->news->statusChanged($book, $before);
         }
     }
 
@@ -163,6 +225,7 @@ final class Library
         $book->touch();
         if ('NOTE' === $kind && 'TO_READ' === $book->getStatus()) {
             $book->setStatus('READING'); // prendre des notes, c'est être en train de lire
+            $this->statusChanged($book, 'TO_READ');
         }
         $this->em->persist($note);
 

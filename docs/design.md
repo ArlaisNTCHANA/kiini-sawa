@@ -97,6 +97,15 @@ est montré : carte en tête de l'accueil, avant « Bonjour » (badge or foncé 
 le menu du téléphone (`.ks-sheet__start`) ; sur ordinateur, bandeau sous le menu sur toutes les pages sauf l'accueil
 (`.ks-start-bar`, pas dans la barre du haut : elle déborde dès 1280 px). Tout disparaît quand les premiers pas sont faits.
 
+### Mes livres : étagères et avancement (09/12/2026)
+
+- Étagère « En cours » : cartes avec liseré `--gold` à gauche, barre d'avancement `.lv-progress` (fond `--border`,
+  remplissage `--primary`). Autres étagères : grille de couvertures (`.lv-covers`, 96 px mini, 3 par ligne sur téléphone).
+- Statut d'un livre : boutons-pastilles `.lv-status` (actif en `--primary`), pas de liste déroulante.
+- Un livre montré à un proche : `templates/livres/_shared_progress.html.twig` (titre, auteur, statut, barre ; jamais
+  les notes), réutilisé dans le Salon du couple et chez le Partenaire de Redevabilité.
+- Bouton flottant « Noter » `.lv-note-fab` au-dessus de la barre du bas sur téléphone.
+
 ## Administration (23/11/2026)
 
 Même système visuel que l'application. Gabarit `templates/admin/layout.html.twig` (menu latéral, tiroir sur téléphone,

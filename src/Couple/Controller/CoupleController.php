@@ -155,7 +155,26 @@ class CoupleController extends AbstractController
             'reviews' => $this->couples->reviews($couple),
             'questions' => CoupleReview::QUESTIONS,
             'month' => $month,
+            'readings' => $this->readings($couple),
         ]);
+    }
+
+    /**
+     * « Nous lisons » (09/12/2026) : les livres que chacun a choisi de montrer à l'autre, en cours et à lire d'abord,
+     * puis les lus des six derniers mois. Titre, auteur, avancement ; jamais les notes.
+     *
+     * @return list<\App\Livres\Entity\Book>
+     */
+    private function readings(Couple $couple): array
+    {
+        $users = array_values(array_filter([$couple->getPartnerA(), $couple->getPartnerB()]));
+        $books = $this->em->getRepository(\App\Livres\Entity\Book::class)->findBy(['user' => $users, 'sharedWithCouple' => true], ['updatedAt' => 'DESC']);
+        $since = new \DateTimeImmutable('-6 months');
+        $books = array_values(array_filter($books, static fn ($b) => 'READ' !== $b->getStatus() || $b->getFinishedAt() >= $since));
+        $rank = ['READING' => 0, 'TO_READ' => 1, 'PAUSED' => 2, 'READ' => 3];
+        usort($books, static fn ($a, $b) => $rank[$a->getStatus()] <=> $rank[$b->getStatus()]);
+
+        return \array_slice($books, 0, 24);
     }
 
     private function usableCouple(): ?Couple

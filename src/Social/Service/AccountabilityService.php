@@ -3,6 +3,7 @@
 namespace App\Social\Service;
 
 use App\Abonnement\Service\Entitlements;
+use App\Livres\Entity\Book;
 use App\Compte\Entity\User;
 use App\Notification\Enum\NotificationType;
 use App\Notification\Service\Notifier;
@@ -102,7 +103,7 @@ final class AccountabilityService
     /**
      * Objectifs du Plan de Vie et rituels de la personne, proposés comme objets d'engagement.
      *
-     * @return array{goals: list<array{id: int, label: string}>, habits: list<array{id: int, label: string}>}
+     * @return array{goals: list<array{id: int, label: string}>, habits: list<array{id: int, label: string}>, books: list<array{id: int, label: string}>}
      */
     public function targetsFor(User $owner): array
     {
@@ -121,7 +122,26 @@ final class AccountabilityService
             }
         }
 
-        return ['goals' => $goals, 'habits' => $habits];
+        // Livres en cours ou à lire (09/12/2026), seulement pour qui a « Mes livres » (PRO)
+        $books = [];
+        if ($this->entitlements->can($owner, 'livres')) {
+            foreach ($this->em->getRepository(Book::class)->findBy(['user' => $owner, 'status' => ['READING', 'TO_READ', 'PAUSED']], ['updatedAt' => 'DESC']) as $book) {
+                $books[] = ['id' => (int) $book->getId(), 'label' => (string) $book->getTitle()];
+            }
+        }
+
+        return ['goals' => $goals, 'habits' => $habits, 'books' => $books];
+    }
+
+    /** Le livre suivi par cet engagement (null si ce n'est pas un livre, ou s'il a été retiré). */
+    public function book(AccountabilityCommitment $c): ?Book
+    {
+        if (AccountabilityCommitment::TARGET_BOOK !== $c->getTargetType() || null === $c->getTargetId()) {
+            return null;
+        }
+        $book = $this->em->find(Book::class, $c->getTargetId());
+
+        return $book instanceof Book && $book->getUser() === $c->getOwner() ? $book : null;
     }
 
     /** @return list<array{id: int, name: string, email: string}> partenaires acceptés (comptes) */
@@ -376,7 +396,11 @@ final class AccountabilityService
         if ($this->targetExists($c)) {
             return false;
         }
-        $kind = AccountabilityCommitment::TARGET_HABIT === $c->getTargetType() ? 'Le rituel' : 'L\'objectif';
+        $kind = match ($c->getTargetType()) {
+            AccountabilityCommitment::TARGET_HABIT => 'Le rituel',
+            AccountabilityCommitment::TARGET_BOOK => 'Le livre',
+            default => 'L\'objectif',
+        };
         $c->detachTarget();
         $c->pause();
         $this->em->flush();
@@ -395,6 +419,7 @@ final class AccountabilityService
         return match ($c->getTargetType()) {
             AccountabilityCommitment::TARGET_HABIT => null !== $id && ($h = $this->em->find(Habit::class, $id)) instanceof Habit && $h->getUser() === $c->getOwner(),
             AccountabilityCommitment::TARGET_GOAL => null !== $id && ($g = $this->em->find(LifeGoal::class, $id)) instanceof LifeGoal && $g->getPlanDeVie()?->getUser() === $c->getOwner(),
+            AccountabilityCommitment::TARGET_BOOK => null !== $this->book($c),
             default => true,
         };
     }
@@ -411,7 +436,9 @@ final class AccountabilityService
         $since = $c->getPartnerAcceptedAt() ?? $c->getCreatedAt();
         $checks = [
             [AccountabilityNudge::REASON_HABIT_MISSED, $c->getAlertHabitDays(), fn () => $this->lastHabitDone($c), fn (int $d) => sprintf('%s n\'a pas validé son rituel « %s » depuis %d jours.', $owner, $c->getTargetLabel(), $d)],
-            [AccountabilityNudge::REASON_GOAL_STALLED, $c->getAlertGoalDays(), fn () => $this->lastGoalUpdate($c), fn (int $d) => sprintf('L\'objectif « %s » de %s n\'a pas avancé depuis %d jours.', $c->getTargetLabel(), $owner, $d)],
+            [AccountabilityNudge::REASON_GOAL_STALLED, $c->getAlertGoalDays(), fn () => $this->lastGoalUpdate($c), AccountabilityCommitment::TARGET_BOOK === $c->getTargetType()
+                ? fn (int $d) => sprintf('%s n\'a pas avancé dans le livre « %s » depuis %d jours.', $owner, $c->getTargetLabel(), $d)
+                : fn (int $d) => sprintf('L\'objectif « %s » de %s n\'a pas avancé depuis %d jours.', $c->getTargetLabel(), $owner, $d)],
             [AccountabilityNudge::REASON_INACTIVE, $c->getAlertInactiveDays(), fn () => $c->getOwner()->getLastActiveAt(), fn (int $d) => sprintf('%s ne s\'est pas connecté(e) à KIINI SAWA depuis %d jours.', $owner, $d)],
         ];
         foreach ($checks as [$reason, $days, $lastActivity, $fact]) {
@@ -466,7 +493,7 @@ final class AccountabilityService
     {
         return match ($c->getTargetType()) {
             AccountabilityCommitment::TARGET_HABIT => $this->lastHabitDone($c),
-            AccountabilityCommitment::TARGET_GOAL => $this->lastGoalUpdate($c),
+            AccountabilityCommitment::TARGET_GOAL, AccountabilityCommitment::TARGET_BOOK => $this->lastGoalUpdate($c),
             default => $c->getOwner()->getLastActiveAt(),
         };
     }
@@ -485,6 +512,10 @@ final class AccountabilityService
 
     private function lastGoalUpdate(AccountabilityCommitment $c): ?\DateTimeImmutable
     {
+        if (null !== ($book = $this->book($c))) {
+            // Un livre avance quand on note sa page, ou quand on le finit
+            return max($book->getProgressAt(), $book->getFinishedAt()) ?? $book->getStartedAt();
+        }
         if (AccountabilityCommitment::TARGET_GOAL !== $c->getTargetType() || null === $c->getTargetId()) {
             return null;
         }
@@ -559,8 +590,15 @@ final class AccountabilityService
     /** @return array{0: string, 1: int|null, 2: string} */
     private function resolveTarget(User $owner, string $target, string $freeLabel): array
     {
-        if (preg_match('/^(GOAL|HABIT):(\d+)$/', $target, $m)) {
+        if (preg_match('/^(GOAL|HABIT|BOOK):(\d+)$/', $target, $m)) {
             $id = (int) $m[2];
+            if ('BOOK' === $m[1]) {
+                $book = $this->em->find(Book::class, $id);
+                if ($book instanceof Book && $book->getUser() === $owner && $this->entitlements->can($owner, 'livres')) {
+                    return [AccountabilityCommitment::TARGET_BOOK, $id, (string) $book->getTitle()];
+                }
+                throw new \InvalidArgumentException('Livre introuvable.');
+            }
             if ('GOAL' === $m[1]) {
                 $goal = $this->em->find(LifeGoal::class, $id);
                 if ($goal instanceof LifeGoal && $goal->getPlanDeVie()?->getUser() === $owner) {

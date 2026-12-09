@@ -26,18 +26,90 @@
             <p style="font-size: .85rem; color: var(--fg-muted);">{{ [book.publisher, book.year]|filter(v => v)|join(' · ') }}{{ book.isbn ? (book.publisher or book.year ? ' · ') ~ 'ISBN ' ~ book.isbn }}</p>
             {% if book.rating %}<p class="lv-stars" role="img" aria-label="{{ book.rating }} sur 5">{% for i in 1..book.rating %}<i data-lucide="star" class="ks-ico" aria-hidden="true" style="width: 13px; height: 13px; fill: currentColor;"></i>{% endfor %}</p>{% endif %}
             {% if book.tags is not empty %}<div class="lv-tags">{% for tag in book.tags %}<a class="ks-badge ks-badge--muted" href="{{ path('app_livres', {etiquette: tag.id}) }}">{{ tag.name }}</a>{% endfor %}</div>{% endif %}
-            <form method="post" action="{{ path('app_livres_update', {id: book.id}) }}" data-turbo="false" style="display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: .75rem;">
+            {# Statut en boutons (09/12/2026) : plus facile au doigt qu'une liste déroulante #}
+            <form method="post" action="{{ path('app_livres_update', {id: book.id}) }}" data-turbo="false" class="lv-statuses" aria-label="{{ t('livres.livre.statut', 'Où j\'en suis avec ce livre') }}">
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
                 <input type="hidden" name="onglet" value="{{ tab }}">
-                <label class="ks-label" for="lv-status-top">Statut</label>
-                <select class="ks-input ks-input--sm" id="lv-status-top" name="status" onchange="this.form.requestSubmit()">
-                    {% for key, label in statuses %}<option value="{{ key }}" {{ book.status == key ? 'selected' }}>{{ label }}</option>{% endfor %}
-                </select>
-                <noscript><button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">Changer</button></noscript>
+                {% for key, label in statuses %}
+                    <button type="submit" name="status" value="{{ key }}" class="lv-status {{ book.status == key ? 'is-active' }}" {{ book.status == key ? 'aria-pressed="true"' : 'aria-pressed="false"' }}>{{ label }}</button>
+                {% endfor %}
             </form>
-            {% if book.startedAt %}<p style="font-size: .78rem; color: var(--fg-muted); margin-top: .4rem;">Commencé le {{ book.startedAt|date('d/m/Y') }}{{ book.finishedAt ? ', fini le ' ~ book.finishedAt|date('d/m/Y') }}</p>{% endif %}
+            {% if book.startedAt %}<p style="font-size: .78rem; color: var(--fg-muted); margin-top: .5rem;">Commencé le {{ book.startedAt|date('d/m/Y') }}{{ book.finishedAt ? ', fini le ' ~ book.finishedAt|date('d/m/Y') }}</p>{% endif %}
         </div>
     </div>
+
+    {# Suivi de lecture (09/12/2026) : « J'en suis à la page… » #}
+    {% if book.status != 'READ' %}
+        {% set pct = book.progressPercent %}
+        <form method="post" action="{{ path('app_livres_progress', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--flat lv-track" id="ma-page">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+            <input type="hidden" name="onglet" value="{{ tab }}">
+            <div class="lv-track__row">
+                <div class="ks-field" style="margin: 0;">
+                    <label class="ks-label" for="lv-current">{{ t('livres.suivi.page', 'J\'en suis à la page') }}</label>
+                    <input class="ks-input" type="number" id="lv-current" name="currentPage" min="0" max="{{ book.pageCount ?: 20000 }}" inputmode="numeric" value="{{ book.currentPage }}" required>
+                </div>
+                <div class="ks-field" style="margin: 0;">
+                    <label class="ks-label" for="lv-pages">{{ t('livres.suivi.sur', 'sur') }}</label>
+                    <input class="ks-input" type="number" id="lv-pages" name="pageCount" min="1" max="20000" inputmode="numeric" value="{{ book.pageCount }}" placeholder="{{ t('livres.suivi.pages', 'pages') }}">
+                </div>
+                <button type="submit" class="ks-btn ks-btn--secondary">{{ t('livres.suivi.enregistrer', 'Enregistrer') }}</button>
+                {% if pct is not null %}<span class="lv-track__pct" style="margin-left: auto;">{{ pct }} %</span>{% endif %}
+            </div>
+            {% if pct is not null %}<div class="lv-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="{{ pct }} % lu"><div style="width: {{ pct }}%;"></div></div>{% endif %}
+            {% if book.progressAt %}<p style="font-size: .75rem; color: var(--fg-muted); margin: .5rem 0 0;">{{ t('livres.suivi.note_le', 'Page notée le {date}', 'text', {date: book.progressAt|date('d/m/Y')}) }}</p>{% endif %}
+        </form>
+    {% endif %}
+
+    {# Lire chaque jour, partager sa lecture (09/12/2026) #}
+    <div class="lv-share">
+        {% if book.readingHabit %}
+            <div class="ks-card ks-card--flat lv-share__item">
+                <p><i data-lucide="repeat" class="ks-ico" aria-hidden="true"></i> {{ t('livres.rituel.existe', 'Votre rituel de lecture : « {titre} »', 'text', {titre: book.readingHabit.title}) }}</p>
+                <a href="{{ path('app_user_habits') }}" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('livres.rituel.voir', 'Mes rituels') }}</a>
+            </div>
+        {% elseif book.status != 'READ' %}
+            <form method="post" action="{{ path('app_livres_habit', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--flat lv-share__item">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                <p><i data-lucide="repeat" class="ks-ico" aria-hidden="true"></i> <label for="lv-minutes">{{ t('livres.rituel.proposer', 'Lire chaque jour') }}</label>
+                    <select class="ks-input ks-input--sm" id="lv-minutes" name="minutes" style="display: inline-block; width: auto; margin-left: .3rem;">
+                        {% for m in [10, 15, 20, 30, 45, 60] %}<option value="{{ m }}" {{ m == 20 ? 'selected' }}>{{ m }} min</option>{% endfor %}
+                    </select>
+                </p>
+                <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('livres.rituel.creer', 'Créer mon rituel de lecture') }}</button>
+            </form>
+        {% endif %}
+
+        {% if spouse %}
+            <form method="post" action="{{ path('app_livres_share_couple', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--flat lv-share__item">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                <input type="hidden" name="share" value="{{ book.sharedWithCouple ? '0' : '1' }}">
+                {% if book.sharedWithCouple %}
+                    <p><i data-lucide="heart" class="ks-ico" aria-hidden="true" style="color: var(--accent);"></i> {{ t('livres.couple.partage', '{prenom} voit ce livre et votre avancement (« Nous lisons »).', 'text', {prenom: spouse.displayName}) }}</p>
+                    <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('livres.couple.arreter', 'Ne plus le montrer') }}</button>
+                {% else %}
+                    <p><i data-lucide="heart" class="ks-ico" aria-hidden="true"></i> {{ t('livres.couple.proposer', 'Montrer ce livre à {prenom} : titre et avancement, jamais vos notes.', 'text', {prenom: spouse.displayName}) }}</p>
+                    <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('livres.couple.partager', 'Partager avec {prenom}', 'text', {prenom: spouse.displayName}) }}</button>
+                {% endif %}
+            </form>
+        {% endif %}
+
+        {% if followers is not empty %}
+            <div class="ks-card ks-card--flat lv-share__item">
+                <p><i data-lucide="shield-check" class="ks-ico" aria-hidden="true"></i> {{ t('livres.partenaire.suivi', 'Suivi par {noms}, votre Partenaire de Redevabilité.', 'text', {noms: followers|map(c => c.partnerName)|join(', ')}) }}</p>
+                <a href="{{ path('app_social') }}#partenaires" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('livres.partenaire.voir', 'Voir') }}</a>
+            </div>
+        {% elseif book.status != 'READ' %}
+            <div class="ks-card ks-card--flat lv-share__item">
+                <p><i data-lucide="shield-check" class="ks-ico" aria-hidden="true"></i> {{ t('livres.partenaire.proposer', 'Confier ce livre à un Partenaire de Redevabilité, pour aller au bout.') }}</p>
+                <a href="{{ path('app_accountability_new', {cible: 'BOOK:' ~ book.id}) }}" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('livres.partenaire.choisir', 'Choisir mon partenaire') }}</a>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if tab != 'notes' and book.status != 'READ' %}
+        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'notes'}) }}#lv-note" class="lv-note-fab"><i data-lucide="pen-line" aria-hidden="true"></i>{{ t('livres.noter', 'Noter') }}</a>
+    {% endif %}
 
     {% set plainNotes = book.plainNotes %}
     {% set quotes = book.quotes %}
@@ -58,7 +130,7 @@
                 <textarea class="ks-input" id="lv-note" name="content" rows="3" required maxlength="8000" placeholder="Ce que vous retenez, ce que cela vous inspire, une question…"></textarea>
             </div>
             <div class="lv-form__row">
-                <div class="ks-field"><label class="ks-label" for="lv-note-page">Page (facultatif)</label><input class="ks-input" id="lv-note-page" name="page" maxlength="20" inputmode="numeric"></div>
+                <div class="ks-field"><label class="ks-label" for="lv-note-page">Page (facultatif)</label><input class="ks-input" id="lv-note-page" name="page" maxlength="20" inputmode="numeric" value="{{ book.currentPage ?: '' }}"></div>
                 <div class="ks-field"><label class="ks-label" for="lv-note-verse">Verset lié (facultatif)</label><input class="ks-input" id="lv-note-verse" name="bibleRef" maxlength="40" placeholder="Ex. : Proverbes 4:23"></div>
             </div>
             <div><button type="submit" class="ks-btn ks-btn--primary">Ajouter la note</button></div>
@@ -92,7 +164,7 @@
                 <small style="color: var(--fg-muted);">Une citation, c'est un passage court : <span x-text="n">0</span> / {{ quoteMax }} caractères.</small>
             </div>
             <div class="lv-form__row">
-                <div class="ks-field"><label class="ks-label" for="lv-quote-page">Page</label><input class="ks-input" id="lv-quote-page" name="page" maxlength="20" inputmode="numeric"></div>
+                <div class="ks-field"><label class="ks-label" for="lv-quote-page">Page</label><input class="ks-input" id="lv-quote-page" name="page" maxlength="20" inputmode="numeric" value="{{ book.currentPage ?: '' }}"></div>
             </div>
             <div class="ks-field">
                 <label class="ks-label" for="lv-quote-comment">Pourquoi ce passage me parle (facultatif)</label>

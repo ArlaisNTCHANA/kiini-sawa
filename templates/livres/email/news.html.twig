@@ -1,0 +1,13 @@
+{% extends 'compte/email/_layout.html.twig' %}
+{# Mot sobre au Partenaire de Redevabilité sans compte (09/12/2026) : la personne commence ou finit le livre qu'elle lui a confié. #}
+{% block content %}
+  <p>{{ t('livres.mail.bonjour', 'Bonjour {prenom},', 'text', {prenom: c.partnerName}) }}</p>
+  {% if event == 'start' %}
+    <p>{{ t('livres.mail.commence', '{nom} commence la lecture de « {titre} »{auteur}. Vous êtes son Partenaire de Redevabilité pour ce livre.', 'text', {nom: owner, titre: book.title, auteur: book.author ? ', de ' ~ book.author : ''}) }}</p>
+    <p>{{ t('livres.mail.commence.suite', 'Un message, une question sur ce qu\'il ou elle en retient, une prière : c\'est souvent ce qui aide à aller au bout.') }}</p>
+  {% else %}
+    <p>{{ t('livres.mail.fini', '{nom} a fini « {titre} »{auteur}. Merci de l\'avoir accompagné(e) !', 'text', {nom: owner, titre: book.title, auteur: book.author ? ', de ' ~ book.author : ''}) }}</p>
+    <p>{{ t('livres.mail.fini.suite', 'Demandez-lui ce que ce livre lui a appris, et ce qu\'il ou elle va en faire.') }}</p>
+  {% endif %}
+{% endblock %}
+{% block footer %}{{ t('livres.mail.pied', 'Vous recevez ce message parce que vous avez accepté d\'être le Partenaire de Redevabilité de {nom} pour ce livre.', 'text', {nom: owner}) }} <a href="{{ stopUrl }}">{{ t('livres.mail.arreter', 'Ne plus recevoir ces messages') }}</a>{% endblock %}

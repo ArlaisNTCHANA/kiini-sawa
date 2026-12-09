@@ -23,6 +23,8 @@ class AccountabilityCommitment
     public const TARGET_GOAL = 'GOAL';
     public const TARGET_HABIT = 'HABIT';
     public const TARGET_FREE = 'FREE';
+    /** Un livre de « Mes livres » (09/12/2026) : le partenaire voit le titre et l'avancement, jamais les notes. */
+    public const TARGET_BOOK = 'BOOK';
 
     /** Délai minimal entre deux interpellations, par défaut (en jours). */
     public const DEFAULT_MIN_DAYS = 7;
@@ -138,7 +140,8 @@ class AccountabilityCommitment
     {
         $clamp = static fn (?int $d) => null === $d || $d <= 0 ? null : max(2, min(90, $d));
         $this->alertHabitDays = self::TARGET_HABIT === $this->targetType ? $clamp($habitDays) : null;
-        $this->alertGoalDays = self::TARGET_GOAL === $this->targetType ? $clamp($goalDays) : null;
+        // « N'avance pas pendant N jours » : un objectif, ou un livre dont la page n'a pas été notée (09/12/2026)
+        $this->alertGoalDays = \in_array($this->targetType, [self::TARGET_GOAL, self::TARGET_BOOK], true) ? $clamp($goalDays) : null;
         $this->alertInactiveDays = $clamp($inactiveDays);
 
         return $this;

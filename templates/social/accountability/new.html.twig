@@ -29,6 +29,11 @@
                         {% for g in targets.goals %}<option value="GOAL:{{ g.id }}" {{ data.target|default('') == 'GOAL:' ~ g.id ? 'selected' }}>{{ g.label }}</option>{% endfor %}
                     </optgroup>
                 {% endif %}
+                {% if targets.books|default([]) is not empty %}
+                    <optgroup label="{{ t('redevabilite.cible.livres', 'Mes livres (titre et avancement seulement, jamais mes notes)') }}">
+                        {% for b in targets.books %}<option value="BOOK:{{ b.id }}" {{ data.target|default('') == 'BOOK:' ~ b.id ? 'selected' }}>{{ b.label }}</option>{% endfor %}
+                    </optgroup>
+                {% endif %}
                 {% if targets.habits is not empty %}
                     <optgroup label="Mes rituels">
                         {% for h in targets.habits %}<option value="HABIT:{{ h.id }}" {{ data.target|default('') == 'HABIT:' ~ h.id ? 'selected' }}>{{ h.label }}</option>{% endfor %}
@@ -68,8 +73,12 @@
                 <span>Si je ne valide pas ce rituel pendant <input type="number" name="alertHabitDays" min="2" max="90" value="{{ hd > 0 ? hd : 3 }}" class="ks-input ac-days" aria-label="Nombre de jours"> jours de suite</span>
             </label>
             <label class="ac-alert" x-show="target.startsWith('GOAL:')">
-                <input type="checkbox" name="alertGoal" value="1" {{ gd > 0 ? 'checked' }}>
-                <span>Si mon objectif n'avance pas pendant <input type="number" name="alertGoalDays" min="2" max="90" value="{{ gd > 0 ? gd : 14 }}" class="ks-input ac-days" aria-label="Nombre de jours"> jours</span>
+                <input type="checkbox" name="alertGoal" value="1" {{ gd > 0 ? 'checked' }} :disabled="target.startsWith('BOOK:')">
+                <span>Si mon objectif n'avance pas pendant <input type="number" name="alertGoalDays" min="2" max="90" value="{{ gd > 0 ? gd : 14 }}" class="ks-input ac-days" aria-label="Nombre de jours" :disabled="target.startsWith('BOOK:')"> jours</span>
+            </label>
+            <label class="ac-alert" x-show="target.startsWith('BOOK:')">
+                <input type="checkbox" name="alertGoal" value="1" {{ gd > 0 ? 'checked' }} :disabled="!target.startsWith('BOOK:')">
+                <span>{{ t('redevabilite.alerte.livre.avant', 'Si je n\'avance pas dans ce livre pendant') }} <input type="number" name="alertGoalDays" min="2" max="90" value="{{ gd > 0 ? gd : 14 }}" class="ks-input ac-days" aria-label="Nombre de jours" :disabled="!target.startsWith('BOOK:')"> {{ t('redevabilite.alerte.livre.apres', 'jours (je note ma page dans « Mes livres »)') }}</span>
             </label>
             <label class="ac-alert">
                 <input type="checkbox" name="alertInactive" value="1" {{ id > 0 ? 'checked' }}>
