@@ -27,6 +27,16 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 09/12/2026 — Espace couple : couleurs rapprochées du reste du site — déployé
+
+Remarque du fondateur : les couleurs de l'espace couple semblent différentes du reste. Proposition validée « A, B, C OK » :
+- **A.** Fond du site (halos crème et rosés retirés de `couple/_layout.html.twig`) ; la touche crème et or reste dans la colonne.
+- **B.** Terre cuite gardée pour le bouton principal, la pièce active, les indications « à vous », la colonne, la flamme,
+  les avatars et les plaques des pièces. Vert du site (`--primary`) pour les liens, « Modifier… », les petites étiquettes
+  au-dessus des titres, les icônes de titres, les petits boutons de choix (mots, étapes) et le focus des champs
+  (`_styles`, `dashboard`, `report`, `salon`, `workshop`).
+- **C.** Logo KIINI SAWA (`shared/_logo.html.twig`) en bas de la colonne, au-dessus de « Quitter ».
+
 ## 09/12/2026 — Académie : tests d'import instables, cause trouvée et corrigée — déployé
 
 Symptôme : la suite complète échouait parfois sur `AcademyImportTest` (« un brouillon jamais publié peut être remplacé »)
