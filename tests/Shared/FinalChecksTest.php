@@ -31,11 +31,11 @@ class FinalChecksTest extends WebTestCase
         $client->loginUser($owner);
 
         $mails = fn (int $n) => implode("\n", array_map(fn ($i) => "x$i-".bin2hex(random_bytes(3)).'@example.com', range(1, $n)));
-        $tokenA = $this->token($client, '/organisation?org='.$a->getId(), 'form[action$="/invitations"]');
+        $tokenA = $this->token($client, '/organisation/'.$a->getId().'/invitations', 'form[action$="/invitations"]');
         $client->request('POST', '/organisation/'.$a->getId().'/invitations', ['_csrf_token' => $tokenA, 'emails' => $mails(5)]);
         $this->assertQueuedEmailCount(5);
 
-        $tokenB = $this->token($client, '/organisation?org='.$b->getId(), 'form[action$="/invitations"]');
+        $tokenB = $this->token($client, '/organisation/'.$b->getId().'/invitations', 'form[action$="/invitations"]');
         $client->request('POST', '/organisation/'.$b->getId().'/invitations', ['_csrf_token' => $tokenB, 'emails' => $mails(1)]);
         $this->assertQueuedEmailCount(0);
         $this->assertStringContainsString('Limite quotidienne', implode(' ', $client->getRequest()->getSession()->getFlashBag()->peekAll()['error'] ?? []), 'la 2e organisation du même compte partage le plafond');
@@ -49,7 +49,7 @@ class FinalChecksTest extends WebTestCase
         $org->setSeats(10)->setSeatsValidUntil(new \DateTimeImmutable('+6 months'));
         $this->em()->flush();
         $client->loginUser($owner);
-        $token = $this->token($client, '/organisation?org='.$org->getId(), 'form[action$="/invitations"]');
+        $token = $this->token($client, '/organisation/'.$org->getId().'/invitations', 'form[action$="/invitations"]');
         $client->request('POST', '/organisation/'.$org->getId().'/invitations', ['_csrf_token' => $token, 'emails' => implode("\n", array_map(fn ($i) => "l$i-".bin2hex(random_bytes(3)).'@example.com', range(1, 30)))]);
         $this->assertQueuedEmailCount(30);
     }

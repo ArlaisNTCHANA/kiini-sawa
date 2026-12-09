@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{#
+    Cadre de l'espace organisation (09/12/2026, « A à E OK ») : le menu du site laisse la place à celui de l'organisation
+    (cadre commun shared/space/_nav.html.twig). Couleurs du site. Variables attendues : org, me, memberships.
+#}
+{% block app_nav %}
+{% set route = app.request.attributes.get('_route') %}
+{% set words = org.name|split(' ')|filter(w => w|length > 2 and w|lower not in ['de', 'des', 'du', 'la', 'le', 'les', 'et']) %}
+{% set monogram = (words|length >= 2 ? words|first|first ~ words|slice(1, 1)|first|first : org.name|slice(0, 2))|upper %}
+{% set rooms = [] %}
+{% for r in organisation_rooms(me) %}
+    {% set rooms = rooms|merge([{
+        label: t('organisation.cadre.' ~ r.key, r.label),
+        short: t('organisation.cadre.' ~ r.key ~ '_court', r.short),
+        url: path(r.route, r.params),
+        icon: r.icon,
+        active: route == r.route,
+        hint: r.hint ? {text: t(r.hint.code, r.hint.text, 'text', r.hint.vars), tone: r.hint.tone} : null,
+    }]) %}
+{% endfor %}
+{% set meta = [t('organisation.cadre.role', 'Vous êtes {role}', 'text', {role: me.roleLabel|lower})] %}
+{% if org.licenseValid %}
+    {% set meta = meta|merge([t('organisation.cadre.places', '{n} places sur {total} · jusqu\'au {date}', 'text', {n: org.usedSeats, total: org.seats, date: org.seatsValidUntil|format_date(pattern: 'd MMM y', locale: 'fr')})]) %}
+{% endif %}
+{% include 'shared/space/_nav.html.twig' with {
+    aria: t('organisation.cadre.aria', 'Espace organisation'),
+    home_url: path('app_organisation_index', {org: org.id}),
+    monogram: monogram,
+    name: org.name,
+    tag: org.typeLabel,
+    meta: meta,
+    switcher: memberships|map(m => {label: m.organisation.name, url: path('app_organisation_index', {org: m.organisation.id}), active: m.organisation == org}),
+    switcher_label: t('organisation.cadre.mes_organisations', 'Mes organisations'),
+    rooms: rooms,
+    rooms_label: t('organisation.cadre.pieces', 'Les pièces de l\'organisation'),
+    leave_url: path('app_dashboard'),
+    leave_label: t('organisation.cadre.quitter', 'Quitter l\'espace'),
+    leave_short: t('organisation.cadre.quitter_court', 'Quitter'),
+} only %}
+{% endblock %}

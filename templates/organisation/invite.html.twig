@@ -1,0 +1,46 @@
+{% extends 'organisation/_layout.html.twig' %}
+
+{# Inviter (09/12/2026) : lien d'invitation (copie, WhatsApp), e-mails groupés, changement de lien. Responsables. #}
+{% block title %}{{ t('organisation.inviter.titre', 'Inviter des membres') }} · {{ org.name }}{% endblock %}
+
+{% block body %}
+{% include 'organisation/_styles.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        eyebrow: org.name,
+        icon: 'user-plus',
+        title: t('organisation.inviter.titre', 'Inviter des membres'),
+        lead: t('organisation.inviter.lead', 'Partagez ce lien (WhatsApp, e-mail, annonce au culte…). Chaque personne crée son compte puis rejoint l\'organisation.'),
+    } only %}
+
+    <div class="og-stack">
+        {% if org.licenseValid and not org.hasFreeSeat %}
+            <div class="ks-alert ks-alert--warning"><i data-lucide="users" class="ks-ico" aria-hidden="true"></i>
+                <span>{{ t('organisation.inviter.complet', 'Toutes les places sont prises : une nouvelle personne ne pourra pas rejoindre tant qu\'une place n\'est pas libérée ou ajoutée.') }}</span></div>
+        {% endif %}
+
+        <section class="ks-card og-card">
+            <h2><i data-lucide="link" class="ks-ico" aria-hidden="true"></i> {{ t('organisation.inviter.lien', 'Le lien d\'invitation') }}</h2>
+            <div class="og-row" style="margin-bottom: .5rem;">
+                <input class="ks-input" value="{{ inviteUrl }}" readonly style="flex: 1; min-width: 240px;" onclick="this.select()" aria-label="{{ t('organisation.inviter.lien', 'Le lien d\'invitation') }}">
+                <button type="button" class="ks-btn ks-btn--primary" data-copie="{{ t('organisation.inviter.copie', 'Copié') }}" onclick="navigator.clipboard.writeText({{ inviteUrl|json_encode|e('html_attr') }}); this.textContent = this.dataset.copie">{{ t('organisation.inviter.copier', 'Copier') }}</button>
+                <a class="ks-btn ks-btn--secondary" target="_blank" rel="noopener" href="https://wa.me/?text={{ t('organisation.inviter.whatsapp_texte', 'Rejoins {nom} sur KIINI SAWA pour bâtir ton Plan de Vie : {lien}', 'text', {nom: org.name, lien: inviteUrl})|url_encode }}">WhatsApp</a>
+            </div>
+            <form method="post" action="{{ path('app_organisation_invite', {id: org.id}) }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('org_manage') }}">
+                <button class="ks-btn ks-btn--ghost ks-btn--sm" type="submit" name="action" value="regenerate" onclick="return confirm({{ t('organisation.inviter.confirmer_lien', 'Créer un nouveau lien ? L\'ancien ne fonctionnera plus.')|json_encode|e('html_attr') }})">{{ t('organisation.inviter.changer_lien', 'Changer de lien') }}</button>
+            </form>
+        </section>
+
+        <section class="ks-card og-card">
+            <h2><i data-lucide="mail" class="ks-ico" aria-hidden="true"></i> {{ t('organisation.inviter.emails', 'Par e-mail') }}</h2>
+            <form method="post" action="{{ path('app_organisation_invite', {id: org.id}) }}">
+                <textarea name="emails" class="ks-input" rows="4" style="width: 100%;" placeholder="{{ t('organisation.inviter.emails_aide', 'Collez des adresses e-mail, séparées par des virgules ou des retours à la ligne') }}" aria-label="{{ t('organisation.inviter.emails_label', 'Adresses e-mail') }}"></textarea>
+                <input name="message" class="ks-input" style="width: 100%; margin-top: .5rem;" maxlength="1000" placeholder="{{ t('organisation.inviter.mot', 'Petit mot personnel (facultatif)') }}" aria-label="{{ t('organisation.inviter.mot_label', 'Message') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('org_manage') }}">
+                <div style="margin-top: .75rem;"><button class="ks-btn ks-btn--secondary" type="submit">{{ t('organisation.inviter.envoyer', 'Envoyer les invitations') }}</button></div>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

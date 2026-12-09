@@ -35,48 +35,91 @@ class OrganisationController extends AbstractController
     {
     }
 
+    /**
+     * L'espace organisation est un lieu à part (09/12/2026, « A à E OK ») : un cadre propre (organisation/_layout) et des
+     * pièces : Accueil, Membres, Inviter, Places et paiements, Ma place. Chacun ne voit que les pièces de son rôle.
+     */
     #[Route('/organisation', name: 'app_organisation_index', methods: ['GET'])]
-    public function index(Request $request, Entitlements $entitlements): Response
+    public function index(Request $request): Response
     {
-        $user = $this->user();
-        $memberships = $this->orgs->activeMembershipsOf($user);
+        $memberships = $this->orgs->activeMembershipsOf($this->user());
         if ([] === $memberships) {
             return $this->render('organisation/start.html.twig', [
                 'packs' => $this->orgs->packs(),
                 'types' => Organisation::TYPES,
             ]);
         }
-
         $current = $memberships[0];
         foreach ($memberships as $m) {
             if ($m->getOrganisation()->getId() === $request->query->getInt('org')) {
                 $current = $m;
             }
         }
-        $org = $current->getOrganisation();
-        $members = $this->orgs->visibleMembers($current);
-        $stats = [];
-        foreach ($members as $m) {
-            $stats[$m->getId()] = $this->orgs->stats($m->getUser());
+        $context = $this->frame($current, $memberships);
+        if ($current->isManager() || 'MENTOR' === $current->getRole()) {
+            $stats = $this->statsOf($current);
+            $context += [
+                'stats' => $stats,
+                'summary' => $this->orgs->summary(array_values(array_filter($stats, fn ($k) => $k !== $current->getId(), \ARRAY_FILTER_USE_KEY))),
+                'attention' => $this->attention($current, $stats),
+            ];
+        }
+
+        return $this->render('organisation/dashboard.html.twig', $context);
+    }
+
+    /** Membres : responsables (tous) et accompagnateurs (les membres qui leur sont confiés). */
+    #[Route('/organisation/{id}/membres', name: 'app_organisation_members', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function members(Organisation $org): Response
+    {
+        $me = $this->activeMembership($org);
+        if (!$me->isManager() && 'MENTOR' !== $me->getRole()) {
+            return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+        }
+
+        return $this->render('organisation/members.html.twig', $this->frame($me) + [
+            'members' => $this->orgs->visibleMembers($me),
+            'stats' => $this->statsOf($me),
+            'mentors' => array_filter($org->getActiveMemberships(), fn (Membership $m) => \in_array($m->getRole(), ['MENTOR', 'LEADER', 'OWNER'], true)),
+        ]);
+    }
+
+    #[Route('/organisation/{id}/invitations', name: 'app_organisation_invite_page', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function invitePage(Organisation $org): Response
+    {
+        $me = $this->activeMembership($org);
+        if (!$me->isManager()) {
+            return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+        }
+
+        return $this->render('organisation/invite.html.twig', $this->frame($me) + [
+            'inviteUrl' => $this->generateUrl('app_organisation_join', ['code' => $org->getInviteCode()], UrlGeneratorInterface::ABSOLUTE_URL),
+        ]);
+    }
+
+    #[Route('/organisation/{id}/places', name: 'app_organisation_seats', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function seats(Organisation $org, Entitlements $entitlements): Response
+    {
+        $me = $this->activeMembership($org);
+        if (!$me->isOwner()) {
+            return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
         }
         $orders = $this->em->getRepository(SeatOrder::class)->findBy(['organisation' => $org], ['createdAt' => 'DESC']);
         $config = $entitlements->config();
 
-        return $this->render('organisation/dashboard.html.twig', [
-            'me' => $current,
-            'memberships' => $memberships,
-            'org' => $org,
-            'members' => $members,
-            'stats' => $stats,
-            'summary' => $this->orgs->summary(array_values(array_filter($stats, fn ($k) => $k !== $current->getId(), \ARRAY_FILTER_USE_KEY))),
-            'mentors' => array_filter($org->getActiveMemberships(), fn (Membership $m) => \in_array($m->getRole(), ['MENTOR', 'LEADER', 'OWNER'], true)),
-            'inviteUrl' => $this->generateUrl('app_organisation_join', ['code' => $org->getInviteCode()], UrlGeneratorInterface::ABSOLUTE_URL),
+        return $this->render('organisation/seats.html.twig', $this->frame($me) + [
             'packs' => $this->orgs->packs(),
             'orders' => $orders,
             'pendingOrder' => array_values(array_filter($orders, fn (SeatOrder $o) => $o->isPending()))[0] ?? null,
             'bankInstructions' => $config->getBankTransferInstructions(),
             'mobileMoneyInstructions' => $config->getMobileMoneyInstructions(),
         ]);
+    }
+
+    #[Route('/organisation/{id}/moi', name: 'app_organisation_me', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function mePage(Organisation $org): Response
+    {
+        return $this->render('organisation/me.html.twig', $this->frame($this->activeMembership($org)));
     }
 
     #[Route('/organisation/creer', name: 'app_organisation_create', methods: ['POST'])]
@@ -154,18 +197,18 @@ class OrganisationController extends AbstractController
                 $mentor->setRole('MENTOR');
             }
             $member->setMentor($mentor === $member ? null : $mentor);
-            $this->addFlash('success', $mentor ? $member->getUser()->getDisplayName().' est confié(e) à '.$mentor->getUser()->getDisplayName().'.' : 'Accompagnateur retiré.');
+            $this->addFlash('success', $mentor ? $mentor->getUser()->getDisplayName().' accompagne maintenant '.$member->getUser()->getDisplayName().'.' : 'Accompagnateur retiré.');
         } elseif ('remove' === $action) {
             try {
                 $this->orgs->leave($member);
-                $this->addFlash('success', $member->getUser()->getDisplayName().' a été retiré(e) de l\'organisation. Sa place est libérée ; ses données personnelles restent les siennes.');
+                $this->addFlash('success', $member->getUser()->getDisplayName().' ne fait plus partie de l\'organisation. Sa place est libérée ; ses données personnelles restent les siennes.');
             } catch (\DomainException $e) {
                 $this->addFlash('error', $e->getMessage());
             }
         }
         $this->em->flush();
 
-        return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+        return $this->redirectToRoute('app_organisation_members', ['id' => $org->getId()]);
     }
 
     /** Le membre choisit de partager (ou non) ses plans, ou quitte l'organisation. */
@@ -191,7 +234,7 @@ class OrganisationController extends AbstractController
             $this->addFlash('success', $me->isSharePlans() ? 'Vos responsables et votre accompagnateur peuvent lire vos plans (jamais votre journal).' : 'Vos plans ne sont plus partagés.');
         }
 
-        return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+        return $this->redirectToRoute('app_organisation_me', ['id' => $org->getId()]);
     }
 
     /** Lecture seule des plans d'un membre, avec son consentement. */
@@ -208,7 +251,7 @@ class OrganisationController extends AbstractController
         return $this->render('plan_de_vie/visualize.html.twig', $data + [
             'variant' => 'SHARED',
             'ownerName' => $member->getUser()->getDisplayName(),
-            'backUrl' => $this->generateUrl('app_organisation_index', ['org' => $org->getId()]),
+            'backUrl' => $this->generateUrl('app_organisation_members', ['id' => $org->getId()]),
         ]);
     }
 
@@ -221,7 +264,7 @@ class OrganisationController extends AbstractController
             $this->em->flush();
             $this->addFlash('success', 'Nouveau lien d\'invitation créé : l\'ancien ne fonctionne plus.');
 
-            return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+            return $this->redirectToRoute('app_organisation_invite_page', ['id' => $org->getId()]);
         }
 
         $emails = array_unique(array_filter(array_map(fn ($e) => mb_strtolower(trim($e)), preg_split('/[\s,;]+/', $request->request->getString('emails')))));
@@ -235,7 +278,7 @@ class OrganisationController extends AbstractController
                 ? 'Limite quotidienne d\'invitations atteinte (100 par jour). Réessayez demain, ou partagez le lien d\'invitation.'
                 : 'Limite quotidienne d\'invitations atteinte (5 par jour sans places). Partagez le lien d\'invitation, ou choisissez un pack de places.');
 
-            return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+            return $this->redirectToRoute('app_organisation_invite_page', ['id' => $org->getId()]);
         }
         $url = $this->generateUrl('app_organisation_join', ['code' => $org->getInviteCode()], UrlGeneratorInterface::ABSOLUTE_URL);
         foreach ($valid as $email) {
@@ -247,7 +290,7 @@ class OrganisationController extends AbstractController
         $ignored = \count($emails) - \count($valid);
         $this->addFlash('success', sprintf('%d invitation(s) envoyée(s).', \count($valid)).($ignored ? sprintf(' %d adresse(s) ignorée(s) car invalides.', $ignored) : ''));
 
-        return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+        return $this->redirectToRoute('app_organisation_invite_page', ['id' => $org->getId()]);
     }
 
     #[Route('/organisation/{id}/places', name: 'app_organisation_order', requirements: ['id' => '\d+'], methods: ['POST'])]
@@ -261,7 +304,7 @@ class OrganisationController extends AbstractController
         if ('' === $reference) {
             $this->addFlash('error', 'Indiquez la référence de votre paiement pour que nous puissions le retrouver.');
 
-            return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+            return $this->redirectToRoute('app_organisation_seats', ['id' => $org->getId()]);
         }
         try {
             $o = $this->orgs->declareOrder($org, $this->user(), (int) $request->request->getString('seats'), $request->request->getString('currency'), $request->request->getString('method'), $reference);
@@ -270,7 +313,7 @@ class OrganisationController extends AbstractController
             $this->addFlash('error', 'Pack, devise ou moyen de paiement invalide.');
         }
 
-        return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
+        return $this->redirectToRoute('app_organisation_seats', ['id' => $org->getId()]);
     }
 
     #[Route('/organisation/{id}/recu/{orderId}', name: 'app_organisation_receipt', requirements: ['id' => '\d+', 'orderId' => '\d+'], methods: ['GET'])]
@@ -289,6 +332,60 @@ class OrganisationController extends AbstractController
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, 'recu-'.$order->getReceiptNumber().'.pdf'),
         ]);
+    }
+
+    /** Ce que le cadre de l'espace affiche sur chaque pièce. */
+    private function frame(Membership $me, ?array $memberships = null): array
+    {
+        return [
+            'me' => $me,
+            'org' => $me->getOrganisation(),
+            'memberships' => $memberships ?? $this->orgs->activeMembershipsOf($this->user()),
+        ];
+    }
+
+    private function activeMembership(Organisation $org): Membership
+    {
+        $me = $this->orgs->membershipOf($this->user(), $org);
+        if (!$me?->isActive()) {
+            throw $this->createNotFoundException();
+        }
+
+        return $me;
+    }
+
+    /** @return array<int, array> indicateurs d'engagement des membres visibles, par appartenance */
+    private function statsOf(Membership $me): array
+    {
+        $stats = [];
+        foreach ($this->orgs->visibleMembers($me) as $m) {
+            $stats[$m->getId()] = $this->orgs->stats($m->getUser());
+        }
+
+        return $stats;
+    }
+
+    /**
+     * « À regarder » de l'accueil : membres pas encore démarrés, puis inactifs cette semaine (soi-même exclu).
+     *
+     * @return array{notStarted: list<Membership>, inactive: list<Membership>}
+     */
+    private function attention(Membership $me, array $stats): array
+    {
+        $out = ['notStarted' => [], 'inactive' => []];
+        foreach ($this->orgs->visibleMembers($me) as $m) {
+            $s = $stats[$m->getId()] ?? null;
+            if ($m === $me || null === $s) {
+                continue;
+            }
+            if (!$s['onboarded']) {
+                $out['notStarted'][] = $m;
+            } elseif (!$s['activeThisWeek']) {
+                $out['inactive'][] = $m;
+            }
+        }
+
+        return $out;
     }
 
     private function managerOf(Organisation $org, Request $request): Membership

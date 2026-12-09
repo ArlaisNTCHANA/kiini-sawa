@@ -1,0 +1,16 @@
+{# Styles propres aux pièces de l'espace organisation (couleurs : variables de la palette seulement). #}
+<style>
+    .og-stack { display: flex; flex-direction: column; gap: 1.25rem; }
+    .og-card h2 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; margin-bottom: .6rem; display: flex; align-items: center; gap: .5rem; }
+    .og-card h2 .ks-ico { color: var(--primary); width: 18px; height: 18px; }
+    .og-mini { font-size: .8rem; color: var(--fg-muted); }
+    .og-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .og-names { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .2rem; }
+    .og-split { display: grid; gap: 1.25rem; }
+    @media (min-width: 900px) and (max-width: 1023px), (min-width: 1200px) { .og-split { grid-template-columns: 1.2fr 1fr; align-items: start; } }
+    .og-inline { display: flex; gap: .3rem; margin-bottom: .3rem; }
+    .og-amount { font-size: 1.1rem; margin: .25rem 0 .75rem; }
+    .og-howto { white-space: pre-line; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--r-md); padding: .9rem; font-size: .9rem; margin-bottom: .75rem; }
+    .og-choice[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .og-pending { border-left: 4px solid var(--warning); padding-left: .75rem; }
+</style>

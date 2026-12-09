@@ -20,6 +20,26 @@ chaque membre devient PRO, les responsables suivent l'engagement, les accompagna
 3. Le membre rejoint en choisissant de partager ou non ses plans. Avec une licence valide, il est PRO.
 4. Le responsable principal commande un pack et déclare son paiement ; l'administrateur valide dans `/admin/paiements` ; un reçu est émis (numérotation commune aux abonnements).
 
+## L'espace organisation (09/12/2026)
+
+Une fois l'organisation créée ou rejointe, `/organisation` ouvre un **espace à part** : le menu du site laisse la place
+à une colonne à gauche sur ordinateur (médaillon aux initiales, nom, type, rôle, places utilisées, changement
+d'organisation si l'on en a plusieurs, pièces, logo, « Quitter l'espace » vers Aujourd'hui) et à une barre du bas sur
+téléphone. Couleurs du site (vert, touche d'or). Cadre commun réutilisable : `templates/shared/space/_nav.html.twig`.
+
+| Pièce | Route | Qui la voit |
+|---|---|---|
+| Accueil | `/organisation?org=ID` (`app_organisation_index`) | tout le monde ; indicateurs et « À regarder » pour responsables et accompagnateurs |
+| Membres | `/organisation/ID/membres` | responsables (tous les membres), accompagnateurs (leurs membres) |
+| Inviter | `/organisation/ID/invitations` (GET) | responsables |
+| Places et paiements | `/organisation/ID/places` (GET) | responsable principal |
+| Ma place | `/organisation/ID/moi` (GET) | tout le monde |
+
+Une pièce non permise ramène à l'accueil ; une organisation dont on n'est pas membre répond 404. Chaque action (POST)
+ramène à sa pièce. Ce qui attend dans chaque pièce (« Plus de place libre », « Commande en vérification », « À
+renouveler avant le… », « Places non actives »…) : `OrganisationNavigation::rooms()` (fonction Twig
+`organisation_rooms`), textes `organisation.cadre.indice.*`. Tous les textes passent par `t('organisation.…')`.
+
 ## Dans le code
 
 - `OrganisationService` : création, `join()` (contrôle des places), `leave()`, `canSee()`, `canReadPlans()`, `stats()` (aucun contenu personnel), packs et commandes.

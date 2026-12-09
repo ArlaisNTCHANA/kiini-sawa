@@ -46,7 +46,7 @@ class AntiSpamTest extends WebTestCase
         $client = static::createClient();
         [$orgId, $owner] = $this->org(false);
         $client->loginUser($owner);
-        $token = $this->token($client, '/organisation?org='.$orgId, 'form[action$="/invitations"]');
+        $token = $this->token($client, '/organisation/'.$orgId.'/invitations', 'form[action$="/invitations"]');
 
         $client->request('POST', "/organisation/$orgId/invitations", ['_csrf_token' => $token, 'emails' => $this->emails(5)]);
         $this->assertQueuedEmailCount(5);
@@ -63,7 +63,7 @@ class AntiSpamTest extends WebTestCase
         $client = static::createClient();
         [$orgId, $owner] = $this->org(false);
         $client->loginUser($owner);
-        $token = $this->token($client, '/organisation?org='.$orgId, 'form[action$="/invitations"]');
+        $token = $this->token($client, '/organisation/'.$orgId.'/invitations', 'form[action$="/invitations"]');
         $client->request('POST', "/organisation/$orgId/invitations", ['_csrf_token' => $token, 'emails' => $this->emails(50)]);
         $this->assertQueuedEmailCount(0);
     }
@@ -73,7 +73,7 @@ class AntiSpamTest extends WebTestCase
         $client = static::createClient();
         [$orgId, $owner] = $this->org(true);
         $client->loginUser($owner);
-        $token = $this->token($client, '/organisation?org='.$orgId, 'form[action$="/invitations"]');
+        $token = $this->token($client, '/organisation/'.$orgId.'/invitations', 'form[action$="/invitations"]');
         $client->request('POST', "/organisation/$orgId/invitations", ['_csrf_token' => $token, 'emails' => $this->emails(40)]);
         $this->assertQueuedEmailCount(40);
     }

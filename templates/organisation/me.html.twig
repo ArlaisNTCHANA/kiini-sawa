@@ -1,0 +1,32 @@
+{% extends 'organisation/_layout.html.twig' %}
+
+{# Ma place (09/12/2026) : accompagnateur, partage des plans (consentement, retirable), quitter l'organisation. #}
+{% block title %}{{ t('organisation.cadre.moi', 'Ma place') }} · {{ org.name }}{% endblock %}
+
+{% block body %}
+{% include 'organisation/_styles.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        eyebrow: org.name,
+        icon: 'user-round',
+        title: t('organisation.moi.titre', 'Ma place dans {nom}', 'text', {nom: org.name}),
+        lead: t('organisation.moi.lead', 'Vous êtes {role}. Vous choisissez ce que vous partagez, et pouvez changer d\'avis à tout moment.', 'text', {role: me.roleLabel|lower}),
+    } only %}
+
+    <section class="ks-card og-card">
+        {% if me.mentor %}<p style="margin-bottom: .9rem;">{{ t('organisation.moi.accompagnateur', 'Votre accompagnateur : {prenom}.', 'text', {prenom: me.mentor.user.displayName}) }}</p>{% endif %}
+        <form method="post" action="{{ path('app_organisation_self', {id: org.id}) }}">
+            <label style="display: flex; gap: .6rem; align-items: flex-start; cursor: pointer;">
+                <input type="checkbox" name="sharePlans" value="1" {{ me.sharePlans ? 'checked' }} style="margin-top: .3rem; accent-color: var(--primary);">
+                <span>{{ me.mentor ? t('organisation.moi.partager_avec_accompagnateur', 'Je partage mes plans (lecture seule) avec les responsables et mon accompagnateur.') : t('organisation.moi.partager', 'Je partage mes plans (lecture seule) avec les responsables.') }}<br>
+                    <span class="og-mini">{{ t('organisation.moi.journal', 'Votre journal reste toujours privé. Vous pouvez changer d\'avis à tout moment.') }}</span></span>
+            </label>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('org_self') }}">
+            <div class="og-row" style="margin-top: 1rem;">
+                <button class="ks-btn ks-btn--primary" type="submit">{{ t('organisation.moi.enregistrer', 'Enregistrer') }}</button>
+                <button class="ks-btn ks-btn--ghost" type="submit" name="action" value="leave" onclick="return confirm({{ t('organisation.moi.confirmer_quitter', 'Quitter {nom} ?', 'text', {nom: org.name})|json_encode|e('html_attr') }})">{{ t('organisation.moi.quitter', 'Quitter l\'organisation') }}</button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

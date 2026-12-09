@@ -1,0 +1,130 @@
+{#
+    Cadre d'un « espace à part » (09/12/2026) : remplace le menu du site, comme l'administration ou l'espace couple.
+    Ordinateur : colonne à gauche (#ks-top-nav, même identifiant que le menu du site pour profiter de son placement).
+    Téléphone : bandeau du haut et barre du bas (#ks-bottom-nav).
+    S'inclut dans le bloc app_nav d'une page qui étend base.html.twig. Paramètres :
+      aria        : nom de la zone (« Espace organisation »)
+      home_url    : lien du nom, en haut
+      monogram    : initiales affichées dans le médaillon
+      name, tag   : nom de l'espace, et sa petite étiquette (type, rôle…)
+      meta        : lignes discrètes sous le nom (liste de textes)
+      switcher    : autres espaces du même genre [{label, url, active}] (facultatif)
+      rooms       : [{label, short, url, icon, active, hint: {text, tone: 'action'|'calm'} ou null}]
+      leave_url, leave_label, leave_short
+    Couleur d'accent : variable --sp-accent (vert du site par défaut).
+#}
+<style>
+    :root { --sp-accent: var(--primary); --sp-accent-soft: var(--primary-soft); }
+    @media (min-width: 1024px) {
+        #ks-top-nav.sp-side {
+            top: 0; bottom: 0; left: 0; right: auto;
+            width: 17rem; height: 100vh;
+            flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0;
+            padding: 1.75rem 1rem 1.25rem !important;
+            overflow-y: auto;
+            background: radial-gradient(22rem 16rem at 50% 0%, color-mix(in srgb, var(--gold-soft) 85%, transparent), transparent 75%), var(--card-bg);
+            border-bottom: 0;
+            border-right: 1px solid var(--border);
+            box-shadow: 6px 0 28px -20px color-mix(in srgb, var(--primary) 30%, transparent);
+        }
+        body .ks-main { padding-top: 0; margin-left: 17rem; }
+    }
+    .sp-who { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5rem; text-decoration: none; color: inherit; }
+    .sp-mono {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 4.25rem; height: 4.25rem; border-radius: 50%;
+        background: var(--sp-accent-soft); color: var(--sp-accent);
+        font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; letter-spacing: .02em;
+        box-shadow: 0 0 0 3px var(--card-bg), 0 0 0 4.5px color-mix(in srgb, var(--gold) 55%, transparent);
+    }
+    .sp-mono--sm { width: 2.4rem; height: 2.4rem; font-size: .95rem; box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 3px color-mix(in srgb, var(--gold) 55%, transparent); }
+    .sp-who strong { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; line-height: 1.25; color: var(--fg); }
+    .sp-tag { font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+    .sp-meta { margin: .45rem 0 0; text-align: center; font-size: .76rem; color: var(--fg-muted); line-height: 1.5; }
+    .sp-switch { margin: .75rem 0 0; display: flex; flex-direction: column; gap: .15rem; }
+    .sp-switch a { font-size: .78rem; color: var(--fg-muted); text-decoration: none; padding: .3rem .6rem; border-radius: var(--r-md); }
+    .sp-switch a:hover { background: var(--bg-alt); color: var(--fg); }
+    .sp-switch a.is-active { color: var(--sp-accent); font-weight: 600; }
+    .sp-rule { display: block; height: 1px; margin: 1.2rem .5rem 1rem; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 70%, transparent), transparent); }
+    .sp-rooms { display: flex; flex-direction: column; gap: .2rem; }
+    .sp-room { display: flex; align-items: center; gap: .75rem; padding: .62rem .8rem; border-radius: var(--r-md); text-decoration: none; color: var(--fg-light); transition: background .2s var(--ease), color .2s var(--ease); }
+    .sp-room > svg, .sp-room > .ks-ico { width: 18px; height: 18px; flex: none; opacity: .8; }
+    .sp-room__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .sp-room__name { font-size: .92rem; font-weight: 500; }
+    .sp-room__hint { font-size: .72rem; color: var(--fg-muted); margin-top: .1rem; }
+    .sp-room__hint.is-action { color: var(--accent); font-weight: 600; }
+    .sp-room__hint.is-action::before { content: ""; display: inline-block; width: .4rem; height: .4rem; margin-right: .35rem; border-radius: 50%; background: var(--gold); vertical-align: .08rem; }
+    .sp-room:hover { background: var(--sp-accent-soft); color: var(--sp-accent); }
+    .sp-room.is-active { background: var(--sp-accent); color: var(--card-bg); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sp-accent) 50%, transparent); }
+    .sp-room.is-active > svg { opacity: 1; }
+    .sp-room.is-active .sp-room__name { font-weight: 600; }
+    .sp-room.is-active .sp-room__hint { color: color-mix(in srgb, var(--card-bg) 85%, transparent); }
+    .sp-room.is-active .sp-room__hint.is-action::before { background: var(--card-bg); }
+    .sp-foot { margin-top: auto; padding-top: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: .9rem; }
+    .sp-brand { opacity: .75; transform: scale(.85); }
+    .sp-leave {
+        display: inline-flex; align-items: center; gap: .42rem; padding: .48rem .95rem; border-radius: var(--r-full);
+        border: 1px solid var(--border); text-decoration: none; color: var(--fg-muted); font-size: .82rem; font-weight: 600; white-space: nowrap;
+        background: var(--card-bg); transition: border-color .2s var(--ease), color .2s var(--ease);
+    }
+    .sp-leave:hover { border-color: var(--sp-accent); color: var(--sp-accent); }
+    .sp-leave svg { width: 14px; height: 14px; }
+    .sp-mobile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 1.1rem; background: var(--card-bg); border-bottom: 1px solid var(--border); }
+    .sp-mobile .sp-who { flex-direction: row; text-align: left; gap: .65rem; min-width: 0; }
+    .sp-mobile .sp-who strong { font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sp-mobile__names { display: flex; flex-direction: column; min-width: 0; }
+    @media (min-width: 1024px) { .sp-mobile { display: none; } }
+    #ks-bottom-nav.sp-bottom .pill-item { position: relative; }
+    #ks-bottom-nav.sp-bottom .pill-item.active { background: var(--sp-accent); color: var(--card-bg); }
+    #ks-bottom-nav.sp-bottom .pill-item.active svg { color: var(--card-bg); }
+    .sp-dot { position: absolute; top: .3rem; right: calc(50% - 1rem); width: .5rem; height: .5rem; border-radius: 50%; background: var(--gold); border: 2px solid var(--card-bg); }
+</style>
+
+<header id="ks-top-nav" class="sp-side" aria-label="{{ aria }}">
+    <a href="{{ home_url }}" class="sp-who">
+        <span class="sp-mono" aria-hidden="true">{{ monogram }}</span>
+        <strong>{{ name }}</strong>
+        {% if tag %}<span class="sp-tag">{{ tag }}</span>{% endif %}
+    </a>
+    {% for line in meta|default([]) %}<p class="sp-meta">{{ line }}</p>{% endfor %}
+    {% if switcher|default([])|length > 1 %}
+        <nav class="sp-switch" aria-label="{{ switcher_label }}">
+            {% for s in switcher %}<a href="{{ s.url }}" class="{{ s.active ? 'is-active' }}" {{ s.active ? 'aria-current="true"' }}>{{ s.label }}</a>{% endfor %}
+        </nav>
+    {% endif %}
+    <span class="sp-rule" aria-hidden="true"></span>
+    <nav class="sp-rooms" aria-label="{{ rooms_label }}">
+        {% for r in rooms %}
+            <a href="{{ r.url }}" class="sp-room{{ r.active ? ' is-active' }}" {{ r.active ? 'aria-current="page"' }}>
+                <i data-lucide="{{ r.icon }}" aria-hidden="true"></i>
+                <span class="sp-room__text">
+                    <span class="sp-room__name">{{ r.label }}</span>
+                    {% if r.hint %}<span class="sp-room__hint{{ r.hint.tone == 'action' ? ' is-action' }}">{{ r.hint.text }}</span>{% endif %}
+                </span>
+            </a>
+        {% endfor %}
+    </nav>
+    <div class="sp-foot">
+        <span class="sp-brand">{% include 'shared/_logo.html.twig' only %}</span>
+        <a href="{{ leave_url }}" class="sp-leave"><i data-lucide="log-out" aria-hidden="true"></i> {{ leave_label }}</a>
+    </div>
+</header>
+
+<div class="sp-mobile">
+    <a href="{{ home_url }}" class="sp-who">
+        <span class="sp-mono sp-mono--sm" aria-hidden="true">{{ monogram }}</span>
+        <span class="sp-mobile__names"><strong>{{ name }}</strong>{% if tag %}<span class="sp-tag">{{ tag }}</span>{% endif %}</span>
+    </a>
+    <a href="{{ leave_url }}" class="sp-leave" aria-label="{{ leave_label }}"><i data-lucide="log-out" aria-hidden="true"></i> {{ leave_short }}</a>
+</div>
+<nav id="ks-bottom-nav" class="sp-bottom" aria-label="{{ rooms_label }}"
+     style="position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: var(--card-bg); border: 1px solid var(--border);
+            box-shadow: var(--card-shadow-hover); border-radius: var(--r-full); padding: 0.375rem 0.5rem; z-index: 100; width: calc(100% - 2rem); max-width: 420px; align-items: center; gap: 2px;">
+    {% for r in rooms|slice(0, 5) %}
+        <a href="{{ r.url }}" class="pill-item{{ r.active ? ' active' }}" aria-label="{{ r.label }}{{ r.hint ? ' : ' ~ r.hint.text }}" {{ r.active ? 'aria-current="page"' }}>
+            {% if r.hint and r.hint.tone == 'action' and not r.active %}<span class="sp-dot" aria-hidden="true"></span>{% endif %}
+            <i data-lucide="{{ r.icon }}" aria-hidden="true" style="width:20px;height:20px;"></i>
+            <span class="pill-label">{{ r.short }}</span>
+        </a>
+    {% endfor %}
+</nav>

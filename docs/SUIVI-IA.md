@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 09/12/2026 — Espace organisation : un espace à part, découpé en pièces — pas encore déployé
+Accord du fondateur : « A à E OK » (le logo de l'organisation, F, n'est pas retenu).
+- **Cadre** : `templates/organisation/_layout.html.twig` sur le cadre commun `templates/shared/space/_nav.html.twig`
+  (réutilisable, prévu ensuite pour l'Académie, accord du fondateur le 09/12/2026).
+- **Pièces** (une page chacune, selon le rôle) : Accueil (`dashboard.html.twig`, avec « À regarder » : membres pas
+  démarrés / inactifs cette semaine), Membres (`members`), Inviter (`invite`), Places et paiements (`seats`), Ma place
+  (`me`). Routes GET ajoutées dans `OrganisationController` ; les POST ramènent à leur pièce. Aucune fonction retirée.
+- **Indications vivantes** : `src/Organisation/Service/OrganisationNavigation.php` + `Twig/OrganisationNavigationExtension`.
+- **Nettoyage** : textes par `t('organisation.…')`, plus de couleur en dur (#DCFCE7, #166534, #fff), deux messages
+  rendus neutres (« confié(e) », « retiré(e) »).
+- Tests : `OrganisationTest::testOrganisationSpaceHasItsOwnFrameAndRoomsByRole` ; deux tests lisent désormais le jeton
+  dans la bonne pièce. Docs : `docs/modules/organisation.md`, `docs/design.md`.
+- Piège : `start.html.twig` (pas encore d'organisation) garde le menu du site, c'est voulu.
+
 ## 09/12/2026 — Espace couple : couleurs rapprochées du reste du site — déployé
 
 Remarque du fondateur : les couleurs de l'espace couple semblent différentes du reste. Proposition validée « A, B, C OK » :

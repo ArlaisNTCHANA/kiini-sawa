@@ -144,12 +144,69 @@ class OrganisationTest extends WebTestCase
         $this->assertSelectorTextContains('main', 'Ma place dans');
     }
 
+    public function testOrganisationSpaceHasItsOwnFrameAndRoomsByRole(): void
+    {
+        [$org, $owner] = $this->licensed(2);
+        $member = $this->createUser();
+        $m = $this->orgs()->join($member, $org, false);
+        $this->em()->flush();
+        $id = $org->getId();
+
+        // Responsable principal : les cinq pièces, le cadre de l'espace à la place du menu du site
+        $this->client->loginUser($owner);
+        $this->client->request('GET', '/organisation');
+        $this->assertSelectorExists('#ks-top-nav.sp-side');
+        $this->assertSelectorTextContains('#ks-top-nav', 'Quitter l\'espace');
+        $rooms = $this->client->getCrawler()->filter('#ks-top-nav .sp-rooms')->text();
+        foreach (['Accueil', 'Membres', 'Inviter', 'Places et paiements', 'Ma place'] as $room) {
+            $this->assertStringContainsString($room, $rooms);
+        }
+        $this->assertStringContainsString('Plus de place libre', $rooms, '2 places, 2 occupées');
+        $this->assertSelectorTextContains('main', 'Pas encore démarré');
+        foreach (["/organisation/$id/membres", "/organisation/$id/invitations", "/organisation/$id/places", "/organisation/$id/moi"] as $url) {
+            $this->client->request('GET', $url);
+            $this->assertResponseIsSuccessful($url);
+            $this->assertSelectorExists('main h1.ks-header__title', $url);
+        }
+
+        // Une action ramène à sa pièce
+        $this->client->request('POST', "/organisation/$id/membre/{$m->getId()}", ['action' => 'role', 'role' => 'MENTOR', '_csrf_token' => \App\Tests\Support\FixedCsrfTokenManager::VALUE]);
+        $this->assertResponseRedirects("/organisation/$id/membres");
+
+        // Simple membre : Accueil et Ma place seulement ; les autres pièces le ramènent à l'accueil
+        $other = $this->createUser();
+        $org = $this->em()->find(Organisation::class, $id);
+        $org->setSeats(5);
+        $this->orgs()->join($other, $org, false);
+        $this->em()->flush();
+        $this->client->loginUser($other);
+        $this->client->request('GET', '/organisation');
+        $rooms = $this->client->getCrawler()->filter('#ks-top-nav .sp-rooms')->text();
+        $this->assertStringContainsString('Ma place', $rooms);
+        $this->assertStringNotContainsString('Inviter', $rooms);
+        $this->assertStringNotContainsString('Places', $rooms);
+        $this->client->request('GET', "/organisation/$id/places");
+        $this->assertResponseRedirects("/organisation?org=$id");
+        $this->client->request('POST', "/organisation/$id/moi", ['sharePlans' => '1', '_csrf_token' => \App\Tests\Support\FixedCsrfTokenManager::VALUE]);
+        $this->assertResponseRedirects("/organisation/$id/moi");
+
+        // Quelqu'un d'extérieur : rien
+        $this->client->loginUser($this->createUser());
+        $this->client->request('GET', "/organisation/$id/moi");
+        $this->assertResponseStatusCodeSame(404);
+
+        // Le reste du site garde son menu
+        $this->client->loginUser($owner);
+        $this->client->request('GET', '/abonnement');
+        $this->assertSelectorNotExists('.sp-side');
+    }
+
     public function testSeatOrderValidatedByAdmin(): void
     {
         $owner = $this->createUser();
         $org = $this->orgs()->create($owner, 'Association Test '.uniqid(), 'ASSOCIATION');
         $this->client->loginUser($owner);
-        $crawler = $this->client->request('GET', '/organisation');
+        $crawler = $this->client->request('GET', "/organisation/{$org->getId()}/places");
         $token = $crawler->filter('form[action$="/places"] input[name=_csrf_token]')->attr('value');
         $reference = 'VIR-ORG-'.uniqid();
         $this->client->request('POST', "/organisation/{$org->getId()}/places", ['seats' => 25, 'currency' => 'XAF', 'method' => 'BANK_TRANSFER', 'reference' => $reference, '_csrf_token' => $token]);
@@ -180,7 +237,7 @@ class OrganisationTest extends WebTestCase
         $member = $this->createUser();
         $m = $this->orgs()->join($member, $org, false);
         $this->client->loginUser($member);
-        $crawler = $this->client->request('GET', '/organisation');
+        $crawler = $this->client->request('GET', "/organisation/{$org->getId()}/moi");
         $token = $crawler->filter('input[name=_csrf_token]')->first()->attr('value');
         $this->client->request('POST', "/organisation/{$org->getId()}/membre/{$m->getId()}", ['action' => 'role', 'role' => 'OWNER', '_csrf_token' => $token]);
         $this->assertResponseStatusCodeSame(403);
