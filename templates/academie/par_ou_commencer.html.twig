@@ -1,6 +1,5 @@
-{% extends 'base.html.twig' %}
+{% extends 'academie/_layout.html.twig' %}
 {% block title %}{{ t('academie.commencer.titre', 'Par où commencer ?') }}{% endblock %}
-{% block stylesheets %}{{ parent() }}{% include 'academie/_styles.html.twig' %}{% endblock %}
 {% block body %}
 <div class="ks-page" data-par-ou-commencer>
     {% include 'shared/_page_header.html.twig' with {

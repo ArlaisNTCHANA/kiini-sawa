@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{#
+    Cadre de l'Académie (09/12/2026, « A à E OK »), sur le cadre commun shared/space/_nav.html.twig.
+    - Hors parcours : pièces Mes parcours, Tous les parcours, Par où commencer, avec ce qui y attend.
+    - Dans un parcours (variable course) : mode leçon, la colonne devient le sommaire du parcours ; couleur de son plan.
+    Variables facultatives : course, enrollment, lesson, previous, next.
+#}
+{% block stylesheets %}{{ parent() }}{% include 'academie/_styles.html.twig' %}{% endblock %}
+
+{% block app_nav %}
+{% set route = app.request.attributes.get('_route') %}
+{% set common = {
+    aria: t('academie.cadre.aria', 'Espace de l\'Académie'),
+    rooms_label: t('academie.cadre.pieces', 'Les pièces de l\'Académie'),
+    leave_url: path('app_dashboard'),
+    leave_label: t('academie.cadre.quitter', 'Quitter l\'Académie'),
+    leave_short: t('academie.cadre.quitter_court', 'Quitter'),
+    monogram: 'A',
+} %}
+{% if course is defined and course %}
+    {# ── Mode leçon : le sommaire du parcours ── #}
+    {% set look = academie_apparence(course.place) %}
+    {% set e = enrollment|default(null) %}
+    {% set current = lesson|default(null) %}
+    {% set journey = course.planJourney %}
+    {% set outline = [] %}
+    {% for group in academie_sommaire(course, e, current) %}
+        {% set items = [] %}
+        {% for it in group.lessons %}
+            {% set items = items|merge([{
+                label: it.lesson.title,
+                url: it.open ? path('app_academie_lesson', {slug: course.slug, lessonSlug: it.lesson.slug}) : null,
+                state: it.state,
+                meta: it.state == 'done' ? t('academie.cadre.faite', 'Faite') : (it.state == 'here' ? t('academie.cadre.ici', 'Vous êtes ici') : (it.state == 'locked' ? t('academie.cadre.pro', 'Avec PRO') : t('academie.cadre.minutes', '{n} min', 'text', {n: it.lesson.durationMinutes}))),
+            }]) %}
+        {% endfor %}
+        {% set outline = outline|merge([{title: group.title, items: items}]) %}
+    {% endfor %}
+    {% set p = e ? e.progress : null %}
+    {% set pace = academie_rythme(e) %}
+    {% set upcoming = e ? e.nextLesson : (course.lessons(true)|first ?: null) %}
+    {% set prev = previous|default(null) %}
+    {% set nxt = next|default(null) ?: (current ? null : upcoming) %}
+    {% set bottom = [
+        prev
+            ? {label: t('academie.cadre.precedente', 'Séance précédente'), short: t('academie.cadre.precedente_court', 'Précédente'), url: path('app_academie_lesson', {slug: course.slug, lessonSlug: prev.slug}), icon: 'arrow-left', active: false, hint: null}
+            : {label: t('academie.cadre.mes_parcours', 'Mes parcours'), short: t('academie.cadre.academie_court', 'Académie'), url: path('app_academie_mine'), icon: 'graduation-cap', active: false, hint: null},
+        {label: t('academie.cadre.sommaire', 'Sommaire du parcours'), short: t('academie.cadre.sommaire_court', 'Sommaire'), url: path('app_academie_course', {slug: course.slug}), icon: 'list', active: route == 'app_academie_course', hint: null},
+    ] %}
+    {% if nxt %}
+        {% set bottom = bottom|merge([{label: current ? t('academie.cadre.suivante', 'Séance suivante') : t('academie.cadre.reprendre', 'Reprendre'), short: current ? t('academie.cadre.suivante_court', 'Suivante') : t('academie.cadre.reprendre', 'Reprendre'), url: path('app_academie_lesson', {slug: course.slug, lessonSlug: nxt.slug}), icon: 'arrow-right', active: false, hint: pace.due and not current ? {text: t(pace.hint.code, pace.hint.text, 'text', pace.hint.vars), tone: 'action'} : null}]) %}
+    {% endif %}
+    {% include 'shared/space/_nav.html.twig' with common|merge({
+        back: {url: path('app_academie_mine'), label: t('academie.cadre.retour', 'L\'Académie')},
+        home_url: path('app_academie_course', {slug: course.slug}),
+        icon: look.icon,
+        accent: look.color,
+        accent_soft: look.soft,
+        name: course.title,
+        tag: academie_lieu(course.place),
+        meta: pace.hint ? [t(pace.hint.code, pace.hint.text, 'text', pace.hint.vars)] : [],
+        progress: p ? {percent: p.percent, text: journey ? t('academie.cadre.avancee_seances', '{done} sur {total} séances faites', 'text', {done: p.done, total: p.total}) : t('academie.cadre.avancee_lecons', '{done} sur {total} leçons faites', 'text', {done: p.done, total: p.total})} : null,
+        rooms: [],
+        outline: outline,
+        outline_label: t('academie.cadre.sommaire', 'Sommaire du parcours'),
+        bottom: bottom,
+    }) only %}
+{% else %}
+    {# ── Hors parcours : les pièces de l'Académie ── #}
+    {% set rooms = [] %}
+    {% for r in academie_pieces() %}
+        {% set rooms = rooms|merge([{
+            label: t('academie.cadre.' ~ r.key, r.label),
+            short: t('academie.cadre.' ~ r.key ~ '_court', r.short),
+            url: path(r.route),
+            icon: r.icon,
+            active: route == r.route,
+            hint: r.hint ? {text: t(r.hint.code, r.hint.text, 'text', r.hint.vars), tone: r.hint.tone} : null,
+        }]) %}
+    {% endfor %}
+    {% set o = academie_avancee() %}
+    {% set lines = [] %}
+    {% if o.inProgress|length %}{% set lines = lines|merge([o.inProgress|length == 1 ? t('academie.cadre.en_cours_un', '1 parcours en cours') : t('academie.cadre.en_cours', '{n} parcours en cours', 'text', {n: o.inProgress|length})]) %}{% endif %}
+    {% if o.lessonsDone %}{% set lines = lines|merge([o.lessonsDone == 1 ? t('academie.cadre.seance_faite', '1 séance faite') : t('academie.cadre.seances_faites', '{n} séances faites', 'text', {n: o.lessonsDone})]) %}{% endif %}
+    {% include 'shared/space/_nav.html.twig' with common|merge({
+        home_url: path('app_academie_mine'),
+        icon: 'graduation-cap',
+        name: t('academie.catalogue.titre', 'L\'Académie'),
+        tag: t('academie.cadre.surtitre', 'La Méthode'),
+        meta: lines|length ? [lines|join(' · ')] : [t('academie.cadre.debut', 'Votre avancée apparaîtra ici.')],
+        rooms: rooms,
+    }) only %}
+{% endif %}
+{% endblock %}

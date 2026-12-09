@@ -21,6 +21,23 @@ les vrais plans de la personne. Pas de certificat, pas de note.
 - Vidéos : YouTube et Vimeo seulement, chargées au clic ; politique de confidentialité complétée (section Cookies).
 - L'Académie **ajoute** dans les plans, elle ne remplace jamais (ni raison d'être ni Vision).
 
+## Un espace à part (09/12/2026, « A à E OK »)
+
+Les pages des membres ont leur propre cadre (`templates/academie/_layout.html.twig`, sur le cadre commun
+`templates/shared/space/_nav.html.twig`), à la place du menu du site :
+- **Hors parcours** : colonne avec l'avancée (« 2 parcours en cours · 5 séances faites ») et trois pièces :
+  **Mes parcours** (`/academie/mes-parcours`, `app_academie_mine`, nouvelle page : reprendre, autres en cours, terminés,
+  recommandation de la Boussole), **Tous les parcours** (`/academie`, le catalogue, inchangé) et **Par où commencer**.
+- **Mode leçon** (page d'un parcours et leçons) : la colonne devient le **sommaire du parcours** (étapes, séances faites,
+  celle où l'on est, la suivante à faire ; cadenas pour un parcours PRO fermé), avec l'avancée et l'état du rythme, dans
+  la couleur du plan du parcours. Téléphone : barre du bas Précédente / Sommaire / Suivante (ou Reprendre).
+- Comme la ligne de métro, un parcours de plan n'ouvre que les séances faites, celle du moment et la suivante ; un
+  parcours thématique ouvre toutes ses leçons.
+- Indications : `AcademyNavigation` (`rooms`, `overview`, `outline`, `paceState`), fonctions Twig `academie_pieces`,
+  `academie_avancee`, `academie_sommaire`, `academie_rythme` ; textes `academie.cadre.*`.
+- Piège : `mes-parcours` et `par-ou-commencer` sont des adresses réservées (route prioritaire) : ne pas donner ces
+  adresses à un parcours.
+
 ## Emplacements
 
 | Élément | Chemin |

@@ -74,6 +74,23 @@ final class AcademyController extends AbstractController
         ]);
     }
 
+    /** Mes parcours (09/12/2026) : l'accueil de l'espace Académie : reprendre, en cours, terminés, recommandation. */
+    #[Route('/mes-parcours', name: '_mine', methods: ['GET'], priority: 10)]
+    public function mine(\App\Academie\Service\AcademyNavigation $navigation): Response
+    {
+        $user = $this->user();
+        ['courses' => $courses, 'enrollments' => $enrollments] = $this->catalog->visibleFor($user);
+        $overview = $navigation->overview($user);
+
+        return $this->render('academie/mine.html.twig', [
+            'in_progress' => $overview['inProgress'],
+            'completed' => $overview['completed'],
+            'enrollments' => $enrollments,
+            'recommended' => $this->catalog->recommended($user, $courses),
+            'is_pro' => $this->entitlements->isPro($user),
+        ]);
+    }
+
     /** « Par où commencer ? » : les parcours de plan, le parcours de 90 jours ou le mode libre (26/11/2026). */
     #[Route('/par-ou-commencer', name: '_start', methods: ['GET'], priority: 10)]
     public function start(): Response

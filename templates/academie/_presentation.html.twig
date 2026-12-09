@@ -105,7 +105,7 @@
             {% if course.couple %}
                 <div class="academie-mainplan" style="--c: var(--couple); --cs: var(--couple-soft);">
                     <span class="academie-mainplan__icon"><i data-lucide="heart-handshake"></i></span>
-                    <span><small>{{ t('academie.parcours.a_deux', 'À vivre à deux') }}</small><strong>Sanctuaire du Couple</strong><em>{{ t('academie.parcours.couple_texte', 'L\'espace commun des conjoints') }}</em></span>
+                    <span><small>{{ t('academie.parcours.a_deux', 'À vivre à deux') }}</small><strong>{{ t('academie.couple.nom', 'Sanctuaire du Couple') }}</strong><em>{{ t('academie.parcours.couple_texte', 'L\'espace commun des conjoints') }}</em></span>
                 </div>
             {% else %}
                 {% for p in six|filter(p => p.main) %}
@@ -132,7 +132,7 @@
                 </p>
             {% endif %}
             {% if daily.couple and not course.couple %}
-                <p class="academie-also academie-couple"><span class="academie-pastille academie-pastille--main" style="--c: var(--couple); --cs: var(--couple-soft);"><i data-lucide="heart-handshake"></i>Sanctuaire du Couple · {{ daily.couple }} {{ daily.couple > 1 ? t('academie.parcours.exercices', 'exercices') : t('academie.parcours.exercice', 'exercice') }}</span></p>
+                <p class="academie-also academie-couple"><span class="academie-pastille academie-pastille--main" style="--c: var(--couple); --cs: var(--couple-soft);"><i data-lucide="heart-handshake"></i>{{ t('academie.couple.nom', 'Sanctuaire du Couple') }} · {{ daily.couple }} {{ daily.couple > 1 ? t('academie.parcours.exercices', 'exercices') : t('academie.parcours.exercice', 'exercice') }}</span></p>
             {% endif %}
         </section>
 
@@ -167,7 +167,7 @@
                                                 {% if a.target_kind == 'plan' %}
                                                     <span class="academie-to" style="--c: {{ academie_apparence(a.target).color }};"><i data-lucide="target"></i> {{ t('academie.parcours.exercice_vers', 'Exercice · {plan}', 'text', {plan: a.target_label}) }}</span>
                                                 {% elseif a.target_kind == 'couple' %}
-                                                    <span class="academie-to" style="--c: var(--couple);"><i data-lucide="heart-handshake"></i> Sanctuaire du Couple</span>
+                                                    <span class="academie-to" style="--c: var(--couple);"><i data-lucide="heart-handshake"></i> {{ t('academie.couple.nom', 'Sanctuaire du Couple') }}</span>
                                                 {% elseif a.target == 'RITUEL' %}
                                                     <span><i data-lucide="repeat"></i> {{ t('academie.parcours.rituel', 'Un rituel') }}</span>
                                                 {% elseif a.target == 'JOURNAL' %}

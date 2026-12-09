@@ -1,6 +1,5 @@
-{% extends 'base.html.twig' %}
+{% extends 'academie/_layout.html.twig' %}
 {% block title %}{{ lesson.title }} · {{ course.title }}{% endblock %}
-{% block stylesheets %}{{ parent() }}{% include 'academie/_styles.html.twig' %}{% endblock %}
 {% block body %}
 {% set progress = enrollment.progress %}
 <div class="academie-reader" data-academie-lesson="{{ lesson.slug }}">
@@ -13,7 +12,7 @@
             <span style="width: {{ progress.percent }}%;"></span>
         </div>
         {% endif %}
-        <p class="ks-eyebrow" style="margin-top: 1rem;">{{ lesson.module.title }} · {{ course.planJourney ? t('academie.seance.position', 'Séance {position} sur {total}', 'text', {position: position, total: total}) : t('academie.lecon.position', 'Leçon {position} sur {total}', 'text', {position: position, total: total}) }} · {{ lesson.durationMinutes }} min{% if completion %} · <span style="color: var(--primary);">{{ t('academie.lecon.faite', 'Terminée') }}</span>{% endif %}</p>
+        <p class="ks-eyebrow" style="margin-top: 1rem;">{{ lesson.module.title }} · {{ course.planJourney ? t('academie.seance.position', 'Séance {position} sur {total}', 'text', {position: position, total: total}) : t('academie.lecon.position', 'Leçon {position} sur {total}', 'text', {position: position, total: total}) }} · {{ t('academie.cadre.minutes', '{n} min', 'text', {n: lesson.durationMinutes}) }}{% if completion %} · <span style="color: var(--primary);">{{ t('academie.lecon.faite', 'Terminée') }}</span>{% endif %}</p>
         <h1 class="ks-header__title" style="margin: .3rem 0 1.4rem;">{{ lesson.title }}</h1>
         {% include 'academie/_lesson_body.html.twig' with {preview: false} %}
         {% include 'academie/_practice.html.twig' %}

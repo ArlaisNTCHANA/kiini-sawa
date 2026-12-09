@@ -109,5 +109,6 @@ palette ; la terre cuite et l'or du couple sont définis dans `couple/_styles.ht
 
 `templates/shared/space/_nav.html.twig` donne le même cadre à tout espace à part (colonne de gauche dès 1024 px,
 bandeau du haut et barre du bas sur téléphone, pièces avec ce qui y attend, « Quitter l'espace »). Il s'inclut dans le
-bloc `app_nav` ; l'accent vient de `--sp-accent` (vert du site par défaut). Premier usage : l'espace organisation
-(`templates/organisation/_layout.html.twig`). L'espace couple garde son propre cadre.
+bloc `app_nav` ; l'accent vient de `--sp-accent` (vert du site par défaut). Usages : l'espace organisation
+(`templates/organisation/_layout.html.twig`) et l'Académie (`templates/academie/_layout.html.twig`, avec sommaire,
+barre d'avancée et couleur du plan : paramètres `outline`, `progress`, `accent`). L'espace couple garde son propre cadre.

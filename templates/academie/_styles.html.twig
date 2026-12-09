@@ -72,6 +72,13 @@
     .academie-vignette__acces--libre { color: var(--primary-dark); }
     .academie-progress { height: 6px; border-radius: var(--r-full); background: var(--bg-alt); overflow: hidden; }
     .academie-progress span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+    /* Reprendre (Mes parcours, 09/12/2026) : couleur du plan du parcours */
+    .academie-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 1.4rem; padding: 1.4rem 1.5rem; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--resume-soft), var(--card-bg) 70%); border: 1px solid var(--border); box-shadow: var(--card-shadow); }
+    .academie-resume__icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--card-bg); color: var(--resume-accent); box-shadow: 0 0 0 1px var(--border); }
+    .academie-resume__text { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
+    .academie-resume__text h2 { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; margin: 0; }
+    .academie-resume__text .academie-progress { margin-top: .3rem; }
+    .academie-resume__due { color: var(--accent); font-weight: 600; }
     .academie-reco { margin-top: 1.5rem; padding: 1rem; border-radius: var(--r-lg); background: var(--primary-soft); }
     .academie-filters { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-top: 2rem; }
     .academie-filters .ks-tab { background: var(--bg-alt); display: inline-flex; align-items: center; gap: .3rem; }
@@ -198,7 +205,7 @@
     .academie-metro__station.is-done::before, .academie-metro__station.is-here::before { background: var(--primary); }
     .academie-metro__station a, .academie-metro__station > span { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .3rem; color: var(--fg-muted); text-decoration: none; padding: 0 .2rem; }
     .academie-metro__point { width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--card-bg); border: 3px solid var(--border); display: grid; place-items: center; }
-    .academie-metro__point svg { width: 12px; height: 12px; color: #fff; }
+    .academie-metro__point svg { width: 12px; height: 12px; color: var(--card-bg); }
     .is-done .academie-metro__point { background: var(--primary); border-color: var(--primary); }
     .is-here .academie-metro__point { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-tint); }
     .academie-metro__nom { font-size: .72rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

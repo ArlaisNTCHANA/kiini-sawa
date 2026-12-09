@@ -42,14 +42,14 @@
 
 {% if preview|default(false) and lesson.hasPractice %}
     <section class="ks-card ks-card--accent" style="margin-top: 2rem;">
-        <h2 class="ks-card__title"><i data-lucide="target"></i> Mettre en pratique</h2>
+        <h2 class="ks-card__title"><i data-lucide="target"></i> {{ t('academie.apercu.pratique', 'Mettre en pratique') }}</h2>
         <p style="margin-bottom: .8rem;">{{ lesson.practicePrompt|nl2br }}</p>
-        <label class="sr-only" for="practice-answer">Votre réponse</label>
-        <textarea class="ks-input" id="practice-answer" rows="3" placeholder="Votre décision, en une ou deux phrases" disabled></textarea>
+        <label class="sr-only" for="practice-answer">{{ t('academie.apercu.reponse', 'Votre réponse') }}</label>
+        <textarea class="ks-input" id="practice-answer" rows="3" placeholder="{{ t('academie.apercu.decision', 'Votre décision, en une ou deux phrases') }}" disabled></textarea>
         <div class="ks-toolbar" style="margin-top: .8rem;">
             <button type="button" class="ks-btn ks-btn--primary" disabled>{{ academie_bouton(lesson.targetPlan) }}</button>
-            <button type="button" class="ks-btn ks-btn--ghost" disabled>Terminer la leçon sans modifier mon plan</button>
+            <button type="button" class="ks-btn ks-btn--ghost" disabled>{{ t('academie.apercu.sans_plan', 'Terminer la leçon sans modifier mon plan') }}</button>
         </div>
-        <p class="ks-small" style="margin-top: .6rem;">Aperçu : ici, l'apprenant écrira sa réponse et l'ajoutera, avec son accord, à : {{ academie_exercice(lesson.targetPlan, lesson.targetAction) }}.</p>
+        <p class="ks-small" style="margin-top: .6rem;">{{ t('academie.apercu.note', 'Aperçu : ici, l\'apprenant écrira sa réponse et l\'ajoutera, avec son accord, à : {cible}.', 'text', {cible: academie_exercice(lesson.targetPlan, lesson.targetAction)}) }}</p>
     </section>
 {% endif %}

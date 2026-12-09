@@ -1,0 +1,74 @@
+{% extends 'academie/_layout.html.twig' %}
+{#
+    Mes parcours (09/12/2026) : l'accueil de l'Académie. Reprendre là où l'on en était, les autres parcours en cours,
+    ceux terminés, et la recommandation de la Boussole 360.
+#}
+{% block title %}{{ t('academie.cadre.mes_parcours', 'Mes parcours') }} · {{ t('academie.catalogue.titre_page', 'L\'Académie') }}{% endblock %}
+{% block body %}
+<div class="ks-page" data-academie-mine>
+    {% include 'shared/_page_header.html.twig' with {
+        eyebrow: t('academie.catalogue.titre', 'L\'Académie'),
+        icon: 'graduation-cap',
+        title: t('academie.mes_parcours.titre', 'Mes parcours'),
+        lead: t('academie.mes_parcours.chapo', 'Reprenez là où vous en étiez. Chaque séance se termine par une décision que vous inscrivez, si vous le voulez, dans vos plans.'),
+    } only %}
+
+    {% if in_progress|length %}
+        {% set e = in_progress|first %}
+        {% set c = e.course %}
+        {% set look = academie_apparence(c.place) %}
+        {% set nextLesson = e.nextLesson %}
+        {% set p = e.progress %}
+        {% set pace = academie_rythme(e) %}
+        <section class="academie-resume" style="--resume-accent: {{ look.color }}; --resume-soft: {{ look.soft }};" aria-labelledby="resume-title">
+            <span class="academie-resume__icon" aria-hidden="true"><i data-lucide="{{ look.icon }}"></i></span>
+            <div class="academie-resume__text">
+                <p class="ks-eyebrow">{{ t('academie.mes_parcours.reprendre', 'Reprendre') }} · {{ c.title }}</p>
+                <h2 id="resume-title">{{ nextLesson ? nextLesson.title : c.title }}</h2>
+                <p class="ks-small">
+                    {{ c.planJourney ? t('academie.cadre.avancee_seances', '{done} sur {total} séances faites', 'text', {done: p.done, total: p.total}) : t('academie.cadre.avancee_lecons', '{done} sur {total} leçons faites', 'text', {done: p.done, total: p.total}) }}{% if nextLesson %} · {{ t('academie.cadre.minutes', '{n} min', 'text', {n: nextLesson.durationMinutes}) }}{% endif %}{% if pace.hint %} · <span class="{{ pace.due ? 'academie-resume__due' }}">{{ t(pace.hint.code, pace.hint.text, 'text', pace.hint.vars) }}</span>{% endif %}
+                </p>
+                <div class="academie-progress" role="progressbar" aria-valuenow="{{ p.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ t('academie.lecon.progression', 'Progression dans le parcours') }}"><span style="width: {{ p.percent }}%;"></span></div>
+            </div>
+            {% if nextLesson %}
+                <a class="ks-btn ks-btn--primary" href="{{ path('app_academie_lesson', {slug: c.slug, lessonSlug: nextLesson.slug}) }}">{{ c.planJourney ? t('academie.mes_parcours.reprendre_seance', 'Reprendre la séance') : t('academie.mes_parcours.reprendre_lecon', 'Reprendre la leçon') }}</a>
+            {% endif %}
+        </section>
+
+        {% if in_progress|length > 1 %}
+            <section style="margin-top: 2rem;" aria-labelledby="others-title">
+                <h2 class="ks-section-title" id="others-title">{{ t('academie.mes_parcours.autres_en_cours', 'Mes autres parcours en cours') }}</h2>
+                <div class="academie-grid">
+                    {% for o in in_progress|slice(1) %}{% include 'academie/_course_card.html.twig' with {course: o.course, enrollment: o} %}{% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    {% else %}
+        <div class="ks-empty">
+            <div class="ks-empty__icon"><i data-lucide="graduation-cap"></i></div>
+            <p class="ks-empty__title">{{ completed|length ? t('academie.mes_parcours.rien_en_cours', 'Aucun parcours en cours.') : t('academie.mes_parcours.vide', 'Vous n\'avez pas encore commencé de parcours.') }}</p>
+            <p class="ks-empty__text">{{ t('academie.mes_parcours.vide_texte', 'Une courte séance par jour suffit : comprendre, méditer, réfléchir, puis écrire dans votre plan.') }}</p>
+            <a href="{{ path('app_academie_start') }}" class="ks-btn ks-btn--primary">{{ t('academie.mes_parcours.commencer', 'Par où commencer ?') }}</a>
+            <a href="{{ path('app_academie') }}" class="ks-btn ks-btn--ghost">{{ t('academie.catalogue.tous', 'Tous les parcours') }}</a>
+        </div>
+    {% endif %}
+
+    {% if recommended %}
+        <section class="academie-reco" aria-labelledby="reco-title">
+            <p class="ks-eyebrow" id="reco-title"><i data-lucide="compass" style="width: 14px; height: 14px;"></i> {{ t('academie.catalogue.reco', 'Recommandé d\'après votre Boussole 360 : priorité {plan}', 'text', {plan: academie_lieu(recommended.plan)}) }}</p>
+            <div class="academie-grid" style="margin-top: .6rem;">
+                {% include 'academie/_course_card.html.twig' with {course: recommended.course, enrollment: enrollments[recommended.course.id] ?? null} %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if completed|length %}
+        <section style="margin-top: 2rem;" aria-labelledby="done-title">
+            <h2 class="ks-section-title" id="done-title">{{ t('academie.mes_parcours.termines', 'Parcours terminés') }}</h2>
+            <div class="academie-grid">
+                {% for o in completed %}{% include 'academie/_course_card.html.twig' with {course: o.course, enrollment: o} %}{% endfor %}
+            </div>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

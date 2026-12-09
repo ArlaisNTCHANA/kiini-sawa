@@ -76,8 +76,11 @@ class AcademyMemberTest extends WebTestCase
         $this->assertCount(1, $filters->filter('.academie-filters__sep'), 'Le Sanctuaire du Couple est séparé des 6 plans.');
         $this->assertStringContainsString('Sanctuaire du Couple', $filters->filter('.academie-filters__sep ~ a')->text());
 
+        // L'Académie a son propre cadre (09/12/2026) ; le menu du site y mène depuis les autres pages (La Méthode)
+        $this->assertSelectorExists('#ks-top-nav.sp-side a[href="/academie"]');
+        $this->assertSelectorTextContains('#ks-top-nav.sp-side', 'Quitter l\'Académie');
+        $client->request('GET', '/abonnement');
         $this->assertSelectorExists('#ks-top-nav a[href="/academie"]', 'L\'Académie est dans le menu (La Méthode).');
-        $this->assertSelectorTextContains('#ks-top-nav .topnav-item.active', 'La Méthode');
 
         $crawler = $client->request('GET', '/academie?lieu=COUPLE');
         $this->assertCount(0, $crawler->filter('[data-course="'.$published->getSlug().'"]'));

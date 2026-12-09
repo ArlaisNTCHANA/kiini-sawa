@@ -11,10 +11,18 @@
       switcher    : autres espaces du même genre [{label, url, active}] (facultatif)
       rooms       : [{label, short, url, icon, active, hint: {text, tone: 'action'|'calm'} ou null}]
       leave_url, leave_label, leave_short
-    Couleur d'accent : variable --sp-accent (vert du site par défaut).
+    Facultatifs (mode leçon de l'Académie) :
+      icon        : icône Lucide à la place des initiales
+      back        : {url, label} lien de retour au-dessus du nom
+      progress    : {percent, text} barre d'avancée sous le nom
+      outline     : sommaire [{title, items: [{label, url ou null, state: done|here|next|later|locked, meta}]}], affiché
+                    après les pièces ; outline_label : son nom
+      bottom      : pièces de la barre du bas sur téléphone (par défaut : rooms)
+      accent, accent_soft : couleur d'accent (par défaut le vert du site)
+    Couleur d'accent : variable --sp-accent.
 #}
 <style>
-    :root { --sp-accent: var(--primary); --sp-accent-soft: var(--primary-soft); }
+    :root { --sp-accent: {{ accent|default('var(--primary)') }}; --sp-accent-soft: {{ accent_soft|default('var(--primary-soft)') }}; }
     @media (min-width: 1024px) {
         #ks-top-nav.sp-side {
             top: 0; bottom: 0; left: 0; right: auto;
@@ -69,6 +77,31 @@
     }
     .sp-leave:hover { border-color: var(--sp-accent); color: var(--sp-accent); }
     .sp-leave svg { width: 14px; height: 14px; }
+    .sp-mono svg { width: 1.7rem; height: 1.7rem; }
+    .sp-mono--sm svg { width: 1.1rem; height: 1.1rem; }
+    .sp-back { display: inline-flex; align-items: center; gap: .3rem; margin: 0 0 1rem .3rem; font-size: .8rem; font-weight: 600; color: var(--fg-muted); text-decoration: none; }
+    .sp-back:hover { color: var(--sp-accent); }
+    .sp-back svg { width: 14px; height: 14px; }
+    .sp-progress { margin: .8rem .5rem 0; }
+    .sp-progress__bar { height: 6px; border-radius: var(--r-full); background: var(--bg-alt); overflow: hidden; }
+    .sp-progress__bar span { display: block; height: 100%; border-radius: inherit; background: var(--sp-accent); }
+    .sp-progress p { margin: .4rem 0 0; font-size: .74rem; color: var(--fg-muted); text-align: center; }
+    .sp-outline { display: flex; flex-direction: column; gap: .9rem; }
+    .sp-outline__title { margin: 0 0 .3rem .5rem; font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
+    .sp-outline ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .1rem; }
+    .sp-step { display: flex; align-items: flex-start; gap: .6rem; padding: .45rem .6rem; border-radius: var(--r-md); font-size: .86rem; line-height: 1.3; color: var(--fg-light); text-decoration: none; }
+    a.sp-step:hover { background: var(--sp-accent-soft); color: var(--fg); }
+    .sp-step__dot { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; margin-top: .05rem; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--card-bg); }
+    .sp-step__dot svg { width: .7rem; height: .7rem; }
+    .sp-step__text { display: flex; flex-direction: column; min-width: 0; }
+    .sp-step__meta { font-size: .7rem; color: var(--fg-muted); margin-top: .1rem; }
+    .sp-step.is-done .sp-step__dot { background: var(--sp-accent); border-color: var(--sp-accent); color: var(--card-bg); }
+    .sp-step.is-next .sp-step__dot { border-color: var(--sp-accent); box-shadow: 0 0 0 3px var(--sp-accent-soft); }
+    .sp-step.is-next { color: var(--fg); font-weight: 600; }
+    .sp-step.is-here { background: var(--sp-accent); color: var(--card-bg); font-weight: 600; }
+    .sp-step.is-here .sp-step__dot { border-color: var(--card-bg); background: transparent; color: var(--card-bg); }
+    .sp-step.is-here .sp-step__meta { color: color-mix(in srgb, var(--card-bg) 85%, transparent); }
+    .sp-step.is-later, .sp-step.is-locked { color: var(--fg-muted); }
     .sp-mobile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 1.1rem; background: var(--card-bg); border-bottom: 1px solid var(--border); }
     .sp-mobile .sp-who { flex-direction: row; text-align: left; gap: .65rem; min-width: 0; }
     .sp-mobile .sp-who strong { font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -81,18 +114,26 @@
 </style>
 
 <header id="ks-top-nav" class="sp-side" aria-label="{{ aria }}">
+    {% if back|default(false) %}<a href="{{ back.url }}" class="sp-back"><i data-lucide="arrow-left" aria-hidden="true"></i> {{ back.label }}</a>{% endif %}
     <a href="{{ home_url }}" class="sp-who">
-        <span class="sp-mono" aria-hidden="true">{{ monogram }}</span>
+        <span class="sp-mono" aria-hidden="true">{% if icon|default(false) %}<i data-lucide="{{ icon }}"></i>{% else %}{{ monogram }}{% endif %}</span>
         <strong>{{ name }}</strong>
         {% if tag %}<span class="sp-tag">{{ tag }}</span>{% endif %}
     </a>
     {% for line in meta|default([]) %}<p class="sp-meta">{{ line }}</p>{% endfor %}
+    {% if progress|default(false) %}
+        <div class="sp-progress">
+            <div class="sp-progress__bar" role="progressbar" aria-valuenow="{{ progress.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ progress.text }}"><span style="width: {{ progress.percent }}%;"></span></div>
+            <p>{{ progress.text }}</p>
+        </div>
+    {% endif %}
     {% if switcher|default([])|length > 1 %}
         <nav class="sp-switch" aria-label="{{ switcher_label }}">
             {% for s in switcher %}<a href="{{ s.url }}" class="{{ s.active ? 'is-active' }}" {{ s.active ? 'aria-current="true"' }}>{{ s.label }}</a>{% endfor %}
         </nav>
     {% endif %}
     <span class="sp-rule" aria-hidden="true"></span>
+    {% if rooms|length %}
     <nav class="sp-rooms" aria-label="{{ rooms_label }}">
         {% for r in rooms %}
             <a href="{{ r.url }}" class="sp-room{{ r.active ? ' is-active' }}" {{ r.active ? 'aria-current="page"' }}>
@@ -104,6 +145,22 @@
             </a>
         {% endfor %}
     </nav>
+    {% endif %}
+    {% if outline|default([])|length %}
+        <nav class="sp-outline" aria-label="{{ outline_label }}">
+            {% for group in outline %}
+                <div>
+                    {% if outline|length > 1 %}<p class="sp-outline__title">{{ group.title }}</p>{% endif %}
+                    <ol>
+                        {% for item in group.items %}
+                            {% set inner %}<span class="sp-step__dot" aria-hidden="true">{% if item.state == 'done' %}<i data-lucide="check"></i>{% elseif item.state == 'locked' %}<i data-lucide="lock"></i>{% endif %}</span><span class="sp-step__text"><span>{{ item.label }}</span>{% if item.meta|default(false) %}<span class="sp-step__meta">{{ item.meta }}</span>{% endif %}</span>{% endset %}
+                            <li>{% if item.url %}<a href="{{ item.url }}" class="sp-step is-{{ item.state }}" {{ item.state == 'here' ? 'aria-current="step"' }}>{{ inner }}</a>{% else %}<span class="sp-step is-{{ item.state }}">{{ inner }}</span>{% endif %}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            {% endfor %}
+        </nav>
+    {% endif %}
     <div class="sp-foot">
         <span class="sp-brand">{% include 'shared/_logo.html.twig' only %}</span>
         <a href="{{ leave_url }}" class="sp-leave"><i data-lucide="log-out" aria-hidden="true"></i> {{ leave_label }}</a>
@@ -112,7 +169,7 @@
 
 <div class="sp-mobile">
     <a href="{{ home_url }}" class="sp-who">
-        <span class="sp-mono sp-mono--sm" aria-hidden="true">{{ monogram }}</span>
+        <span class="sp-mono sp-mono--sm" aria-hidden="true">{% if icon|default(false) %}<i data-lucide="{{ icon }}"></i>{% else %}{{ monogram }}{% endif %}</span>
         <span class="sp-mobile__names"><strong>{{ name }}</strong>{% if tag %}<span class="sp-tag">{{ tag }}</span>{% endif %}</span>
     </a>
     <a href="{{ leave_url }}" class="sp-leave" aria-label="{{ leave_label }}"><i data-lucide="log-out" aria-hidden="true"></i> {{ leave_short }}</a>
@@ -120,8 +177,8 @@
 <nav id="ks-bottom-nav" class="sp-bottom" aria-label="{{ rooms_label }}"
      style="position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: var(--card-bg); border: 1px solid var(--border);
             box-shadow: var(--card-shadow-hover); border-radius: var(--r-full); padding: 0.375rem 0.5rem; z-index: 100; width: calc(100% - 2rem); max-width: 420px; align-items: center; gap: 2px;">
-    {% for r in rooms|slice(0, 5) %}
-        <a href="{{ r.url }}" class="pill-item{{ r.active ? ' active' }}" aria-label="{{ r.label }}{{ r.hint ? ' : ' ~ r.hint.text }}" {{ r.active ? 'aria-current="page"' }}>
+    {% for r in (bottom|default(rooms))|slice(0, 5) %}
+        <a href="{{ r.url }}" class="pill-item{{ r.active|default(false) ? ' active' }}" aria-label="{{ r.label }}{{ r.hint ? ' : ' ~ r.hint.text }}" {{ r.active ? 'aria-current="page"' }}>
             {% if r.hint and r.hint.tone == 'action' and not r.active %}<span class="sp-dot" aria-hidden="true"></span>{% endif %}
             <i data-lucide="{{ r.icon }}" aria-hidden="true" style="width:20px;height:20px;"></i>
             <span class="pill-label">{{ r.short }}</span>

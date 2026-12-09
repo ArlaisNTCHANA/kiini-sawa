@@ -1,6 +1,5 @@
-{% extends 'base.html.twig' %}
+{% extends 'academie/_layout.html.twig' %}
 {% block title %}{{ course.title }} · {{ t('academie.catalogue.titre_page', 'L\'Académie') }}{% endblock %}
-{% block stylesheets %}{{ parent() }}{% include 'academie/_styles.html.twig' %}{% endblock %}
 {% block body %}
 <article class="ks-page" style="max-width: 1100px;" data-academie-course="{{ course.slug }}">
     <a href="{{ path('app_academie') }}" class="ks-header__back">← {{ t('academie.catalogue.titre', 'L\'Académie') }}</a>

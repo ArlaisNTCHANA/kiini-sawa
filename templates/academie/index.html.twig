@@ -1,6 +1,5 @@
-{% extends 'base.html.twig' %}
+{% extends 'academie/_layout.html.twig' %}
 {% block title %}{{ t('academie.catalogue.titre_page', 'L\'Académie') }}{% endblock %}
-{% block stylesheets %}{{ parent() }}{% include 'academie/_styles.html.twig' %}{% endblock %}
 {% block body %}
 <div class="ks-page" data-academie>
     {% include 'shared/_page_header.html.twig' with {
@@ -51,7 +50,7 @@
             {% endfor %}
             {% if has_couple %}
                 <span class="academie-filters__sep" aria-hidden="true"></span>
-                <a href="{{ path('app_academie', {lieu: 'COUPLE'}) }}" class="ks-tab {{ place == 'COUPLE' ? 'is-active' }}"><i data-lucide="heart-handshake" style="width: 13px; height: 13px;"></i> Sanctuaire du Couple</a>
+                <a href="{{ path('app_academie', {lieu: 'COUPLE'}) }}" class="ks-tab {{ place == 'COUPLE' ? 'is-active' }}"><i data-lucide="heart-handshake" style="width: 13px; height: 13px;"></i> {{ t('academie.couple.nom', 'Sanctuaire du Couple') }}</a>
             {% endif %}
         </nav>
     {% endif %}

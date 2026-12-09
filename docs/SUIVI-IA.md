@@ -27,7 +27,17 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Pays de résidence : liste à l'inscription et dans le profil — pas encore déployé
+## 09/12/2026 — L'Académie, un espace à part avec un mode leçon — pas encore déployé
+Accord du fondateur : « A à E OK ».
+- Cadre `templates/academie/_layout.html.twig` ; nouvelle page **Mes parcours** (`/academie/mes-parcours`) ; le
+  catalogue garde son adresse `/academie`. Mode leçon : sommaire du parcours dans la colonne, couleur du plan.
+- `src/Academie/Service/AcademyNavigation.php`, `Twig/AcademyNavigationExtension.php` ; cadre commun étendu
+  (`outline`, `progress`, `back`, `icon`, `bottom`, `accent`).
+- Nettoyage : « Sanctuaire du Couple » et l'aperçu du studio par `t()`, durée de la leçon par `t()`, couleur `#fff` remplacée.
+- Tests : `tests/Academie/AcademySpaceTest.php` ; `AcademyMemberTest` vérifie le cadre au lieu du menu du site.
+- Rien n'est retiré (notes, rythme, pratique, métro, gratuit / PRO) ; studio et application mobile inchangés.
+
+## 09/12/2026 — Pays de résidence : liste à l'inscription et dans le profil — déployé
 Accord du fondateur : « Liste de pays dans le profil, et à l'inscription » (la nationalité n'est pas demandée).
 - `CountryList`, `CountryExtension`, `_country_select.html.twig` ; inscription : pays obligatoire, dans la liste ;
   profil : liste, ancien texte libre gardé. `CurrencyResolver` reconnaît les noms de la liste.

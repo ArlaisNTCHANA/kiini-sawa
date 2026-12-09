@@ -27,7 +27,7 @@
         {% set covered = academie_plans_couverts(course) %}
         {% if covered|length or course.couple %}
             <span class="academie-card__plans" aria-label="{{ t('academie.carte.plans', 'Plans concernés') }}">
-                {% if course.couple %}<span class="academie-pastille academie-pastille--main" style="--c: var(--couple); --cs: var(--couple-soft);"><i data-lucide="heart-handshake"></i>Sanctuaire du Couple</span>{% endif %}
+                {% if course.couple %}<span class="academie-pastille academie-pastille--main" style="--c: var(--couple); --cs: var(--couple-soft);"><i data-lucide="heart-handshake"></i>{{ t('academie.couple.nom', 'Sanctuaire du Couple') }}</span>{% endif %}
                 {% for p in covered %}
                     <span class="academie-pastille {{ p.main ? 'academie-pastille--main' }}" style="--c: {{ p.color }}; --cs: {{ p.soft }};" title="{{ p.label }}"><i data-lucide="{{ p.icon }}"></i>{{ p.short }}</span>
                 {% endfor %}
