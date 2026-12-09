@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Mes livres : suivi de lecture et partage (Lots 1 et 2) — pas encore déployé
+## 09/12/2026 — Mes livres : suivi de lecture et partage (Lots 1 et 2) — déployé
 
 Demande du fondateur (« Lots 1 et 2 ») : mieux présenter Mes livres, suivre sa lecture, et pouvoir dire à un proche
 « j'ai commencé tel livre ».
