@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Mes livres, lot 3 (retour d'Antigravity) — pas encore déployé
+## 09/12/2026 — Mes livres, lot 3 (retour d'Antigravity) — déployé
 
 - « Prêté à… » sur un livre (migration `Version20261209144120` : `book.lent_to`, `book.lent_at`), avec « Il m'a été
   rendu ».
