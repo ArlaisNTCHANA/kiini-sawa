@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Mes livres, lots 1 et 2 (retour d'Antigravity) — pas encore déployé
+## 09/12/2026 — Mes livres, lots 1 et 2 (retour d'Antigravity) — déployé
 
 - Lot 1 (page d'un livre) : un seul formulaire pour noter (les formulaires des onglets Notes et Citations sont retirés,
   leurs champs passent sous « Plus ») ; corriger une note ou une citation sur place ; une note « p. 68 » fait avancer la
