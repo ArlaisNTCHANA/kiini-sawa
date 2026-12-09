@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Mes livres : couvertures servies sans connexion ni base de données — pas encore déployé
+## 10/12/2026 — Mes livres : couvertures servies sans connexion ni base de données — déployé
 
 Constat (journal de production du 09/12/2026, 21:22, 21:25 et 21:34 UTC) : des couvertures cassées dans Mes livres.
 Chaque couverture était une demande complète (session rangée en base, utilisateur chargé) ; une page en demande une
