@@ -50,6 +50,7 @@ class MobileAccountController extends AbstractController
         EntityManagerInterface $em,
         MobileUserSerializer $serializer,
         SiteTexts $texts,
+        \App\Compte\Service\CountryList $countries,
     ): JsonResponse {
         $data = $this->decodeJson($request);
         if (null === $data) {
@@ -70,6 +71,10 @@ class MobileAccountController extends AbstractController
             $value = null === $raw ? '' : trim($raw);
             if (mb_strlen($value) > $maxLength) {
                 return $this->jsonError('Un des champs dépasse la longueur autorisée.', Response::HTTP_BAD_REQUEST);
+            }
+            // Pays : ramené au nom de la liste du site quand il est reconnu (« cote d'ivoire » → « Côte d'Ivoire »)
+            if ('country' === $field && '' !== $value && null !== ($code = $countries->codeOf($value))) {
+                $value = $countries->all()[$code];
             }
             $profile->{'set'.ucfirst($field)}('' === $value ? null : $value);
         }

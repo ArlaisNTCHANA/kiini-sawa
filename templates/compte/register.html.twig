@@ -36,6 +36,12 @@
         </div>
 
         <div class="form-group">
+            <label for="country">{{ t('inscription.pays.libelle', 'Pays de résidence') }}</label>
+            {% include 'compte/_country_select.html.twig' with {id: 'country', selected: data.country ?? null, required: true} only %}
+            {% if errors.country is defined %}<span class="form-error">{{ errors.country }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
             <label id="registerGenderLabel">{{ t('inscription.genre.libelle', 'Vous êtes') }}</label>
             {% include 'compte/_gender_choice.html.twig' with {selected: data.gender ?? null, prefix: 'register', required: true} only %}
             {% if errors.gender is defined %}<span class="form-error">{{ errors.gender }}</span>{% endif %}

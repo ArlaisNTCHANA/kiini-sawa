@@ -59,6 +59,7 @@ class RegistrationController extends AbstractController
         \App\Media\Service\OriginTracker $origins,
         \App\Media\Service\ReferralService $referrals,
         \App\Contenu\Service\SiteTexts $texts,
+        \App\Compte\Service\CountryList $countries,
     ): Response {
         // Lien « Recevoir moi aussi le regard de mes proches » / « Découvrir mon profil DISC » (page merci du feedback)
         \App\Compte\Service\SignupIntent::remember($request->getSession(), $request->query->getString('commencer') ?: null);
@@ -78,6 +79,7 @@ class RegistrationController extends AbstractController
                 'dateOfBirth' => trim($payload->getString('dateOfBirth')),
                 'parentalConsent' => $payload->getBoolean('parentalConsent'),
                 'gender' => $payload->getString('gender'),
+                'country' => trim($payload->getString('country')),
             ];
             $password = $payload->getString('password');
 
@@ -112,6 +114,9 @@ class RegistrationController extends AbstractController
                     $errors['parentalConsent'] = BirthdayTexts::text($texts, 'naissance.erreur.accord_parents');
                 }
             }
+            if (!$countries->isListed($data['country'])) {
+                $errors['country'] = $texts->get('inscription.pays.erreur', 'Choisissez votre pays de résidence dans la liste.');
+            }
             if (!isset(UserProfile::GENDERS[$data['gender']])) {
                 $errors['gender'] = $texts->get('inscription.genre.erreur', 'Indiquez si vous êtes une femme ou un homme.');
             }
@@ -136,7 +141,7 @@ class RegistrationController extends AbstractController
                     ->setRoles([])
                     ->setTermsAcceptedAt(new \DateTimeImmutable());
                 $user->setPassword($hasher->hashPassword($user, $password));
-                $user->setUserProfile((new UserProfile())->setFirstName($data['firstName'])->setGender($data['gender'])->setDateOfBirth(\DateTime::createFromImmutable($birth)));
+                $user->setUserProfile((new UserProfile())->setFirstName($data['firstName'])->setGender($data['gender'])->setCountry($data['country'])->setDateOfBirth(\DateTime::createFromImmutable($birth)));
                 $em->persist($user);
                 $em->persist($origins->originFor($user, $request));
                 $entitlements->startTrial($user);

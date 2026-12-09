@@ -49,6 +49,8 @@ class LegalPagesTest extends WebTestCase
         // v7 (09/12/2026) : femme ou homme
         $this->assertStringContainsString('Femme ou homme', $page);
         $this->assertStringContainsString('9 décembre 2026', $page);
+        // v8 (09/12/2026) : pays de résidence
+        $this->assertStringContainsString('Pays de résidence', $page);
     }
 
     public function testNoCompanyPlaceholderIsLeft(): void

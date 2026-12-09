@@ -36,7 +36,7 @@ final class BirthDateTest extends WebTestCase
     {
         $form = $this->client->request('GET', '/inscription')->selectButton('Créer mon compte')->form();
         $form['acceptTerms']->tick();
-        $values = ['firstName' => 'Noé', 'email' => $email, 'password' => 'une phrase assez longue', 'dateOfBirth' => $birth, 'gender' => 'FEMME'];
+        $values = ['firstName' => 'Noé', 'email' => $email, 'password' => 'une phrase assez longue', 'dateOfBirth' => $birth, 'gender' => 'FEMME', 'country' => 'Cameroun'];
         if ($parentalConsent) {
             // la case n'existe dans le formulaire qu'après un premier envoi : on envoie directement les champs
             $this->client->request('POST', '/inscription', $values + [

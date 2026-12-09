@@ -3,6 +3,7 @@
 namespace App\Abonnement\Service;
 
 use App\Compte\Entity\User;
+use App\Compte\Service\CountryList;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -22,6 +23,10 @@ final class CurrencyResolver
     /** Fuseaux horaires de la zone CFA (utilisés côté navigateur sur la page d'accueil). */
     public const CFA_TIMEZONES = ['Africa/Douala', 'Africa/Libreville', 'Africa/Brazzaville', 'Africa/Ndjamena', 'Africa/Bangui', 'Africa/Malabo',
         'Africa/Dakar', 'Africa/Abidjan', 'Africa/Bamako', 'Africa/Ouagadougou', 'Africa/Niamey', 'Africa/Lome', 'Africa/Porto-Novo', 'Africa/Bissau'];
+
+    public function __construct(private readonly CountryList $countries = new CountryList())
+    {
+    }
 
     public function resolve(Request $request, ?User $user = null): string
     {
@@ -44,6 +49,10 @@ final class CurrencyResolver
 
     public function isCfaCountryName(string $country): bool
     {
+        // Pays choisi dans la liste (inscription, profil), ou ancien texte libre reconnu
+        if (null !== ($code = $this->countries->codeOf($country))) {
+            return \in_array($code, self::CFA_COUNTRY_CODES, true);
+        }
         $n = mb_strtolower(trim($country));
         $n = strtr($n, ['é' => 'e', 'è' => 'e', 'ê' => 'e', 'ô' => 'o', 'î' => 'i', '’' => '\'']);
 

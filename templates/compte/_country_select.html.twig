@@ -1,0 +1,16 @@
+{#
+    Pays de résidence (09/12/2026) : inscription et profil. On envoie le nom français du pays.
+    Paramètres : id, selected (nom enregistré), required, class. Un ancien texte libre hors liste reste affiché et gardé.
+#}
+{% set choices = country_choices() %}
+{% set known = selected and selected in choices.all %}
+<select id="{{ id }}" name="country" {{ required|default(false) ? 'required' }} {% if class|default(false) %}class="{{ class }}"{% endif %} autocomplete="country-name">
+    <option value="">{{ t('pays.choisir', 'Choisissez votre pays') }}</option>
+    {% if selected and not known %}<option value="{{ selected }}" selected>{{ selected }}</option>{% endif %}
+    <optgroup label="{{ t('pays.frequents', 'Les plus fréquents') }}">
+        {% for name in choices.frequent %}<option value="{{ name }}" {{ known and selected == name ? 'selected' }}>{{ name }}</option>{% endfor %}
+    </optgroup>
+    <optgroup label="{{ t('pays.tous', 'Tous les pays') }}">
+        {% for name in choices.all %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
+    </optgroup>
+</select>

@@ -85,7 +85,7 @@ class ProfileController extends AbstractController
     }
 
     #[Route('/informations', name: '_info', methods: ['POST'])]
-    public function updateInfo(Request $request): Response
+    public function updateInfo(Request $request, \App\Compte\Service\CountryList $countries): Response
     {
         $user = $this->currentUser();
         $payload = $request->getPayload();
@@ -94,6 +94,13 @@ class ProfileController extends AbstractController
         }
 
         $profile = $user->getUserProfile() ?? new UserProfile();
+        // Pays : un pays de la liste, vide, ou l'ancien texte libre laissé tel quel
+        $country = trim($payload->getString('country'));
+        if ('' !== $country && $country !== $profile->getCountry() && !$countries->isListed($country)) {
+            $this->addFlash('error', 'Choisissez votre pays dans la liste.');
+
+            return $this->redirectToRoute('app_profile');
+        }
         foreach (self::PROFILE_FIELDS as $field => $max) {
             $value = trim($payload->getString($field));
             if (mb_strlen($value) > $max) {

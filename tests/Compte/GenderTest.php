@@ -38,7 +38,7 @@ final class GenderTest extends WebTestCase
     {
         $crawler = $this->client->request('GET', '/inscription');
         $this->assertSelectorExists('input[type=radio][name=gender][value=FEMME][required]');
-        $values = ['firstName' => 'Noé', 'email' => $this->uniqueEmail('genre'), 'password' => 'une phrase assez longue', 'dateOfBirth' => '1990-05-12', 'acceptTerms' => true];
+        $values = ['firstName' => 'Noé', 'email' => $this->uniqueEmail('genre'), 'password' => 'une phrase assez longue', 'dateOfBirth' => '1990-05-12', 'country' => 'Sénégal', 'acceptTerms' => true];
 
         // Sans réponse : refus, rien n'est créé
         $this->client->request('POST', '/inscription', $values + ['_csrf_token' => $crawler->filter('input[name=_csrf_token]')->attr('value')]);

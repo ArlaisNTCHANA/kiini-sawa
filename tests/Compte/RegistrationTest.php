@@ -29,7 +29,7 @@ class RegistrationTest extends WebTestCase
             'email' => $this->uniqueEmail('inscription'),
             'password' => 'une phrase assez longue',
             'dateOfBirth' => '1990-05-12',
-            'gender' => 'FEMME',
+            'gender' => 'FEMME', 'country' => 'Cameroun',
             'acceptTerms' => true,
         ], $override);
         if (!$values['acceptTerms']) {

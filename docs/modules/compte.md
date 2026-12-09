@@ -53,6 +53,18 @@ Demande du fondateur (revient sur « pas de question sur le sexe » du 24/11/202
 - Usage : prénom de la femme en premier dans l'espace couple (`Couple::shownInOrder()`). Jamais montré à quelqu'un
   d'autre. Politique de confidentialité v7.
 
+## Pays de résidence (09/12/2026)
+
+Demande du fondateur : liste de pays à l'inscription (obligatoire) et dans le profil (facultatif). La nationalité n'est
+pas demandée (jugée inutile).
+- `App\Compte\Service\CountryList` (Symfony Intl, en français) : pays fréquents en tête (`FREQUENT`), noms plus
+  parlants pour la RDC, le Congo (Brazzaville) et la Côte d'Ivoire ; `codeOf()` reconnaît aussi les anciens textes libres.
+- On enregistre le **nom** du pays dans `UserProfile.country` (comme avant) : `CurrencyResolver` en déduit la monnaie
+  (francs CFA ou euros). Un ancien texte libre hors liste reste affiché et gardé dans le profil.
+- Choix commun : `templates/compte/_country_select.html.twig` (fonction Twig `country_choices`).
+- Mobile : PATCH `country` reste du texte, ramené au nom de la liste quand il est reconnu.
+- Comptes existants : pas d'encadré sur l'accueil (choix : pas un troisième encadré) ; le pays se règle dans le profil.
+
 ## Règles à respecter
 
 - **Suppression** : `AccountDeleter` supprime la ligne `user` et s'appuie sur les clés étrangères `ON DELETE CASCADE`. Toute nouvelle relation vers `User`, ou vers une entité qui appartient à un utilisateur, doit déclarer `onDelete: 'CASCADE'` sur sa `JoinColumn`. Le test `ProfileTest::testDeleteRemovesEveryTraceOfTheUser` échoue sinon.

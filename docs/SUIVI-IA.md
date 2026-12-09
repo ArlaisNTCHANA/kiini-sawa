@@ -27,7 +27,15 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — « Vous êtes : une femme / un homme » et prénom de la femme en premier dans le couple — pas encore déployé
+## 09/12/2026 — Pays de résidence : liste à l'inscription et dans le profil — pas encore déployé
+Accord du fondateur : « Liste de pays dans le profil, et à l'inscription » (la nationalité n'est pas demandée).
+- `CountryList`, `CountryExtension`, `_country_select.html.twig` ; inscription : pays obligatoire, dans la liste ;
+  profil : liste, ancien texte libre gardé. `CurrencyResolver` reconnaît les noms de la liste.
+- Politique de confidentialité **v8** (`confidentialite_v8.md`) : ligne « Pays de résidence ».
+- Tests : `tests/Compte/CountryTest.php` ; les tests qui créent un compte envoient `country`.
+- **Reste** : liste de pays dans l'application mobile ; comptes existants sans pays : rien ne leur est demandé.
+
+## 09/12/2026 — « Vous êtes : une femme / un homme » et prénom de la femme en premier dans le couple — déployé
 Accord du fondateur : « Ajouter la question » (revient sur la décision du 24/11/2026 de ne pas la poser).
 - Question obligatoire à l'inscription, modifiable dans le profil, encadré unique sur l'accueil pour les comptes existants
   (après celui de la date de naissance). Migration `Version20261209052114` (`genderPromptDismissedAt`).

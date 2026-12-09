@@ -14,8 +14,8 @@
     .p-field { display: flex; flex-direction: column; gap: .35rem; }
     .p-field.full { grid-column: 1 / -1; }
     .p-field label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); }
-    .p-field input, .p-field textarea { padding: .7rem .9rem; border: 1.5px solid var(--border); border-radius: var(--r-md); font: inherit; font-size: .95rem; background: #fff; color: var(--fg); }
-    .p-field input:focus, .p-field textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px var(--primary-glow); }
+    .p-field input, .p-field textarea, .p-field select { padding: .7rem .9rem; border: 1.5px solid var(--border); border-radius: var(--r-md); font: inherit; font-size: .95rem; background: #fff; color: var(--fg); }
+    .p-field input:focus, .p-field textarea:focus, .p-field select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px var(--primary-glow); }
     .p-hint { font-size: .75rem; color: var(--fg-muted); }
     .p-actions { margin-top: 1.25rem; display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
     .p-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .7rem 1.25rem; border-radius: var(--r-md); border: none; font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; text-decoration: none; background: var(--primary); color: #fff; }
@@ -47,7 +47,7 @@
                 <div class="p-field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" maxlength="100" value="{{ profile.firstName ?? '' }}" autocomplete="given-name"></div>
                 <div class="p-field"><label for="lastName">Nom</label><input id="lastName" name="lastName" maxlength="100" value="{{ profile.lastName ?? '' }}" autocomplete="family-name"></div>
                 <div class="p-field"><label for="city">Ville</label><input id="city" name="city" maxlength="100" value="{{ profile.city ?? '' }}" autocomplete="address-level2"></div>
-                <div class="p-field"><label for="country">Pays</label><input id="country" name="country" maxlength="100" value="{{ profile.country ?? '' }}" autocomplete="country-name"></div>
+                <div class="p-field"><label for="country">{{ t('profil.pays.libelle', 'Pays de résidence') }}</label>{% include 'compte/_country_select.html.twig' with {id: 'country', selected: profile.country ?? null} only %}</div>
                 <div class="p-field full"><label for="profession">Profession</label><input id="profession" name="profession" maxlength="150" value="{{ profile.profession ?? '' }}" autocomplete="organization-title"></div>
                 <div class="p-field full"><label for="bio">En quelques mots</label><textarea id="bio" name="bio" rows="3" maxlength="2000">{{ profile.bio ?? '' }}</textarea></div>
             </div>

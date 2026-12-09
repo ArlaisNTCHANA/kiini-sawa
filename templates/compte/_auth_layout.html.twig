@@ -25,11 +25,11 @@
         form { display: flex; flex-direction: column; gap: 1.1rem; text-align: left; }
         .form-group { display: flex; flex-direction: column; gap: .4rem; }
         label { font-size: .85rem; font-weight: 600; color: var(--fg); }
-        input[type="email"], input[type="password"], input[type="text"], input[type="date"] {
+        input[type="email"], input[type="password"], input[type="text"], input[type="date"], .form-group select {
             width: 100%; padding: .8rem 1rem; background: var(--card-bg); border: 1.5px solid var(--border-strong); border-radius: 12px;
             color: var(--fg); font-family: inherit; font-size: 1rem; transition: border-color .2s ease, box-shadow .2s ease; min-height: 3rem; }
         input::placeholder { color: var(--fg-subtle); }
-        input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-tint); }
+        .form-group select:focus, input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-tint); }
         .checkbox-container { display: flex; align-items: flex-start; gap: .6rem; font-size: .875rem; color: var(--fg-light); cursor: pointer; user-select: none; margin: .25rem 0; line-height: 1.45; }
         .checkbox-container input { cursor: pointer; accent-color: var(--primary); width: 1.1rem; height: 1.1rem; margin-top: .1rem; flex-shrink: 0; }
         button { width: 100%; padding: .9rem; background: var(--primary); border: none; border-radius: 12px; color: #fff; font-family: inherit;
