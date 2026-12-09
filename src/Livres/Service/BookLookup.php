@@ -319,16 +319,71 @@ final class BookLookup
      * Vignette d'un résultat de recherche (09/12/2026) : Open Library donne un numéro de couverture ; on la copie sur notre
      * serveur (le site refuse les images venues d'ailleurs) et on retient le nom du fichier 30 jours.
      */
-    public function searchCover(int $coverId): ?string
+    /** Langues d'édition les plus courantes, pour distinguer les couvertures proposées (codes Open Library). */
+    private const LANGUAGES = ['eng' => 'anglais', 'fre' => 'français', 'por' => 'portugais', 'spa' => 'espagnol', 'ger' => 'allemand', 'ita' => 'italien', 'dut' => 'néerlandais', 'gre' => 'grec', 'ara' => 'arabe', 'rus' => 'russe', 'pol' => 'polonais'];
+
+    /**
+     * Couvertures possibles d'un livre déjà dans la bibliothèque (10/12/2026) : celles de toutes les éditions des
+     * œuvres qu'Open Library trouve pour ce livre (la recherche simple n'en donne qu'une par œuvre, souvent une
+     * traduction). Chaque choix porte l'éditeur, l'année et la langue, pour reconnaître la bonne édition.
+     *
+     * @return list<array{coverId: int, label: string}>
+     */
+    public function coverChoices(?string $isbn, string $title, ?string $author, int $max = 12): array
+    {
+        $choices = [];
+        $works = [];
+        foreach (array_filter([$isbn, trim($title.' '.($author ?? ''))]) as $query) {
+            $json = $this->getJson('https://openlibrary.org/search.json', ['q' => mb_substr($query, 0, 120), 'limit' => 3, 'fields' => 'key,cover_i,first_publish_year']);
+            foreach ($json['docs'] ?? [] as $doc) {
+                $key = (string) ($doc['key'] ?? '');
+                if (preg_match('#^/works/OL\d+W$#', $key) && !\in_array($key, $works, true)) {
+                    $works[] = $key;
+                }
+                if (isset($doc['cover_i']) && is_numeric($doc['cover_i']) && (int) $doc['cover_i'] > 0) {
+                    $choices[(int) $doc['cover_i']] ??= trim((string) ($doc['first_publish_year'] ?? ''));
+                }
+            }
+            if (\count($works) >= 2) {
+                break;
+            }
+        }
+        foreach (\array_slice($works, 0, 2) as $work) {
+            $json = $this->getJson('https://openlibrary.org'.$work.'/editions.json', ['limit' => 50]);
+            foreach ($json['entries'] ?? [] as $edition) {
+                $label = implode(' · ', array_filter([
+                    \is_array($edition['publishers'] ?? null) ? mb_substr((string) ($edition['publishers'][0] ?? ''), 0, 30) : null,
+                    preg_match('/\b(1[5-9]\d\d|20\d\d)\b/', (string) ($edition['publish_date'] ?? ''), $m) ? $m[1] : null,
+                    self::LANGUAGES[substr((string) ($edition['languages'][0]['key'] ?? ''), \strlen('/languages/'))] ?? null,
+                ]));
+                foreach ((array) ($edition['covers'] ?? []) as $cover) {
+                    if (is_numeric($cover) && (int) $cover > 0) {
+                        // L'étiquette de l'édition remplace celle, plus pauvre, de la recherche
+                        $choices[(int) $cover] = '' !== $label ? $label : ($choices[(int) $cover] ?? '');
+                    }
+                }
+            }
+        }
+        $list = [];
+        foreach (\array_slice($choices, 0, $max, true) as $coverId => $label) {
+            $list[] = ['coverId' => $coverId, 'label' => $label];
+        }
+
+        return $list;
+    }
+
+    public function searchCover(int $coverId, bool $large = false): ?string
     {
         if ($coverId <= 0) {
             return null;
         }
-        $item = $this->cache->getItem('livres_cover_'.$coverId);
+        // Petite vignette pour la liste des résultats ; taille moyenne pour la couverture gardée (10/12/2026)
+        $size = $large ? 'M' : 'S';
+        $item = $this->cache->getItem('livres_cover_'.$coverId.($large ? '_m' : ''));
         if ($item->isHit()) {
             return $item->get() ?: null;
         }
-        $name = $this->downloadCover('https://covers.openlibrary.org/b/id/'.$coverId.'-S.jpg?default=false');
+        $name = $this->downloadCover('https://covers.openlibrary.org/b/id/'.$coverId.'-'.$size.'.jpg?default=false');
         $item->set($name ?? '')->expiresAfter(null !== $name ? 2592000 : 86400);
         $this->cache->save($item);
 

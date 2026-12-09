@@ -43,6 +43,13 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
   - Fiche complète en PDF (`/mes-livres/{id}/fiche.pdf`, `templates/livres/fiche.pdf.twig`, `PdfFactory`) : couverture
     (JPEG ou PNG ; une WebP est omise, Dompdf ne la lit pas), fiche de fin de lecture, citations et notes dans l'ordre
     du livre, actions tirées. Seulement pour le propriétaire.
+- Couverture après coup (10/12/2026) : sous la couverture, « Chercher une couverture » ou « Changer »
+  (`/mes-livres/{id}/couverture`, `LivresController::coverPick` / `coverSet`, `templates/livres/cover_pick.html.twig`).
+  `BookLookup::coverChoices` interroge Open Library (recherche par ISBN puis titre + auteur, puis la liste des éditions
+  des deux premières œuvres : la recherche simple ne donne qu'une couverture par œuvre, souvent une traduction).
+  Chaque choix porte éditeur · année · langue. On peut aussi retirer la couverture. Une seule demande comptée dans la
+  limite `book_lookup` par ouverture de la page. Couverture gardée en taille moyenne (`searchCover(…, true)`, « -M ») ;
+  la petite (« -S ») ne sert qu'aux vignettes des résultats.
 - Décisions du fondateur (09/12/2026) : l'onglet garde le nom « Fiche du livre » ; un livre n'est relié à un plan que
   par une action (pas de choix de plan à l'ajout).
 - Partager sa lecture (09/12/2026), toujours livre par livre : avec le conjoint (`/mes-livres/{id}/partage-couple`,

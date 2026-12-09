@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Mes livres : chercher ou changer la couverture d'un livre — pas encore déployé
+
+- Constat du fondateur : « The Let Them Theory » sans couverture. Ajouté avant la mise à jour du 09/12 (13 h 40), la
+  couverture vue dans les résultats n'avait pas été gardée, et rien ne permettait d'en chercher une ensuite.
+- Sous la couverture d'un livre : « Chercher une couverture » / « Changer ». La page propose les couvertures de chaque
+  édition (Open Library, éditeur · année · langue) ; la personne choisit, ou retire la couverture.
+- Correction en passant : la couverture gardée depuis les résultats était la petite vignette (environ 40 × 60 px, floue
+  sur la page du livre) ; c'est maintenant la taille moyenne.
+- Test : `ReadingToolsTest::testABookCoverCanBeFoundOrChangedAfterwards` ; fausse liste d'éditions dans
+  `tests/Support/BookApiMock.php`.
+- Non résolu : sur l'ordinateur du fondateur, la barre de recherche et « Trier par » de la bibliothèque s'empilent en
+  colonne (capture du 10/12) ; pas reproduit ici (fichiers identiques sur le serveur, affichage correct de 1000 à 1440 px).
+  Navigateur à demander.
+
 ## 09/12/2026 — Mes livres, lot 3 (retour d'Antigravity) — déployé
 
 - « Prêté à… » sur un livre (migration `Version20261209144120` : `book.lent_to`, `book.lent_at`), avec « Il m'a été

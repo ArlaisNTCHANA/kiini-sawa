@@ -10,7 +10,8 @@ use Symfony\Component\HttpClient\Response\MockResponse;
  * - 9782070612758 : connu d'Open Library (avec couverture) ;
  * - 9780000000002 : connu seulement de Google Books ;
  * - tout autre numéro : inconnu ;
- * - recherche « petit prince » : deux résultats Google Books.
+ * - recherche « petit prince » : deux résultats Google Books ;
+ * - œuvre /works/OL39181496W (« The Let Them Theory ») : deux éditions avec couverture (choix d'une couverture).
  * self::$requests compte les appels (pour vérifier que les fiches sont gardées).
  */
 final class BookApiMock extends MockHttpClient
@@ -32,8 +33,14 @@ final class BookApiMock extends MockHttpClient
                 $query = mb_strtolower(urldecode((string) parse_url($url, \PHP_URL_QUERY)));
 
                 return str_contains($query, 'let them theory')
-                    ? $json(['docs' => [['title' => 'The Let Them Theory', 'author_name' => ['Mel Robbins'], 'isbn' => ['9781401971373'], 'first_publish_year' => 2024, 'publisher' => ['ΔΙΟΠΤΡΑ', 'Hay House LLC'], 'number_of_pages_median' => 320, 'cover_i' => 14820271]]])
+                    ? $json(['docs' => [['key' => '/works/OL39181496W', 'title' => 'The Let Them Theory', 'author_name' => ['Mel Robbins'], 'isbn' => ['9781401971373'], 'first_publish_year' => 2024, 'publisher' => ['ΔΙΟΠΤΡΑ', 'Hay House LLC'], 'number_of_pages_median' => 320, 'cover_i' => 14820271]]])
                     : $json(['docs' => []]);
+            }
+            if (str_starts_with($url, 'https://openlibrary.org/works/OL39181496W/editions.json')) {
+                return $json(['entries' => [
+                    ['publishers' => ['Hay House LLC'], 'publish_date' => 'December 24, 2024', 'languages' => [['key' => '/languages/eng']], 'covers' => [15164500]],
+                    ['publishers' => ['Albatroz'], 'publish_date' => 'April 1, 2025', 'languages' => [['key' => '/languages/por']], 'covers' => [15116761, -1]],
+                ]]);
             }
             if (str_starts_with($url, 'https://covers.openlibrary.org/')) {
                 return new MockResponse(self::png(), ['http_code' => 200, 'response_headers' => ['content-type' => 'image/png']]);

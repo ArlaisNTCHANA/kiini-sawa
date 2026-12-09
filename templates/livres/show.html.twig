@@ -80,7 +80,10 @@
     {% include 'shared/_page_header.html.twig' with {back: {url: path('app_livres'), label: 'Mes livres'}, eyebrow: 'Mes livres', icon: 'library-big', title: book.title} %}
 
     <div class="lv-head">
-        {% include 'livres/_cover.html.twig' with {book: book, large: true} only %}
+        <div style="flex-shrink: 0; text-align: center;">
+            {% include 'livres/_cover.html.twig' with {book: book, large: true} only %}
+            <br><a href="{{ path('app_livres_cover_pick', {id: book.id}) }}" class="lv-cover-link">{{ book.cover ? t('livres.couverture.lien_changer', 'Changer') : t('livres.couverture.lien_chercher', 'Chercher une couverture') }}</a>
+        </div>
         <div class="lv-head__meta">
             {% if book.author %}<p style="font-weight: 600;">{{ book.author }}</p>{% endif %}
             <p style="font-size: .85rem; color: var(--fg-muted);">{{ [book.publisher, book.year]|filter(v => v)|join(' · ') }}{{ book.isbn ? (book.publisher or book.year ? ' · ') ~ 'ISBN ' ~ book.isbn }}</p>

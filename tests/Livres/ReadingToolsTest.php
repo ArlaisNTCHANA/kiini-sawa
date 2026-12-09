@@ -326,4 +326,39 @@ class ReadingToolsTest extends WebTestCase
         $this->client->request('GET', '/mes-livres/'.$book->getId().'/fiche.pdf');
         $this->assertResponseStatusCodeSame(404);
     }
+
+    public function testABookCoverCanBeFoundOrChangedAfterwards(): void
+    {
+        $user = $this->createUser(pro: true);
+        $this->client->loginUser($user);
+        $book = $this->book($user, 'The Let Them Theory', ['author' => 'Mel Robbins']);
+        $this->assertNull($book->getCover());
+
+        $this->client->request('GET', '/mes-livres/'.$book->getId());
+        $this->assertSelectorTextContains('a.lv-cover-link', 'Chercher une couverture');
+
+        // Les couvertures de chaque édition, avec l'éditeur, l'année et la langue ; jamais la couverture « -1 »
+        $crawler = $this->client->request('GET', '/mes-livres/'.$book->getId().'/couverture');
+        $this->assertResponseIsSuccessful();
+        $labels = $crawler->filter('.lv-cover-choice__meta')->each(static fn ($n) => $n->text());
+        $this->assertContains('Hay House LLC · 2024 · anglais', $labels);
+        $this->assertContains('Albatroz · 2025 · portugais', $labels);
+        $this->assertSame(0, $crawler->filter('input[name=coverId][value="-1"]')->count());
+
+        $this->client->submit($crawler->filter('.lv-cover-choice')->eq(1)->form());
+        $this->assertResponseRedirects('/mes-livres/'.$book->getId());
+        $this->assertNotNull($this->reload($book)->getCover());
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('a.lv-cover-link', 'Changer');
+
+        // Retirer la couverture
+        $crawler = $this->client->request('GET', '/mes-livres/'.$book->getId().'/couverture');
+        $this->client->submit($crawler->filterXPath('//form[input[@name="coverId" and @value="retirer"]]')->form());
+        $this->assertNull($this->reload($book)->getCover());
+
+        // Le livre d'un autre : introuvable
+        $this->client->loginUser($this->createUser(pro: true));
+        $this->client->request('GET', '/mes-livres/'.$book->getId().'/couverture');
+        $this->assertResponseStatusCodeSame(404);
+    }
 }

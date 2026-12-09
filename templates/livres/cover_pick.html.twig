@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+{#
+    Chercher ou changer la couverture d'un livre (10/12/2026) : les couvertures proposées par Open Library pour son ISBN,
+    puis pour son titre et son auteur. Contrôleur : LivresController::coverPick / coverSet.
+#}
+{% block title %}Couverture · {{ book.title }}{% endblock %}
+
+{% block body %}
+{% include 'livres/_style.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        back: {url: path('app_livres_show', {id: book.id}), label: book.title},
+        eyebrow: 'Mes livres', icon: 'library-big',
+        title: book.cover ? t('livres.couverture.titre_changer', 'Changer la couverture') : t('livres.couverture.titre_chercher', 'Chercher une couverture'),
+        lead: t('livres.couverture.intro', 'Choisissez la couverture de votre édition. Elles viennent d\'Open Library, une base de livres ouverte.')
+    } %}
+
+    {% if choices is empty %}
+        <div class="ks-card ks-empty">
+            <p class="ks-empty__title">{{ limited ? t('livres.couverture.limite', 'Trop de recherches pour l\'instant') : t('livres.couverture.aucune', 'Aucune couverture trouvée') }}</p>
+            <p class="ks-empty__text">{{ limited
+                ? t('livres.couverture.limite_texte', 'Réessayez dans une heure.')
+                : t('livres.couverture.aucune_texte', 'Vérifiez le titre et l\'auteur dans la « Fiche du livre », ou ajoutez le numéro ISBN imprimé au dos du livre, puis réessayez.') }}</p>
+            <a href="{{ path('app_livres_show', {id: book.id, onglet: 'fiche'}) }}" class="ks-btn ks-btn--secondary">{{ t('livres.couverture.vers_fiche', 'Ouvrir la Fiche du livre') }}</a>
+        </div>
+    {% else %}
+        <div class="lv-cover-grid">
+            {% for c in choices %}
+                <form method="post" action="{{ path('app_livres_cover_set', {id: book.id}) }}" data-turbo="false" class="lv-cover-choice">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                    <input type="hidden" name="coverId" value="{{ c.coverId }}">
+                    <button type="submit" aria-label="{{ t('livres.couverture.choisir_aria', 'Choisir cette couverture') }}{{ c.label ? ' : ' ~ c.label }}">
+                        <img src="{{ path('app_livres_search_cover', {coverId: c.coverId}) }}" alt="" loading="lazy" width="88" height="128" onerror="this.closest('form').remove()">
+                        {% if c.label %}<span class="lv-cover-choice__meta">{{ c.label }}</span>{% endif %}
+                    </button>
+                </form>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if book.cover %}
+        <form method="post" action="{{ path('app_livres_cover_set', {id: book.id}) }}" data-turbo="false" style="margin-top: 1.5rem;">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+            <input type="hidden" name="coverId" value="retirer">
+            <button type="submit" class="lv-linkbtn">{{ t('livres.couverture.retirer', 'Retirer la couverture actuelle') }}</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

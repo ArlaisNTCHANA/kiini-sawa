@@ -138,7 +138,7 @@ class LivresController extends AbstractController
             // Couverture vue dans les résultats (Open Library) quand la fiche de l'ISBN n'en donne pas (09/12/2026)
             $coverId = $form->getString('coverId');
             if (null === $book->getCover() && ctype_digit($coverId) && \strlen($coverId) <= 12 && $this->lookup->allow((int) $user->getId())) {
-                $book->setCover($this->lookup->searchCover((int) $coverId));
+                $book->setCover($this->lookup->searchCover((int) $coverId, true));
             }
             $this->em->flush();
         } catch (\InvalidArgumentException $e) {
@@ -458,6 +458,50 @@ class LivresController extends AbstractController
         $this->addFlash('success', 'Étagère « '.$name.' » supprimée. Ses livres restent dans votre bibliothèque.');
 
         return $this->redirectToRoute('app_livres_shelves');
+    }
+
+    /**
+     * Chercher ou changer la couverture d'un livre déjà dans la bibliothèque (10/12/2026) : les couvertures que propose
+     * Open Library pour son ISBN, puis pour son titre et son auteur. La personne choisit ; rien ne change sans son clic.
+     */
+    #[Route('/{id}/couverture', name: '_cover_pick', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function coverPick(int $id): Response
+    {
+        $book = $this->own($id);
+        $user = $this->pro();
+        // Une seule demande comptée : la page interroge Open Library 3 ou 4 fois, mais pour un seul choix de la personne
+        $limited = !$this->lookup->allow((int) $user->getId());
+        $choices = $limited ? [] : $this->lookup->coverChoices($book->getIsbn(), $book->getTitle(), $book->getAuthor());
+
+        return $this->render('livres/cover_pick.html.twig', ['book' => $book, 'choices' => $choices, 'limited' => $limited]);
+    }
+
+    #[Route('/{id}/couverture', name: '_cover_set', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function coverSet(int $id, Request $request): RedirectResponse
+    {
+        $book = $this->own($id);
+        if ($expired = $this->expired($request, 'app_livres_cover_pick', ['id' => $id])) {
+            return $expired;
+        }
+        $coverId = $request->request->getString('coverId');
+        if ('retirer' === $coverId) {
+            $book->setCover(null);
+            $this->em->flush();
+            $this->addFlash('success', 'Couverture retirée.');
+
+            return $this->redirectToRoute('app_livres_show', ['id' => $id]);
+        }
+        $name = ctype_digit($coverId) && \strlen($coverId) <= 12 ? $this->lookup->searchCover((int) $coverId, true) : null;
+        if (null === $name) {
+            $this->addFlash('warning', 'Cette couverture n\'a pas pu être récupérée. Essayez-en une autre.');
+
+            return $this->redirectToRoute('app_livres_cover_pick', ['id' => $id]);
+        }
+        $book->setCover($name);
+        $this->em->flush();
+        $this->addFlash('success', 'Couverture mise à jour.');
+
+        return $this->redirectToRoute('app_livres_show', ['id' => $id]);
     }
 
     #[Route('/apercu/{coverId}', name: '_search_cover', requirements: ['coverId' => '\d{1,12}'], methods: ['GET'])]
