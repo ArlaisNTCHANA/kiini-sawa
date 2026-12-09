@@ -1,10 +1,10 @@
 {% extends 'base.html.twig' %}
 
 {#
-    Cadre de l'espace couple (08/12/2026, décision du fondateur : « un vrai espace, comme l'administration »).
+    Cadre de l'espace couple (direction éditoriale & chaleureuse).
     En entrant, le menu du site laisse la place à celui du couple : photo ou initiales, les pièces, « Quitter l'espace
-    couple ». Ambiance crème, terre cuite et or (variables de la palette seulement). Accueil du jour : « Bienvenue chez
-    vous », une fois par jour, sans animation si l'appareil demande de réduire les animations.
+    couple ». Ambiance papier crème, terre cuite et filets d'or (variables de la palette seulement).
+    Accueil du jour : « Bienvenue chez vous », une fois par jour, sans animation si l'appareil demande moins d'animations.
     Variables attendues : couple (actif). Les pages gardent leur bloc body.
 #}
 {% macro face(couple, photoUrl, big) %}
@@ -13,7 +13,7 @@
     {% else %}
         <span class="cs-duo" aria-hidden="true">
             <span class="cs-avatar{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}">{{ couple.partnerA.displayName|first|upper }}</span>
-            <span class="cs-avatar cs-avatar--b{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}" style="{{ big ? '' : 'margin-left: -.55rem;' }}">{{ couple.partnerB ? couple.partnerB.displayName|first|upper }}</span>
+            <span class="cs-avatar cs-avatar--b{{ big ? ' cs-avatar--big' : ' cs-avatar--sm' }}" style="{{ big ? '' : 'margin-left: -.5rem;' }}">{{ couple.partnerB ? couple.partnerB.displayName|first|upper }}</span>
         </span>
     {% endif %}
 {% endmacro %}
@@ -34,40 +34,214 @@
     [t('couple.cadre.rapport', 'Notre rapport'), 'app_couple_report', 'search'],
 ] %}
 <style>
-    body { background: linear-gradient(180deg, var(--couple-soft) 0, var(--gold-soft) 22rem, var(--bg) 60rem) fixed; }
-    .ks-main .ks-btn--primary { background: var(--couple); box-shadow: var(--card-shadow); }
-    .ks-main .ks-btn--primary:hover { background: var(--accent); }
+    /* Toile de fond papier crème réchauffée par des halos très doux de terre cuite et d'or */
+    body {
+        background:
+            radial-gradient(60rem 32rem at 14% -4%, color-mix(in srgb, var(--couple-soft) 72%, transparent), transparent 70%),
+            radial-gradient(52rem 28rem at 88% 2%, color-mix(in srgb, var(--gold-soft) 80%, transparent), transparent 68%),
+            var(--bg);
+        background-attachment: fixed;
+    }
+    .ks-main .ks-btn--primary {
+        background: var(--couple);
+        color: var(--card-bg);
+        box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--couple) 55%, transparent);
+        transition: background .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .ks-main .ks-btn--primary:hover {
+        background: color-mix(in srgb, var(--couple) 86%, var(--fg));
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px -8px color-mix(in srgb, var(--couple) 60%, transparent);
+    }
 
-    .cn-who { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: inherit; min-width: 0; }
-    .cn-photo { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--card-bg); box-shadow: var(--card-shadow); flex-shrink: 0; }
-    .cn-names { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
-    .cn-names strong { font-family: var(--font-serif); font-size: 1.05rem; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cn-names span { font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--couple); }
-    .cn-links { display: flex; gap: .25rem; align-items: center; }
-    .cn-link { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border-radius: var(--r-full); text-decoration: none; color: var(--fg-light); font-size: .88rem; font-weight: 600; white-space: nowrap; }
-    .cn-link .ks-ico, .cn-link svg { width: 16px; height: 16px; }
-    .cn-link:hover { background: var(--couple-soft); color: var(--couple); }
-    .cn-link.is-active { background: var(--couple); color: var(--card-bg); }
-    .cn-leave { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border-radius: var(--r-full); border: 1.5px solid var(--border); text-decoration: none; color: var(--fg-muted); font-size: .84rem; font-weight: 600; white-space: nowrap; background: var(--card-bg); }
-    .cn-leave:hover { border-color: var(--couple); color: var(--couple); }
-    .cn-leave svg { width: 15px; height: 15px; }
-    #ks-top-nav.cn-top { background: var(--card-bg); border-bottom: 2px solid var(--couple-soft); }
-    @media (max-width: 1240px) { .cn-link-label { display: none; } .cn-link { padding: .55rem; } .cn-link.is-active .cn-link-label { display: inline; } }
+    /* ── Barre du haut (ordinateur) ── */
+    #ks-top-nav.cn-top {
+        background: color-mix(in srgb, var(--card-bg) 88%, var(--gold-soft));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid color-mix(in srgb, var(--couple) 14%, var(--border));
+        box-shadow: 0 4px 24px -12px color-mix(in srgb, var(--couple) 18%, transparent);
+    }
+    .cn-who {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        text-decoration: none;
+        color: inherit;
+        min-width: 0;
+    }
+    .cn-photo {
+        width: 2.65rem;
+        height: 2.65rem;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--card-bg);
+        box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--gold) 55%, transparent);
+        flex-shrink: 0;
+    }
+    .cn-names {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+        min-width: 0;
+    }
+    .cn-names strong {
+        font-family: var(--font-serif);
+        font-size: 1.08rem;
+        font-weight: 600;
+        color: var(--fg);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .cn-names span {
+        font-size: .62rem;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--couple);
+        margin-top: .12rem;
+    }
+    .cn-links {
+        display: flex;
+        gap: .2rem;
+        align-items: center;
+    }
+    .cn-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .42rem;
+        padding: .48rem .85rem;
+        border-radius: var(--r-full);
+        text-decoration: none;
+        color: var(--fg-light);
+        font-size: .86rem;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background .2s var(--ease), color .2s var(--ease);
+    }
+    .cn-link .ks-ico, .cn-link svg { width: 15px; height: 15px; opacity: .82; }
+    .cn-link:hover {
+        background: color-mix(in srgb, var(--couple-soft) 80%, transparent);
+        color: var(--couple);
+    }
+    .cn-link.is-active {
+        background: var(--couple);
+        color: var(--card-bg);
+        font-weight: 600;
+        box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--couple) 45%, transparent);
+    }
+    .cn-link.is-active svg { opacity: 1; }
+    .cn-leave {
+        display: inline-flex;
+        align-items: center;
+        gap: .42rem;
+        padding: .48rem .95rem;
+        border-radius: var(--r-full);
+        border: 1px solid color-mix(in srgb, var(--couple) 18%, var(--border));
+        text-decoration: none;
+        color: var(--fg-muted);
+        font-size: .82rem;
+        font-weight: 600;
+        white-space: nowrap;
+        background: color-mix(in srgb, var(--card-bg) 82%, transparent);
+        transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+    }
+    .cn-leave:hover {
+        border-color: var(--couple);
+        color: var(--couple);
+        background: var(--card-bg);
+    }
+    .cn-leave svg { width: 14px; height: 14px; }
+    @media (max-width: 1260px) {
+        .cn-link-label { display: none; }
+        .cn-link { padding: .55rem; }
+        .cn-link.is-active .cn-link-label { display: inline; }
+        .cn-link.is-active { padding: .48rem .85rem; }
+    }
 
-    /* Téléphone : bandeau du haut (non fixe) et barre du bas aux couleurs du couple */
-    .cn-mobile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem 1rem; background: var(--card-bg); border-bottom: 2px solid var(--couple-soft); }
+    /* ── Téléphone : bandeau du haut et barre du bas ── */
+    .cn-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: .85rem 1.1rem;
+        background: color-mix(in srgb, var(--card-bg) 92%, var(--gold-soft));
+        border-bottom: 1px solid color-mix(in srgb, var(--couple) 14%, var(--border));
+    }
     @media (min-width: 1024px) { .cn-mobile { display: none; } }
-    #ks-bottom-nav.cn-bottom .pill-item.active { background: var(--couple); color: var(--card-bg); }
+    #ks-bottom-nav.cn-bottom {
+        background: color-mix(in srgb, var(--card-bg) 92%, var(--gold-soft)) !important;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid color-mix(in srgb, var(--couple) 16%, var(--border)) !important;
+        box-shadow: 0 14px 36px -10px color-mix(in srgb, var(--couple) 22%, transparent) !important;
+    }
+    #ks-bottom-nav.cn-bottom .pill-item.active {
+        background: var(--couple);
+        color: var(--card-bg);
+    }
     #ks-bottom-nav.cn-bottom .pill-item.active svg { color: var(--card-bg); }
 
-    /* Bienvenue chez vous */
-    .cn-welcome { position: fixed; inset: 0; z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; text-align: center; padding: 2rem;
-        background: linear-gradient(160deg, var(--couple-soft), var(--gold-soft)); transition: opacity .6s ease; }
+    /* ── Voile d'accueil « Bienvenue chez vous » (couverture éditoriale) ── */
+    .cn-welcome {
+        position: fixed;
+        inset: 0;
+        z-index: 3000;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background:
+            radial-gradient(48rem 32rem at 50% 42%, color-mix(in srgb, var(--gold-soft) 92%, var(--card-bg)), color-mix(in srgb, var(--couple-soft) 65%, var(--bg)));
+        transition: opacity .65s var(--ease);
+        cursor: pointer;
+    }
     .cn-welcome.is-on { display: flex; }
     .cn-welcome.is-leaving { opacity: 0; }
-    .cn-welcome .cn-photo { width: 7rem; height: 7rem; border-width: 4px; }
-    .cn-welcome p { font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--couple); }
-    .cn-welcome h2 { font-family: var(--font-serif); font-size: 2rem; color: var(--fg); }
+    .cn-welcome__frame {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .9rem;
+        text-align: center;
+        padding: 2.75rem 3rem;
+        border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
+        border-radius: var(--r-xl);
+        background: color-mix(in srgb, var(--card-bg) 78%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--couple) 25%, transparent);
+        max-width: 26rem;
+        width: 100%;
+    }
+    .cn-welcome .cn-photo {
+        width: 6.5rem;
+        height: 6.5rem;
+        border-width: 4px;
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 60%, transparent), 0 12px 28px -10px color-mix(in srgb, var(--couple) 35%, transparent);
+    }
+    .cn-welcome__rule {
+        width: 3rem;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .cn-welcome p {
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        color: var(--couple);
+    }
+    .cn-welcome h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.75rem, 4vw, 2.2rem);
+        font-weight: 500;
+        color: var(--fg);
+        margin: 0;
+    }
     @media (prefers-reduced-motion: reduce) { .cn-welcome { display: none !important; } }
 </style>
 
@@ -110,9 +284,12 @@
 
 {# Bienvenue chez vous : une fois par jour, à l'entrée dans l'espace #}
 <div class="cn-welcome" id="cn-welcome" aria-hidden="true">
-    {% if photoUrl %}<img src="{{ photoUrl }}" alt="" class="cn-photo">{% else %}{{ cn.face(couple, null, true) }}{% endif %}
-    <p>{{ t('couple.cadre.bienvenue', 'Bienvenue chez vous') }}</p>
-    <h2>{{ names }}</h2>
+    <div class="cn-welcome__frame">
+        {% if photoUrl %}<img src="{{ photoUrl }}" alt="" class="cn-photo">{% else %}{{ cn.face(couple, null, true) }}{% endif %}
+        <span class="cn-welcome__rule" aria-hidden="true"></span>
+        <p>{{ t('couple.cadre.bienvenue', 'Bienvenue chez vous') }}</p>
+        <h2>{{ names }}</h2>
+    </div>
 </div>
 <script>
     (function () {
@@ -125,9 +302,13 @@
             window.localStorage.setItem(key, today);
         } catch (e) { return; }
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        var hide = function () {
+            el.classList.add('is-leaving');
+            setTimeout(function () { el.classList.remove('is-on', 'is-leaving'); }, 650);
+        };
         el.classList.add('is-on');
-        setTimeout(function () { el.classList.add('is-leaving'); }, 1100);
-        setTimeout(function () { el.classList.remove('is-on', 'is-leaving'); }, 1750);
+        el.addEventListener('click', hide, { once: true });
+        setTimeout(hide, 1250);
     })();
 </script>
 {% endblock %}

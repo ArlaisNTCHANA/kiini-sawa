@@ -27,6 +27,15 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 08/12/2026 — Espace couple (web) : refonte visuelle éditoriale & chaleureuse — local (non déployé)
+
+Demande du fondateur : présentation de l'espace couple jugée trop utilitaire ; direction choisie « Éditorial & chaleureux » (papier crème, terre cuite, filets d'or, typographie Playfair mise en valeur, respiration) sur le web (`web/`) d'abord, sans régression fonctionnelle.
+- **Système visuel unifié** (`templates/couple/_styles.html.twig`) : en-tête de pièce éditorial (`.cs-room-head`), cartes différenciées (`.cs-card`, `--featured`, `--warm`, `--quiet`), encadrés Parole (`.cs-scripture`), appels au partage (`.cs-callout`), indicateurs de présence à deux (`.cs-who`), souvenirs de livre de bord (`.cs-memory`). Aucune couleur en dur : uniquement les variables de `_design_tokens.html.twig` et `color-mix()`.
+- **Cadre & accueil** (`templates/couple/_layout.html.twig`, `dashboard.html.twig`) : toile de fond papier crème réchauffée par des halos subtils, barre du haut translucide au filet fin, couverture « Bienvenue chez vous » encadrée (fermable au clic), en-tête du couple en double colonne éditoriale quand une photo est chargée (portrait encadré + vision en citation), chronique « Entre nous » reliée par un filet vertical, plaques numérotées I à IV pour les quatre pièces, livre de bord en grille de souvenirs, réglages visuellement plus discrets.
+- **Toutes les pièces harmonisées** : `sanctuary/altar.html.twig`, `sanctuary/challenges.html.twig`, `sanctuary/_retreat.html.twig`, `workshop.html.twig`, `salon.html.twig`, `report.html.twig` (suppression du rose `#DB2777` hors palette au profit de `var(--couple)`), et écrans d'entrée (`start.html.twig`, `pending.html.twig`, `locked.html.twig`, `join.html.twig`).
+- **Piège vérifié** : `DesignSystemTest` attend `main h1.ks-header__title` sur `/couple` — classe conservée sur tous les `<h1>`.
+- **Vérification** : `lint:twig templates/couple` (15/15 OK) et PHPUnit (`tests/Couple` + `DesignRulesTest`, `InlineScriptTurboTest`, `LexiconTest`, `DesignSystemTest`) : **36 tests, 590 assertions, OK**.
+
 ## 08/12/2026 — Espace couple : un espace à part, avec la photo du couple — déployé
 
 Demande du fondateur : en ouvrant l'espace couple, « un vrai shifting », comme quand on entre dans l'administration,

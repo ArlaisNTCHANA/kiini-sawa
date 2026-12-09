@@ -4,23 +4,23 @@
 
 {% block body %}
 {% include 'couple/_styles.html.twig' %}
-<div class="ks-page ks-page--reading">
-    {% include 'shared/_page_header.html.twig' with {
-        eyebrow: t('couple.invitation.surtitre', 'Invitation'), icon: 'heart',
-        title: t('couple.invitation.titre', '{prenom} vous invite à bâtir votre couple', 'text', {prenom: couple.partnerA.displayName}),
-        lead: t('couple.invitation.intro', 'Un espace commun pour votre vision, vos valeurs, vos projets et vos thèmes de croissance. Votre Plan de Vie et votre journal personnels restent privés.')
-    } %}
-    <section class="ks-card cs-card" style="border-top: 4px solid var(--couple);">
+<div class="cs-wrap cs-wrap--reading">
+    <header class="cs-room-head">
+        <div><span class="cs-room-head__kicker"><i data-lucide="heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.invitation.surtitre', 'Invitation') }}</span></div>
+        <h1 class="ks-header__title cs-room-head__title">{{ t('couple.invitation.titre', '{prenom} vous invite à bâtir votre couple', 'text', {prenom: couple.partnerA.displayName}) }}</h1>
+        <p class="cs-room-head__lead">{{ t('couple.invitation.intro', 'Un espace commun pour votre vision, vos valeurs, vos projets et vos thèmes de croissance. Votre Plan de Vie et votre journal personnels restent privés.') }}</p>
+    </header>
+    <section class="cs-card cs-card--featured">
         <form method="post" action="{{ path('app_couple_join', {code: couple.inviteCode}) }}">
-            <label style="display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; background: var(--bg); border-radius: var(--r-md); padding: 1rem;">
-                <input type="checkbox" name="shareTests" value="1" checked style="margin-top: .3rem; accent-color: var(--primary);">
+            <label style="display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; background: color-mix(in srgb, var(--gold-soft) 55%, var(--card-bg)); border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent); border-radius: var(--r-lg); padding: 1.1rem 1.2rem; line-height: 1.55;">
+                <input type="checkbox" name="shareTests" value="1" checked style="margin-top: .3rem; accent-color: var(--couple);">
                 <span>{{ t('couple.invitation.partage', '**Je partage mes résultats de tests** avec mon conjoint, pour le rapport croisé de notre couple.', 'inline') }}<br><span class="cs-mini">{{ t('couple.invitation.modifiable', 'Modifiable à tout moment.') }}</span></span>
             </label>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple_join') }}">
-            <button type="submit" class="ks-btn ks-btn--primary" style="margin-top: 1.25rem; width: 100%; justify-content: center;">Rejoindre notre espace couple</button>
+            <button type="submit" class="ks-btn ks-btn--primary" style="margin-top: 1.35rem; width: 100%; justify-content: center; background: var(--couple);">Rejoindre notre espace couple</button>
         </form>
         {% if fromSpace|default(false) %}
-            <p class="cs-mini" style="margin-top: 1rem; text-align: center; font-size: .9rem;">{{ t('couple.invitation.pas_pour_moi', 'Cette invitation ne vous concerne pas ?') }} <a href="{{ path('app_couple', {creer: 1}) }}">{{ t('couple.invitation.creer_le_mien', 'Créer mon propre espace couple') }}</a></p>
+            <p class="cs-mini" style="margin-top: 1.15rem; text-align: center; font-size: .88rem;">{{ t('couple.invitation.pas_pour_moi', 'Cette invitation ne vous concerne pas ?') }} <a href="{{ path('app_couple', {creer: 1}) }}" style="color: var(--couple); font-weight: 600;">{{ t('couple.invitation.creer_le_mien', 'Créer mon propre espace couple') }}</a></p>
         {% endif %}
     </section>
 </div>

@@ -2,71 +2,211 @@
 
 {% block title %}Notre rapport croisé{% endblock %}
 
-{% macro bar(score, color) %}<div style="background: var(--border); border-radius: 4px; height: 8px;"><div style="background: {{ color }}; height: 8px; border-radius: 4px; width: {{ max(2, score) }}%;"></div></div>{% endmacro %}
+{% macro bar(score, color) %}<div class="rp-track"><div class="rp-fill" style="background: {{ color }}; width: {{ max(2, score) }}%;"></div></div>{% endmacro %}
 
 {% block body %}
+{% include 'couple/_styles.html.twig' %}
+<style>
+    .rp-notice {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        padding: 1rem 1.2rem;
+        border-radius: var(--r-lg);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        margin-bottom: 1rem;
+        font-size: .92rem;
+        color: var(--fg-light);
+    }
+    .rp-notice--warn {
+        background: var(--warning-soft);
+        border-color: color-mix(in srgb, var(--warning) 24%, transparent);
+    }
+    .rp-notice a {
+        color: var(--couple);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .rp-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.15rem;
+        margin-bottom: 1.35rem;
+        font-size: .86rem;
+        font-weight: 600;
+    }
+    .rp-legend__item {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+    }
+    .rp-swatch {
+        width: .75rem;
+        height: .75rem;
+        border-radius: 50%;
+        display: inline-block;
+    }
+    .rp-dim {
+        padding: 1rem 0;
+        border-top: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border));
+    }
+    .rp-dim:first-of-type { border-top: none; padding-top: 0; }
+    .rp-dim__label {
+        font-family: var(--font-serif);
+        font-size: 1.08rem;
+        font-weight: 500;
+        color: var(--fg);
+        margin-bottom: .5rem;
+    }
+    .rp-track {
+        background: var(--bg-alt);
+        border-radius: var(--r-full);
+        height: 8px;
+        overflow: hidden;
+        margin: .3rem 0;
+    }
+    .rp-fill {
+        height: 100%;
+        border-radius: var(--r-full);
+    }
+    .rp-tip {
+        display: flex;
+        align-items: flex-start;
+        gap: .5rem;
+        font-size: .88rem;
+        line-height: 1.55;
+        color: var(--fg-light);
+        margin-top: .55rem;
+    }
+    .rp-tip .ks-ico { color: var(--gold); flex-shrink: 0; margin-top: .15rem; width: 15px; height: 15px; }
+    .rp-pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: .85rem;
+    }
+    .rp-person {
+        padding: 1.2rem 1.25rem;
+        border-radius: var(--r-lg);
+        border: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));
+        background: color-mix(in srgb, var(--bg) 55%, var(--card-bg));
+    }
+    .rp-person__head {
+        font-family: var(--font-serif);
+        font-size: 1.08rem;
+        font-weight: 600;
+        margin-bottom: .4rem;
+    }
+    .rp-axes {
+        list-style: none;
+        padding: 0;
+        margin: .95rem 0 0;
+    }
+    .rp-axes li {
+        padding: .6rem 0;
+        border-top: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border));
+        font-size: .92rem;
+        line-height: 1.55;
+        color: var(--fg-light);
+    }
+    .rp-axes li:first-child { border-top: none; }
+</style>
 {% import _self as macros %}
 {% set a = report.people[0] %}
 {% set b = report.people[1] %}
-<div style="max-width: var(--page-standard); margin: 0 auto; padding: 2rem 1.25rem 8rem; line-height: 1.6;">
-    <a href="{{ path('app_couple') }}" class="ks-header__back">← Notre couple</a>
-    <h1 class="ks-header__title">Notre rapport croisé</h1>
-    <p style="color: var(--fg-muted); margin-bottom: 1.5rem;">Vos personnalités côte à côte : pour vous comprendre, pas pour vous juger. Les différences sont souvent une force, à condition de les connaître.</p>
+<div class="cs-wrap cs-wrap--narrow">
+    <header class="cs-room-head">
+        <a href="{{ path('app_couple') }}" class="cs-room-head__back">
+            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> Notre couple
+        </a>
+        <div><span class="cs-room-head__kicker"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> Sanctuaire du Couple</span></div>
+        <h1 class="ks-header__title cs-room-head__title">Notre rapport croisé</h1>
+        <p class="cs-room-head__lead">Vos personnalités côte à côte : pour vous comprendre, pas pour vous juger. Les différences sont souvent une force, à condition de les connaître.</p>
+    </header>
 
     {% for p in [a, b] %}
         {% if not p.shares %}
-            <div style="background: var(--bg); border-radius: var(--r-md); padding: 1rem; margin-bottom: 1rem;"><i data-lucide="lock" class="ks-ico" aria-hidden="true"></i> {{ p.user.displayName }} ne partage pas ses résultats de tests pour l'instant.</div>
+            <div class="rp-notice"><i data-lucide="lock" class="ks-ico" aria-hidden="true"></i> <span>{{ p.user.displayName }} ne partage pas ses résultats de tests pour l'instant.</span></div>
         {% elseif not p.profile %}
-            <div style="background: var(--warning-soft); border-radius: var(--r-md); padding: 1rem; margin-bottom: 1rem;">{{ p.user.displayName }} n'a pas encore passé de test de personnalité. {% if p.user == me %}<a href="{{ path('app_assessment_take', {slug: 'profil-complet'}) }}" style="color: var(--primary); font-weight: 700;">Passer le profil complet (15 min) →</a>{% endif %}</div>
+            <div class="rp-notice rp-notice--warn"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> <span>{{ p.user.displayName }} n'a pas encore passé de test de personnalité. {% if p.user == me %}<a href="{{ path('app_assessment_take', {slug: 'profil-complet'}) }}">Passer le profil complet (15 min) →</a>{% endif %}</span></div>
         {% endif %}
     {% endfor %}
 
     {% if report.domains|length %}
-        <section style="background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: var(--r-lg); padding: 1.5rem; margin-bottom: 1.25rem;">
-            <h2 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: .75rem;">Nos cinq grandes dimensions</h2>
-            <p style="font-size: .85rem; margin-bottom: 1rem;"><span style="color: var(--primary); font-weight: 700;">■ {{ a.user.displayName }}</span> · <span style="color: var(--couple); font-weight: 700;">■ {{ b.user.displayName }}</span></p>
+        <section class="cs-card cs-card--featured">
+            <h2 class="cs-h2"><i data-lucide="sliders-horizontal" class="ks-ico" aria-hidden="true"></i> Nos cinq grandes dimensions</h2>
+            <div class="rp-legend">
+                <span class="rp-legend__item" style="color: var(--primary);"><span class="rp-swatch" style="background: var(--primary);"></span> {{ a.user.displayName }}</span>
+                <span class="rp-legend__item" style="color: var(--couple);"><span class="rp-swatch" style="background: var(--couple);"></span> {{ b.user.displayName }}</span>
+            </div>
             {% for d in report.domains %}
-                <div style="margin-bottom: 1rem;">
-                    <div style="font-weight: 700;">{{ d.label }}</div>
-                    <div style="margin: .25rem 0;">{{ macros.bar(d.a, 'var(--primary)') }}</div>
-                    <div>{{ macros.bar(d.b, '#DB2777') }}</div>
-                    {% if d.tip %}<p style="font-size: .88rem; color: var(--fg-light); margin-top: .4rem;"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> {{ d.tip }}</p>{% endif %}
+                <div class="rp-dim">
+                    <div class="rp-dim__label">{{ d.label }}</div>
+                    {{ macros.bar(d.a, 'var(--primary)') }}
+                    {{ macros.bar(d.b, 'var(--couple)') }}
+                    {% if d.tip %}<p class="rp-tip"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> <span>{{ d.tip }}</span></p>{% endif %}
                 </div>
             {% endfor %}
         </section>
     {% endif %}
 
     {% if report.types %}
-        <section style="background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: var(--r-lg); padding: 1.5rem; margin-bottom: 1.25rem;">
-            <h2 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: .5rem;">Nos types de fonctionnement</h2>
-            <p>{{ a.user.displayName }} : <strong>{{ report.types.a }} · {{ report.types.aName }}</strong> — {{ b.user.displayName }} : <strong>{{ report.types.b }} · {{ report.types.bName }}</strong>. Vous partagez {{ report.types.shared }} préférence{{ report.types.shared > 1 ? 's' }} sur 4.</p>
-            <ul style="padding-left: 1.2rem; margin-top: .5rem;">
-                {% for ax in report.types.axes %}{% if ax.tip %}<li>{{ ax.a }} / {{ ax.b }} : {{ ax.tip }}</li>{% endif %}{% endfor %}
+        <section class="cs-card">
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="compass" class="ks-ico" aria-hidden="true"></i> Nos types de fonctionnement</h2></div>
+            <div class="rp-pair">
+                <div class="rp-person">
+                    <p class="cs-kicker" style="color: var(--primary);">{{ a.user.displayName }}</p>
+                    <p class="rp-person__head" style="color: var(--fg);">{{ report.types.a }} · {{ report.types.aName }}</p>
+                </div>
+                <div class="rp-person">
+                    <p class="cs-kicker">{{ b.user.displayName }}</p>
+                    <p class="rp-person__head" style="color: var(--fg);">{{ report.types.b }} · {{ report.types.bName }}</p>
+                </div>
+            </div>
+            <p class="cs-sub" style="margin: .9rem 0 0;">Vous partagez <strong>{{ report.types.shared }} préférence{{ report.types.shared > 1 ? 's' }} sur 4</strong>.</p>
+            <ul class="rp-axes">
+                {% for ax in report.types.axes %}{% if ax.tip %}<li><strong>{{ ax.a }} / {{ ax.b }}</strong> — {{ ax.tip }}</li>{% endif %}{% endfor %}
             </ul>
         </section>
     {% endif %}
 
     {% if report.styles %}
-        <section style="background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: var(--r-lg); padding: 1.5rem; margin-bottom: 1.25rem;">
-            <h2 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: .5rem;">Comment nous parler</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
-                <div><p style="font-weight: 700; color: var(--primary);">Pour parler à {{ a.user.displayName }} ({{ report.styles.a.name }})</p><p>{{ report.styles.a.communicate }}</p><p style="font-size: .85rem; color: var(--fg-muted);">Sous tension : {{ report.styles.a.watch|lower }}</p></div>
-                <div><p style="font-weight: 700; color: var(--couple);">Pour parler à {{ b.user.displayName }} ({{ report.styles.b.name }})</p><p>{{ report.styles.b.communicate }}</p><p style="font-size: .85rem; color: var(--fg-muted);">Sous tension : {{ report.styles.b.watch|lower }}</p></div>
+        <section class="cs-card">
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> Comment nous parler</h2></div>
+            <div class="rp-pair">
+                <div class="rp-person">
+                    <p class="rp-person__head" style="color: var(--primary);">Pour parler à {{ a.user.displayName }} ({{ report.styles.a.name }})</p>
+                    <p style="font-size: .93rem; line-height: 1.6; color: var(--fg-light);">{{ report.styles.a.communicate }}</p>
+                    <p class="cs-mini" style="margin-top: .5rem;">Sous tension : {{ report.styles.a.watch|lower }}</p>
+                </div>
+                <div class="rp-person">
+                    <p class="rp-person__head" style="color: var(--couple);">Pour parler à {{ b.user.displayName }} ({{ report.styles.b.name }})</p>
+                    <p style="font-size: .93rem; line-height: 1.6; color: var(--fg-light);">{{ report.styles.b.communicate }}</p>
+                    <p class="cs-mini" style="margin-top: .5rem;">Sous tension : {{ report.styles.b.watch|lower }}</p>
+                </div>
             </div>
-            {% if report.styles.same %}<p style="margin-top: .75rem; font-size: .9rem;"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> Vous avez le même style : vous vous comprenez vite, mais vos angles morts s'additionnent. Invitez un regard extérieur sur les décisions importantes.</p>{% endif %}
+            {% if report.styles.same %}<div class="cs-callout" style="margin-bottom: 0;"><p class="rp-tip" style="margin-top: 0;"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> <span>Vous avez le même style : vous vous comprenez vite, mais vos angles morts s'additionnent. Invitez un regard extérieur sur les décisions importantes.</span></p></div>{% endif %}
         </section>
     {% endif %}
 
     {% if report.enneagram %}
-        <section style="background: var(--card-bg); box-shadow: var(--card-shadow); border-radius: var(--r-lg); padding: 1.5rem; margin-bottom: 1.25rem;">
-            <h2 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: .5rem;">Nos motivations profondes</h2>
-            {% for x in [[a, report.enneagram.a], [b, report.enneagram.b]] %}
-                <p><strong>{{ x[0].user.displayName }} · type {{ x[1].n }}, {{ x[1].name }}</strong> : a besoin de {{ x[1].motivation|lower }} Craint : {{ x[1].fear|lower }}</p>
-            {% endfor %}
-            <p style="font-size: .9rem; color: var(--fg-light); margin-top: .5rem;"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> Rassurez l'autre sur sa peur profonde : c'est souvent là que naissent les malentendus.</p>
+        <section class="cs-card cs-card--warm">
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="heart" class="ks-ico" aria-hidden="true"></i> Nos motivations profondes</h2></div>
+            <div class="rp-pair">
+                {% for x in [[a, report.enneagram.a], [b, report.enneagram.b]] %}
+                    <div class="rp-person" style="background: color-mix(in srgb, var(--card-bg) 82%, transparent);">
+                        <p class="rp-person__head" style="color: var(--fg);">{{ x[0].user.displayName }} · type {{ x[1].n }}, {{ x[1].name }}</p>
+                        <p style="font-size: .92rem; line-height: 1.6; color: var(--fg-light);">A besoin de {{ x[1].motivation|lower }}</p>
+                        <p class="cs-mini" style="margin-top: .35rem;">Craint : {{ x[1].fear|lower }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+            <p class="rp-tip" style="margin-top: 1rem;"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> <span>Rassurez l'autre sur sa peur profonde : c'est souvent là que naissent les malentendus.</span></p>
         </section>
     {% endif %}
 
-    <p style="font-size: .78rem; color: var(--fg-muted);">Ce rapport est un outil de dialogue, pas un verdict. Lisez-le ensemble, et reprenez vos thèmes de croissance dans votre espace couple.</p>
+    <p class="cs-mini" style="text-align: center; margin-top: 1.5rem;">Ce rapport est un outil de dialogue, pas un verdict. Lisez-le ensemble, et reprenez vos thèmes de croissance dans votre espace couple.</p>
 </div>
 {% endblock %}

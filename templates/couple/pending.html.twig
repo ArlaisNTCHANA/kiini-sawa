@@ -4,19 +4,19 @@
 
 {% block body %}
 {% include 'couple/_styles.html.twig' %}
-<div class="ks-page ks-page--narrow">
-    {% include 'shared/_page_header.html.twig' with {
-        eyebrow: t('couple.debut.surtitre', 'Espace couple'), icon: 'hourglass',
-        title: t('couple.attente.titre', 'En attente de votre conjoint')
-    } %}
-    <section class="ks-card cs-card">
+<div class="cs-wrap cs-wrap--narrow">
+    <header class="cs-room-head">
+        <div><span class="cs-room-head__kicker"><i data-lucide="hourglass" class="ks-ico" aria-hidden="true"></i> {{ t('couple.debut.surtitre', 'Espace couple') }}</span></div>
+        <h1 class="ks-header__title cs-room-head__title">{{ t('couple.attente.titre', 'En attente de votre conjoint') }}</h1>
+    </header>
+    <section class="cs-card cs-card--featured">
         <p class="cs-sub" style="font-size: .98rem; color: var(--fg-light);">{% if couple.invitedEmail %}{{ t('couple.attente.envoyee', 'Une invitation a été envoyée à {email}.', 'text', {email: couple.invitedEmail}) }} {% endif %}{{ t('couple.attente.lien', 'Partagez ce lien avec votre conjoint : une fois son compte créé, votre espace commun s\'ouvrira.') }}</p>
-        <div style="display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+        <div style="display: flex; gap: .55rem; flex-wrap: wrap; margin-bottom: 1.35rem;">
             <input value="{{ inviteUrl }}" readonly onclick="this.select()" aria-label="Lien d'invitation" class="cs-input" style="flex: 1; min-width: 240px;">
-            <button type="button" class="ks-btn ks-btn--primary" onclick="navigator.clipboard.writeText('{{ inviteUrl|e('js') }}'); this.textContent = '{{ t('couple.attente.copie', 'Copié')|e('js') }}'">{{ t('couple.attente.copier', 'Copier') }}</button>
+            <button type="button" class="ks-btn ks-btn--primary" style="background: var(--couple);" onclick="navigator.clipboard.writeText('{{ inviteUrl|e('js') }}'); this.textContent = '{{ t('couple.attente.copie', 'Copié')|e('js') }}'">{{ t('couple.attente.copier', 'Copier') }}</button>
             <a class="ks-btn ks-btn--secondary" target="_blank" rel="noopener" href="https://wa.me/?text={{ ('Rejoins-moi sur KIINI SAWA pour bâtir notre couple : ' ~ inviteUrl)|url_encode }}">WhatsApp</a>
         </div>
-        <form method="post" action="{{ path('app_couple_settings') }}" onsubmit="return confirm('Annuler l\'invitation ?')">
+        <form method="post" action="{{ path('app_couple_settings') }}" style="padding-top: 1rem; border-top: 1px solid var(--border);" onsubmit="return confirm('Annuler l\'invitation ?')">
             <input type="hidden" name="action" value="dissolve"><input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
             <button type="submit" class="cs-link">Annuler l'invitation</button>
         </form>

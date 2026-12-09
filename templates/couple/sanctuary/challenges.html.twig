@@ -3,82 +3,122 @@
 {% block title %}Le Jardin des défis · Sanctuaire du Couple{% endblock %}
 
 {% block body %}
+{% include 'couple/_styles.html.twig' %}
 <style>
-    .sc-step { font-size: .78rem; font-weight: 700; color: var(--couple); text-transform: uppercase; letter-spacing: .06em; }
-    .sc-bar { height: 6px; border-radius: 999px; background: var(--couple-soft); overflow: hidden; margin: .5rem 0 1rem; }
-    .sc-bar span { display: block; height: 100%; background: var(--couple); }
-    .sc-prompt { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.5; margin-bottom: 1rem; }
-    .sc-who { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .sc-who span { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 600; padding: .3rem .7rem; border-radius: 999px; background: var(--bg-alt); color: var(--fg-muted); }
-    .sc-who span.done { background: var(--primary-soft); color: var(--primary); }
-    .sc-note { background: var(--couple-soft); border-radius: var(--r-md); padding: .8rem 1rem; margin-bottom: 1rem; font-size: .92rem; }
-    .sc-mini { font-size: .82rem; color: var(--fg-muted); }
-    section.ks-card { margin-bottom: 1.25rem; }
-    .sc-rhythm { display: flex; gap: .5rem; align-items: flex-start; background: var(--primary-soft); color: var(--primary-dark); border-radius: var(--r-md); padding: .8rem 1rem; margin-bottom: 1rem; font-size: .92rem; }
-    .ks-card > .ks-section-title:first-child { margin-top: 0; display: flex; align-items: center; gap: .5rem; }
+    .jd-prompt {
+        font-family: var(--font-serif);
+        font-size: 1.32rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--fg);
+        margin: .75rem 0 1.15rem;
+    }
+    .jd-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+    }
+    .jd-tile {
+        display: flex;
+        flex-direction: column;
+        padding: 1.3rem 1.35rem;
+        border-radius: var(--r-lg);
+        border: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));
+        background: color-mix(in srgb, var(--bg) 55%, var(--card-bg));
+        transition: border-color .2s var(--ease), transform .2s var(--ease), background .2s var(--ease);
+    }
+    .jd-tile:hover {
+        border-color: color-mix(in srgb, var(--couple) 32%, var(--border));
+        background: var(--card-bg);
+        transform: translateY(-2px);
+    }
+    .jd-tile--active {
+        border-color: color-mix(in srgb, var(--couple) 38%, var(--border));
+        background: linear-gradient(155deg, color-mix(in srgb, var(--couple-soft) 55%, var(--card-bg)), var(--card-bg));
+    }
+    .jd-tile__title {
+        font-family: var(--font-serif);
+        font-size: 1.12rem;
+        font-weight: 500;
+        color: var(--fg);
+        margin: .35rem 0;
+    }
+    .jd-tile__sub {
+        font-size: .86rem;
+        color: var(--fg-muted);
+        line-height: 1.55;
+        margin-bottom: 1rem;
+        flex: 1;
+    }
 </style>
 {% set token = csrf_token('couple') %}
 {% set active = challenge and challenge.status == 'ACTIVE' %}
 
-<div class="ks-page ks-page--narrow">
-    {% include 'shared/_page_header.html.twig' with {
-        back: {url: path('app_couple', {'_fragment': 'sanctuaire'}), label: 'Notre couple'},
-        eyebrow: 'Sanctuaire du Couple', icon: 'sprout',
-        title: 'Le Jardin des défis',
-        lead: 'Un petit pas par jour, vécu à deux. Le jour suivant s\'ouvre le lendemain, une fois que vous l\'avez validé tous les deux.'
-    } %}
+<div class="cs-wrap cs-wrap--narrow">
+    <header class="cs-room-head">
+        <a href="{{ path('app_couple', {'_fragment': 'sanctuaire'}) }}" class="cs-room-head__back">
+            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> Notre couple
+        </a>
+        <div><span class="cs-room-head__kicker"><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i> Sanctuaire du Couple · Pièce II</span></div>
+        <h1 class="ks-header__title cs-room-head__title">Le Jardin des défis</h1>
+        <p class="cs-room-head__lead">Un petit pas par jour, vécu à deux. Le jour suivant s'ouvre le lendemain, une fois que vous l'avez validé tous les deux.</p>
+    </header>
 
-    <section class="ks-card">
-        <h2 class="ks-section-title"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Notre défi en cours</h2>
+    <section class="cs-card cs-card--featured">
+        <h2 class="cs-h2"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Notre défi en cours</h2>
         {% if active %}
-            <p class="sc-step">{{ challenge.title }} · jour {{ challenge.currentDay }} sur {{ challenge.totalDays }}</p>
-            <div class="sc-bar" aria-hidden="true"><span style="width: {{ ((challenge.currentDay - 1) / challenge.totalDays * 100)|round }}%;"></span></div>
+            <p class="cs-kicker" style="margin-top: .7rem;">{{ challenge.title }} · jour {{ challenge.currentDay }} sur {{ challenge.totalDays }}</p>
+            <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((challenge.currentDay - 1) / challenge.totalDays * 100)|round }}%;"></span></div>
             {% set partnerName = partner ? partner.displayName : 'votre conjoint' %}
             {% if challenge.locked %}
-                <p class="sc-rhythm"><i data-lucide="sunrise" class="ks-ico" aria-hidden="true"></i> Jour {{ challenge.currentDay - 1 }} vécu ensemble. {{ challenge.rhythmMessage }}</p>
+                <p class="cs-rhythm"><i data-lucide="sunrise" class="ks-ico" aria-hidden="true"></i> <span>Jour {{ challenge.currentDay - 1 }} vécu ensemble. {{ challenge.rhythmMessage }}</span></p>
             {% else %}
-                <p class="sc-prompt">{{ challenge.todayPrompt }}</p>
-                <div class="sc-who">
-                    <span class="{{ challenge.todayDoneByMe ? 'done' }}"><i data-lucide="{{ challenge.todayDoneByMe ? 'check' : 'circle' }}" class="ks-ico" aria-hidden="true"></i> Vous</span>
-                    <span class="{{ challenge.todayDoneByPartner ? 'done' }}"><i data-lucide="{{ challenge.todayDoneByPartner ? 'check' : 'circle' }}" class="ks-ico" aria-hidden="true"></i> {{ partnerName }}</span>
+                <p class="jd-prompt">{{ challenge.todayPrompt }}</p>
+                <div class="cs-who">
+                    <span class="{{ challenge.todayDoneByMe ? 'is-done' }}"><i data-lucide="{{ challenge.todayDoneByMe ? 'check' : 'circle' }}" class="ks-ico" aria-hidden="true"></i> Vous</span>
+                    <span class="{{ challenge.todayDoneByPartner ? 'is-done' }}"><i data-lucide="{{ challenge.todayDoneByPartner ? 'check' : 'circle' }}" class="ks-ico" aria-hidden="true"></i> {{ partnerName }}</span>
                 </div>
                 {% if challenge.partnerNote %}
-                    <div class="sc-note"><strong>Le mot de {{ partnerName }}</strong><br>{{ challenge.partnerNote }}</div>
+                    <div class="cs-callout">
+                        <span class="cs-callout__label">Le mot de {{ partnerName }}</span>
+                        <p style="font-family: var(--font-serif); font-style: italic; font-size: 1.04rem; line-height: 1.6; color: var(--fg); margin: 0;">« {{ challenge.partnerNote }} »</p>
+                    </div>
                 {% endif %}
                 {% if challenge.todayDoneByMe %}
-                    <p class="sc-mini">Vous avez validé ce jour. Il reste à {{ partnerName }} de le valider.</p>
+                    <p class="cs-mini">Vous avez validé ce jour. Il reste à {{ partnerName }} de le valider.</p>
                 {% else %}
-                    <form method="post" action="{{ path('app_couple_challenge_check') }}" style="display: grid; gap: .5rem;">
+                    <form method="post" action="{{ path('app_couple_challenge_check') }}" style="display: grid; gap: .7rem;">
                         <input type="hidden" name="_csrf_token" value="{{ token }}">
-                        <textarea name="note" class="ks-input" rows="2" maxlength="500" placeholder="Un mot pour votre conjoint sur ce que vous avez vécu (facultatif)" aria-label="Un mot pour votre conjoint"></textarea>
+                        <textarea name="note" class="cs-input" rows="2" maxlength="500" placeholder="Un mot pour votre conjoint sur ce que vous avez vécu (facultatif)" aria-label="Un mot pour votre conjoint"></textarea>
                         <div><button class="ks-btn ks-btn--primary" type="submit">J'ai vécu le jour {{ challenge.currentDay }}</button></div>
                     </form>
                 {% endif %}
             {% endif %}
         {% else %}
-            <p class="sc-mini">Aucun défi en cours. Choisissez-en un ci-dessous ; {{ partner ? partner.displayName : 'votre conjoint' }} sera prévenu(e).</p>
+            <p class="cs-sub" style="margin-bottom: 0;">Aucun défi en cours. Choisissez-en un ci-dessous ; {{ partner ? partner.displayName : 'votre conjoint' }} sera prévenu(e).</p>
         {% endif %}
     </section>
 
     {% include 'couple/sanctuary/_retreat.html.twig' with {retour: 'defis'} %}
 
-    <section class="ks-card">
-        <h2 class="ks-section-title"><i data-lucide="list" class="ks-ico" aria-hidden="true"></i> Les défis</h2>
-        <div class="ks-grid">
+    <section class="cs-card">
+        <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="list" class="ks-ico" aria-hidden="true"></i> Les défis</h2></div>
+        <div class="jd-grid">
             {% for code, c in catalog %}
-                <div class="ks-card ks-card--flat">
-                    <p class="sc-mini" style="margin-bottom: .3rem;">{{ themes[c.theme][0] ?? '' }} · {{ c.durationDays }} jours</p>
-                    <strong>{{ c.title }}</strong>
-                    <p class="sc-mini" style="margin: .3rem 0 .8rem;">{{ c.subtitle }}</p>
-                    {% if active and challenge.code == code %}
-                        <span class="ks-badge">En cours</span>
+                {% set isCurrent = active and challenge.code == code %}
+                <article class="jd-tile{{ isCurrent ? ' jd-tile--active' : '' }}">
+                    <p class="cs-kicker" style="margin-bottom: .15rem;">{{ themes[c.theme][0] ?? '' }} · {{ c.durationDays }} jours</p>
+                    <strong class="jd-tile__title">{{ c.title }}</strong>
+                    <p class="jd-tile__sub">{{ c.subtitle }}</p>
+                    {% if isCurrent %}
+                        <div><span class="cs-pill">En cours</span></div>
                     {% else %}
                         <form method="post" action="{{ path('app_couple_challenge_start') }}"{% if active %} onsubmit="return confirm('Ce défi remplacera celui en cours. Continuer ?')"{% endif %}>
                             <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
                             <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">Commencer ce défi</button>
                         </form>
                     {% endif %}
-                </div>
+                </article>
             {% endfor %}
         </div>
     </section>

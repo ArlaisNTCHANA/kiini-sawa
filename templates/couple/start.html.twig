@@ -5,17 +5,51 @@
 {% block body %}
 {% include 'couple/_styles.html.twig' %}
 <style>
-    .st-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-    .st-feature .ch-ico { width: 2.3rem; height: 2.3rem; border-radius: var(--r-md); background: var(--couple-soft); color: var(--couple); display: inline-flex; align-items: center; justify-content: center; margin-bottom: .6rem; }
-    .st-feature strong { display: block; margin-bottom: .2rem; }
-    .st-feature p { color: var(--fg-muted); font-size: .9rem; line-height: 1.5; }
+    .st-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+    }
+    .st-feature {
+        background: var(--card-bg);
+        border: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));
+        border-radius: var(--r-xl);
+        padding: 1.35rem 1.4rem;
+        box-shadow: 0 10px 26px -18px color-mix(in srgb, var(--couple) 20%, transparent);
+    }
+    .st-feature__ico {
+        width: 2.45rem;
+        height: 2.45rem;
+        border-radius: var(--r-md);
+        background: color-mix(in srgb, var(--couple-soft) 80%, var(--gold-soft));
+        color: var(--couple);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: .75rem;
+    }
+    .st-feature strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.12rem;
+        font-weight: 500;
+        color: var(--fg);
+        margin-bottom: .3rem;
+    }
+    .st-feature p {
+        color: var(--fg-muted);
+        font-size: .88rem;
+        line-height: 1.55;
+        margin: 0;
+    }
 </style>
-<div class="ks-page ks-page--narrow">
-    {% include 'shared/_page_header.html.twig' with {
-        eyebrow: t('couple.debut.surtitre', 'Espace couple'), icon: 'heart',
-        title: t('couple.debut.titre', 'Bâtir votre couple, ensemble'),
-        lead: t('couple.debut.intro', '« Deux valent mieux qu\'un » (Ecclésiaste 4:9). Un espace commun pour poser votre vision, vos valeurs et vos projets, choisir vos thèmes de croissance et faire le point chaque mois. Vos espaces personnels (plans, journal) restent privés.')
-    } %}
+<div class="cs-wrap cs-wrap--narrow">
+    <header class="cs-room-head">
+        <div><span class="cs-room-head__kicker"><i data-lucide="heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.debut.surtitre', 'Espace couple') }}</span></div>
+        <h1 class="ks-header__title cs-room-head__title">{{ t('couple.debut.titre', 'Bâtir votre couple, ensemble') }}</h1>
+        <p class="cs-room-head__lead">{{ t('couple.debut.intro', '« Deux valent mieux qu\'un » (Ecclésiaste 4:9). Un espace commun pour poser votre vision, vos valeurs et vos projets, choisir vos thèmes de croissance et faire le point chaque mois. Vos espaces personnels (plans, journal) restent privés.') }}</p>
+    </header>
 
     <div class="st-features">
         {% for f in [
@@ -24,20 +58,21 @@
             ['sprout', t('couple.debut.f3.titre', 'Des thèmes de croissance'), t('couple.debut.f3.texte', 'Communication, finances, vie spirituelle, intimité, parentalité…')],
             ['search', t('couple.debut.f4.titre', 'Un rapport croisé'), t('couple.debut.f4.texte', 'Vos profils de personnalité côte à côte, avec des pistes concrètes.')],
         ] %}
-            <div class="ks-card st-feature">
-                <span class="ch-ico"><i data-lucide="{{ f[0] }}" class="ks-ico" aria-hidden="true"></i></span>
-                <strong>{{ f[1] }}</strong><p>{{ f[2] }}</p>
-            </div>
+            <article class="st-feature">
+                <span class="st-feature__ico"><i data-lucide="{{ f[0] }}" class="ks-ico" aria-hidden="true"></i></span>
+                <strong>{{ f[1] }}</strong>
+                <p>{{ f[2] }}</p>
+            </article>
         {% endfor %}
     </div>
 
-    <form method="post" action="{{ path('app_couple_create') }}" class="ks-card cs-card" style="border-top: 4px solid var(--couple);">
+    <form method="post" action="{{ path('app_couple_create') }}" class="cs-card cs-card--featured">
         <h2 class="cs-h2"><i data-lucide="send" class="ks-ico" aria-hidden="true"></i> {{ t('couple.debut.inviter', 'Inviter mon conjoint') }}</h2>
-        <input type="email" name="email" class="cs-input" placeholder="{{ t('couple.debut.email', 'Adresse e-mail de votre conjoint (facultatif)') }}" aria-label="Email du conjoint" style="width: 100%; margin: .5rem 0 .6rem;">
+        <input type="email" name="email" class="cs-input" placeholder="{{ t('couple.debut.email', 'Adresse e-mail de votre conjoint (facultatif)') }}" aria-label="Email du conjoint" style="width: 100%; margin: .7rem 0 .6rem;">
         <p class="cs-sub">{{ t('couple.debut.sans_email', 'Sans email, vous obtiendrez un lien à lui envoyer (WhatsApp, SMS…).') }}</p>
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
-        <button type="submit" class="ks-btn ks-btn--primary">Créer notre espace couple</button>
+        <button type="submit" class="ks-btn ks-btn--primary" style="background: var(--couple);">Créer notre espace couple</button>
     </form>
-    <p class="cs-sub">{{ t('couple.debut.duo', 'L\'espace couple est inclus dans l\'abonnement **Duo** : {eur} ou {xaf} par an pour vous deux (au lieu de {deux_pro} pour deux abonnements PRO). Il est aussi ouvert si vous êtes PRO tous les deux.', 'inline', {eur: duo.EUR|money('EUR'), xaf: duo.XAF|money('XAF'), deux_pro: duo.twoProEur|money('EUR')}) }}</p>
+    <p class="cs-sub" style="padding: 0 .25rem;">{{ t('couple.debut.duo', 'L\'espace couple est inclus dans l\'abonnement **Duo** : {eur} ou {xaf} par an pour vous deux (au lieu de {deux_pro} pour deux abonnements PRO). Il est aussi ouvert si vous êtes PRO tous les deux.', 'inline', {eur: duo.EUR|money('EUR'), xaf: duo.XAF|money('XAF'), deux_pro: duo.twoProEur|money('EUR')}) }}</p>
 </div>
 {% endblock %}

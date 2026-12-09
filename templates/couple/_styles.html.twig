@@ -1,51 +1,461 @@
-{# Styles communs de l'espace couple (refonte du 08/12/2026) : accueil, L'Atelier, Le Salon. Couleurs : variables de la palette seulement. #}
+{#
+    Système visuel unifié de l'Espace Couple (direction éditoriale & chaleureuse).
+    Toutes les couleurs proviennent uniquement des variables de la palette (_design_tokens.html.twig)
+    et de mélanges color-mix() pour les nuances, bordures fines et ombres douces.
+#}
 <style>
-    .cs-wrap { max-width: var(--page-wide); margin: 0 auto; padding: 2rem 1.25rem 8rem; }
-    .cs-wrap--narrow { max-width: var(--page-standard); }
-    .cs-card { margin-bottom: 1.25rem; }
-    .cs-card > h2, .cs-h2 { font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 .3rem; display: flex; align-items: center; gap: .5rem; }
-    .cs-card > h2 .ks-ico, .cs-h2 .ks-ico { color: var(--couple); }
-    .cs-h3 { font-family: var(--font-serif); font-size: 1.08rem; margin: 1.6rem 0 .2rem; display: flex; align-items: center; gap: .45rem; padding-top: 1.2rem; border-top: 1px solid var(--bg-alt); }
-    .cs-h3 .ks-ico { color: var(--couple); }
-    .cs-sub { color: var(--fg-muted); font-size: .9rem; margin-bottom: 1rem; line-height: 1.55; }
-    .cs-mini { font-size: .8rem; color: var(--fg-muted); }
-    .cs-input { padding: .6rem .8rem; border: 1.5px solid var(--border); border-radius: var(--r-md); font: inherit; font-size: .9rem; background: var(--card-bg); color: var(--fg); min-width: 0; }
-    .cs-input:focus { outline: none; border-color: var(--couple); }
-    .cs-form { display: grid; grid-template-columns: 1fr; gap: .5rem; margin-top: .6rem; }
+    /* ── Enveloppe & rythme éditorial ─────────────────────────── */
+    .cs-wrap {
+        max-width: var(--page-wide);
+        margin: 0 auto;
+        padding: 2.25rem 1.25rem 8.5rem;
+    }
+    .cs-wrap--narrow {
+        max-width: var(--page-standard);
+    }
+    .cs-wrap--reading {
+        max-width: var(--page-reading);
+    }
+    @media (min-width: 768px) {
+        .cs-wrap { padding: 2.75rem 1.75rem 7.5rem; }
+    }
+
+    /* ── En-tête de pièce (L'Autel, Le Jardin, L'Atelier, Le Salon, Rapport) ── */
+    .cs-room-head {
+        margin-bottom: 2.25rem;
+        padding-bottom: 1.75rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--couple) 16%, var(--border));
+        position: relative;
+    }
+    .cs-room-head__back {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--fg-muted);
+        text-decoration: none;
+        margin-bottom: 1.15rem;
+        transition: color .2s var(--ease), transform .2s var(--ease);
+    }
+    .cs-room-head__back:hover {
+        color: var(--couple);
+        transform: translateX(-2px);
+    }
+    .cs-room-head__back .ks-ico { width: 15px; height: 15px; }
+    .cs-room-head__kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--couple);
+        margin-bottom: .55rem;
+    }
+    .cs-room-head__kicker .ks-ico { width: 14px; height: 14px; color: var(--gold); }
+    .cs-room-head__title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.95rem, 4vw, 2.65rem);
+        font-weight: 500;
+        line-height: 1.15;
+        letter-spacing: -.015em;
+        color: var(--fg);
+        margin: 0 0 .65rem;
+    }
+    .cs-room-head__lead {
+        font-size: .98rem;
+        line-height: 1.65;
+        color: var(--fg-light);
+        max-width: 40rem;
+    }
+
+    /* ── Cartes éditoriales ──────────────────────────────────── */
+    .cs-card {
+        background: var(--card-bg);
+        border: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border));
+        border-radius: var(--r-xl);
+        padding: 1.6rem 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 30px -14px color-mix(in srgb, var(--couple) 14%, transparent),
+                    0 1px 3px color-mix(in srgb, var(--fg) 4%, transparent);
+    }
+    @media (min-width: 768px) {
+        .cs-card { padding: 2rem 2.15rem; }
+    }
+    .cs-card--quiet {
+        background: color-mix(in srgb, var(--card-bg) 70%, var(--bg));
+        box-shadow: none;
+    }
+    .cs-card--warm {
+        background: linear-gradient(
+            155deg,
+            color-mix(in srgb, var(--gold-soft) 55%, var(--card-bg)) 0%,
+            var(--card-bg) 55%,
+            color-mix(in srgb, var(--couple-soft) 35%, var(--card-bg)) 100%
+        );
+        border-color: color-mix(in srgb, var(--gold) 28%, var(--border));
+    }
+    .cs-card--featured {
+        position: relative;
+        overflow: hidden;
+        border-color: color-mix(in srgb, var(--couple) 22%, var(--border));
+    }
+    .cs-card--featured::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--couple), var(--gold), color-mix(in srgb, var(--couple) 40%, transparent));
+    }
+
+    /* ── Titres & typographie ────────────────────────────────── */
+    .cs-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-family: var(--font-sans);
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+        color: var(--couple);
+        margin-bottom: .45rem;
+    }
+    .cs-kicker .ks-ico { width: 13px; height: 13px; }
+    .cs-card > h2, .cs-h2 {
+        font-family: var(--font-serif);
+        font-size: 1.42rem;
+        font-weight: 500;
+        letter-spacing: -.01em;
+        color: var(--fg);
+        margin: 0 0 .35rem;
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+    }
+    .cs-card > h2 .ks-ico, .cs-h2 .ks-ico {
+        color: var(--couple);
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+    }
+    .cs-h3 {
+        font-family: var(--font-serif);
+        font-size: 1.18rem;
+        font-weight: 500;
+        color: var(--fg);
+        margin: 2rem 0 .3rem;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));
+    }
+    .cs-h3 .ks-ico { color: var(--couple); width: 17px; height: 17px; }
+    .cs-sub {
+        color: var(--fg-muted);
+        font-size: .92rem;
+        margin-bottom: 1.15rem;
+        line-height: 1.6;
+    }
+    .cs-mini {
+        font-size: .82rem;
+        color: var(--fg-muted);
+        line-height: 1.5;
+    }
+    .cs-rule {
+        display: flex;
+        align-items: center;
+        gap: .9rem;
+        margin: 0 0 1.25rem;
+    }
+    .cs-rule::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: color-mix(in srgb, var(--couple) 18%, var(--border));
+    }
+
+    /* ── Formulaires & actions ───────────────────────────────── */
+    .cs-input {
+        padding: .68rem .9rem;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--r-md);
+        font: inherit;
+        font-size: .92rem;
+        background: var(--card-bg);
+        color: var(--fg);
+        min-width: 0;
+        transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .cs-input::placeholder { color: var(--fg-subtle); }
+    .cs-input:focus {
+        outline: none;
+        border-color: var(--couple);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--couple) 14%, transparent);
+    }
+    .cs-form {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: .65rem;
+        margin-top: .75rem;
+    }
     .cs-form > * { min-width: 0; }
-    @media (min-width: 640px) { .cs-form { grid-template-columns: repeat(3, 1fr); } .cs-form .cs-span2 { grid-column: span 2; } .cs-form .cs-full { grid-column: 1 / -1; } }
-    .cs-fold { margin-top: .9rem; }
-    .cs-fold > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; font-size: .88rem; font-weight: 700; color: var(--couple); }
+    @media (min-width: 640px) {
+        .cs-form { grid-template-columns: repeat(3, 1fr); }
+        .cs-form .cs-span2 { grid-column: span 2; }
+        .cs-form .cs-full { grid-column: 1 / -1; }
+    }
+    .cs-fold { margin-top: 1rem; }
+    .cs-fold > summary {
+        list-style: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-size: .86rem;
+        font-weight: 600;
+        color: var(--couple);
+        padding: .35rem .75rem;
+        margin-left: -.75rem;
+        border-radius: var(--r-full);
+        transition: background .2s var(--ease);
+    }
+    .cs-fold > summary:hover {
+        background: color-mix(in srgb, var(--couple-soft) 75%, transparent);
+    }
     .cs-fold > summary::-webkit-details-marker { display: none; }
-    .cs-fold[open] > summary { margin-bottom: .2rem; }
-    .cs-link { background: none; border: none; padding: 0; font: inherit; font-size: .8rem; color: var(--fg-muted); text-decoration: underline; cursor: pointer; }
-    .cs-icon-btn { background: none; border: none; color: var(--fg-subtle); cursor: pointer; padding: .25rem; border-radius: var(--r-sm); display: inline-flex; }
-    .cs-icon-btn:hover { color: var(--danger); background: var(--bg-alt); }
+    .cs-fold[open] > summary { margin-bottom: .45rem; }
+    .cs-link {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        font-size: .82rem;
+        color: var(--fg-muted);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--border-strong);
+        cursor: pointer;
+        transition: color .2s var(--ease);
+    }
+    .cs-link:hover { color: var(--couple); }
+    .cs-icon-btn {
+        background: none;
+        border: none;
+        color: var(--fg-subtle);
+        cursor: pointer;
+        padding: .35rem;
+        border-radius: var(--r-full);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: color .2s var(--ease), background .2s var(--ease);
+    }
+    .cs-icon-btn:hover { color: var(--danger); background: var(--danger-soft); }
     .cs-icon-btn .ks-ico { width: 16px; height: 16px; }
 
-    /* Monogrammes : deux cercles qui se croisent */
-    .cs-duo { display: inline-flex; }
-    .cs-avatar { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem; border: 3px solid var(--card-bg); background: var(--couple-soft); color: var(--couple); flex-shrink: 0; }
-    .cs-avatar--b { background: var(--gold-soft); color: var(--accent); margin-left: -.8rem; }
-    .cs-avatar--sm { width: 1.9rem; height: 1.9rem; font-size: .85rem; border-width: 2px; }
-    .cs-avatar--big { width: 4.2rem; height: 4.2rem; font-size: 1.7rem; border-width: 4px; }
-    .cs-avatar--big.cs-avatar--b { margin-left: -1.2rem; }
+    /* ── Monogrammes du couple ───────────────────────────────── */
+    .cs-duo { display: inline-flex; align-items: center; }
+    .cs-avatar {
+        width: 2.65rem;
+        height: 2.65rem;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-serif);
+        font-weight: 600;
+        font-size: 1.08rem;
+        border: 2.5px solid var(--card-bg);
+        background: var(--couple-soft);
+        color: var(--couple);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--couple) 18%, transparent);
+        flex-shrink: 0;
+    }
+    .cs-avatar--b {
+        background: var(--gold-soft);
+        color: var(--accent);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 28%, transparent);
+        margin-left: -.75rem;
+    }
+    .cs-avatar--sm {
+        width: 1.85rem;
+        height: 1.85rem;
+        font-size: .82rem;
+        border-width: 2px;
+    }
+    .cs-avatar--big {
+        width: 4.5rem;
+        height: 4.5rem;
+        font-size: 1.75rem;
+        border-width: 4px;
+    }
+    .cs-avatar--big.cs-avatar--b { margin-left: -1.25rem; }
 
-    /* Pastilles de couleur couple */
-    .cs-pill { display: inline-flex; align-items: center; gap: .25rem; font-size: .72rem; font-weight: 700; padding: .15rem .55rem; border-radius: var(--r-full); background: var(--couple-soft); color: var(--couple); }
+    /* ── Pastilles & badges ──────────────────────────────────── */
+    .cs-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        font-size: .74rem;
+        font-weight: 600;
+        letter-spacing: .01em;
+        padding: .22rem .68rem;
+        border-radius: var(--r-full);
+        background: var(--couple-soft);
+        color: var(--couple);
+    }
     .cs-pill .ks-ico { width: 12px; height: 12px; }
     .cs-pill--muted { background: var(--bg-alt); color: var(--fg-muted); }
     .cs-pill--green { background: var(--primary-soft); color: var(--primary-dark); }
     .cs-pill--gold { background: var(--gold-soft); color: var(--accent); }
 
-    /* Liste d'éléments */
-    .cs-item { border-top: 1px solid var(--bg-alt); padding: .9rem 0; display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
-    .cs-item:first-of-type { border-top: none; }
-    .cs-item__body { flex: 1; min-width: 0; }
-    .cs-bar { height: 6px; border-radius: var(--r-full); background: var(--bg-alt); overflow: hidden; margin: .45rem 0 .2rem; max-width: 22rem; }
-    .cs-bar span { display: block; height: 100%; background: var(--couple); border-radius: var(--r-full); }
+    /* ── Présence à deux (Vous / Conjoint) ───────────────────── */
+    .cs-who {
+        display: flex;
+        gap: .65rem;
+        flex-wrap: wrap;
+        margin: .35rem 0 1.25rem;
+    }
+    .cs-who > span {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        font-size: .85rem;
+        font-weight: 600;
+        padding: .28rem .85rem .28rem .32rem;
+        border-radius: var(--r-full);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--fg-muted);
+    }
+    .cs-who > span.is-done {
+        background: var(--primary-soft);
+        border-color: color-mix(in srgb, var(--primary) 24%, transparent);
+        color: var(--primary-dark);
+    }
+    .cs-who .ks-ico { width: 14px; height: 14px; }
 
-    /* Souvenirs : le livre de bord */
-    .cs-memory { border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 var(--r-md) var(--r-md) 0; padding: .9rem 1.1rem; margin-top: .75rem; }
-    .cs-memory__text { margin: .45rem 0 .1rem; font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.6; color: var(--fg); }
+    /* ── Barre de progression ────────────────────────────────── */
+    .cs-bar {
+        height: 6px;
+        border-radius: var(--r-full);
+        background: color-mix(in srgb, var(--couple) 12%, var(--bg-alt));
+        overflow: hidden;
+        margin: .55rem 0 .45rem;
+        max-width: 24rem;
+    }
+    .cs-bar span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--couple), var(--gold));
+        border-radius: var(--r-full);
+        transition: width .4s var(--ease);
+    }
+
+    /* ── Encadrés éditoriaux (Parole, Rythme, Question) ─────── */
+    .cs-scripture {
+        position: relative;
+        padding: 1.1rem 1.3rem 1.1rem 1.5rem;
+        background: color-mix(in srgb, var(--gold-soft) 68%, var(--card-bg));
+        border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+        border-left: 3px solid var(--gold);
+        border-radius: 0 var(--r-lg) var(--r-lg) 0;
+        margin-bottom: 1.35rem;
+    }
+    .cs-scripture__text {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.06rem;
+        line-height: 1.65;
+        color: var(--fg);
+    }
+    .cs-scripture__ref {
+        display: block;
+        margin-top: .45rem;
+        font-family: var(--font-sans);
+        font-style: normal;
+        font-size: .71rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--accent);
+    }
+    .cs-rhythm {
+        display: flex;
+        gap: .65rem;
+        align-items: flex-start;
+        background: var(--primary-soft);
+        border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+        color: var(--primary-dark);
+        border-radius: var(--r-lg);
+        padding: .95rem 1.15rem;
+        margin: .6rem 0 1rem;
+        font-size: .92rem;
+        line-height: 1.55;
+    }
+    .cs-rhythm .ks-ico { flex-shrink: 0; margin-top: .15rem; color: var(--primary); }
+    .cs-callout {
+        background: color-mix(in srgb, var(--couple-soft) 72%, var(--card-bg));
+        border: 1px solid color-mix(in srgb, var(--couple) 18%, transparent);
+        border-radius: var(--r-lg);
+        padding: 1.1rem 1.25rem;
+        margin: 1.1rem 0;
+    }
+    .cs-callout__label {
+        display: block;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--couple);
+        margin-bottom: .35rem;
+    }
+
+    /* ── Liste d'éléments ────────────────────────────────────── */
+    .cs-item {
+        border-top: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border));
+        padding: 1.05rem 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    .cs-item:first-of-type { border-top: none; padding-top: .25rem; }
+    .cs-item__body { flex: 1; min-width: 0; }
+
+    /* ── Souvenirs : le livre de bord ────────────────────────── */
+    .cs-memory {
+        border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--border));
+        border-left: 3px solid var(--gold);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--gold-soft) 75%, var(--card-bg)), var(--card-bg) 75%);
+        border-radius: 0 var(--r-lg) var(--r-lg) 0;
+        padding: 1.15rem 1.35rem;
+        margin-top: .85rem;
+    }
+    .cs-memory__title {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--fg);
+        display: block;
+    }
+    .cs-memory__meta {
+        font-size: .74rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-top: .2rem;
+    }
+    .cs-memory__text {
+        margin: .65rem 0 .1rem;
+        font-family: var(--font-serif);
+        font-size: 1.02rem;
+        line-height: 1.68;
+        color: var(--fg-light);
+    }
 </style>
