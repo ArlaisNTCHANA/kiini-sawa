@@ -328,11 +328,63 @@
             {% endfor %}
         </form>
         </section>
-        <form method="post" action="{{ path('app_livres_update', {id: book.id}) }}" data-turbo="false" class="lv-form" style="margin-top: 1rem;">
+        {# Fiche du livre (10/12/2026) : d'abord ce que l'on sait du livre, à lire ; le formulaire s'ouvre seulement sur demande #}
+        {% set finEmpty = not book.learned and not book.willDo and not book.passOn and not book.rating %}
+        <div x-data="{ edit: (location.hash === '#fin-de-lecture' || {{ book.status == 'READ' and finEmpty ? 'true' : 'false' }}) ? 'fin' : null }" @keydown.escape="edit = null">
+        <div x-show="!edit">
+            <section class="ks-card ks-card--flat lv-read" style="margin-top: 1rem;" id="le-livre">
+                <h2 class="ks-section-title" style="margin: 0;">{{ t('livres.fiche.le_livre', 'Le livre') }}</h2>
+                <dl class="lv-dl">
+                    <dt>{{ t('livres.fiche.titre', 'Titre') }}</dt><dd>{{ book.title }}</dd>
+                    {% if book.author %}<dt>{{ t('livres.fiche.auteur', 'Auteur') }}</dt><dd>{{ book.author }}</dd>{% endif %}
+                    {% if book.publisher %}<dt>{{ t('livres.fiche.editeur', 'Éditeur') }}</dt><dd>{{ book.publisher }}</dd>{% endif %}
+                    {% if book.year %}<dt>{{ t('livres.fiche.annee', 'Année') }}</dt><dd>{{ book.year }}</dd>{% endif %}
+                    {% if book.pageCount %}<dt>{{ t('livres.fiche.pages', 'Pages') }}</dt><dd>{{ book.pageCount }}</dd>{% endif %}
+                    {% if book.isbn %}<dt>ISBN</dt><dd>{{ book.isbn }}</dd>{% endif %}
+                    {% if book.tags is not empty %}<dt>{{ t('livres.fiche.etageres', 'Étagères') }}</dt><dd>{{ book.tags|map(tg => tg.name)|join(', ') }}</dd>{% endif %}
+                    {% if book.lentTo %}<dt>{{ t('livres.fiche.prete', 'Prêté à') }}</dt><dd>{{ book.lentTo }}</dd>{% endif %}
+                </dl>
+                {% if book.description %}
+                    <h3 class="lv-read__sub">{{ t('livres.fiche.presentation', 'Présentation de l\'éditeur') }}</h3>
+                    <div x-data="{ all: false }">
+                        <p class="lv-summary lv-clamp" :class="{ 'is-open': all }">{{ book.description }}</p>
+                        {% if book.description|length > 400 %}<button type="button" class="lv-linkbtn" @click="all = !all" x-text="all ? '{{ t('livres.fiche.moins', 'Réduire')|e('js') }}' : '{{ t('livres.fiche.plus', 'Lire la suite')|e('js') }}'"></button>{% endif %}
+                    </div>
+                {% endif %}
+                {% if book.summary %}
+                    <h3 class="lv-read__sub">{{ t('livres.fiche.mon_resume', 'Mon résumé') }}</h3>
+                    <p class="lv-summary">{{ book.summary }}</p>
+                {% endif %}
+                <div class="lv-read__actions">
+                    <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" @click="edit = 'infos'; $nextTick(() => document.getElementById('lv-e-title')?.focus())"><i data-lucide="pencil" aria-hidden="true"></i> {{ t('livres.fiche.modifier', 'Modifier les informations') }}</button>
+                    <form method="post" action="{{ path('app_livres_complete', {id: book.id}) }}" data-turbo="false" class="lv-inline">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                        <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="refresh-cw" aria-hidden="true"></i> {{ t('livres.fiche.completer', 'Compléter depuis les bases de livres') }}</button>
+                    </form>
+                </div>
+                <small style="color: var(--fg-muted); display: block; margin-top: .4rem;">{{ t('livres.fiche.completer_aide', 'Cherche la présentation de l\'éditeur et les informations manquantes. Ce que vous avez écrit n\'est jamais remplacé.') }}</small>
+            </section>
+
+            <section class="ks-card {{ book.status == 'READ' ? 'ks-card--accent' : 'ks-card--flat' }} lv-read" style="margin-top: 1rem;">
+                <h2 class="ks-section-title" style="margin: 0;">Fiche de fin de lecture</h2>
+                {% if finEmpty %}
+                    <p style="margin: .3rem 0 0; font-size: .9rem; color: var(--fg-muted);">{{ book.status == 'READ' ? t('livres.fiche.fin_vide_lu', 'Trois questions pour garder ce que ce livre vous a apporté.') : 'À remplir quand vous aurez fini le livre (vous pouvez commencer avant).' }}</p>
+                {% else %}
+                    {% for q in [{l: 'Qu\'est-ce que ce livre m\'a appris ?', v: book.learned}, {l: 'Qu\'est-ce que je vais faire ?', v: book.willDo}, {l: 'À qui vais-je le transmettre ?', v: book.passOn}] %}
+                        {% if q.v %}<h3 class="lv-read__sub">{{ q.l }}</h3><p class="lv-summary" style="color: var(--fg);">{{ q.v }}</p>{% endif %}
+                    {% endfor %}
+                    {% if book.rating %}<p style="margin: .6rem 0 0; font-size: .9rem;">{{ t('livres.fiche.ma_note', 'Ma note :') }} {{ book.rating }} sur 5</p>{% endif %}
+                {% endif %}
+                <div class="lv-read__actions">
+                    <button type="button" class="ks-btn {{ book.status == 'READ' and finEmpty ? 'ks-btn--primary' : 'ks-btn--secondary' }} ks-btn--sm" @click="edit = 'fin'; $nextTick(() => document.getElementById('lv-learned')?.focus())"><i data-lucide="pencil" aria-hidden="true"></i> {{ finEmpty ? t('livres.fiche.remplir_fin', 'Remplir la fiche de fin de lecture') : t('livres.fiche.modifier_fin', 'Modifier la fiche de fin de lecture') }}</button>
+                </div>
+            </section>
+        </div>
+        <form method="post" action="{{ path('app_livres_update', {id: book.id}) }}" data-turbo="false" class="lv-form" style="margin-top: 1rem;" x-show="edit" x-cloak>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
             <input type="hidden" name="onglet" value="fiche">
 
-            <section id="fin-de-lecture" class="ks-card {{ book.status == 'READ' ? 'ks-card--accent' : 'ks-card--flat' }} lv-form">
+            <section id="fin-de-lecture" x-show="edit === 'fin'" class="ks-card {{ book.status == 'READ' ? 'ks-card--accent' : 'ks-card--flat' }} lv-form">
                 <h2 class="ks-section-title" style="margin: 0;">Fiche de fin de lecture</h2>
                 {% if book.status != 'READ' %}<p style="margin: 0; font-size: .85rem; color: var(--fg-muted);">À remplir quand vous aurez fini le livre (vous pouvez commencer avant).</p>{% endif %}
                 <div class="ks-field">
@@ -360,7 +412,7 @@
                 </div>
             </section>
 
-            <section class="ks-card ks-card--flat lv-form">
+            <section class="ks-card ks-card--flat lv-form" x-show="edit === 'infos'">
                 <h2 class="ks-section-title" style="margin: 0;">Informations</h2>
                 <div class="ks-field"><label class="ks-label" for="lv-e-title">Titre</label><input class="ks-input" id="lv-e-title" name="title" required maxlength="255" value="{{ book.title }}"></div>
                 <div class="lv-form__row">
@@ -378,12 +430,21 @@
                 </div>
                 {% include 'livres/_shelves_picker.html.twig' with {allTags: allTags, selected: book.tags|map(tg => tg.name), suggestions: tagSuggestions} only %}
                 <div class="ks-field">
+                    <label class="ks-label" for="lv-e-description">{{ t('livres.fiche.presentation', 'Présentation de l\'éditeur') }}</label>
+                    <textarea class="ks-input" id="lv-e-description" name="description" rows="6" maxlength="6000">{{ book.description }}</textarea>
+                    <small style="color: var(--fg-muted);">{{ t('livres.fiche.presentation_aide', 'Le texte de la quatrième de couverture, par exemple. Le bouton « Compléter depuis les bases de livres » la cherche pour vous.') }}</small>
+                </div>
+                <div class="ks-field">
                     <label class="ks-label" for="lv-e-summary">Résumé (privé)</label>
                     <textarea class="ks-input" id="lv-e-summary" name="summary" rows="5" maxlength="4000">{{ book.summary }}</textarea>
                 </div>
             </section>
-            <div><button type="submit" class="ks-btn ks-btn--primary">Enregistrer la fiche</button></div>
+            <div style="display: flex; gap: .5rem; flex-wrap: wrap;">
+                <button type="submit" class="ks-btn ks-btn--primary">Enregistrer la fiche</button>
+                <button type="button" class="ks-btn ks-btn--ghost" @click="edit = null">{{ t('livres.fiche.annuler', 'Annuler') }}</button>
+            </div>
         </form>
+        </div>
 
         <form method="post" action="{{ path('app_livres_delete', {id: book.id}) }}" data-turbo="false" style="margin-top: 2rem; text-align: right;" onsubmit="return confirm('Retirer ce livre de votre bibliothèque, avec ses notes et citations ? Les rituels et tâches déjà créés sont gardés.');">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">

@@ -16,6 +16,14 @@
     .lv-head__meta { flex: 1 1 260px; min-width: 0; }
     .lv-head__meta p { margin: .2rem 0; }
     .lv-summary { font-size: .9rem; line-height: 1.6; color: var(--fg-muted); white-space: pre-line; }
+    /* Fiche du livre à lire d'abord (10/12/2026) */
+    .lv-dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: .8rem 0 0; font-size: .92rem; }
+    .lv-dl dt { color: var(--fg-muted); }
+    .lv-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .lv-read__sub { font-size: .85rem; font-weight: 700; margin: 1rem 0 .3rem; }
+    .lv-clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+    .lv-clamp.is-open { display: block; -webkit-line-clamp: unset; }
+    .lv-read__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
     .lv-list { display: flex; flex-direction: column; gap: .75rem; margin-top: 1rem; }
     .lv-item { padding: 1rem 1.1rem; }
     .lv-item__top { display: flex; justify-content: space-between; gap: .75rem; align-items: flex-start; }

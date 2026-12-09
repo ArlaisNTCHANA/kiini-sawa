@@ -86,6 +86,9 @@ final class Library
         if (\array_key_exists('summary', $data)) {
             $book->setSummary(self::str($data['summary']));
         }
+        if (\array_key_exists('description', $data)) {
+            $book->setDescription(self::str($data['description']));
+        }
         if (\array_key_exists('pageCount', $data)) {
             $pages = self::int($data['pageCount']);
             if (null !== $pages && ($pages < 1 || $pages > Book::MAX_PAGES)) {

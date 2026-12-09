@@ -164,6 +164,7 @@
                         {% if b.user == app.user %}<a href="{{ path('app_livres_show', {id: b.id}) }}" style="text-decoration: none; color: inherit;">{% endif %}
                         {% include 'livres/_shared_progress.html.twig' with {book: b, cover: true} only %}
                         {% if b.user == app.user %}</a>{% endif %}
+                        {% if b.user != app.user %}{% include 'livres/_copy_button.html.twig' with {book: b} only %}{% endif %}
                         {% if b.user != app.user and b.notesForCouple %}{% include 'livres/_shared_notes.html.twig' with {book: b, owner: b.user.displayName} only %}{% endif %}
                     </div>
                 {% endfor %}

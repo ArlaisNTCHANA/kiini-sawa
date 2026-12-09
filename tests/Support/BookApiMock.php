@@ -36,6 +36,16 @@ final class BookApiMock extends MockHttpClient
                     ? $json(['docs' => [['key' => '/works/OL39181496W', 'title' => 'The Let Them Theory', 'author_name' => ['Mel Robbins'], 'isbn' => ['9781401971373'], 'first_publish_year' => 2024, 'publisher' => ['ΔΙΟΠΤΡΑ', 'Hay House LLC'], 'number_of_pages_median' => 320, 'cover_i' => 14820271]]])
                     : $json(['docs' => []]);
             }
+            // Présentation de l'éditeur (10/12/2026) : l'édition du Petit Prince renvoie à son œuvre, qui en a une
+            if (str_starts_with($url, 'https://openlibrary.org/isbn/9782070612758.json')) {
+                return $json(['title' => 'Le Petit Prince', 'works' => [['key' => '/works/OL45804W']]]);
+            }
+            if (str_starts_with($url, 'https://openlibrary.org/works/OL45804W.json')) {
+                return $json(['description' => ['type' => '/type/text', 'value' => "Un aviateur tombé dans le désert rencontre un petit prince venu d'une autre planète ([source][1]).\n\n----------\nAlso contained in:\n[Œuvres complètes](https://openlibrary.org/works/OL1W)\n\n[1]: https://example.org"]]);
+            }
+            if (str_starts_with($url, 'https://openlibrary.org/works/OL39181496W.json')) {
+                return $json(['description' => 'Une méthode simple pour cesser de vouloir tout contrôler et retrouver la paix dans ses relations.']);
+            }
             if (str_starts_with($url, 'https://openlibrary.org/works/OL39181496W/editions.json')) {
                 return $json(['entries' => [
                     ['publishers' => ['Hay House LLC'], 'publish_date' => 'December 24, 2024', 'languages' => [['key' => '/languages/eng']], 'covers' => [15164500]],

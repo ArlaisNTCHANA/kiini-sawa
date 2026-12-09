@@ -27,6 +27,37 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Mes livres : présentation de l'éditeur, « Compléter », fiche à lire d'abord, « Ajouter à ma bibliothèque » — pas encore déployé
+
+Demandes : aller chercher une description du livre (ou la quatrième de couverture) ; dans la fiche, voir les
+informations avant le formulaire ; pouvoir ajouter dans sa bibliothèque un livre vu chez son conjoint ou son
+Partenaire de Redevabilité.
+- **Présentation de l'éditeur** : nouveau champ `book.description` (migration `Version20261209214407`), distinct du
+  « Résumé (privé) » de la personne. Source : **Open Library seulement** (`BookLookup::description`) — l'édition par
+  l'ISBN (`/isbn/{isbn}.json`), sinon son œuvre (`/works/…json`), sinon l'œuvre trouvée par titre et auteur.
+  Google Books n'est pas utilisé : il répond « quota dépassé » aux demandes sans clé du serveur. Texte nettoyé
+  (`BookLookup::olText` : liens Markdown, « ---- Also contained in… »), gardé 30 jours en cache. Souvent en anglais
+  pour un livre anglais. La vraie quatrième de couverture n'existe dans aucune base gratuite : la personne peut la
+  coller dans le champ.
+- **À l'ajout** (recherche ou ISBN), la présentation est cherchée tout de suite.
+- **« Compléter depuis les bases de livres »** (fiche, `POST /mes-livres/{id}/completer`, `app_livres_complete`,
+  `BookLookup::complete`) : remplit seulement les cases vides (auteur, éditeur, année, pages, ISBN, couverture,
+  présentation) ; sans ISBN, un résultat n'est retenu que si son titre est le même. Message « Ajouté : … » ou « Rien
+  de nouveau ». Compte dans la limite de 60 recherches par heure.
+- **Fiche du livre à lire d'abord** (`livres/show.html.twig`, onglet `fiche`) : carte « Le livre » (informations,
+  présentation repliée sur 6 lignes avec « Lire la suite », mon résumé) puis « Fiche de fin de lecture » (réponses
+  déjà écrites). Le formulaire est caché (Alpine `edit`) et s'ouvre par « Modifier les informations » ou « Remplir /
+  Modifier la fiche de fin de lecture ». Il s'ouvre seul sur la fin de lecture quand le livre est lu et la fiche vide,
+  ou avec l'ancre `#fin-de-lecture`.
+- **« Ajouter à ma bibliothèque »** (`Livres/Service/BookCopier`, `POST /mes-livres/copier/{id}`,
+  `livres/_copy_button.html.twig`, fonction Twig `book_copy_state`) : sous un livre du conjoint (Notre bibliothèque,
+  Salon « Nous lisons ») ou du livre suivi par un engagement dont on est le Partenaire de Redevabilité (avec compte,
+  page Partenaires). Il faut « Mes livres » (PRO) et pouvoir voir ce livre. Copie : titre, auteur, ISBN, éditeur,
+  année, pages, couverture, présentation, en « À lire ». Jamais l'avancement, les notes ni la fiche de fin de lecture.
+  Pas de doublon (« déjà dans votre bibliothèque »). Le partenaire sans compte n'a pas de bouton (pas de bibliothèque).
+- Tests : `tests/Livres/BookDetailsTest.php` (6) ; `BookApiMock` connaît les présentations du Petit Prince et de
+  The Let Them Theory. Vérifié dans le navigateur local au format téléphone (vraie recherche Open Library).
+
 ## 10/12/2026 — Partenaires, lot D0 : page de suivi du Partenaire de Redevabilité sans compte — déployé
 
 Demande : le Partenaire de Redevabilité sans compte n'avait pas de page à lui, seulement des e-mails ponctuels. Il a

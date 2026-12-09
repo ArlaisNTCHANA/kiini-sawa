@@ -142,6 +142,10 @@ class LivresController extends AbstractController
             if (null === $book->getCover() && ctype_digit($coverId) && \strlen($coverId) <= 12 && $this->lookup->allow((int) $user->getId())) {
                 $book->setCover($this->lookup->searchCover((int) $coverId, true));
             }
+            // Présentation de l'éditeur (10/12/2026), pour un livre choisi dans les résultats ou trouvé par son ISBN
+            if (('1' === $form->getString('choisi') || null !== $book->getIsbn()) && $this->lookup->allow((int) $user->getId())) {
+                $book->setDescription($this->lookup->description($book->getIsbn(), $book->getTitle(), $book->getAuthor()));
+            }
             $this->em->flush();
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('warning', $e->getMessage());
@@ -187,7 +191,7 @@ class LivresController extends AbstractController
             return $expired;
         }
         $data = [];
-        foreach (['title', 'author', 'isbn', 'publisher', 'year', 'summary', 'status', 'rating', 'learned', 'willDo', 'passOn', 'pageCount', 'lentTo'] as $key) {
+        foreach (['title', 'author', 'isbn', 'publisher', 'year', 'summary', 'description', 'status', 'rating', 'learned', 'willDo', 'passOn', 'pageCount', 'lentTo'] as $key) {
             if ($request->request->has($key) && !\is_array($request->request->all()[$key])) {
                 $data[$key] = $request->request->getString($key);
             }
@@ -223,6 +227,72 @@ class LivresController extends AbstractController
     }
 
     /** « J'en suis à la page… » (09/12/2026), et le nombre de pages s'il manquait. */
+    /**
+     * Compléter le livre depuis les bases ouvertes (10/12/2026) : seulement les cases vides (auteur, éditeur, année,
+     * pages, ISBN, couverture, présentation de l'éditeur). Ce que la personne a écrit n'est jamais remplacé.
+     */
+    #[Route('/{id}/completer', name: '_complete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function complete(int $id, Request $request): RedirectResponse
+    {
+        $book = $this->own($id);
+        if ($expired = $this->expired($request, 'app_livres_show', ['id' => $id, 'onglet' => 'fiche'])) {
+            return $expired;
+        }
+        if (!$this->lookup->allow((int) $book->getUser()?->getId())) {
+            $this->addFlash('warning', 'Vous avez fait beaucoup de recherches : réessayez dans une heure.');
+
+            return $this->redirectToRoute('app_livres_show', ['id' => $id, 'onglet' => 'fiche']);
+        }
+        $found = $this->lookup->complete($book);
+        $labels = [
+            'author' => 'l\'auteur', 'publisher' => 'l\'éditeur',
+            'year' => 'l\'année', 'pageCount' => 'le nombre de pages',
+            'isbn' => 'l\'ISBN', 'cover' => 'la couverture',
+            'description' => 'la présentation de l\'éditeur',
+        ];
+        foreach ($found as $key => $value) {
+            match ($key) {
+                'author' => $book->setAuthor((string) $value), 'publisher' => $book->setPublisher((string) $value),
+                'year' => $book->setYear((int) $value), 'pageCount' => $book->setPageCount((int) $value),
+                'isbn' => $book->setIsbn((string) $value), 'cover' => $book->setCover((string) $value),
+                'description' => $book->setDescription((string) $value),
+            };
+        }
+        $this->em->flush();
+        $this->addFlash([] === $found ? 'info' : 'success', [] === $found
+            ? 'Rien de nouveau trouvé pour ce livre. Vous pouvez compléter la fiche vous-même.'
+            : 'Ajouté : '.implode(', ', array_map(static fn ($k) => $labels[$k], array_keys($found))).'.');
+
+        return $this->redirectToRoute('app_livres_show', ['id' => $id, 'onglet' => 'fiche']);
+    }
+
+    /**
+     * « Ajouter à ma bibliothèque » (10/12/2026) : copier un livre vu chez son conjoint ou chez la personne que l'on
+     * accompagne comme Partenaire de Redevabilité (BookCopier vérifie qu'on peut le voir). Retour à la page d'origine.
+     */
+    #[Route('/copier/{id}', name: '_copy', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function copy(int $id, Request $request, \App\Livres\Service\BookCopier $copier): RedirectResponse
+    {
+        $user = $this->pro();
+        $book = $this->books->find($id);
+        if (null === $book || !$copier->canCopy($user, $book)) {
+            throw $this->createNotFoundException();
+        }
+        if ($expired = $this->expired($request, 'app_livres')) {
+            return $expired;
+        }
+        $had = $copier->alreadyHas($user, $book);
+        $copy = $copier->copy($user, $book);
+        $this->addFlash(null !== $had ? 'info' : 'success', null !== $had
+            ? '« '.$copy->getTitle().' » est déjà dans votre bibliothèque.'
+            : '« '.$copy->getTitle().' » est dans votre bibliothèque, dans « À lire ».');
+        $back = $request->request->getString('retour');
+
+        return str_starts_with($back, '/') && !str_starts_with($back, '//')
+            ? $this->redirect($back)
+            : $this->redirectToRoute('app_livres_show', ['id' => $copy->getId()]);
+    }
+
     #[Route('/{id}/page', name: '_progress', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function progress(int $id, Request $request): RedirectResponse
     {

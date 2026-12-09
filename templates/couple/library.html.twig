@@ -77,6 +77,7 @@
                         <li><strong>{{ b.user == app.user ? t('couple.lisons.moi', 'Moi') : partner.displayName }}</strong> · {{ b.statusLabel|lower }}{% if b.status == 'READING' and b.progressPercent is not null %} ({{ b.progressPercent }} %){% endif %}{% if b.lentTo %} · <span class="nb-lent">{{ t('couple.bibliotheque.prete', 'prêté à {nom}', 'text', {nom: b.lentTo}) }}</span>{% endif %}</li>
                     {% endfor %}
                 </ul>
+                {% if not g.mine %}{% include 'livres/_copy_button.html.twig' with {book: first} only %}{% endif %}
                 {% if g.mine and g.theirs or g.together %}
                     <div class="nb-tags">
                         {% if g.mine and g.theirs %}<span class="nb-tag">{{ t('couple.bibliotheque.deux', 'Chez nous deux') }}</span>{% endif %}

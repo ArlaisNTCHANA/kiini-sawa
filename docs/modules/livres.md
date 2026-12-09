@@ -123,3 +123,14 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
 
 Écrans dans `mobile-v1/app/livres/` (voir le dépôt `kiini-mobile`) : caméra, lecture du code-barres et du texte sur
 le téléphone ; seul le texte est envoyé à l'API.
+
+## Présentation de l'éditeur, « Compléter », copie d'un livre (10/12/2026)
+
+- `book.description` : présentation de l'éditeur (Open Library, `BookLookup::description`), distincte de `summary`
+  (résumé privé de la personne). Cherchée à l'ajout d'un livre trouvé ; modifiable dans la fiche.
+- `POST /mes-livres/{id}/completer` (`BookLookup::complete`) : remplit les cases vides seulement.
+- Onglet « Fiche du livre » : lecture d'abord (carte « Le livre », fin de lecture), formulaire sur demande.
+- `POST /mes-livres/copier/{id}` (`BookCopier`) : « Ajouter à ma bibliothèque » depuis le conjoint (livre visible dans
+  Notre bibliothèque) ou la personne accompagnée (Partenaire de Redevabilité avec compte, engagement sur ce livre).
+  Informations du livre seulement, en « À lire », sans doublon.
+

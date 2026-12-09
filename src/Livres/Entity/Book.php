@@ -58,6 +58,10 @@ class Book
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $summary = null;
 
+    /** Présentation de l'éditeur (10/12/2026), trouvée dans une base ouverte ou collée par la personne ; distincte de son résumé. */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $description = null;
+
     #[ORM\Column(length: 12)]
     private string $status = 'TO_READ';
 
@@ -244,6 +248,18 @@ class Book
     public function setCover(?string $cover): static
     {
         $this->cover = $cover;
+
+        return $this->touch();
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = self::clean($description, 6000);
 
         return $this->touch();
     }

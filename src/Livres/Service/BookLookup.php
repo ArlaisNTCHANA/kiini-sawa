@@ -390,6 +390,99 @@ final class BookLookup
         return $name;
     }
 
+    /**
+     * Présentation de l'éditeur (10/12/2026), d'après Open Library : celle de l'édition (par l'ISBN), sinon celle de
+     * l'œuvre ; sans ISBN, l'œuvre trouvée par le titre et l'auteur. Google Books n'est pas utilisé : il refuse les
+     * demandes sans clé venant du serveur. Gardée 30 jours en cache (ou 1 jour si rien n'est trouvé).
+     */
+    public function description(?string $isbn, string $title, ?string $author): ?string
+    {
+        $isbn = null !== $isbn ? Isbn::normalize($isbn) : null;
+        $item = $this->cache->getItem('livres_desc_'.md5($isbn ?? mb_strtolower($title.'|'.$author)));
+        if ($item->isHit()) {
+            return $item->get() ?: null;
+        }
+        $text = null;
+        $work = null;
+        if (null !== $isbn) {
+            $edition = $this->getJson('https://openlibrary.org/isbn/'.$isbn.'.json', []);
+            $text = self::olText($edition['description'] ?? null);
+            $work = $edition['works'][0]['key'] ?? null;
+        }
+        if (null === $text && null === $work && '' !== trim($title)) {
+            $json = $this->getJson('https://openlibrary.org/search.json', ['q' => mb_substr(trim($title.' '.($author ?? '')), 0, 120), 'limit' => 1, 'fields' => 'key']);
+            $work = $json['docs'][0]['key'] ?? null;
+        }
+        if (null === $text && \is_string($work) && preg_match('#^/works/OL\d+W$#', $work)) {
+            $text = self::olText(($this->getJson('https://openlibrary.org'.$work.'.json', []))['description'] ?? null);
+        }
+        $item->set($text ?? '')->expiresAfter(null !== $text ? 2592000 : 86400);
+        $this->cache->save($item);
+
+        return $text;
+    }
+
+    /** Texte d'Open Library (chaîne ou {type, value}), sans les liens au format Markdown ni les notes de fin. */
+    public static function olText(mixed $value): ?string
+    {
+        $text = \is_array($value) ? ($value['value'] ?? null) : $value;
+        if (!\is_string($text)) {
+            return null;
+        }
+        $text = preg_split('/\n\s*-{3,}\s*\n/', str_replace("\r", '', $text))[0];      // « ---- » puis « Also contained in… »
+        $text = preg_replace('/\(\[source\]\[\d+\]\)|\[(?:source|\d+)\]:\s*\S+/i', '', $text); // ([source][1]) et [1]: https://…
+        $text = preg_replace('/\[([^\]]+)\]\[\d+\]/', '$1', (string) $text);                       // [texte][1] → texte
+        $text = preg_replace('/\[([^\]]+)\]\((?:https?:)?[^)]*\)/', '$1', (string) $text);          // [texte](lien) → texte
+        $text = trim(preg_replace("/[ \t]+\n/", "\n", preg_replace("/\n{3,}/", "\n\n", (string) $text)));
+
+        return mb_strlen($text) >= 40 ? mb_substr($text, 0, 6000) : null;
+    }
+
+    /**
+     * Compléter un livre (10/12/2026) : ce que les bases ouvertes savent, pour les cases vides seulement.
+     * Sans ISBN, on ne retient un résultat de recherche que si son titre est bien celui du livre.
+     *
+     * @return array{author?: string, publisher?: string, year?: int, pageCount?: int, isbn?: string, cover?: string, description?: string}
+     */
+    public function complete(\App\Livres\Entity\Book $book): array
+    {
+        $card = null !== $book->getIsbn() ? $this->byIsbn($book->getIsbn()) : null;
+        if (null === $card) {
+            foreach ($this->search(trim($book->getTitle().' '.($book->getAuthor() ?? '')), 3) as $r) {
+                if (self::sameTitle($r['title'], $book->getTitle())) {
+                    $card = (null !== $r['isbn'] ? $this->byIsbn($r['isbn']) : null) ?? $r;
+                    if (null === ($card['cover'] ?? null) && null !== ($r['coverId'] ?? null)) {
+                        $card['cover'] = $this->searchCover((int) $r['coverId'], true);
+                    }
+                    break;
+                }
+            }
+        }
+        $found = [];
+        $isbn = $book->getIsbn() ?? ($card['isbn'] ?? null);
+        foreach (['author' => 'getAuthor', 'publisher' => 'getPublisher', 'year' => 'getYear', 'pages' => 'getPageCount', 'cover' => 'getCover'] as $key => $getter) {
+            if (null === $book->{$getter}() && null !== ($card[$key] ?? null)) {
+                $found['pages' === $key ? 'pageCount' : $key] = $card[$key];
+            }
+        }
+        if (null === $book->getIsbn() && null !== $isbn) {
+            $found['isbn'] = $isbn;
+        }
+        if (null === $book->getDescription() && null !== ($text = $this->description($isbn, $book->getTitle(), $book->getAuthor() ?? ($card['author'] ?? null)))) {
+            $found['description'] = $text;
+        }
+
+        return $found;
+    }
+
+    /** Même titre, à la casse, aux accents et au sous-titre près. */
+    private static function sameTitle(string $a, string $b): bool
+    {
+        $fold = static fn (string $t): string => trim(preg_replace('/[^a-z0-9]+/', ' ', strtolower((string) iconv('UTF-8', 'ASCII//TRANSLIT', explode(' : ', $t)[0]))));
+
+        return '' !== $fold($a) && $fold($a) === $fold($b);
+    }
+
     private static function year(mixed $date): ?int
     {
         return preg_match('/\b(1[5-9]\d\d|20\d\d)\b/', (string) $date, $m) ? (int) $m[1] : null;
