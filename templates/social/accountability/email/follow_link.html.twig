@@ -1,0 +1,8 @@
+{% extends 'compte/email/_layout.html.twig' %}
+{# Nouveau lien de la page de suivi (lot D0), envoyé quand la personne le renouvelle. Variables : owner, partnerName, url. #}
+{% block content %}
+  <p>{{ t('partenaire.mail.nouveau.bonjour', 'Bonjour {prenom},', 'text', {prenom: partnerName}) }}</p>
+  <p>{{ t('partenaire.mail.nouveau.texte', '{nom} a renouvelé le lien de votre page de suivi de Partenaire de Redevabilité. L\'ancien lien ne marche plus ; voici le nouveau, à garder dans vos favoris.', 'text', {nom: owner}) }}</p>
+  <p style="text-align:center;margin:28px 0;"><a href="{{ url }}" style="background:#2E6B53;color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:bold;display:inline-block;">{{ t('partenaire.mail.nouveau.bouton', 'Ouvrir ma page de suivi') }}</a></p>
+{% endblock %}
+{% block footer %}{{ t('partenaire.mail.nouveau.pied', 'Vous recevez cet e-mail parce que vous êtes le Partenaire de Redevabilité de {nom} sur KIINI SAWA.', 'text', {nom: owner}) }}{% endblock %}

@@ -1,0 +1,4 @@
+{# Lien vers la page de suivi du Partenaire de Redevabilité (lot D0, 10/12/2026), à la fin des e-mails qui lui sont adressés.
+   Variables : c (l'engagement), owner (prénom), followUrl (facultatif : l'aperçu de l'administration le donne). #}
+{% set url = followUrl ?? partner_follow_url(c) %}
+<p style="font-size:14px;margin-top:24px;padding-top:16px;border-top:1px solid #E4E7E2;">{{ t('partenaire.mail.suivi', 'Tout ce que {nom} vous a confié, ses nouvelles et vos réponses sont sur votre page de suivi :', 'text', {nom: owner}) }} <a href="{{ url }}" style="color:#2E6B53;font-weight:bold;">{{ t('partenaire.mail.suivi_lien', 'ouvrir ma page de suivi') }}</a>. {{ t('partenaire.mail.suivi_garder', 'Le lien reste le même : gardez-le.') }}</p>

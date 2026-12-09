@@ -101,3 +101,13 @@ Plan de Vie, un rituel ou un engagement libre.
     `/social/redevabilite`) ;
   - la création d'un engagement s'ouvre sur le site (aperçu et consentement), à l'adresse `createUrl`.
 
+## Page de suivi du Partenaire de Redevabilité sans compte (lot D0, 10/12/2026)
+
+- Un lien permanent par personne suivie et par partenaire (`PartnerFollowPage`, unique sur propriétaire + e-mail),
+  le même dans tous les e-mails (`partner_follow_url(c)`, `email/_follow_link.html.twig`).
+- `/redevabilite/suivi/{jeton}` (`app_partner_follow`, public) : engagements ouverts avec ce partenaire, dernière
+  avancée, livre suivi, 5 dernières demandes et réponses, « Envoyer un encouragement » (notification, un par jour).
+- Le lien ne marche que tant qu'un engagement avec ce partenaire est ouvert. Renouvellement par la personne :
+  `POST /social/redevabilite/{id}/nouveau-lien` (`app_accountability_renew_link`) ; l'ancien lien cesse de marcher et
+  le nouveau part par e-mail.
+

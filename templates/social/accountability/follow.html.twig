@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+{#
+    Page de suivi du Partenaire de Redevabilité (lot D0, 10/12/2026) : lien personnel et permanent, sans compte.
+    Tous les engagements ouverts de la personne avec ce partenaire, leurs nouvelles, l'historique des demandes, et
+    « Envoyer un encouragement ». Contrôleur : AccountabilityController::follow ; service : PartnerFollowPages.
+#}
+{% block title %}{{ t('partenaire.suivi.titre_onglet', 'Suivre {nom}', 'text', {nom: owner}) }}{% endblock %}
+{% block head_meta %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block body %}
+{% if not app.user %}{% include 'shared/_public_header.html.twig' %}{% endif %}
+<style>
+    .pf-card { margin-bottom: 1rem; }
+    .pf-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: baseline; }
+    .pf-label { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; margin: 0; }
+    .pf-kind { font-size: .78rem; color: var(--fg-muted); margin: 0 0 .25rem; }
+    .pf-news { margin: .6rem 0 0; font-size: .92rem; }
+    .pf-why { margin: .6rem 0 0; font-size: .9rem; color: var(--fg-muted); }
+    .pf-history { list-style: none; padding: 0; margin: .9rem 0 0; border-top: 1px solid var(--border); }
+    .pf-history li { padding: .55rem 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
+    .pf-history small { color: var(--fg-muted); }
+    .pf-encourage textarea { width: 100%; margin: .5rem 0 .75rem; }
+    .pf-foot { font-size: .85rem; color: var(--fg-muted); margin-top: 2rem; }
+</style>
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        eyebrow: 'Partenaire de Redevabilité', icon: 'shield-check',
+        title: t('partenaire.suivi.titre', 'Suivre {nom}', 'text', {nom: owner}),
+        lead: t('partenaire.suivi.intro', 'Bonjour {partenaire}. Voici ce que {nom} vous a confié et où {nom} en est. Gardez cette page dans vos favoris : le lien reste le même.', 'text', {partenaire: partnerName, nom: owner})
+    } %}
+
+    {% for card in cards %}
+        {% set c = card.c %}
+        <section class="ks-card pf-card" id="engagement-{{ c.id }}">
+            <div class="pf-head">
+                <p class="pf-kind">{{ c.targetType == 'HABIT' ? t('partenaire.suivi.rituel', 'Rituel') : (c.targetType == 'GOAL' ? t('partenaire.suivi.objectif', 'Objectif') : (c.targetType == 'BOOK' ? t('partenaire.suivi.livre', 'Livre') : t('partenaire.suivi.engagement', 'Engagement'))) }}</p>
+                {% if c.pending %}<span class="ks-badge ks-badge--gold">{{ t('partenaire.suivi.en_attente', 'Attend votre réponse') }}</span>
+                {% elseif c.paused %}<span class="ks-badge ks-badge--muted">{{ t('partenaire.suivi.en_pause', 'En pause') }}</span>{% endif %}
+            </div>
+            {% if card.book %}
+                <div style="margin: .3rem 0 .2rem;">{% include 'livres/_shared_progress.html.twig' with {book: card.book, cover: app.user is not null} only %}</div>
+                {% if card.book.notesForPartner and c.active %}{% include 'livres/_shared_notes.html.twig' with {book: card.book, owner: owner} only %}{% endif %}
+            {% else %}
+                <p class="pf-label">{{ c.targetLabel }}</p>
+            {% endif %}
+            {% if c.why %}<p class="pf-why"><em>{{ t('partenaire.suivi.pourquoi', 'Pourquoi c\'est important pour {nom} :', 'text', {nom: owner}) }}</em> « {{ c.why }} »</p>{% endif %}
+
+            {% if c.pending %}
+                <p class="pf-news">{{ t('partenaire.suivi.accepter_texte', '{nom} vous demande d\'être son Partenaire de Redevabilité pour cet engagement.', 'text', {nom: owner}) }}</p>
+                <a href="{{ path('app_accountability_partner', {token: c.partnerToken}) }}" class="ks-btn ks-btn--primary ks-btn--sm" style="margin-top: .6rem;">{{ t('partenaire.suivi.repondre_invitation', 'Voir la demande et répondre') }}</a>
+            {% elseif c.active %}
+                <p class="pf-news">
+                    {% if card.lastActivity %}
+                        {% set days = ((('now'|date('U')) - (card.lastActivity|date('U'))) / 86400)|round(0, 'floor') %}
+                        {% set what = c.targetType == 'HABIT' ? t('partenaire.suivi.act_rituel', 'Rituel validé') : (c.targetType == 'BOOK' ? t('partenaire.suivi.act_livre', 'Lecture avancée') : (c.targetType == 'GOAL' ? t('partenaire.suivi.act_objectif', 'Objectif mis à jour') : t('partenaire.suivi.act_connexion', 'Dernière visite sur KIINI SAWA'))) %}
+                        <i data-lucide="activity" class="ks-ico" aria-hidden="true"></i> {{ what }} {{ days == 0 ? t('partenaire.suivi.aujourdhui', 'aujourd\'hui') : (days == 1 ? t('partenaire.suivi.hier', 'hier') : t('partenaire.suivi.il_y_a', 'il y a {n} jours', 'text', {n: days})) }}.
+                    {% else %}
+                        <i data-lucide="activity" class="ks-ico" aria-hidden="true"></i> {{ t('partenaire.suivi.pas_encore', 'Pas encore d\'avancée notée.') }}
+                    {% endif %}
+                </p>
+            {% elseif c.paused %}
+                <p class="pf-news">{{ t('partenaire.suivi.pause_texte', '{nom} a mis cet engagement en pause : vous ne recevez pas de messages pour l\'instant.', 'text', {nom: owner}) }}</p>
+            {% endif %}
+
+            {% if card.nudges is not empty %}
+                <ul class="pf-history" aria-label="{{ t('partenaire.suivi.historique', 'Dernières demandes') }}">
+                    {% for n in card.nudges %}
+                        <li>
+                            <small>{{ n.sentAt|format_date(pattern: 'd MMMM', locale: 'fr') }}</small> · {{ reasons[n.reason] ?? n.reason }}
+                            {% if n.respondedAt %} — <strong>{{ n.responseActionLabel }}</strong>{% if n.responseNote %} : « {{ n.responseNote }} »{% endif %}
+                            {% else %} — <a href="{{ path('app_accountability_respond', {token: n.token}) }}" style="color: var(--primary); font-weight: 700;">{{ t('partenaire.suivi.repondre', 'Répondre') }}</a>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% if not c.pending %}
+                <p style="margin: .75rem 0 0;"><a href="{{ path('app_accountability_partner', {token: c.partnerToken}) }}" class="lv-linkbtn" style="font-size: .82rem; color: var(--fg-muted);">{{ t('partenaire.suivi.arreter', 'Ne plus recevoir de messages pour cet engagement') }}</a></p>
+            {% endif %}
+        </section>
+    {% endfor %}
+
+    {% if cards|filter(card => card.c.active)|length > 0 %}
+        <section class="ks-card pf-encourage" id="encourager">
+            <h2 class="ks-section-title" style="margin-top: 0;">{{ t('partenaire.suivi.encourager_titre', 'Envoyer un encouragement') }}</h2>
+            <p style="margin: 0; color: var(--fg-muted); font-size: .9rem;">{{ t('partenaire.suivi.encourager_texte', 'Pas besoin d\'attendre une alerte : un mot quand tout va bien compte aussi. {nom} le verra dans KIINI SAWA.', 'text', {nom: owner}) }}</p>
+            <form method="post">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('partner_follow') }}">
+                <input type="hidden" name="action" value="encourage">
+                <label class="sr-only" for="pf-note">{{ t('partenaire.suivi.mot', 'Votre mot (facultatif)') }}</label>
+                <textarea class="ks-input" id="pf-note" name="note" rows="3" maxlength="300" placeholder="{{ t('partenaire.suivi.mot_exemple', 'Un mot, un verset, une prière… (facultatif)') }}"></textarea>
+                <button type="submit" class="ks-btn ks-btn--primary">{{ t('partenaire.suivi.envoyer', 'Encourager {nom}', 'text', {nom: owner}) }}</button>
+            </form>
+        </section>
+    {% endif %}
+
+    <p class="pf-foot">{{ t('partenaire.suivi.confidentialite', 'Vous ne voyez que ce que {nom} a choisi de vous confier : jamais son journal, ses plans entiers ni ses tests. Ce lien est personnel : ne le transférez pas.', 'text', {nom: owner}) }}</p>
+    {% if not app.user %}
+        <p class="pf-foot" style="margin-top: .75rem;">{{ t('partenaire.suivi.compte', 'Vous suivez plusieurs personnes ? Avec un compte gratuit, tout est au même endroit et vous recevez moins d\'e-mails.') }} <a href="{{ path('app_register') }}" style="color: var(--primary);">{{ t('partenaire.suivi.creer_compte', 'Créer un compte gratuit') }}</a></p>
+    {% endif %}
+</div>
+{% endblock %}

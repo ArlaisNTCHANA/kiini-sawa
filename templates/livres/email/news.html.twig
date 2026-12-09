@@ -9,5 +9,6 @@
     <p>{{ t('livres.mail.fini', '{nom} a fini « {titre} »{auteur}. Merci de l\'avoir accompagné(e) !', 'text', {nom: owner, titre: book.title, auteur: book.author ? ', de ' ~ book.author : ''}) }}</p>
     <p>{{ t('livres.mail.fini.suite', 'Demandez-lui ce que ce livre lui a appris, et ce qu\'il ou elle va en faire.') }}</p>
   {% endif %}
+  {% include 'social/accountability/email/_follow_link.html.twig' with {c: c, owner: owner, followUrl: followUrl ?? null} only %}
 {% endblock %}
 {% block footer %}{{ t('livres.mail.pied', 'Vous recevez ce message parce que vous avez accepté d\'être le Partenaire de Redevabilité de {nom} pour ce livre.', 'text', {nom: owner}) }} <a href="{{ stopUrl }}">{{ t('livres.mail.arreter', 'Ne plus recevoir ces messages') }}</a>{% endblock %}

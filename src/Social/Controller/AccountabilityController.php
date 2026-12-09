@@ -7,6 +7,7 @@ use App\Shared\Security\RateLimits;
 use App\Social\Entity\AccountabilityCommitment;
 use App\Social\Entity\AccountabilityNudge;
 use App\Social\Service\AccountabilityService;
+use App\Social\Service\PartnerFollowPages;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,8 +21,11 @@ class AccountabilityController extends AbstractController
 {
     private const TOKEN = '[a-f0-9]{48}';
 
-    public function __construct(private readonly AccountabilityService $service, private readonly RateLimits $limits)
-    {
+    public function __construct(
+        private readonly AccountabilityService $service,
+        private readonly RateLimits $limits,
+        private readonly PartnerFollowPages $followPages,
+    ) {
     }
 
     // ── La personne ────────────────────────────────────────────
@@ -163,6 +167,26 @@ class AccountabilityController extends AbstractController
         return $this->redirectToRoute('app_social', ['_fragment' => 'engagement-'.$commitment->getId()]);
     }
 
+    /** Renouveler le lien de la page de suivi du partenaire (lot D0) : l'ancien ne marche plus, le partenaire reçoit le nouveau. */
+    #[Route('/social/redevabilite/{id}/nouveau-lien', name: 'app_accountability_renew_link', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function renewLink(AccountabilityCommitment $commitment, Request $request): Response
+    {
+        $this->checkCsrf($request);
+        if (!$this->limits->allow('accountability_invite', (string) $this->user()->getId())) {
+            $this->addFlash('error', 'Vous avez déjà envoyé plusieurs messages aujourd\'hui. Merci de réessayer demain.');
+
+            return $this->redirectToRoute('app_social', ['_fragment' => 'engagement-'.$commitment->getId()]);
+        }
+        try {
+            $this->followPages->renew($commitment, $this->user());
+        } catch (\DomainException) {
+            throw $this->createNotFoundException();
+        }
+        $this->addFlash('success', 'Nouveau lien envoyé à '.$commitment->getPartnerName().'. L\'ancien ne marche plus.');
+
+        return $this->redirectToRoute('app_social', ['_fragment' => 'engagement-'.$commitment->getId()]);
+    }
+
     #[Route('/social/redevabilite/{id}/{action}', name: 'app_accountability_manage', requirements: ['id' => '\d+', 'action' => 'pause|resume|stop'], methods: ['POST'])]
     public function manage(AccountabilityCommitment $commitment, string $action, Request $request): Response
     {
@@ -198,6 +222,38 @@ class AccountabilityController extends AbstractController
         }
 
         return $this->render('social/accountability/partner.html.twig', ['c' => $c, 'minDays' => $c->getMinDaysBetweenNudges()]);
+    }
+
+    /**
+     * Page de suivi du Partenaire de Redevabilité (lot D0, 10/12/2026) : un lien personnel et permanent, sans compte,
+     * qui réunit tous les engagements de la personne avec lui. Il ne marche que tant qu'un engagement est ouvert.
+     */
+    #[Route('/redevabilite/suivi/{token}', name: 'app_partner_follow', requirements: ['token' => self::TOKEN], methods: ['GET', 'POST'])]
+    public function follow(string $token, Request $request): Response
+    {
+        $page = $this->followPages->find($token) ?? throw $this->createNotFoundException();
+        $cards = $this->followPages->cards($page);
+        $partnerName = $cards[0]['c']->getPartnerName();
+        if ($request->isMethod('POST')) {
+            $this->limits->require('public_form_ip', (string) $request->getClientIp());
+            if ($this->isCsrfTokenValid('partner_follow', $request->request->getString('_csrf_token'))
+                && 'encourage' === $request->request->getString('action')) {
+                $sent = $this->followPages->encourage($page, $partnerName, $request->request->getString('note'));
+                $this->addFlash($sent ? 'success' : 'info', $sent
+                    ? $page->getOwner()->getDisplayName().' a reçu votre encouragement. Merci !'
+                    : 'Vous avez déjà encouragé '.$page->getOwner()->getDisplayName().' aujourd\'hui. Merci !');
+            }
+
+            return $this->redirectToRoute('app_partner_follow', ['token' => $token]);
+        }
+
+        return $this->render('social/accountability/follow.html.twig', [
+            'page' => $page,
+            'owner' => $page->getOwner()->getDisplayName(),
+            'partnerName' => $partnerName,
+            'cards' => $cards,
+            'reasons' => AccountabilityNudge::REASONS,
+        ]);
     }
 
     #[Route('/redevabilite/reponse/{token}', name: 'app_accountability_respond', requirements: ['token' => self::TOKEN], methods: ['GET', 'POST'])]

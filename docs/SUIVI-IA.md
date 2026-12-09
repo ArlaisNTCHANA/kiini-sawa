@@ -27,6 +27,31 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Partenaires, lot D0 : page de suivi du Partenaire de Redevabilité sans compte — déployé
+
+Demande : le Partenaire de Redevabilité sans compte n'avait pas de page à lui, seulement des e-mails ponctuels. Il a
+maintenant une page de suivi permanente.
+- **Un lien par personne suivie et par partenaire** (adresse e-mail, sans tenir compte des majuscules), le même dans
+  tous les e-mails : entité `Social/Entity/PartnerFollowPage` (table `partner_follow_page`, migration
+  `Version20261209211420`), service `Social/Service/PartnerFollowPages`, fonction Twig `partner_follow_url(c)`
+  (`Social/Twig/PartnerFollowExtension`).
+- **La page** `/redevabilite/suivi/{jeton}` (`AccountabilityController::follow`, gabarit
+  `social/accountability/follow.html.twig`) : tous les engagements ouverts avec ce partenaire (actifs d'abord, puis
+  ceux qui attendent sa réponse, puis en pause), le livre suivi (progression, notes si la personne les partage), la
+  dernière avancée (« il y a N jours »), les 5 dernières demandes avec la réponse ou un lien « Répondre », « Ne plus
+  recevoir de messages » par engagement, « Envoyer un encouragement » (mot facultatif, 300 caractères, notification
+  dans l'application, **un par jour** grâce à la clé anti-doublon du Notifier), une invitation discrète à créer un
+  compte gratuit. Rien d'autre (ni journal, ni plans, ni tests).
+- **Le lien s'éteint** (404) quand plus aucun engagement avec ce partenaire n'est ouvert. **La personne peut le
+  renouveler** dans la fiche de l'engagement (`/social`, « Renouveler le lien de sa page », route
+  `app_accountability_renew_link`) : l'ancien ne marche plus, le partenaire reçoit le nouveau par e-mail
+  (`email/follow_link.html.twig`) ; limité comme les invitations (`accountability_invite`).
+- **E-mails** : le lien de suivi est ajouté en bas de l'interpellation et du mot sur un livre
+  (`email/_follow_link.html.twig`) ; la page d'accord (`/redevabilite/{jeton}`) affiche « Ma page de suivi de … » une
+  fois le rôle accepté. L'e-mail d'invitation garde son seul bouton « Répondre ».
+- Tests : `tests/Social/PartnerFollowPageTest.php` (4). Vérifié dans le navigateur local au format téléphone.
+- Reste (lots suivants) : D (interrupteur « Mes lectures » par Partenaire de Redevabilité), E1, A, E2.
+
 ## 10/12/2026 — Mes livres, lot C : « Notre bibliothèque » du couple — déployé
 
 - `/couple/bibliotheque` (cadre du couple, ouverte depuis « Nous lisons » du Salon et depuis Mes livres) :

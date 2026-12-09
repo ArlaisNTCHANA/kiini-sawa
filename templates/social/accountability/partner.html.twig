@@ -42,6 +42,7 @@
         </section>
     {% elseif c.open %}
         <p class="ks-alert ks-alert--success" style="margin-bottom: 1rem;">Vous êtes le Partenaire de Redevabilité de {{ owner }}. Merci ! Vous recevrez ses demandes par e-mail.</p>
+        {% if not app.user %}<p style="margin-bottom: 1rem;"><a href="{{ partner_follow_url(c) }}" class="ks-btn ks-btn--secondary"><i data-lucide="layout-list" aria-hidden="true"></i> {{ t('partenaire.suivi.ouvrir', 'Ma page de suivi de {nom}', 'text', {nom: owner}) }}</a></p>{% endif %}
         <form method="post" onsubmit="return confirm('Vous ne recevrez plus de messages pour cet engagement. Confirmer ?')">
             <input type="hidden" name="_csrf_token" value="{{ token }}"><input type="hidden" name="action" value="stop">
             <button class="ks-btn ks-btn--ghost ks-btn--sm" type="submit">Ne plus recevoir ces messages</button>

@@ -68,5 +68,13 @@
             {% endif %}
             <form method="post" action="{{ path('app_accountability_manage', {id: c.id, action: 'stop'}) }}" onsubmit="return confirm('Arrêter cet engagement ? {{ c.partnerName|e('js') }} ne recevra plus de messages.')"><input type="hidden" name="_csrf_token" value="{{ token }}"><button class="ks-btn ks-btn--ghost ks-btn--sm" type="submit">Arrêter</button></form>
         </div>
+        {# Page de suivi du partenaire sans compte (lot D0, 10/12/2026) : renouveler le lien s'il a été transféré par erreur #}
+        {% if not c.pending and c.partnerUser is null %}
+            <p class="ac-mini" style="margin-top: .6rem;">{{ t('social.suivi.explication', '{nom} suit vos engagements sur une page personnelle, ouverte par un lien reçu par e-mail.', 'text', {nom: c.partnerName}) }}</p>
+            <form method="post" action="{{ path('app_accountability_renew_link', {id: c.id}) }}" onsubmit="return confirm('{{ t('social.suivi.confirmer', 'L\'ancien lien ne marchera plus et {nom} recevra le nouveau par e-mail. Continuer ?', 'text', {nom: c.partnerName})|e('js') }}')">
+                <input type="hidden" name="_csrf_token" value="{{ token }}">
+                <button class="ks-btn ks-btn--ghost ks-btn--sm" type="submit">{{ t('social.suivi.renouveler', 'Renouveler le lien de sa page') }}</button>
+            </form>
+        {% endif %}
     {% endif %}
 </section>
