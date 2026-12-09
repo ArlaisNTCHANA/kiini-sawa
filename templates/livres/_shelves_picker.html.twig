@@ -1,0 +1,25 @@
+{# Étagères en pastilles (09/12/2026) : un clic pour ranger le livre, une case pour en créer une nouvelle.
+   Paramètres : allTags (étagères de la personne), selected (noms déjà choisis), suggestions (idées de départ),
+   alpine (bool) : sur la page d'ajout, les choix vont dans Alpine (shelves, newShelves) et chaque formulaire les
+   recopie ; sinon les cases font partie du formulaire qui les contient (tags[], newTags). #}
+{% set alpine = alpine|default(false) %}
+{% set existing = allTags|map(t => t.name) %}
+{% set lowerExisting = existing|map(n => n|lower) %}
+{% set ideas = existing is empty ? suggestions|default([])|filter(s => s|lower not in lowerExisting) : [] %}
+<fieldset class="lv-pick">
+    <legend class="ks-label">{{ t('livres.etageres.titre', 'Étagères') }}</legend>
+    {% if not alpine %}<input type="hidden" name="tags[]" value="">{% endif %}
+    <div class="lv-pick__list">
+        {% for name in existing|merge(ideas) %}
+            <label class="lv-pick__chip">
+                <input type="checkbox" {{ alpine ? ('x-model="shelves"')|raw : ('name="tags[]"')|raw }} value="{{ name }}" {{ name|lower in selected|default([])|map(n => n|lower) ? 'checked' }}>
+                <span>{{ name }}</span>
+            </label>
+        {% endfor %}
+    </div>
+    <div class="ks-field" style="margin: .5rem 0 0;">
+        <label class="ks-label" for="lv-new-shelf{{ alpine ? '-add' }}" style="font-weight: 500; font-size: .8rem; color: var(--fg-muted);">{{ t('livres.etageres.nouvelle', '+ Nouvelle étagère (séparez par des virgules)') }}</label>
+        <input class="ks-input ks-input--sm" id="lv-new-shelf{{ alpine ? '-add' }}" {{ alpine ? ('x-model="newShelves"')|raw : ('name="newTags"')|raw }} maxlength="200" placeholder="{{ t('livres.etageres.exemple', 'Ex. : Leadership, À offrir') }}">
+    </div>
+    {% if not alpine and existing is not empty %}<small><a href="{{ path('app_livres_shelves') }}" style="color: var(--primary);">{{ t('livres.etageres.gerer', 'Gérer mes étagères') }}</a></small>{% endif %}
+</fieldset>

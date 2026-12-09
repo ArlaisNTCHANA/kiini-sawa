@@ -191,6 +191,50 @@ final class Library
         $book->replaceTags(array_values($tags));
     }
 
+    /**
+     * Renommer une étagère (09/12/2026). Si le nouveau nom est celui d'une autre étagère, les deux sont fusionnées :
+     * ses livres passent dans l'autre, puis elle disparaît. Renvoie l'étagère qui reste.
+     */
+    public function renameTag(BookTag $tag, string $name): BookTag
+    {
+        $name = BookTag::normalize($name);
+        if ('' === $name) {
+            throw new \InvalidArgumentException('Donnez un nom à l\'étagère.');
+        }
+        foreach ($this->tags($tag->getUser()) as $other) {
+            if ($other !== $tag && mb_strtolower($other->getName()) === mb_strtolower($name)) {
+                foreach ($this->booksWith($tag) as $book) {
+                    $book->getTags()->removeElement($tag);
+                    if (!$book->getTags()->contains($other)) {
+                        $book->getTags()->add($other);
+                    }
+                }
+                $this->em->remove($tag);
+
+                return $other;
+            }
+        }
+        $tag->setName($name);
+
+        return $tag;
+    }
+
+    /** Supprimer une étagère : les livres restent dans la bibliothèque, ils quittent seulement cette étagère. */
+    public function deleteTag(BookTag $tag): void
+    {
+        foreach ($this->booksWith($tag) as $book) {
+            $book->getTags()->removeElement($tag);
+        }
+        $this->em->remove($tag);
+    }
+
+    /** @return list<Book> */
+    private function booksWith(BookTag $tag): array
+    {
+        return $this->em->getRepository(Book::class)->createQueryBuilder('b')
+            ->where(':tag MEMBER OF b.tags')->setParameter('tag', $tag)->getQuery()->getResult();
+    }
+
     /** @return list<BookTag> */
     public function tags(User $user): array
     {
@@ -227,9 +271,81 @@ final class Library
             $book->setStatus('READING'); // prendre des notes, c'est être en train de lire
             $this->statusChanged($book, 'TO_READ');
         }
+        $this->advanceTo($book, $note->getPage());
         $this->em->persist($note);
 
         return $note;
+    }
+
+    /**
+     * Corriger une note ou une citation (09/12/2026) : texte, page, verset, commentaire. Le genre (note ou citation) ne
+     * change pas ; les actions tirées de la note lui restent reliées.
+     *
+     * @param array<string, mixed> $data content, page, comment, bibleRef (seuls les champs présents changent)
+     */
+    public function updateNote(BookNote $note, array $data): void
+    {
+        if (\array_key_exists('content', $data)) {
+            $content = self::text($data['content']);
+            if ('' === $content) {
+                throw new \InvalidArgumentException($note->isQuote() ? 'Le passage ne peut pas être vide.' : 'La note ne peut pas être vide.');
+            }
+            if ($note->isQuote() && mb_strlen($content) > BookNote::QUOTE_MAX) {
+                throw new \InvalidArgumentException('Une citation, c\'est un passage court (un paragraphe, '.BookNote::QUOTE_MAX.' caractères au plus). Gardez l\'essentiel.');
+            }
+            $note->setContent($content);
+        }
+        if (\array_key_exists('page', $data)) {
+            $note->setPage(self::str($data['page']));
+        }
+        if (\array_key_exists('comment', $data)) {
+            $note->setComment(self::str($data['comment']));
+        }
+        if (\array_key_exists('bibleRef', $data)) {
+            $note->setBibleRef(self::str($data['bibleRef']));
+        }
+        if (null !== ($book = $note->getBook())) {
+            $book->touch();
+            $this->advanceTo($book, $note->getPage());
+        }
+    }
+
+    /**
+     * Une note prise plus loin dans le livre fait avancer la page en cours (09/12/2026) : « p. 68 » quand on en était à
+     * la page 42. Jamais en arrière, jamais au-delà du livre, jamais pour un livre déjà lu.
+     */
+    private function advanceTo(Book $book, ?string $page): void
+    {
+        if (null === $page || !preg_match('/^\s*(?:p\.?\s*)?(\d{1,5})/iu', $page, $m) || 'READ' === $book->getStatus()) {
+            return;
+        }
+        $n = (int) $m[1];
+        if ($n > ($book->getCurrentPage() ?? 0) && $n <= ($book->getPageCount() ?? Book::MAX_PAGES)) {
+            $this->setProgress($book, $n);
+        }
+    }
+
+    /**
+     * Le même livre déjà dans la bibliothèque (09/12/2026) : même ISBN, ou même titre et même auteur (sans tenir compte
+     * des majuscules).
+     *
+     * @param array<string, mixed> $data title, author, isbn
+     */
+    public function duplicateOf(User $user, array $data): ?Book
+    {
+        $isbn = Isbn::normalize(self::str($data['isbn'] ?? null));
+        $title = mb_strtolower(self::text($data['title'] ?? ''));
+        $author = mb_strtolower(self::text($data['author'] ?? ''));
+        foreach ($this->em->getRepository(Book::class)->findBy(['user' => $user]) as $book) {
+            if (null !== $isbn && $isbn === $book->getIsbn()) {
+                return $book;
+            }
+            if ('' !== $title && $title === mb_strtolower($book->getTitle()) && $author === mb_strtolower((string) $book->getAuthor())) {
+                return $book;
+            }
+        }
+
+        return null;
     }
 
     /**

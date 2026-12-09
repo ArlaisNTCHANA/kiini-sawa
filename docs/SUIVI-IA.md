@@ -27,6 +27,21 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 09/12/2026 — Mes livres, lots 1 et 2 (retour d'Antigravity) — pas encore déployé
+
+- Lot 1 (page d'un livre) : un seul formulaire pour noter (les formulaires des onglets Notes et Citations sont retirés,
+  leurs champs passent sous « Plus ») ; corriger une note ou une citation sur place ; une note « p. 68 » fait avancer la
+  page en cours ; le verset lié ouvre la Bible du site (`bible_url()`) ; « Marquer comme lu » à 100 % ; pas de doublon
+  à l'ajout (même ISBN, ou même titre et auteur : on ouvre l'existant) ; couverture des résultats Open Library gardée.
+- Lot 2 (bibliothèque) : recherche dans titres, auteurs, notes et citations ; notes « Ordre du livre » ; filtres
+  cumulables et « Trier par » ; étiquettes devenues « étagères » en pastilles (fiche et ajout) avec `/mes-livres/etageres`
+  (renommer, fusionner, supprimer) ; « Prochain à lire » (3 au plus, migration `Version20261209140524`).
+- Décisions : onglet « Fiche du livre » gardé ; pas de lien livre → plan sans action. Lot 3 (PDF, « En faire une
+  action » depuis la fiche de fin de lecture, « Prêté à… ») : plus tard.
+- Pièges : un test existant ajoutait deux fois le même ISBN sous deux titres, refusé désormais (ISBN changé dans le
+  test). Les épingles ont la même seconde quand on les pose très vite : ordre alors indifférent entre elles.
+- Tests : `tests/Livres/ReadingToolsTest.php` (9).
+
 ## 09/12/2026 — Mes livres : « Écrire une note » en haut, notes montrées au choix — déployé
 
 - Demande du fondateur : en ouvrant un livre, pouvoir écrire tout de suite ; les boutons « À lire / En cours / Lu /

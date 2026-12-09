@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+{#
+    Mes étagères (09/12/2026) : renommer, fusionner (donner le nom d'une autre étagère), supprimer. Les livres restent
+    toujours dans la bibliothèque. Contrôleur : LivresController::shelvesPage.
+#}
+{% block title %}Mes étagères · Mes livres{% endblock %}
+
+{% block body %}
+{% include 'livres/_style.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        back: {url: path('app_livres'), label: 'Mes livres'},
+        eyebrow: 'Mes livres', icon: 'library-big',
+        title: t('livres.etageres.page_titre', 'Mes étagères'),
+        lead: t('livres.etageres.page_intro', 'Renommez une étagère, ou donnez-lui le nom d\'une autre pour les réunir. Supprimer une étagère ne retire aucun livre de votre bibliothèque.')
+    } %}
+
+    {% if tags is empty %}
+        <div class="ks-card ks-empty">
+            <p class="ks-empty__title">{{ t('livres.etageres.vide', 'Pas encore d\'étagère') }}</p>
+            <p class="ks-empty__text">{{ t('livres.etageres.vide_texte', 'Rangez un livre depuis sa « Fiche du livre », ou au moment de l\'ajouter.') }}</p>
+        </div>
+    {% else %}
+        <div class="lv-list">
+            {% for tag in tags %}
+                <div class="ks-card ks-card--flat lv-item lv-shelf-row" id="etagere-{{ tag.id }}">
+                    <form method="post" action="{{ path('app_livres_shelf_rename', {tagId: tag.id}) }}" data-turbo="false" class="lv-shelf-row__form">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                        <label class="ks-label" for="lv-shelf-{{ tag.id }}">
+                            <a href="{{ path('app_livres', {etiquette: tag.id}) }}" style="color: inherit;">{{ tag.name }}</a>
+                            <small style="color: var(--fg-muted); font-weight: 500;">· {{ counts[tag.id]|default(0) }} {{ counts[tag.id]|default(0) > 1 ? 'livres' : 'livre' }}</small>
+                        </label>
+                        <div style="display: flex; gap: .5rem;">
+                            <input class="ks-input ks-input--sm" id="lv-shelf-{{ tag.id }}" name="name" maxlength="60" required value="{{ tag.name }}" list="lv-shelf-names">
+                            <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">{{ t('livres.etageres.renommer', 'Renommer') }}</button>
+                        </div>
+                    </form>
+                    <form method="post" action="{{ path('app_livres_shelf_delete', {tagId: tag.id}) }}" data-turbo="false" class="lv-inline" onsubmit="return confirm('{{ t('livres.etageres.confirmer', 'Supprimer cette étagère ? Ses livres restent dans votre bibliothèque.')|e('js') }}');">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                        <button type="submit" class="lv-linkbtn" style="color: var(--danger);">{{ t('livres.etageres.supprimer', 'Supprimer l\'étagère') }}</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+        <datalist id="lv-shelf-names">{% for tag in tags %}<option value="{{ tag.name }}">{% endfor %}</datalist>
+    {% endif %}
+</div>
+{% endblock %}

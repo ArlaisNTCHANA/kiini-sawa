@@ -70,9 +70,8 @@ class ReadingTrackTest extends WebTestCase
         $this->client->request('POST', '/mes-livres/'.$book->getId().'/page', ['_csrf_token' => self::TOKEN, 'currentPage' => '450']);
         $this->assertSame(120, $this->reload($book)->getCurrentPage());
 
-        // Le pied de page « Noter » reprend la page en cours
+        // « Écrire une note » reprend la page en cours
         $this->client->request('GET', '/mes-livres/'.$book->getId().'?onglet=notes');
-        $this->assertSelectorExists('#lv-note-page[value="120"]');
         $this->assertSelectorExists('#lv-quick-page[value="120"]', 'Le bouton « Écrire une note » en haut reprend aussi la page');
         $this->assertSelectorTextContains('#noter', 'Écrire une note');
         $this->client->request('GET', '/mes-livres/'.$book->getId().'?onglet=fiche');

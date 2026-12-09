@@ -15,13 +15,21 @@
         <input type="hidden" name="year" value="{{ r.year }}">
         <input type="hidden" name="pageCount" value="{{ r.pages|default('') }}">
         <input type="hidden" name="choisi" value="1">
+        <input type="hidden" name="coverId" value="{{ r.coverId|default('') }}">
+        {{ _self.shelf_copies() }}
         <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">{{ label }}</button>
     </form>
 {% endmacro %}
 
+{# Étagères choisies en haut de la page (09/12/2026), recopiées dans le formulaire envoyé #}
+{% macro shelf_copies() %}
+    <template x-for="s in shelves" :key="s"><input type="hidden" name="tags[]" :value="s"></template>
+    <input type="hidden" name="newTags" :value="newShelves">
+{% endmacro %}
+
 {% block body %}
 {% include 'livres/_style.html.twig' %}
-<div class="ks-page ks-page--narrow">
+<div class="ks-page ks-page--narrow" x-data="{ shelves: [], newShelves: '' }">
     {% include 'shared/_page_header.html.twig' with {
         back: {url: path('app_livres'), label: 'Mes livres'},
         eyebrow: 'Mes livres', icon: 'library-big',
@@ -36,6 +44,11 @@
         </div>
         <div><button type="submit" class="ks-btn ks-btn--primary"><i data-lucide="search" style="width: 16px; height: 16px;"></i> Chercher</button></div>
     </form>
+
+    <details class="ks-card ks-card--flat lv-more" style="margin-top: 1rem;">
+        <summary>{{ t('livres.ajout.etageres', 'Ranger ce livre sur une étagère (facultatif)') }}</summary>
+        <div style="margin-top: .6rem;">{% include 'livres/_shelves_picker.html.twig' with {allTags: tags, selected: [], suggestions: [], alpine: true} only %}</div>
+    </details>
 
     {% if limited %}
         <p class="ks-alert ks-alert--warning" style="margin-top: 1rem;">Vous avez fait beaucoup de recherches dans l'heure. Réessayez un peu plus tard, ou écrivez le livre à la main ci-dessous.</p>
@@ -107,6 +120,7 @@
             <label class="ks-label" for="lv-summary">Résumé (facultatif)</label>
             <textarea class="ks-input" id="lv-summary" name="summary" rows="3" maxlength="4000" placeholder="Le texte de la quatrième de couverture, ou quelques mots à vous. Il reste privé."></textarea>
         </div>
+        {{ _self.shelf_copies() }}
         <div><button type="submit" class="ks-btn ks-btn--secondary">Ajouter ce livre</button></div>
     </form>
 </div>

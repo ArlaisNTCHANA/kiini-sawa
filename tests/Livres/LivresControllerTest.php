@@ -142,7 +142,7 @@ class LivresControllerTest extends WebTestCase
         $this->client->request('POST', '/mes-livres/ajouter', ['_csrf_token' => self::TOKEN, 'title' => 'Le Petit Prince', 'isbn' => '9782070612758', 'publisher' => 'ΔΙΟΠΤΡΑ', 'choisi' => '1']);
         $this->assertSame('Gallimard', $books->findOneBy(['user' => $user, 'title' => 'Le Petit Prince'])->getPublisher());
 
-        $this->client->request('POST', '/mes-livres/ajouter', ['_csrf_token' => self::TOKEN, 'title' => 'Mon édition', 'isbn' => '9782070612758', 'publisher' => 'Folio']);
+        $this->client->request('POST', '/mes-livres/ajouter', ['_csrf_token' => self::TOKEN, 'title' => 'Mon édition', 'isbn' => '9782070408504', 'publisher' => 'Folio']);
         $this->assertSame('Folio', $books->findOneBy(['user' => $user, 'title' => 'Mon édition'])->getPublisher());
     }
 

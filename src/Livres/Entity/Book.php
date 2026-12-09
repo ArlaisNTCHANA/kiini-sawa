@@ -90,6 +90,10 @@ class Book
     #[ORM\Column(options: ['default' => false])]
     private bool $sharedWithCouple = false;
 
+    /** « Prochain à lire » (09/12/2026) : épinglé en tête de « À lire » (3 au plus), dans l'ordre où on l'a épinglé. */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $nextUpAt = null;
+
     /** Notes et citations visibles par le conjoint (livre partagé en couple), seulement si la personne le choisit (09/12/2026). */
     #[ORM\Column(options: ['default' => false])]
     private bool $notesForCouple = false;
@@ -261,6 +265,9 @@ class Book
             return $this;
         }
         $this->status = $status;
+        if ('TO_READ' !== $status) {
+            $this->nextUpAt = null; // commencé, lu ou mis de côté : il n'est plus « prochain »
+        }
         $now = new \DateTimeImmutable();
         if ('READING' === $status && null === $this->startedAt) {
             $this->startedAt = $now;
@@ -337,6 +344,25 @@ class Book
     public function setReadingHabit(?\App\Rituels\Entity\Habit $habit): static
     {
         $this->readingHabit = $habit;
+
+        return $this;
+    }
+
+    public const MAX_NEXT_UP = 3;
+
+    public function isNextUp(): bool
+    {
+        return null !== $this->nextUpAt;
+    }
+
+    public function getNextUpAt(): ?\DateTimeImmutable
+    {
+        return $this->nextUpAt;
+    }
+
+    public function setNextUp(bool $next): static
+    {
+        $this->nextUpAt = $next && 'TO_READ' === $this->status ? ($this->nextUpAt ?? new \DateTimeImmutable()) : null;
 
         return $this;
     }

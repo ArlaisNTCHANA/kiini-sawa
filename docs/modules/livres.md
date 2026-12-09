@@ -10,12 +10,31 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
 
 - `/mes-livres` : la bibliothèque en étagères (En cours avec l'avancement, À lire, Lus, Mis de côté) ; les filtres
   statut, étiquette, plan nourri par les actions donnent la liste d'avant.
-- Page d'un livre, dans l'ordre (réorganisée le 09/12/2026, soir) : en-tête (couverture, statut en simple rappel
-  avec « Changer »), grand bouton « Écrire une note » (`#noter` : note ou citation, page en cours pré-remplie),
-  « Page … sur … OK » sur une ligne (`/mes-livres/{id}/page`), onglets, puis « Lire et partager » (`#partage`) :
-  rituel « Lire chaque jour » (`/mes-livres/{id}/rituel`), partage couple et Partenaire de Redevabilité. Les boutons
-  de statut (À lire, En cours, Lu, Mis de côté) sont dans l'onglet « Fiche du livre » (`#statut`) ; le statut passe
-  seul à « En cours » quand on note sa page. Le bouton flottant « Noter » reste pour les autres onglets.
+- `/mes-livres` (lot 2, 09/12/2026) : recherche `q` (titres, auteurs, notes, citations ; la ligne trouvée s'affiche
+  sous le livre), filtres cumulables (`statut`, `etiquette`, `plan` : chaque lien garde les autres, recliquer enlève),
+  tri `tri` (`BookRepository::SORTS` : activité récente, mieux notés, auteur, titre, date de fin de lecture ; un tri
+  choisi vaut pour toute la liste). « Prochain à lire » (`Book::nextUpAt`, 3 au plus, `/mes-livres/{id}/prochain`) :
+  en tête de « À lire » avec une épingle ; commencer, finir ou mettre de côté le livre l'enlève.
+- Étagères (= `BookTag`, appelées « étagères » à l'écran) : pastilles à cocher (`templates/livres/_shelves_picker.html.twig`,
+  `tags[]` + `newTags`), dans la Fiche du livre et dès l'ajout (« Ranger ce livre sur une étagère »). `/mes-livres/etageres` :
+  renommer, fusionner (donner le nom d'une autre étagère), supprimer (les livres restent). L'ancien format texte à
+  virgules (`tags`) reste accepté.
+- Page d'un livre, dans l'ordre (réorganisée le 09/12/2026) : en-tête (couverture, statut en simple rappel avec
+  « Changer », « Mettre en prochain à lire » pour un livre à lire), **un seul formulaire** « Écrire une note » (`#noter` :
+  note ou citation, page en cours pré-remplie, « Plus » pour le verset lié et le commentaire ; prêt pour une citation
+  depuis l'onglet Citations ; le bouton flottant « Noter » des autres onglets y ramène), « Page … sur … OK » sur une ligne
+  (`/mes-livres/{id}/page`) et, à 100 %, « Marquer comme lu » (ouvre la fiche de fin de lecture), onglets, puis « Lire
+  et partager » (`#partage`). Les onglets Notes et Citations ne montrent que la liste, en « Plus récentes » ou « Ordre
+  du livre » (`ordre=page`, `BookNote::getPageNumber`). Chaque note se corrige sur place (`/mes-livres/notes/{id}/modifier`,
+  `Library::updateNote` ; les actions tirées gardent leur lien). Le verset lié ouvre la Bible du site (`bible_url()`,
+  `App\Bible\Twig\BibleExtension`) ; une référence non reconnue reste du texte. Une note prise plus loin fait avancer la
+  page en cours (`Library::advanceTo` : jamais en arrière, jamais au-delà du livre, pas pour un livre lu). Les boutons
+  de statut sont dans l'onglet « Fiche du livre » (`#statut`).
+- Ajout : un livre déjà présent (même ISBN, ou même titre et même auteur) n'est pas ajouté deux fois, on ouvre celui qui
+  existe (`Library::duplicateOf`). La couverture vue dans les résultats (Open Library, `coverId`) est gardée quand la
+  fiche de l'ISBN n'en donne pas.
+- Décisions du fondateur (09/12/2026) : l'onglet garde le nom « Fiche du livre » ; un livre n'est relié à un plan que
+  par une action (pas de choix de plan à l'ajout).
 - Partager sa lecture (09/12/2026), toujours livre par livre : avec le conjoint (`/mes-livres/{id}/partage-couple`,
   section « Nous lisons » du Salon du couple) ; avec un Partenaire de Redevabilité (engagement de cible `BOOK`).
   Titre et avancement seulement, sauf si la personne choisit « Montrer mes notes » (`/mes-livres/{id}/partage-notes`,
@@ -38,7 +57,8 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
 - `Book` (privé, `ON DELETE CASCADE` depuis `user`) : titre, auteur, ISBN-13, éditeur, année (`pub_year`),
   couverture, résumé, statut (`TO_READ`, `READING`, `READ`, `PAUSED`), dates de lecture, note, fiche de fin de lecture,
   `pageCount` / `currentPage` / `progressAt` (suivi), `readingHabit` (rituel « Lire chaque jour », `SET NULL`),
-  `sharedWithCouple` (« Nous lisons »), `notesForCouple` / `notesForPartner` (notes montrées, faux par défaut).
+  `sharedWithCouple` (« Nous lisons »), `notesForCouple` / `notesForPartner` (notes montrées, faux par défaut),
+  `nextUpAt` (« Prochain à lire »).
 - `BookTag` (étiquettes de la personne, uniques par nom), table de liaison `book_tag_link`.
 - `BookNote` : `NOTE` ou `QUOTE`. Une citation fait au plus `BookNote::QUOTE_MAX` (1 000) caractères (droit
   d'auteur : un passage court, avec sa source). Aucune photo n'est gardée.

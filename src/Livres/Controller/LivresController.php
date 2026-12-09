@@ -54,14 +54,19 @@ class LivresController extends AbstractController
         $status = $request->query->getString('statut') ?: null;
         $tag = $request->query->getInt('etiquette') ?: null;
         $plan = isset(PlanCatalog::PLANS[$request->query->getString('plan')]) ? $request->query->getString('plan') : null;
+        $status = null !== $status && isset(Book::STATUSES[$status]) ? $status : null;
+        $q = mb_substr(trim($request->query->getString('q')), 0, 100);
+        $sort = isset(BookRepository::SORTS[$request->query->getString('tri')]) ? $request->query->getString('tri') : 'recent';
 
         return $this->render('livres/index.html.twig', [
-            'books' => $this->books->library($user, $status, $tag, $plan),
+            'books' => $this->books->library($user, $status, $tag, $plan, $q, $sort),
             'counts' => $this->books->countByStatus($user),
             'tags' => $this->library->tags($user),
-            'filters' => ['statut' => $status, 'etiquette' => $tag, 'plan' => $plan],
+            // Filtres cumulables (09/12/2026) : chaque lien garde les autres
+            'filters' => ['statut' => $status, 'etiquette' => $tag, 'plan' => $plan, 'q' => '' !== $q ? $q : null, 'tri' => 'recent' !== $sort ? $sort : null],
             'statuses' => Book::STATUSES,
             'plans' => PlanCatalog::PLANS,
+            'sorts' => BookRepository::SORTS,
         ]);
     }
 
@@ -91,6 +96,7 @@ class LivresController extends AbstractController
             'isbnSearched' => '' !== $q && null !== Isbn::normalize($q),
             'limited' => $limited,
             'statuses' => Book::STATUSES,
+            'tags' => $this->library->tags($user),
         ]);
     }
 
@@ -112,12 +118,28 @@ class LivresController extends AbstractController
                 $publisher = $card['publisher'];
             }
         }
+        // Déjà dans la bibliothèque (09/12/2026) : on ouvre celui qui existe au lieu d'en créer un second
+        $existing = $this->library->duplicateOf($user, ['title' => $form->getString('title'), 'author' => $form->getString('author'), 'isbn' => $form->getString('isbn')]);
+        if (null !== $existing) {
+            $this->addFlash('info', '« '.$existing->getTitle().' » est déjà dans votre bibliothèque : le voici.');
+
+            return $this->redirectToRoute('app_livres_show', ['id' => $existing->getId()]);
+        }
         try {
             $book = $this->library->create($user, [
                 'title' => $form->getString('title'), 'author' => $form->getString('author'), 'isbn' => $form->getString('isbn'),
                 'publisher' => $publisher, 'year' => $form->getString('year'), 'summary' => $form->getString('summary'),
                 'status' => $form->getString('status') ?: 'TO_READ',
             ] + array_filter(['pageCount' => $form->getString('pageCount') ?: ($card['pages'] ?? null)], static fn ($v) => null !== $v && '' !== $v));
+            $shelves = $this->shelves($request);
+            if (null !== $shelves) {
+                $this->library->setTags($book, $shelves);
+            }
+            // Couverture vue dans les résultats (Open Library) quand la fiche de l'ISBN n'en donne pas (09/12/2026)
+            $coverId = $form->getString('coverId');
+            if (null === $book->getCover() && ctype_digit($coverId) && \strlen($coverId) <= 12 && $this->lookup->allow((int) $user->getId())) {
+                $book->setCover($this->lookup->searchCover((int) $coverId));
+            }
             $this->em->flush();
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('warning', $e->getMessage());
@@ -148,6 +170,8 @@ class LivresController extends AbstractController
             'sourceId' => $request->query->getInt('depuis') ?: null,
             'spouse' => $this->spouse($user),
             'followers' => $this->news->commitments($book),
+            'order' => 'page' === $request->query->getString('ordre') ? 'page' : 'recent',
+            'nextUpFull' => !$book->isNextUp() && $this->books->countNextUp($this->pro()) >= Book::MAX_NEXT_UP,
         ]);
     }
 
@@ -160,10 +184,13 @@ class LivresController extends AbstractController
             return $expired;
         }
         $data = [];
-        foreach (['title', 'author', 'isbn', 'publisher', 'year', 'summary', 'status', 'rating', 'learned', 'willDo', 'passOn', 'tags', 'pageCount'] as $key) {
-            if ($request->request->has($key)) {
+        foreach (['title', 'author', 'isbn', 'publisher', 'year', 'summary', 'status', 'rating', 'learned', 'willDo', 'passOn', 'pageCount'] as $key) {
+            if ($request->request->has($key) && !\is_array($request->request->all()[$key])) {
                 $data[$key] = $request->request->getString($key);
             }
+        }
+        if (null !== ($shelves = $this->shelves($request))) {
+            $data['tags'] = $shelves;
         }
         $wasRead = 'READ' === $book->getStatus();
         try {
@@ -291,6 +318,108 @@ class LivresController extends AbstractController
             : 'Vos notes et citations de ce livre ne sont plus montrées à '.$names.'.');
 
         return $this->redirectToRoute('app_livres_show', ['id' => $id, '_fragment' => 'partage']);
+    }
+
+    /** « Prochain à lire » (09/12/2026) : épingler un livre à lire en tête de l'étagère, 3 au plus. */
+    #[Route('/{id}/prochain', name: '_next_up', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function nextUp(int $id, Request $request): RedirectResponse
+    {
+        $book = $this->own($id);
+        if ($expired = $this->expired($request, 'app_livres_show', ['id' => $id])) {
+            return $expired;
+        }
+        $next = $request->request->getBoolean('prochain');
+        if ($next && 'TO_READ' !== $book->getStatus()) {
+            $this->addFlash('warning', 'Seul un livre « à lire » peut être le prochain.');
+        } elseif ($next && !$book->isNextUp() && $this->books->countNextUp($book->getUser()) >= Book::MAX_NEXT_UP) {
+            $this->addFlash('warning', 'Vous avez déjà '.Book::MAX_NEXT_UP.' prochaines lectures. Retirez-en une d\'abord.');
+        } else {
+            $book->setNextUp($next);
+            $this->em->flush();
+            $this->addFlash('success', $next ? 'C\'est l\'une de vos prochaines lectures : en tête de « À lire ».' : 'Retiré de vos prochaines lectures.');
+        }
+
+        return $this->redirectToRoute('app_livres_show', ['id' => $id]);
+    }
+
+    /** Corriger une note ou une citation (09/12/2026), sans casser le lien avec les actions qui en sont tirées. */
+    #[Route('/notes/{noteId}/modifier', name: '_note_update', requirements: ['noteId' => '\d+'], methods: ['POST'])]
+    public function updateNote(int $noteId, Request $request): RedirectResponse
+    {
+        $user = $this->pro();
+        $note = $this->notes->find($noteId);
+        $book = $note?->getBook();
+        if (null === $book || $book->getUser()?->getId() !== $user->getId()) {
+            throw $this->createNotFoundException();
+        }
+        $tab = $note->isQuote() ? 'citations' : 'notes';
+        $back = ['id' => $book->getId(), 'onglet' => $tab, '_fragment' => 'note-'.$noteId];
+        if ($expired = $this->expired($request, 'app_livres_show', $back)) {
+            return $expired;
+        }
+        $data = [];
+        foreach (['content', 'page', 'comment', 'bibleRef'] as $key) {
+            if ($request->request->has($key)) {
+                $data[$key] = $request->request->getString($key);
+            }
+        }
+        try {
+            $this->library->updateNote($note, $data);
+            $this->em->flush();
+            $this->addFlash('success', $note->isQuote() ? 'Citation corrigée.' : 'Note corrigée.');
+        } catch (\InvalidArgumentException $e) {
+            $this->addFlash('warning', $e->getMessage());
+        }
+
+        return $this->redirectToRoute('app_livres_show', $back);
+    }
+
+    /** Mes étagères (09/12/2026) : renommer, fusionner (en donnant le nom d'une autre), supprimer. */
+    #[Route('/etageres', name: '_shelves', methods: ['GET'])]
+    public function shelvesPage(): Response
+    {
+        $user = $this->pro();
+
+        return $this->render('livres/shelves.html.twig', [
+            'tags' => $this->library->tags($user),
+            'counts' => $this->books->countByTag($user),
+        ]);
+    }
+
+    #[Route('/etageres/{tagId}/renommer', name: '_shelf_rename', requirements: ['tagId' => '\d+'], methods: ['POST'])]
+    public function renameShelf(int $tagId, Request $request): RedirectResponse
+    {
+        $tag = $this->ownTag($tagId);
+        if ($expired = $this->expired($request, 'app_livres_shelves')) {
+            return $expired;
+        }
+        $before = $tag->getName();
+        try {
+            $kept = $this->library->renameTag($tag, $request->request->getString('name'));
+            $this->em->flush();
+            $this->addFlash('success', $kept === $tag
+                ? 'Étagère renommée : « '.$kept->getName().' ».'
+                : '« '.$before.' » a rejoint l\'étagère « '.$kept->getName().' ».');
+        } catch (\InvalidArgumentException $e) {
+            $this->addFlash('warning', $e->getMessage());
+        }
+
+        return $this->redirectToRoute('app_livres_shelves');
+    }
+
+    #[Route('/etageres/{tagId}/supprimer', name: '_shelf_delete', requirements: ['tagId' => '\d+'], methods: ['POST'])]
+    public function deleteShelf(int $tagId, Request $request): RedirectResponse
+    {
+        $tag = $this->ownTag($tagId);
+        if ($expired = $this->expired($request, 'app_livres_shelves')) {
+            return $expired;
+        }
+        $name = $tag->getName();
+        $this->library->deleteTag($tag);
+        $this->em->flush();
+        $this->addFlash('success', 'Étagère « '.$name.' » supprimée. Ses livres restent dans votre bibliothèque.');
+
+        return $this->redirectToRoute('app_livres_shelves');
     }
 
     #[Route('/apercu/{coverId}', name: '_search_cover', requirements: ['coverId' => '\d{1,12}'], methods: ['GET'])]
@@ -454,6 +583,34 @@ class LivresController extends AbstractController
         $couple = null !== $user ? $this->couples->coupleOf($user) : null;
 
         return null !== $couple && $couple->isActive() && $this->couples->canUse($couple) ? $couple->partnerOf($user) : null;
+    }
+
+    private function ownTag(int $id): BookTag
+    {
+        $tag = $this->em->find(BookTag::class, $id);
+        if (null === $tag || $tag->getUser()?->getId() !== $this->pro()->getId()) {
+            throw $this->createNotFoundException();
+        }
+
+        return $tag;
+    }
+
+    /**
+     * Étagères envoyées par un formulaire : pastilles cochées (tags[]) et nouvelles étagères (newTags, séparées par des
+     * virgules). Ancien format accepté : tags en texte, séparé par des virgules. null si le formulaire n'en parle pas.
+     *
+     * @return list<string>|null
+     */
+    private function shelves(Request $request): ?array
+    {
+        $all = $request->request->all();
+        if (!\array_key_exists('tags', $all) && !\array_key_exists('newTags', $all)) {
+            return null;
+        }
+        $names = \is_array($all['tags'] ?? null) ? array_filter($all['tags'], 'is_string') : Library::splitTags(\is_string($all['tags'] ?? null) ? $all['tags'] : '');
+        $names = array_merge(array_values($names), Library::splitTags(\is_string($all['newTags'] ?? null) ? $all['newTags'] : ''));
+
+        return array_values(array_filter(array_map('trim', $names), static fn (string $n) => '' !== $n));
     }
 
     private function own(int $id): Book

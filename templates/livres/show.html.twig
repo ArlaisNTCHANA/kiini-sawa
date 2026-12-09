@@ -27,6 +27,51 @@
     </form>
 {% endmacro %}
 
+{% macro note_item(note, book, quoteMax) %}
+    {# Une note ou une citation, avec « Modifier » sur place (09/12/2026) #}
+    <article class="ks-card ks-card--flat lv-item" id="note-{{ note.id }}" x-data="{ edit: false }">
+        <div x-show="!edit">
+            {% if note.quote %}
+                <blockquote class="lv-quote">« {{ note.content }} »</blockquote>
+                {% if note.comment %}<p class="lv-text" style="margin-top: .6rem; font-size: .9rem;">{{ note.comment }}</p>{% endif %}
+            {% else %}
+                <p class="lv-text">{{ note.content }}</p>
+                {% if note.comment %}<p class="lv-text" style="margin-top: .6rem; font-size: .9rem; color: var(--fg-muted);">{{ note.comment }}</p>{% endif %}
+            {% endif %}
+            <div class="lv-item__meta">
+                {% if note.quote %}<span>{{ book.author ? book.author ~ ', ' }}<em>{{ book.title }}</em>{{ note.page ? ', p. ' ~ note.page }}</span>{% elseif note.page %}<span class="ks-badge ks-badge--muted">p. {{ note.page }}</span>{% endif %}
+                {% if note.bibleRef %}
+                    {% set verseUrl = bible_url(note.bibleRef) %}
+                    {% if verseUrl %}<a class="ks-badge ks-badge--gold lv-verse" href="{{ verseUrl }}" title="{{ t('livres.verset.lire', 'Lire ce passage dans la Bible') }}"><i data-lucide="book-open" aria-hidden="true"></i>{{ note.bibleRef }}</a>{% else %}<span class="ks-badge ks-badge--gold">{{ note.bibleRef }}</span>{% endif %}
+                {% endif %}
+                {% if not note.quote %}<span>{{ note.createdAt|date('d/m/Y') }}</span>{% endif %}
+                <a href="{{ path('app_livres_show', {id: book.id, onglet: 'actions', depuis: note.id}) }}#nouvelle-action" style="font-weight: 600; color: var(--primary);">J'en tire une action</a>
+                <button type="button" class="lv-linkbtn" @click="edit = true">{{ t('livres.note.modifier', 'Modifier') }}</button>
+                {{ _self.delete_note(note) }}
+            </div>
+        </div>
+        <form method="post" action="{{ path('app_livres_note_update', {noteId: note.id}) }}" data-turbo="false" class="lv-form" x-show="edit" x-cloak>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+            <div class="ks-field" style="margin: 0;">
+                <label class="ks-label" for="lv-edit-{{ note.id }}">{{ note.quote ? t('livres.note.passage', 'Le passage') : t('livres.note.texte', 'La note') }}</label>
+                <textarea class="ks-input" id="lv-edit-{{ note.id }}" name="content" rows="4" required maxlength="{{ note.quote ? quoteMax : 8000 }}">{{ note.content }}</textarea>
+            </div>
+            <div class="lv-form__row">
+                <div class="ks-field" style="margin: 0;"><label class="ks-label" for="lv-edit-page-{{ note.id }}">{{ t('livres.rapide.page', 'Page') }}</label><input class="ks-input" id="lv-edit-page-{{ note.id }}" name="page" maxlength="20" inputmode="numeric" value="{{ note.page }}"></div>
+                <div class="ks-field" style="margin: 0;"><label class="ks-label" for="lv-edit-verse-{{ note.id }}">{{ t('livres.rapide.verset', 'Verset lié (facultatif)') }}</label><input class="ks-input" id="lv-edit-verse-{{ note.id }}" name="bibleRef" maxlength="40" value="{{ note.bibleRef }}" placeholder="Ex. : Proverbes 4:23"></div>
+            </div>
+            <div class="ks-field" style="margin: 0;">
+                <label class="ks-label" for="lv-edit-comment-{{ note.id }}">{{ note.quote ? t('livres.rapide.commentaire', 'Pourquoi ce passage me parle (facultatif)') : t('livres.note.commentaire', 'Commentaire (facultatif)') }}</label>
+                <textarea class="ks-input" id="lv-edit-comment-{{ note.id }}" name="comment" rows="2" maxlength="4000">{{ note.comment }}</textarea>
+            </div>
+            <div style="display: flex; gap: .5rem;">
+                <button type="submit" class="ks-btn ks-btn--primary ks-btn--sm">{{ t('livres.note.enregistrer', 'Enregistrer') }}</button>
+                <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" @click="edit = false">{{ t('livres.rapide.annuler', 'Annuler') }}</button>
+            </div>
+        </form>
+    </article>
+{% endmacro %}
+
 {% block body %}
 {% include 'livres/_style.html.twig' %}
 {% set sourceNote = null %}
@@ -44,35 +89,65 @@
             {# Statut : rappel discret ; on le change dans « Fiche du livre » (il passe aussi seul à « En cours » quand on note sa page) #}
             <p style="margin-top: .5rem;"><span class="ks-badge {{ book.status == 'READING' ? '' : 'ks-badge--muted' }}">{{ book.statusLabel }}</span>
                 <a href="{{ path('app_livres_show', {id: book.id, onglet: 'fiche'}) }}#statut" class="lv-linkbtn" style="margin-left: .4rem;">{{ t('livres.statut.changer', 'Changer') }}</a></p>
+            {# « Prochain à lire » (09/12/2026) : 3 au plus, en tête de « À lire » #}
+            {% if book.status == 'TO_READ' %}
+                <form method="post" action="{{ path('app_livres_next_up', {id: book.id}) }}" data-turbo="false" style="margin-top: .5rem;">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                    <input type="hidden" name="prochain" value="{{ book.nextUp ? '0' : '1' }}">
+                    {% if book.nextUp %}
+                        <span class="lv-next"><i data-lucide="pin" aria-hidden="true"></i>{{ t('livres.prochain.oui', 'Prochaine lecture') }}</span>
+                        <button type="submit" class="lv-linkbtn" style="margin-left: .4rem;">{{ t('livres.prochain.retirer', 'Retirer') }}</button>
+                    {% elseif nextUpFull %}
+                        <small style="color: var(--fg-muted);">{{ t('livres.prochain.plein', 'Vous avez déjà 3 prochaines lectures.') }}</small>
+                    {% else %}
+                        <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="pin" aria-hidden="true" style="width: 14px; height: 14px;"></i> {{ t('livres.prochain.mettre', 'Mettre en prochain à lire') }}</button>
+                    {% endif %}
+                </form>
+            {% endif %}
             {% if book.startedAt %}<p style="font-size: .78rem; color: var(--fg-muted); margin-top: .5rem;">Commencé le {{ book.startedAt|date('d/m/Y') }}{{ book.finishedAt ? ', fini le ' ~ book.finishedAt|date('d/m/Y') }}</p>{% endif %}
         </div>
     </div>
 
-    {# Écrire tout de suite (09/12/2026) : c'est d'abord pour noter qu'on ouvre un livre #}
-    <section class="ks-card ks-card--accent lv-quick" id="noter" x-data="{ open: false, kind: 'NOTE' }">
+    {# Écrire tout de suite (09/12/2026) : le seul formulaire pour noter, quel que soit l'onglet. Le bouton flottant
+       « Noter » y ramène (#noter). Verset lié et commentaire sont rangés sous « Plus ». #}
+    <section class="ks-card ks-card--accent lv-quick" id="noter"
+             x-data="{ open: location.hash == '#noter', kind: '{{ tab == 'citations' ? 'QUOTE' : 'NOTE' }}', n: 0 }"
+             @hashchange.window="if (location.hash == '#noter') { open = true; $nextTick(() => $refs.txt.focus()) }">
         <button type="button" class="ks-btn ks-btn--primary lv-quick__btn" x-show="!open" @click="open = true; $nextTick(() => $refs.txt.focus())">
             <i data-lucide="pen-line" aria-hidden="true"></i> {{ t('livres.rapide.bouton', 'Écrire une note') }}
         </button>
         <form method="post" action="{{ path('app_livres_note_add', {id: book.id}) }}" data-turbo="false" class="lv-form" x-show="open" x-cloak>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
-            <input type="hidden" name="kind" :value="kind" value="NOTE">
+            <input type="hidden" name="kind" :value="kind" value="{{ tab == 'citations' ? 'QUOTE' : 'NOTE' }}">
             <div class="lv-quick__kinds" role="group" aria-label="{{ t('livres.rapide.type', 'Ce que j\'écris') }}">
                 <button type="button" class="lv-status" :class="kind == 'NOTE' && 'is-active'" :aria-pressed="kind == 'NOTE'" @click="kind = 'NOTE'">{{ t('livres.rapide.note', 'Une note') }}</button>
                 <button type="button" class="lv-status" :class="kind == 'QUOTE' && 'is-active'" :aria-pressed="kind == 'QUOTE'" @click="kind = 'QUOTE'">{{ t('livres.rapide.citation', 'Une citation du livre') }}</button>
             </div>
             <div class="ks-field" style="margin: 0;">
                 <label class="ks-label" for="lv-quick-text" x-text="kind == 'QUOTE' ? '{{ t('livres.rapide.label_citation', 'Le passage, recopié tel quel')|e('js') }}' : '{{ t('livres.rapide.label_note', 'Ce que vous retenez, ce que cela vous inspire')|e('js') }}'">{{ t('livres.rapide.label_note', 'Ce que vous retenez, ce que cela vous inspire') }}</label>
-                <textarea class="ks-input" id="lv-quick-text" name="content" rows="4" required :maxlength="kind == 'QUOTE' ? {{ quoteMax }} : 8000" maxlength="8000" x-ref="txt"></textarea>
+                <textarea class="ks-input" id="lv-quick-text" name="content" rows="4" required :maxlength="kind == 'QUOTE' ? {{ quoteMax }} : 8000" maxlength="8000" x-ref="txt" @input="n = $event.target.value.length"></textarea>
+                <small x-show="kind == 'QUOTE'" x-cloak style="color: var(--fg-muted);">{{ t('livres.rapide.court', 'Une citation, c\'est un passage court :') }} <span x-text="n">0</span> / {{ quoteMax }}</small>
             </div>
+            <details class="lv-more">
+                <summary>{{ t('livres.rapide.plus', 'Plus : verset lié, commentaire') }}</summary>
+                <div class="lv-form__row" style="margin-top: .6rem;">
+                    <div class="ks-field" style="margin: 0;"><label class="ks-label" for="lv-quick-verse">{{ t('livres.rapide.verset', 'Verset lié (facultatif)') }}</label><input class="ks-input" id="lv-quick-verse" name="bibleRef" maxlength="40" placeholder="Ex. : Proverbes 4:23"></div>
+                </div>
+                <div class="ks-field" style="margin: .6rem 0 0;">
+                    <label class="ks-label" for="lv-quick-comment">{{ t('livres.rapide.commentaire', 'Pourquoi ce passage me parle (facultatif)') }}</label>
+                    <textarea class="ks-input" id="lv-quick-comment" name="comment" rows="2" maxlength="4000"></textarea>
+                </div>
+            </details>
             <div class="lv-quick__row">
                 <div class="ks-field" style="margin: 0;"><label class="ks-label" for="lv-quick-page">{{ t('livres.rapide.page', 'Page') }}</label><input class="ks-input" id="lv-quick-page" name="page" maxlength="20" inputmode="numeric" value="{{ book.currentPage ?: '' }}"></div>
                 <button type="submit" class="ks-btn ks-btn--primary">{{ t('livres.rapide.garder', 'Enregistrer') }}</button>
                 <button type="button" class="ks-btn ks-btn--ghost" @click="open = false">{{ t('livres.rapide.annuler', 'Annuler') }}</button>
             </div>
+            <p style="margin: 0; font-size: .75rem; color: var(--fg-muted);">{{ t('livres.rapide.page_avance', 'Une page plus loin que la vôtre fait avancer votre lecture.') }}</p>
         </form>
     </section>
 
-    {# Suivi de lecture (09/12/2026) : « J'en suis à la page… » #}
+    {# Suivi de lecture (09/12/2026) : « Page … sur … OK » #}
     {% if book.status != 'READ' %}
         {% set pct = book.progressPercent %}
         <form method="post" action="{{ path('app_livres_progress', {id: book.id}) }}" data-turbo="false" class="lv-track" id="ma-page">
@@ -93,14 +168,26 @@
             {% if pct is not null %}<div class="lv-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="{{ pct }} % lu"><div style="width: {{ pct }}%;"></div></div>{% endif %}
             {% if book.progressAt %}<p style="font-size: .75rem; color: var(--fg-muted); margin: .5rem 0 0;">{{ t('livres.suivi.note_le', 'Page notée le {date}', 'text', {date: book.progressAt|date('d/m/Y')}) }}</p>{% endif %}
         </form>
+        {# Dernière page (09/12/2026) : « Lu » d'un geste, qui ouvre la fiche de fin de lecture #}
+        {% if pct is not null and pct >= 100 %}
+            <form method="post" action="{{ path('app_livres_update', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--accent lv-finish">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                <input type="hidden" name="onglet" value="fiche">
+                <input type="hidden" name="status" value="READ">
+                <p style="margin: 0;">{{ t('livres.suivi.fini', 'Dernière page ! Ce livre est-il fini ?') }}</p>
+                <button type="submit" class="ks-btn ks-btn--primary ks-btn--sm" id="lv-mark-read">{{ t('livres.suivi.marquer_lu', 'Marquer comme lu') }}</button>
+            </form>
+        {% endif %}
     {% endif %}
 
-    {% if tab != 'notes' and book.status != 'READ' %}
-        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'notes'}) }}#lv-note" class="lv-note-fab"><i data-lucide="pen-line" aria-hidden="true"></i>{{ t('livres.noter', 'Noter') }}</a>
+    {% if tab != 'notes' and tab != 'citations' %}
+        <a href="#noter" class="lv-note-fab"><i data-lucide="pen-line" aria-hidden="true"></i>{{ t('livres.noter', 'Noter') }}</a>
     {% endif %}
 
-    {% set plainNotes = book.plainNotes %}
-    {% set quotes = book.quotes %}
+    {# Ordre des notes (09/12/2026) : plus récentes d'abord, ou dans l'ordre du livre (par page, sans page à la fin) #}
+    {% set byPage = (a, b) => (a.pageNumber ?? 999999) <=> (b.pageNumber ?? 999999) %}
+    {% set plainNotes = order == 'page' ? book.plainNotes|sort(byPage) : book.plainNotes %}
+    {% set quotes = order == 'page' ? book.quotes|sort(byPage) : book.quotes %}
     <nav class="ks-tabs ks-scroll-row" aria-label="Rubriques du livre">
         <a href="{{ path('app_livres_show', {id: book.id, onglet: 'notes'}) }}" class="ks-tab {{ tab == 'notes' ? 'is-active' }}">Notes ({{ plainNotes|length }})</a>
         <a href="{{ path('app_livres_show', {id: book.id, onglet: 'citations'}) }}" class="ks-tab {{ tab == 'citations' ? 'is-active' }}">Citations ({{ quotes|length }})</a>
@@ -108,71 +195,22 @@
         <a href="{{ path('app_livres_show', {id: book.id, onglet: 'fiche'}) }}" class="ks-tab {{ tab == 'fiche' ? 'is-active' }}">Fiche du livre</a>
     </nav>
 
-    {# ── Notes ─────────────────────────────────────────────────────────── #}
-    {% if tab == 'notes' %}
-        <form method="post" action="{{ path('app_livres_note_add', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--flat lv-form" style="margin-top: 1rem;">
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
-            <input type="hidden" name="kind" value="NOTE">
-            <div class="ks-field">
-                <label class="ks-label" for="lv-note">Nouvelle note</label>
-                <textarea class="ks-input" id="lv-note" name="content" rows="3" required maxlength="8000" placeholder="Ce que vous retenez, ce que cela vous inspire, une question…"></textarea>
-            </div>
-            <div class="lv-form__row">
-                <div class="ks-field"><label class="ks-label" for="lv-note-page">Page (facultatif)</label><input class="ks-input" id="lv-note-page" name="page" maxlength="20" inputmode="numeric" value="{{ book.currentPage ?: '' }}"></div>
-                <div class="ks-field"><label class="ks-label" for="lv-note-verse">Verset lié (facultatif)</label><input class="ks-input" id="lv-note-verse" name="bibleRef" maxlength="40" placeholder="Ex. : Proverbes 4:23"></div>
-            </div>
-            <div><button type="submit" class="ks-btn ks-btn--primary">Ajouter la note</button></div>
-        </form>
+    {# ── Notes et citations : la liste seulement (on écrit avec le bouton du haut) ── #}
+    {% if tab == 'notes' or tab == 'citations' %}
+        {% set items = tab == 'notes' ? plainNotes : quotes %}
+        {% if items|length > 1 %}
+            <nav class="lv-order" aria-label="{{ t('livres.ordre.titre', 'Ordre') }}">
+                <a href="{{ path('app_livres_show', {id: book.id, onglet: tab}) }}" class="lv-chip {{ order != 'page' ? 'is-active' }}">{{ t('livres.ordre.recentes', 'Plus récentes') }}</a>
+                <a href="{{ path('app_livres_show', {id: book.id, onglet: tab, ordre: 'page'}) }}" class="lv-chip {{ order == 'page' ? 'is-active' }}">{{ t('livres.ordre.livre', 'Ordre du livre') }}</a>
+            </nav>
+        {% endif %}
         <div class="lv-list">
-            {% for note in plainNotes %}
-                <article class="ks-card ks-card--flat lv-item">
-                    <p class="lv-text">{{ note.content }}</p>
-                    <div class="lv-item__meta">
-                        {% if note.page %}<span class="ks-badge ks-badge--muted">p. {{ note.page }}</span>{% endif %}
-                        {% if note.bibleRef %}<span class="ks-badge ks-badge--gold">{{ note.bibleRef }}</span>{% endif %}
-                        <span>{{ note.createdAt|date('d/m/Y') }}</span>
-                        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'actions', depuis: note.id}) }}#nouvelle-action" style="font-weight: 600; color: var(--primary);">J'en tire une action</a>
-                        {{ _self.delete_note(note) }}
-                    </div>
-                </article>
+            {% for note in items %}
+                {{ _self.note_item(note, book, quoteMax) }}
             {% else %}
-                <p style="color: var(--fg-muted); text-align: center; margin-top: 1rem;">Pas encore de note. Pendant la lecture, notez ce qui vous marque.</p>
-            {% endfor %}
-        </div>
-    {% endif %}
-
-    {# ── Citations ─────────────────────────────────────────────────────── #}
-    {% if tab == 'citations' %}
-        <form method="post" action="{{ path('app_livres_note_add', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--flat lv-form" style="margin-top: 1rem;" x-data="{ n: 0 }">
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
-            <input type="hidden" name="kind" value="QUOTE">
-            <div class="ks-field">
-                <label class="ks-label" for="lv-quote">Passage du livre</label>
-                <textarea class="ks-input" id="lv-quote" name="content" rows="3" required maxlength="{{ quoteMax }}" @input="n = $event.target.value.length" placeholder="Recopiez le passage qui vous parle. Sur le téléphone, photographiez la page : le texte est lu pour vous."></textarea>
-                <small style="color: var(--fg-muted);">Une citation, c'est un passage court : <span x-text="n">0</span> / {{ quoteMax }} caractères.</small>
-            </div>
-            <div class="lv-form__row">
-                <div class="ks-field"><label class="ks-label" for="lv-quote-page">Page</label><input class="ks-input" id="lv-quote-page" name="page" maxlength="20" inputmode="numeric" value="{{ book.currentPage ?: '' }}"></div>
-            </div>
-            <div class="ks-field">
-                <label class="ks-label" for="lv-quote-comment">Pourquoi ce passage me parle (facultatif)</label>
-                <textarea class="ks-input" id="lv-quote-comment" name="comment" rows="2" maxlength="4000"></textarea>
-            </div>
-            <div><button type="submit" class="ks-btn ks-btn--primary">Garder la citation</button></div>
-        </form>
-        <div class="lv-list">
-            {% for note in quotes %}
-                <article class="ks-card ks-card--flat lv-item">
-                    <blockquote class="lv-quote">« {{ note.content }} »</blockquote>
-                    {% if note.comment %}<p class="lv-text" style="margin-top: .6rem; font-size: .9rem;">{{ note.comment }}</p>{% endif %}
-                    <div class="lv-item__meta">
-                        <span>{{ book.author ? book.author ~ ', ' }}<em>{{ book.title }}</em>{{ note.page ? ', p. ' ~ note.page }}</span>
-                        <a href="{{ path('app_livres_show', {id: book.id, onglet: 'actions', depuis: note.id}) }}#nouvelle-action" style="font-weight: 600; color: var(--primary);">J'en tire une action</a>
-                        {{ _self.delete_note(note) }}
-                    </div>
-                </article>
-            {% else %}
-                <p style="color: var(--fg-muted); text-align: center; margin-top: 1rem;">Pas encore de citation.</p>
+                <p style="color: var(--fg-muted); text-align: center; margin-top: 1rem;">{{ tab == 'notes'
+                    ? t('livres.notes.vide', 'Pas encore de note. Pendant la lecture, notez ce qui vous marque avec « Écrire une note ».')
+                    : t('livres.citations.vide', 'Pas encore de citation. « Écrire une note », puis « Une citation du livre ».') }}</p>
             {% endfor %}
         </div>
     {% endif %}
@@ -317,15 +355,7 @@
                     <div class="ks-field"><label class="ks-label" for="lv-e-publisher">Éditeur</label><input class="ks-input" id="lv-e-publisher" name="publisher" maxlength="255" value="{{ book.publisher }}"></div>
                     <div class="ks-field"><label class="ks-label" for="lv-e-year">Année</label><input class="ks-input" id="lv-e-year" name="year" inputmode="numeric" maxlength="4" value="{{ book.year }}"></div>
                 </div>
-                <div class="ks-field">
-                    <label class="ks-label" for="lv-e-tags">Étiquettes (séparées par des virgules)</label>
-                    <input class="ks-input" id="lv-e-tags" name="tags" maxlength="500" list="lv-tag-list" value="{{ book.tags|map(t => t.name)|join(', ') }}" placeholder="Ex. : Leadership, Famille, À offrir">
-                    <datalist id="lv-tag-list">
-                        {% for t in allTags %}<option value="{{ t.name }}">{% endfor %}
-                        {% for s in tagSuggestions %}<option value="{{ s }}">{% endfor %}
-                    </datalist>
-                    <small style="color: var(--fg-muted);">Idées : {{ tagSuggestions|join(', ') }}.</small>
-                </div>
+                {% include 'livres/_shelves_picker.html.twig' with {allTags: allTags, selected: book.tags|map(tg => tg.name), suggestions: tagSuggestions} only %}
                 <div class="ks-field">
                     <label class="ks-label" for="lv-e-summary">Résumé (privé)</label>
                     <textarea class="ks-input" id="lv-e-summary" name="summary" rows="5" maxlength="4000">{{ book.summary }}</textarea>

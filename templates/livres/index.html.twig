@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
 {#
-    « Mes livres » : la bibliothèque personnelle (privée). Filtres : statut, étiquette, plan nourri par les actions.
+    « Mes livres » : la bibliothèque personnelle (privée). Recherche (titres, auteurs, notes, citations), filtres
+    cumulables (statut, étagère, plan nourri par les actions) et tri (09/12/2026).
     Contrôleur : App\Livres\Controller\LivresController. Documentation : docs/modules/livres.md.
 #}
 {% block title %}Mes livres{% endblock %}
@@ -19,29 +20,45 @@
     {% endembed %}
 
     {% set total = counts|reduce((sum, n) => sum + n, 0) %}
+    {# Filtres cumulables (09/12/2026) : chaque lien garde les autres ; recliquer sur un filtre actif l'enlève #}
+    {% set base = filters|filter(v => v is not null) %}
+    {% set narrowed = filters.statut or filters.etiquette or filters.plan or filters.q %}
     {% if total > 0 %}
+    <form method="get" action="{{ path('app_livres') }}" class="lv-search" role="search">
+        {% for k, v in base|filter((v, k) => k != 'q') %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+        <label class="sr-only" for="lv-q">{{ t('livres.recherche.label', 'Chercher dans mes livres, mes notes et mes citations') }}</label>
+        <input class="ks-input" type="search" id="lv-q" name="q" value="{{ filters.q }}" maxlength="100" placeholder="{{ t('livres.recherche.placeholder', 'Chercher un titre, un auteur, une idée notée…') }}">
+        <button type="submit" class="ks-btn ks-btn--secondary"><i data-lucide="search" style="width: 16px; height: 16px;" aria-hidden="true"></i><span class="sr-only">{{ t('livres.recherche.bouton', 'Chercher') }}</span></button>
+    </form>
     <nav class="lv-filters" aria-label="Filtrer par statut">
-        <a href="{{ path('app_livres') }}" class="lv-chip {{ filters.statut is null and filters.etiquette is null and filters.plan is null ? 'is-active' }}">Tous <small>{{ total }}</small></a>
+        <a href="{{ path('app_livres', base|filter((v, k) => k != 'statut')) }}" class="lv-chip {{ filters.statut is null ? 'is-active' }}">Tous <small>{{ total }}</small></a>
         {% for key, label in statuses %}
             {% if counts[key] > 0 %}
-            <a href="{{ path('app_livres', {statut: key}) }}" class="lv-chip {{ filters.statut == key ? 'is-active' }}">{{ label }} <small>{{ counts[key] }}</small></a>
+            <a href="{{ path('app_livres', filters.statut == key ? base|filter((v, k) => k != 'statut') : base|merge({statut: key})) }}" class="lv-chip {{ filters.statut == key ? 'is-active' }}">{{ label }} <small>{{ counts[key] }}</small></a>
             {% endif %}
         {% endfor %}
     </nav>
     {% if tags is not empty %}
-    <nav class="lv-filters" aria-label="Filtrer par étiquette" style="margin-top: -.6rem;">
+    <nav class="lv-filters" aria-label="Filtrer par étagère" style="margin-top: -.6rem;">
         {% for tag in tags %}
-            <a href="{{ path('app_livres', {etiquette: tag.id}) }}" class="lv-chip {{ filters.etiquette == tag.id ? 'is-active' }}"><i data-lucide="tag" style="width: 12px; height: 12px;"></i>{{ tag.name }}</a>
+            <a href="{{ path('app_livres', filters.etiquette == tag.id ? base|filter((v, k) => k != 'etiquette') : base|merge({etiquette: tag.id})) }}" class="lv-chip {{ filters.etiquette == tag.id ? 'is-active' }}"><i data-lucide="tag" style="width: 12px; height: 12px;"></i>{{ tag.name }}</a>
         {% endfor %}
+        <a href="{{ path('app_livres_shelves') }}" class="lv-chip" style="border-style: dashed;">{{ t('livres.etageres.gerer', 'Gérer mes étagères') }}</a>
     </nav>
     {% endif %}
     <form method="get" action="{{ path('app_livres') }}" class="lv-filters" style="margin-top: -.6rem; align-items: center;">
+        {% for k, v in base|filter((v, k) => k != 'plan' and k != 'tri') %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
         <label class="ks-label" for="lv-plan-filter" style="font-weight: 500; color: var(--fg-muted);">Livres qui nourrissent</label>
         <select class="ks-input ks-input--sm" id="lv-plan-filter" name="plan" onchange="this.form.requestSubmit()">
             <option value="">tous mes plans</option>
             {% for key, plan in plans %}<option value="{{ key }}" {{ filters.plan == key ? 'selected' }}>le {{ plan.label }}</option>{% endfor %}
         </select>
+        <label class="ks-label" for="lv-sort" style="font-weight: 500; color: var(--fg-muted);">{{ t('livres.tri.label', 'Trier par') }}</label>
+        <select class="ks-input ks-input--sm" id="lv-sort" name="tri" onchange="this.form.requestSubmit()">
+            {% for key, label in sorts %}<option value="{{ key }}" {{ (filters.tri ?? 'recent') == key ? 'selected' }}>{{ label }}</option>{% endfor %}
+        </select>
         <noscript><button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">Filtrer</button></noscript>
+        {% if narrowed or filters.tri %}<a href="{{ path('app_livres') }}" class="lv-linkbtn">{{ t('livres.filtres.effacer', 'Tout effacer') }}</a>{% endif %}
     </form>
     {% endif %}
 
@@ -54,11 +71,11 @@
                 <a href="{{ path('app_livres_add') }}" class="ks-btn ks-btn--primary">Ajouter mon premier livre</a>
             {% else %}
                 <p class="ks-empty__title">Aucun livre ici</p>
-                <p class="ks-empty__text">Aucun livre ne correspond à ce filtre.</p>
+                <p class="ks-empty__text">{{ filters.q ? t('livres.recherche.rien', 'Rien trouvé pour « {q} » dans vos livres, notes et citations.', 'text', {q: filters.q}) : 'Aucun livre ne correspond à ce filtre.' }}</p>
                 <a href="{{ path('app_livres') }}" class="ks-btn ks-btn--secondary">Voir tous mes livres</a>
             {% endif %}
         </div>
-    {% elseif filters.statut is null and filters.etiquette is null and filters.plan is null %}
+    {% elseif not narrowed %}
         {# Étagères (09/12/2026) : « En cours » d'abord, avec l'avancement ; puis à lire, lus, mis de côté, en couvertures #}
         {% set shelves = [
             ['READING', t('livres.etagere.en_cours', 'En cours')],
@@ -97,7 +114,7 @@
                     <div class="lv-covers">
                         {% for book in onShelf %}
                             <a href="{{ path('app_livres_show', {id: book.id}) }}" class="lv-covers__item">
-                                {% include 'livres/_cover.html.twig' with {book: book, large: true} only %}
+                                <span class="lv-cover-wrap">{% include 'livres/_cover.html.twig' with {book: book, large: true} only %}{% if book.nextUp %}<span class="lv-pin" title="{{ t('livres.prochain.oui', 'Prochaine lecture') }}"><i data-lucide="pin" aria-hidden="true"></i></span>{% endif %}</span>
                                 <span class="lv-covers__title">{{ book.title }}</span>
                                 {% if book.rating %}<span class="lv-stars" role="img" aria-label="{{ book.rating }} sur 5">{% for i in 1..book.rating %}<i data-lucide="star" aria-hidden="true" style="width: 11px; height: 11px; fill: currentColor;"></i>{% endfor %}</span>{% endif %}
                             </a>
@@ -119,6 +136,14 @@
                         {% if book.rating %}<span class="lv-stars" role="img" aria-label="{{ book.rating }} sur 5">{% for i in 1..book.rating %}<i data-lucide="star" class="ks-ico" aria-hidden="true" style="width: 13px; height: 13px; fill: currentColor;"></i>{% endfor %}</span>{% endif %}
                         {% if book.tags is not empty %}
                         <div class="lv-tags">{% for tag in book.tags %}<span class="ks-badge ks-badge--muted">{{ tag.name }}</span>{% endfor %}</div>
+                        {% endif %}
+                        {% if book.nextUp %}<span class="lv-next"><i data-lucide="pin" aria-hidden="true"></i>{{ t('livres.prochain.oui', 'Prochaine lecture') }}</span>{% endif %}
+                        {# Recherche (09/12/2026) : la note ou la citation où le mot apparaît #}
+                        {% if filters.q %}
+                            {% set needle = filters.q|lower %}
+                            {% for note in book.notes|filter(n => needle in (n.content|lower) or needle in (n.comment|default('')|lower))|slice(0, 2) %}
+                                <p class="lv-hit">{{ note.quote ? '« ' ~ note.excerpt(120) ~ ' »' : note.excerpt(120) }}</p>
+                            {% endfor %}
                         {% endif %}
                     </div>
                 </a>

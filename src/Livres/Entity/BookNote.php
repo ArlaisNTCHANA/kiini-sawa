@@ -106,6 +106,12 @@ class BookNote
         return $this->page;
     }
 
+    /** Le numéro de page en chiffres (« 68 », « p. 68 », « 68-70 » → 68), pour lire les notes dans l'ordre du livre. */
+    public function getPageNumber(): ?int
+    {
+        return null !== $this->page && preg_match('/(\d{1,5})/', $this->page, $m) ? (int) $m[1] : null;
+    }
+
     public function setPage(?string $page): static
     {
         $this->page = Book::clean($page, 20);
