@@ -361,4 +361,82 @@ class ReadingToolsTest extends WebTestCase
         $this->client->request('GET', '/mes-livres/'.$book->getId().'/couverture');
         $this->assertResponseStatusCodeSame(404);
     }
+
+    public function testOwnPhotoOrImageCanBecomeTheCover(): void
+    {
+        $user = $this->createUser(pro: true);
+        $this->client->loginUser($user);
+        $book = $this->book($user, 'Un livre sans couverture en ligne');
+
+        $crawler = $this->client->request('GET', '/mes-livres/'.$book->getId().'/couverture');
+        $this->assertSelectorTextContains('.lv-cover-upload', 'Prendre une photo ou choisir une image');
+        $form = $crawler->filter('form.lv-cover-upload')->form();
+
+        // Une grande image PNG transparente : redessinée en JPEG de 600 px au plus, sur fond blanc
+        $png = $this->imageFile(1200, 900, 'png');
+        $form['photo']->upload($png);
+        $this->client->submit($form);
+        $this->assertResponseRedirects('/mes-livres/'.$book->getId());
+        $cover = $this->reload($book)->getCover();
+        $this->assertNotNull($cover);
+        $this->assertStringEndsWith('.jpg', $cover);
+        $path = static::getContainer()->get(\App\Livres\Service\CoverStore::class)->path($cover);
+        [$w, $h] = getimagesize((string) $path);
+        $this->assertSame([600, 450], [$w, $h]);
+        $this->assertSame(255, imagecolorat(imagecreatefromjpeg((string) $path), 5, 5) >> 16 & 0xFF, 'Fond blanc, pas noir');
+
+        // Ce qui n'est pas une image : refusé, la couverture ne change pas
+        $crawler = $this->client->request('GET', '/mes-livres/'.$book->getId().'/couverture');
+        $form = $crawler->filter('form.lv-cover-upload')->form();
+        $text = tempnam(sys_get_temp_dir(), 'ks').'.jpg';
+        file_put_contents($text, 'ceci n\'est pas une image');
+        $form['photo']->upload($text);
+        $this->client->submit($form);
+        $this->assertResponseRedirects('/mes-livres/'.$book->getId().'/couverture');
+        $this->assertSame($cover, $this->reload($book)->getCover());
+
+        // Le livre d'un autre : introuvable
+        $this->client->loginUser($this->createUser(pro: true));
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/couverture/photo', ['_csrf_token' => 'x']);
+        $this->assertResponseStatusCodeSame(404);
+    }
+
+    public function testPhonePhotoIsTurnedUprightAndLosesItsHiddenData(): void
+    {
+        $store = static::getContainer()->get(\App\Livres\Service\CoverStore::class);
+        // Photo prise téléphone tenu droit : enregistrée couchée (800 × 400) avec « tourner de 90° » (Orientation 6)
+        $jpeg = (string) file_get_contents($this->imageFile(800, 400, 'jpg'));
+        $tiff = "MM\x00\x2A\x00\x00\x00\x08"."\x00\x01"."\x01\x12\x00\x03\x00\x00\x00\x01\x00\x06\x00\x00"."\x00\x00\x00\x00";
+        $app1 = "Exif\x00\x00".$tiff;
+        $jpeg = "\xFF\xD8\xFF\xE1".pack('n', \strlen($app1) + 2).$app1.substr($jpeg, 2);
+        $this->assertSame(6, (int) (@exif_read_data('data://image/jpeg;base64,'.base64_encode($jpeg))['Orientation'] ?? 0));
+
+        $name = $store->saveUpload($jpeg);
+        $this->assertNotNull($name);
+        $bytes = (string) file_get_contents((string) $store->path($name));
+        [$w, $h] = getimagesizefromstring($bytes);
+        $this->assertSame([300, 600], [$w, $h], 'Remise à l\'endroit, puis réduite');
+        $this->assertStringNotContainsString('Exif', $bytes, 'Rien d\'autre que l\'image (lieu, appareil…)');
+
+        $this->assertNull($store->saveUpload('pas une image'));
+        $this->assertNull($store->saveUpload(str_repeat('x', \App\Livres\Service\CoverStore::MAX_UPLOAD_BYTES + 1)));
+    }
+
+    /** Image d'essai : PNG transparent ou JPEG de couleur, enregistrée dans un fichier temporaire. */
+    private function imageFile(int $w, int $h, string $type): string
+    {
+        $img = imagecreatetruecolor($w, $h);
+        $file = tempnam(sys_get_temp_dir(), 'ks').'.'.$type;
+        if ('png' === $type) {
+            imagesavealpha($img, true);
+            imagefill($img, 0, 0, imagecolorallocatealpha($img, 0, 0, 0, 127));
+            imagefilledrectangle($img, (int) ($w / 3), (int) ($h / 3), (int) ($w / 2), (int) ($h / 2), imagecolorallocate($img, 46, 107, 83));
+            imagepng($img, $file);
+        } else {
+            imagefill($img, 0, 0, imagecolorallocate($img, 200, 150, 46));
+            imagejpeg($img, $file, 90);
+        }
+
+        return $file;
+    }
 }

@@ -19,6 +19,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -494,6 +495,33 @@ class LivresController extends AbstractController
         $name = ctype_digit($coverId) && \strlen($coverId) <= 12 ? $this->lookup->searchCover((int) $coverId, true) : null;
         if (null === $name) {
             $this->addFlash('warning', 'Cette couverture n\'a pas pu être récupérée. Essayez-en une autre.');
+
+            return $this->redirectToRoute('app_livres_cover_pick', ['id' => $id]);
+        }
+        $book->setCover($name);
+        $this->em->flush();
+        $this->addFlash('success', 'Couverture mise à jour.');
+
+        return $this->redirectToRoute('app_livres_show', ['id' => $id]);
+    }
+
+    /** Sa propre couverture (10/12/2026) : une photo prise avec le téléphone ou une image enregistrée sur l'appareil. */
+    #[Route('/{id}/couverture/photo', name: '_cover_upload', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function coverUpload(int $id, Request $request, CoverStore $covers): RedirectResponse
+    {
+        $book = $this->own($id);
+        if ($expired = $this->expired($request, 'app_livres_cover_pick', ['id' => $id])) {
+            return $expired;
+        }
+        $file = $request->files->get('photo');
+        $name = null;
+        if ($file instanceof UploadedFile && $file->isValid() && $file->getSize() <= CoverStore::MAX_UPLOAD_BYTES) {
+            $name = $covers->saveUpload((string) file_get_contents($file->getPathname()));
+        }
+        if (null === $name) {
+            $this->addFlash('warning', $file instanceof UploadedFile
+                ? 'Cette image n\'a pas pu être utilisée. Choisissez une photo ou une image JPEG, PNG ou WebP de moins de 15 Mo.'
+                : 'Choisissez d\'abord une photo ou une image.');
 
             return $this->redirectToRoute('app_livres_cover_pick', ['id' => $id]);
         }

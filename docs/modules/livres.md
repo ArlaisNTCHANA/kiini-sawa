@@ -50,6 +50,14 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
   Chaque choix porte éditeur · année · langue. On peut aussi retirer la couverture. Une seule demande comptée dans la
   limite `book_lookup` par ouverture de la page. Couverture gardée en taille moyenne (`searchCover(…, true)`, « -M ») ;
   la petite (« -S ») ne sert qu'aux vignettes des résultats.
+- Sa propre couverture (lot B, 10/12/2026) : en haut de la même page, « Prendre une photo ou choisir une image »
+  (`POST /mes-livres/{id}/couverture/photo`, `LivresController::coverUpload`, champ `photo`). Sur téléphone, le
+  champ ouvre l'appareil photo ou la galerie. JPEG, PNG ou WebP, 15 Mo au plus (`CoverStore::MAX_UPLOAD_BYTES`), 50
+  millions de pixels au plus. `CoverStore::saveUpload` redessine toujours l'image avec GD : remise à l'endroit
+  (orientation EXIF des photos de téléphone), réduite à 600 px de côté, fond blanc, JPEG ≤ 400 Ko. Redessiner enlève
+  les données cachées de la photo (lieu, appareil). Pas d'adresse d'image à coller : le serveur n'irait pas chercher
+  n'importe quelle adresse (risque connu) ; une image trouvée sur internet s'enregistre d'abord sur l'appareil.
+  L'application mobile n'a pas encore cet envoi.
 - Décisions du fondateur (09/12/2026) : l'onglet garde le nom « Fiche du livre » ; un livre n'est relié à un plan que
   par une action (pas de choix de plan à l'ajout).
 - Partager sa lecture (09/12/2026), toujours livre par livre : avec le conjoint (`/mes-livres/{id}/partage-couple`,
@@ -92,7 +100,8 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
 - `BookLookup` : seul le serveur interroge les bases ouvertes, avec le numéro ISBN ou les mots tapés seulement ;
   délai court (5 s) ; une base injoignable ne bloque jamais. Limite `book_lookup` : 60 recherches par heure et par compte.
 - Couvertures : `CoverStore`, dans `var/couvertures/` (hors du dossier public), téléchargées seulement depuis
-  `covers.openlibrary.org` et `books.google(usercontent).com`, 400 Ko au plus, JPEG/PNG/WebP vérifiés ; servies aux
+  `covers.openlibrary.org` et `books.google(usercontent).com`, ou envoyées par la personne (redessinées, voir plus
+  haut), 400 Ko au plus, JPEG/PNG/WebP vérifiés ; servies aux
   membres connectés (`/mes-livres/couverture/…`, `/api/mobile/v1/livres/couverture/…`).
 - Le Plan d'Intendance n'a pas de lien direct avec les Rituels : une action « rituel » de ce plan garde son lien
   dans `BookAction` seulement.

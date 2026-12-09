@@ -27,6 +27,22 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Mes livres, lot B : sa propre photo comme couverture — pas encore déployé
+
+Demande du fondateur : remplacer une couverture introuvable par une photo du livre ou une image trouvée sur internet.
+Premier des lots proposés le 10/12 (ordre décidé : B, C bibliothèque du couple, D0 page de suivi du Partenaire de
+Redevabilité sans compte, D lectures pour le Partenaire de Redevabilité, E1 lectures pour l'accompagnateur, A scan du
+code-barres et ajout de plusieurs livres dans la PWA, E2 bibliothèque partagée de l'organisation). Décisions : couple
+éteint au départ ; le couple est réservé à deux PRO (ou Duo) ; limite `book_lookup` gardée à 60 par heure.
+- Page « Changer la couverture » : bloc « Votre propre photo » en haut, puis « Ou une couverture d'Open Library ».
+  Le bouton « Utiliser cette image » n'apparaît qu'une fois l'image choisie (petit script en ligne, permis par la CSP).
+- `CoverStore::saveUpload` (GD, présent en local et sur le serveur avec exif) : remise à l'endroit, 600 px, fond blanc,
+  JPEG ≤ 400 Ko ; les données cachées de la photo (lieu…) disparaissent. Route `app_livres_cover_upload`.
+- Tests : `ReadingToolsTest::testOwnPhotoOrImageCanBecomeTheCover`, `testPhonePhotoIsTurnedUprightAndLosesItsHiddenData`.
+- Vérifié dans le navigateur (téléphone 375 px) : choix d'une image, envoi, couverture affichée sur la fiche.
+- Pièges : sur iPhone, Safari transforme d'habitude les photos HEIC en JPEG à l'envoi (le champ n'accepte pas HEIC) ;
+  à confirmer sur un vrai iPhone. L'application mobile n'a pas l'envoi de photo.
+
 ## 10/12/2026 — Barre du haut : plus de débordement sur les écrans moyens — déployé
 
 Le contenu de la barre du haut (logo, six rubriques, pastille, cloche, compte) fait ≈ 1300 px : entre 1024 et 1440 px,

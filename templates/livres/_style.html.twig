@@ -97,6 +97,16 @@
     .lv-shelf-row__form { display: grid; gap: .35rem; flex: 1 1 260px; }
     /* Lot 3 (09/12/2026) */
     .lv-cover-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .9rem; }
+    /* Sa propre couverture (10/12/2026) */
+    .lv-cover-upload { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 1.75rem; }
+    .lv-cover-upload__title { flex-basis: 100%; margin: 0; font-weight: 700; display: flex; align-items: center; gap: .4rem; }
+    .lv-cover-upload__text { flex-basis: 100%; margin: 0; color: var(--fg-muted); font-size: .9rem; }
+    .lv-cover-upload__pick { position: relative; cursor: pointer; max-width: 100%; }
+    .lv-cover-upload__pick .ks-btn { white-space: normal; text-align: left; max-width: 100%; }
+    .lv-cover-upload__pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+    .lv-cover-upload__pick:focus-within .ks-btn { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .lv-cover-upload__name { font-size: .85rem; color: var(--fg-muted); overflow-wrap: anywhere; }
+    .lv-cover-section { font-size: 1rem; margin: 0 0 .75rem; }
     .lv-cover-choice button { display: flex; flex-direction: column; align-items: center; gap: .35rem; width: 100%; padding: .5rem; border: 1.5px solid var(--border); border-radius: var(--r-md); background: var(--card-bg); cursor: pointer; font: inherit; }
     .lv-cover-choice button:hover, .lv-cover-choice button:focus-visible { border-color: var(--primary); }
     .lv-cover-choice img { width: 88px; height: 128px; object-fit: cover; border-radius: 4px; background: var(--bg-alt); }

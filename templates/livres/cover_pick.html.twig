@@ -1,7 +1,8 @@
 {% extends 'base.html.twig' %}
 {#
-    Chercher ou changer la couverture d'un livre (10/12/2026) : les couvertures proposées par Open Library pour son ISBN,
-    puis pour son titre et son auteur. Contrôleur : LivresController::coverPick / coverSet.
+    Chercher ou changer la couverture d'un livre (10/12/2026) : sa propre photo ou image (coverUpload), puis les couvertures
+    proposées par Open Library pour son ISBN, puis pour son titre et son auteur. Contrôleur : LivresController::coverPick /
+    coverSet / coverUpload.
 #}
 {% block title %}Couverture · {{ book.title }}{% endblock %}
 
@@ -12,8 +13,23 @@
         back: {url: path('app_livres_show', {id: book.id}), label: book.title},
         eyebrow: 'Mes livres', icon: 'library-big',
         title: book.cover ? t('livres.couverture.titre_changer', 'Changer la couverture') : t('livres.couverture.titre_chercher', 'Chercher une couverture'),
-        lead: t('livres.couverture.intro', 'Choisissez la couverture de votre édition. Elles viennent d\'Open Library, une base de livres ouverte.')
+        lead: t('livres.couverture.intro_photo', 'Prenez votre livre en photo, ou choisissez la couverture de votre édition dans Open Library, une base de livres ouverte.')
     } %}
+
+    <form method="post" action="{{ path('app_livres_cover_upload', {id: book.id}) }}" enctype="multipart/form-data" data-turbo="false" class="ks-card lv-cover-upload">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+        <p class="lv-cover-upload__title"><i data-lucide="camera" class="ks-ico" aria-hidden="true"></i> {{ t('livres.couverture.photo_titre', 'Votre propre photo') }}</p>
+        <p class="lv-cover-upload__text">{{ t('livres.couverture.photo_texte', 'Prenez votre livre en photo, ou choisissez une image enregistrée sur votre appareil (JPEG, PNG ou WebP, 15 Mo au plus). Elle est réduite à la taille d\'une couverture.') }}</p>
+        <label class="lv-cover-upload__pick">
+            <span class="ks-btn ks-btn--secondary"><i data-lucide="image-plus" aria-hidden="true"></i> {{ t('livres.couverture.photo_choisir', 'Prendre une photo ou choisir une image') }}</span>
+            <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required
+                   onchange="var f=this.files[0],n=this.closest('form').querySelector('.lv-cover-upload__name'),b=this.closest('form').querySelector('[type=submit]');n.textContent=f?f.name:'';b.hidden=!f;">
+        </label>
+        <span class="lv-cover-upload__name" aria-live="polite"></span>
+        <button type="submit" class="ks-btn ks-btn--primary" hidden>{{ t('livres.couverture.photo_utiliser', 'Utiliser cette image') }}</button>
+    </form>
+
+    <h2 class="lv-cover-section">{{ t('livres.couverture.base_titre', 'Ou une couverture d\'Open Library') }}</h2>
 
     {% if choices is empty %}
         <div class="ks-card ks-empty">
