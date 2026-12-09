@@ -94,8 +94,10 @@ Une seule définition pour l'ordinateur et le téléphone : `App\Shared\Twig\Nav
 ### « Commencer ici » (09/12/2026)
 Tant que « Vos premiers pas » ne sont pas faits, le premier non fait (`start_here()`, `App\Dashboard\Twig\StartHereExtension`)
 est montré : carte en tête de l'accueil, avant « Bonjour » (badge or foncé `--accent`, `#commencer-ici`) ; en premier dans
-le menu du téléphone (`.ks-sheet__start`) ; sur ordinateur, bandeau sous le menu sur toutes les pages sauf l'accueil
-(`.ks-start-bar`, pas dans la barre du haut : elle déborde dès 1280 px). Tout disparaît quand les premiers pas sont faits.
+le menu du téléphone (`.ks-sheet__start`) ; sur ordinateur, petite pastille dans la barre du haut, à gauche de la cloche,
+sur toutes les pages sauf l'accueil (`.ks-start-pill`, 10/12/2026 : le bandeau `.ks-start-bar` a été jugé trop présent).
+La barre du haut est pleine : la pastille montre « Commencer ici · 1/4 » dès 1600 px, « 1/4 » de 1381 à 1599 px, l'icône
+seule en dessous (le titre et `aria-label` donnent le pas en entier). Tout disparaît quand les premiers pas sont faits.
 
 ### Mes livres : étagères et avancement (09/12/2026)
 

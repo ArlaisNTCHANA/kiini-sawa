@@ -330,14 +330,13 @@
         .ks-sheet__start strong { display: block; color: var(--accent); font-size: .95rem; }
         .ks-sheet__start small { display: block; color: var(--fg-muted); font-size: .8rem; }
         /* Ordinateur : bandeau sous le menu, sur toutes les pages sauf l'accueil (qui a sa carte « Commencer ici ») */
-        .ks-start-bar { display: none; }
-        @media (min-width: 1024px) {
-            .ks-start-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem 1rem; padding: .55rem 1.5rem; background: var(--gold-soft); border-bottom: 1px solid var(--gold); color: var(--fg); text-decoration: none; font-size: .9rem; }
-            .ks-start-bar:hover .ks-start-bar__go { text-decoration: underline; }
-        }
-        .ks-start-bar__badge { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .7rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; font-size: .82rem; }
-        .ks-start-bar__badge svg { width: 14px; height: 14px; }
-        .ks-start-bar__go { color: var(--accent); font-weight: 700; }
+        /* « Commencer ici » (10/12/2026) : petite pastille dans la barre du haut, à la place du bandeau jugé trop présent */
+        .ks-start-pill { display: inline-flex; align-items: center; gap: .3rem; margin-right: .35rem; height: 2rem; padding: 0 .6rem; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold); color: var(--accent); font-size: .78rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+        .ks-start-pill:hover { background: var(--gold); color: #fff; }
+        .ks-start-pill svg { width: 14px; height: 14px; flex: none; }
+        .ks-start-pill__text { display: none; }
+        @media (min-width: 1600px) { .ks-start-pill__text { display: inline; } }
+        @media (max-width: 1380px) { .ks-start-pill { width: 2rem; padding: 0; justify-content: center; margin-right: 0; } .ks-start-pill__step { display: none; } }
 
         /* ── Main content ── */
         .ks-main {
@@ -408,6 +407,13 @@
 
         {# User Zone #}
         <div class="topnav-user-zone">
+            {# « Commencer ici » : tant que les premiers pas ne sont pas faits (pas sur l'accueil, où la carte suffit) #}
+            {% if app.request.attributes.get('_route') != 'app_dashboard' %}
+                {% set startHere = start_here() %}
+                {% if startHere %}
+                    <a href="{{ startHere.url }}" class="ks-start-pill" title="{{ t('menu.commencer_ici', 'Commencer ici') }} : {{ startHere.label }}" aria-label="{{ t('menu.commencer_ici', 'Commencer ici') }} : {{ startHere.label }}, {{ startHere.position }} sur {{ startHere.total }}"><i data-lucide="map-pin" aria-hidden="true"></i><span class="ks-start-pill__text">{{ t('menu.commencer_ici', 'Commencer ici') }} ·</span><span class="ks-start-pill__step">{{ startHere.position }}/{{ startHere.total }}</span></a>
+                {% endif %}
+            {% endif %}
             {% set unread = unread_notifications() %}
             <a href="{{ path('app_notifications') }}" title="Notifications{{ unread ? ' (' ~ unread ~ ' non lue' ~ (unread > 1 ? 's') ~ ')' }}" aria-label="Notifications"
                style="position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; color: var(--fg-light); margin-right: .25rem;">
@@ -585,13 +591,6 @@
        CONTENU PRINCIPAL
     ══════════════════════════════════════════════════════════════════════ #}
     <main class="ks-main">
-        {# « Commencer ici » (09/12/2026) : tant que les premiers pas ne sont pas faits, rappelé en haut de chaque page (ordinateur) #}
-        {% if app.user and app.request.attributes.get('_route') != 'app_dashboard' %}
-            {% set startHere = start_here() %}
-            {% if startHere %}
-                <a href="{{ startHere.url }}" class="ks-start-bar"><span class="ks-start-bar__badge"><i data-lucide="map-pin" aria-hidden="true"></i>{{ t('menu.commencer_ici', 'Commencer ici') }}</span><span>{{ startHere.label }} · {{ startHere.position }} sur {{ startHere.total }}</span><span class="ks-start-bar__go">{{ t('menu.commencer_ici.aller', 'J\'y vais') }} →</span></a>
-            {% endif %}
-        {% endif %}
         {% include 'shared/_flashes.html.twig' %}
         {% block body %}{% endblock %}
     </main>

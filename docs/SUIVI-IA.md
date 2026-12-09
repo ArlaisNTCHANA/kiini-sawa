@@ -27,6 +27,17 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — « Commencer ici » : une pastille dans la barre du haut au lieu du bandeau — pas encore déployé
+
+Le fondateur trouvait le bandeau doré sous le menu (ordinateur) trop intrusif ; il a choisi une petite pastille.
+- `templates/base.html.twig` : bandeau `.ks-start-bar` retiré ; pastille `.ks-start-pill` dans `.topnav-user-zone`, avant la
+  cloche, sur toutes les pages sauf l'accueil (la carte `#commencer-ici` y suffit). Le menu du téléphone ne change pas.
+- **Piège** : la barre du haut est déjà pleine (à 1280 px elle tient au pixel près ; à 1100 px elle déborde déjà, sans la
+  pastille). D'où trois formes : « Commencer ici · 1/4 » ≥ 1600 px, « 1/4 » de 1381 à 1599 px, l'icône seule en dessous ;
+  `title` et `aria-label` donnent le pas en entier.
+- Test : `tests/Dashboard/StartHereTest.php` (pastille présente ailleurs, absente sur l'accueil, plus de bandeau).
+- Reste ouvert : la barre du haut déborde entre 1024 et ~1270 px (déjà avant ce changement).
+
 ## 10/12/2026 — Mes livres : chercher ou changer la couverture d'un livre — déployé
 
 - Constat du fondateur : « The Let Them Theory » sans couverture. Ajouté avant la mise à jour du 09/12 (13 h 40), la

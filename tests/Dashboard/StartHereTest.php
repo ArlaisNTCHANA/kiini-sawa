@@ -27,7 +27,8 @@ final class StartHereTest extends WebTestCase
         $html = (string) $client->getResponse()->getContent();
         $this->assertLessThan(strpos($html, 'class="dash-hero"'), strpos($html, 'id="commencer-ici"'), 'Avant « Bonjour »');
         $this->assertCount(1, $crawler->filter('.ks-sheet__start'), 'Dans le menu du téléphone');
-        $this->assertSelectorNotExists('.ks-start-bar', 'Pas de bandeau sur l\'accueil : la carte suffit');
+        $this->assertSelectorNotExists('.ks-start-pill', 'Pas de pastille sur l\'accueil : la carte suffit');
+        $this->assertSelectorNotExists('.ks-start-bar', 'Plus de bandeau');
     }
 
     public function testOtherPagesRemindWhereToStart(): void
@@ -39,9 +40,11 @@ final class StartHereTest extends WebTestCase
         $client->loginUser($user);
         $crawler = $client->request('GET', '/mes-tests/');
         $this->assertResponseIsSuccessful();
-        $bar = $crawler->filter('a.ks-start-bar');
+        $bar = $crawler->filter('a.ks-start-pill');
         $this->assertCount(1, $bar);
+        $this->assertSelectorNotExists('.ks-start-bar', 'Plus de bandeau en haut des pages');
         $this->assertStringContainsString('Commencer ici', $bar->text());
-        $this->assertMatchesRegularExpression('/1 sur [45]/', $bar->text(), '4 premiers pas avec le parcours du Plan de Vie publié, 5 sans');
+        $this->assertStringContainsString('1 sur', (string) $bar->attr('aria-label'), 'Lu en entier par un lecteur d\'écran');
+        $this->assertMatchesRegularExpression('/1\/[45]/', $bar->text(), '4 premiers pas avec le parcours du Plan de Vie publié, 5 sans');
     }
 }
