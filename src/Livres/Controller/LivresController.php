@@ -171,6 +171,7 @@ class LivresController extends AbstractController
             'spouse' => $this->spouse($user),
             'followers' => $this->news->commitments($book),
             'order' => 'page' === $request->query->getString('ordre') ? 'page' : 'recent',
+            'prefill' => $this->prefill($book, $request->query->getString('fiche')),
             'nextUpFull' => !$book->isNextUp() && $this->books->countNextUp($this->pro()) >= Book::MAX_NEXT_UP,
         ]);
     }
@@ -184,7 +185,7 @@ class LivresController extends AbstractController
             return $expired;
         }
         $data = [];
-        foreach (['title', 'author', 'isbn', 'publisher', 'year', 'summary', 'status', 'rating', 'learned', 'willDo', 'passOn', 'pageCount'] as $key) {
+        foreach (['title', 'author', 'isbn', 'publisher', 'year', 'summary', 'status', 'rating', 'learned', 'willDo', 'passOn', 'pageCount', 'lentTo'] as $key) {
             if ($request->request->has($key) && !\is_array($request->request->all()[$key])) {
                 $data[$key] = $request->request->getString($key);
             }
@@ -200,6 +201,13 @@ class LivresController extends AbstractController
             $this->addFlash('warning', $e->getMessage());
 
             return $this->redirectToRoute('app_livres_show', ['id' => $id, 'onglet' => 'fiche']);
+        }
+        // « En faire une action » (lot 3) : la fiche est enregistrée, puis l'action s'ouvre déjà remplie
+        $then = $request->request->getString('puis');
+        if (\in_array($then, ['faire', 'transmettre'], true)) {
+            $this->addFlash('success', 'Fiche enregistrée. Vérifiez l\'action, puis ajoutez-la.');
+
+            return $this->redirectToRoute('app_livres_show', ['id' => $id, 'onglet' => 'actions', 'fiche' => $then, '_fragment' => 'nouvelle-action']);
         }
         // Livre fini : on ouvre la fiche de fin de lecture (les trois questions)
         if (!$wasRead && 'READ' === $book->getStatus()) {
@@ -318,6 +326,36 @@ class LivresController extends AbstractController
             : 'Vos notes et citations de ce livre ne sont plus montrées à '.$names.'.');
 
         return $this->redirectToRoute('app_livres_show', ['id' => $id, '_fragment' => 'partage']);
+    }
+
+    /**
+     * La fiche complète d'un livre en PDF (lot 3, 09/12/2026) : couverture, notes et citations dans l'ordre du livre,
+     * fiche de fin de lecture, actions tirées. Pour la relire, l'imprimer ou la partager soi-même.
+     */
+    #[Route('/{id}/fiche.pdf', name: '_pdf', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function pdf(int $id, CoverStore $covers, \App\Shared\Service\PdfFactory $pdf, \Symfony\Component\String\Slugger\SluggerInterface $slugger): Response
+    {
+        $book = $this->own($id);
+        $cover = null;
+        $path = $covers->path($book->getCover());
+        // Dompdf lit le JPEG et le PNG ; une couverture WebP est simplement omise
+        if (null !== $path && \in_array(pathinfo($path, \PATHINFO_EXTENSION), ['jpg', 'png'], true)) {
+            $cover = 'data:'.CoverStore::mimeType(basename($path)).';base64,'.base64_encode((string) file_get_contents($path));
+        }
+        $byPage = static fn ($a, $b) => ($a->getPageNumber() ?? 999999) <=> ($b->getPageNumber() ?? 999999) ?: $a->getCreatedAt() <=> $b->getCreatedAt();
+        $notes = $book->getPlainNotes();
+        $quotes = $book->getQuotes();
+        usort($notes, $byPage);
+        usort($quotes, $byPage);
+
+        $response = new Response($pdf->render($this->renderView('livres/fiche.pdf.twig', [
+            'book' => $book, 'cover' => $cover, 'notes' => $notes, 'quotes' => $quotes, 'generatedAt' => (new \DateTimeImmutable())->format('d/m/Y'),
+        ])), 200, ['Content-Type' => 'application/pdf']);
+        $name = 'kiini-sawa-livre-'.strtolower((string) $slugger->slug(mb_substr($book->getTitle(), 0, 60))).'.pdf';
+        $response->headers->set('Content-Disposition', $response->headers->makeDisposition(\Symfony\Component\HttpFoundation\ResponseHeaderBag::DISPOSITION_ATTACHMENT, $name, 'kiini-sawa-livre.pdf'));
+        $response->headers->set('Cache-Control', 'no-store, private');
+
+        return $response;
     }
 
     /** « Prochain à lire » (09/12/2026) : épingler un livre à lire en tête de l'étagère, 3 au plus. */
@@ -583,6 +621,26 @@ class LivresController extends AbstractController
         $couple = null !== $user ? $this->couples->coupleOf($user) : null;
 
         return null !== $couple && $couple->isActive() && $this->couples->canUse($couple) ? $couple->partnerOf($user) : null;
+    }
+
+    /**
+     * Action pré-remplie depuis la fiche de fin de lecture (lot 3, 09/12/2026) : « Qu'est-ce que je vais faire ? » donne
+     * la phrase ; « À qui vais-je le transmettre ? » donne une action du Plan de Transmission.
+     *
+     * @return array{title: string, plan: string}|null
+     */
+    private function prefill(Book $book, string $from): ?array
+    {
+        $firstLine = static fn (?string $text): string => mb_substr(trim(strtok((string) $text, "\n") ?: ''), 0, 255);
+
+        return match (true) {
+            'faire' === $from && '' !== $firstLine($book->getWillDo()) => ['title' => $firstLine($book->getWillDo()), 'plan' => ''],
+            'transmettre' === $from && '' !== $firstLine($book->getPassOn()) => [
+                'title' => mb_substr('Transmettre « '.$book->getTitle().' » : '.$firstLine($book->getPassOn()), 0, 255),
+                'plan' => 'TRANSMISSION',
+            ],
+            default => null,
+        };
     }
 
     private function ownTag(int $id): BookTag

@@ -27,6 +27,16 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 09/12/2026 — Mes livres, lot 3 (retour d'Antigravity) — pas encore déployé
+
+- « Prêté à… » sur un livre (migration `Version20261209144120` : `book.lent_to`, `book.lent_at`), avec « Il m'a été
+  rendu ».
+- « En faire une action » et « En faire une action du Plan de Transmission » dans la fiche de fin de lecture : la fiche
+  est enregistrée, puis l'action s'ouvre pré-remplie (rien n'est créé sans « Ajouter »).
+- « Fiche complète en PDF » d'un livre (`/mes-livres/{id}/fiche.pdf`).
+- Piège : Dompdf ne lit pas le WebP ; une couverture WebP est simplement absente du PDF.
+- Tests : 3 de plus dans `tests/Livres/ReadingToolsTest.php`.
+
 ## 09/12/2026 — Mes livres, lots 1 et 2 (retour d'Antigravity) — déployé
 
 - Lot 1 (page d'un livre) : un seul formulaire pour noter (les formulaires des onglets Notes et Citations sont retirés,

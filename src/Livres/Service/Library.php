@@ -101,6 +101,9 @@ final class Library
             $book->setStatus($data['status']);
             $this->statusChanged($book, $before);
         }
+        if (\array_key_exists('lentTo', $data)) {
+            $book->setLentTo(self::str($data['lentTo']));
+        }
         if (\array_key_exists('rating', $data)) {
             $book->setRating(self::int($data['rating']));
         }

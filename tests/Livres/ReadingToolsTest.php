@@ -15,7 +15,8 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * « Mes livres », lots 1 et 2 (09/12/2026) : un seul formulaire pour noter, modifier une note, la page qui avance, le
  * verset cliquable, « Marquer comme lu », pas de doublon, couverture gardée ; recherche, notes par page, filtres
- * cumulables et tri, étagères en pastilles et leur gestion, « Prochain à lire ».
+ * cumulables et tri, étagères en pastilles et leur gestion, « Prochain à lire ». Lot 3 : « Prêté à… », « En faire une
+ * action » depuis la fiche de fin de lecture, fiche complète en PDF.
  */
 class ReadingToolsTest extends WebTestCase
 {
@@ -265,5 +266,64 @@ class ReadingToolsTest extends WebTestCase
         $this->assertFalse($this->reload($books['Deux'])->isNextUp());
         $this->client->request('POST', '/mes-livres/'.$books['Un']->getId().'/prochain', ['_csrf_token' => self::TOKEN, 'prochain' => '1']);
         $this->assertTrue($this->reload($books['Un'])->isNextUp());
+    }
+
+    public function testALentBookShowsWhoHasItUntilItIsReturned(): void
+    {
+        $user = $this->createUser(pro: true);
+        $this->client->loginUser($user);
+        $book = $this->book($user);
+        $this->client->request('POST', '/mes-livres/'.$book->getId(), ['_csrf_token' => self::TOKEN, 'onglet' => 'fiche', 'title' => 'Le leader serviteur', 'lentTo' => 'Paul']);
+        $book = $this->reload($book);
+        $this->assertSame('Paul', $book->getLentTo());
+        $this->assertNotNull($book->getLentAt());
+
+        $this->client->request('GET', '/mes-livres');
+        $this->assertSelectorTextContains('.lv-lent-badge', 'Prêté à Paul');
+        $this->client->request('GET', '/mes-livres/'.$book->getId());
+        $this->assertSelectorTextContains('.lv-lent-line', 'Prêté à Paul depuis le');
+
+        // « Il m'a été rendu »
+        $this->client->submit($this->client->getCrawler()->filter('.lv-lent-line')->form());
+        $book = $this->reload($book);
+        $this->assertNull($book->getLentTo());
+        $this->assertNull($book->getLentAt());
+    }
+
+    public function testTheEndOfReadingCardBecomesAnAction(): void
+    {
+        $user = $this->createUser(pro: true);
+        $this->client->loginUser($user);
+        $book = $this->book($user);
+        $this->client->request('POST', '/mes-livres/'.$book->getId(), ['_csrf_token' => self::TOKEN, 'onglet' => 'fiche', 'willDo' => "Écouter avant de décider.\nEt prier plus.", 'passOn' => 'À Paul, mon fils.', 'puis' => 'faire']);
+        $this->assertResponseRedirects('/mes-livres/'.$book->getId().'?onglet=actions&fiche=faire#nouvelle-action');
+        $this->assertSame("Écouter avant de décider.\nEt prier plus.", $this->reload($book)->getWillDo(), 'La fiche est enregistrée d\'abord');
+        $this->client->followRedirect();
+        $this->assertSelectorExists('#lv-action[value="Écouter avant de décider."]');
+
+        $this->client->request('GET', '/mes-livres/'.$book->getId().'?onglet=actions&fiche=transmettre');
+        $this->assertSelectorExists('#lv-action[value="Transmettre « Le leader serviteur » : À Paul, mon fils."]');
+        $this->assertSelectorExists('#lv-plan option[value="TRANSMISSION"][selected]');
+    }
+
+    public function testTheWholeBookCardDownloadsAsPdfForItsOwnerOnly(): void
+    {
+        $user = $this->createUser(pro: true);
+        $this->client->loginUser($user);
+        $book = $this->book($user);
+        $this->note($book, 'QUOTE', 'Le plus grand parmi vous sera votre serviteur.', '42');
+        $this->note($book, 'NOTE', 'Servir avant de diriger.', '12');
+
+        $this->client->request('GET', '/mes-livres/'.$book->getId());
+        $this->assertSelectorExists('a[href="/mes-livres/'.$book->getId().'/fiche.pdf"]');
+        $this->client->request('GET', '/mes-livres/'.$book->getId().'/fiche.pdf');
+        $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('Content-Type', 'application/pdf');
+        $this->assertStringStartsWith('%PDF', (string) $this->client->getResponse()->getContent());
+        $this->assertStringContainsString('kiini-sawa-livre-le-leader-serviteur.pdf', (string) $this->client->getResponse()->headers->get('Content-Disposition'));
+
+        $this->client->loginUser($this->createUser(pro: true));
+        $this->client->request('GET', '/mes-livres/'.$book->getId().'/fiche.pdf');
+        $this->assertResponseStatusCodeSame(404);
     }
 }

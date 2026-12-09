@@ -90,6 +90,13 @@ class Book
     #[ORM\Column(options: ['default' => false])]
     private bool $sharedWithCouple = false;
 
+    /** « Prêté à… » (lot 3, 09/12/2026) : à qui le livre papier est prêté, et depuis quand. Privé. */
+    #[ORM\Column(length: 120, nullable: true)]
+    private ?string $lentTo = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $lentAt = null;
+
     /** « Prochain à lire » (09/12/2026) : épinglé en tête de « À lire » (3 au plus), dans l'ordre où on l'a épinglé. */
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $nextUpAt = null;
@@ -344,6 +351,28 @@ class Book
     public function setReadingHabit(?\App\Rituels\Entity\Habit $habit): static
     {
         $this->readingHabit = $habit;
+
+        return $this;
+    }
+
+    public function getLentTo(): ?string
+    {
+        return $this->lentTo;
+    }
+
+    public function getLentAt(): ?\DateTimeImmutable
+    {
+        return $this->lentAt;
+    }
+
+    /** Prêter (la date est celle du jour où le nom change) ou noter qu'il est rendu (vide). */
+    public function setLentTo(?string $name): static
+    {
+        $name = self::clean($name, 120);
+        if ($name !== $this->lentTo) {
+            $this->lentAt = null !== $name ? new \DateTimeImmutable() : null;
+        }
+        $this->lentTo = $name;
 
         return $this;
     }

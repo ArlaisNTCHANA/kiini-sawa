@@ -1,0 +1,82 @@
+{# Fiche complète d'un livre en PDF (lot 3, 09/12/2026, LivresController::pdf). Textes de la personne échappés. #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>{{ book.title }}</title>
+<style>
+    @page { margin: 20mm 18mm 20mm; }
+    body { font-family: 'DejaVu Sans', sans-serif; font-size: 10.5pt; color: #1e293b; line-height: 1.55; }
+    .footer { position: fixed; bottom: -12mm; left: 0; right: 0; font-size: 7.5pt; color: #94a3b8; border-top: 0.5pt solid #e2e8f0; padding-top: 2mm; }
+    .brand { color: #2E6B53; font-size: 9pt; font-weight: bold; letter-spacing: 2pt; }
+    .head { border-bottom: 2pt solid #2E6B53; padding-bottom: 5mm; margin-bottom: 4mm; }
+    .head td { vertical-align: top; }
+    .cover { width: 30mm; border-radius: 2mm; }
+    h1 { font-family: 'Playfair Display', 'DejaVu Serif', serif; color: #2E6B53; font-size: 22pt; margin: 2mm 0 1mm; line-height: 1.2; }
+    .sub { color: #64748b; font-size: 10pt; margin: 0; }
+    h2 { font-family: 'Playfair Display', 'DejaVu Serif', serif; color: #2E6B53; font-size: 14pt; margin: 7mm 0 3mm; border-bottom: 0.5pt solid #DCE7DF; padding-bottom: 1.5mm; page-break-after: avoid; }
+    .q { font-family: 'Playfair Display', 'DejaVu Serif', serif; font-style: italic; color: #0f172a; font-size: 11.5pt; margin: 0 0 3mm; }
+    .item { margin: 0 0 4.5mm; page-break-inside: avoid; }
+    .item p { margin: 0; }
+    .meta { color: #64748b; font-size: 8.5pt; margin-top: 1mm; }
+    .verse { color: #9A6B12; }
+    .comment { color: #475569; margin-top: 1mm; }
+    .question { font-weight: bold; color: #2E6B53; margin: 0 0 1mm; }
+    .empty { color: #94a3b8; font-style: italic; }
+    .done { color: #16a34a; }
+</style>
+</head>
+<body>
+<div class="footer">KIINI SAWA · Mes livres · {{ book.title }} · fiche du {{ generatedAt }}</div>
+<table class="head" width="100%" cellspacing="0" cellpadding="0"><tr>
+    {% if cover %}<td style="width: 34mm;"><img class="cover" src="{{ cover }}" alt=""></td>{% endif %}
+    <td>
+        <div class="brand">KIINI SAWA · MES LIVRES</div>
+        <h1>{{ book.title }}</h1>
+        {% if book.author %}<p class="sub"><strong>{{ book.author }}</strong></p>{% endif %}
+        <p class="sub">{{ [book.publisher, book.year]|filter(v => v)|join(' · ') }}{{ book.isbn ? (book.publisher or book.year ? ' · ') ~ 'ISBN ' ~ book.isbn }}</p>
+        <p class="sub">{{ book.statusLabel }}{{ book.startedAt ? ' · commencé le ' ~ book.startedAt|date('d/m/Y') }}{{ book.finishedAt ? ' · fini le ' ~ book.finishedAt|date('d/m/Y') }}{{ book.rating ? ' · ' ~ book.rating ~ ' sur 5' }}</p>
+        {% if book.tags is not empty %}<p class="sub">Étagères : {{ book.tags|map(t => t.name)|join(', ') }}</p>{% endif %}
+    </td>
+</tr></table>
+
+{% if book.learned or book.willDo or book.passOn %}
+    <h2>Fiche de fin de lecture</h2>
+    {% for q in [['Qu\'est-ce que ce livre m\'a appris ?', book.learned], ['Qu\'est-ce que je vais faire ?', book.willDo], ['À qui vais-je le transmettre ?', book.passOn]] %}
+        {% if q[1] %}<div class="item"><p class="question">{{ q[0] }}</p><p>{{ q[1]|nl2br }}</p></div>{% endif %}
+    {% endfor %}
+{% endif %}
+
+<h2>Citations ({{ quotes|length }})</h2>
+{% for note in quotes %}
+    <div class="item">
+        <p class="q">« {{ note.content|nl2br }} »</p>
+        {% if note.comment %}<p class="comment">{{ note.comment|nl2br }}</p>{% endif %}
+        <p class="meta">{{ note.page ? 'p. ' ~ note.page }}{% if note.bibleRef %}{{ note.page ? ' · ' }}<span class="verse">{{ note.bibleRef }}</span>{% endif %}</p>
+    </div>
+{% else %}
+    <p class="empty">Pas de citation.</p>
+{% endfor %}
+
+<h2>Notes ({{ notes|length }})</h2>
+{% for note in notes %}
+    <div class="item">
+        <p>{{ note.content|nl2br }}</p>
+        {% if note.comment %}<p class="comment">{{ note.comment|nl2br }}</p>{% endif %}
+        <p class="meta">{{ note.page ? 'p. ' ~ note.page ~ ' · ' }}{% if note.bibleRef %}<span class="verse">{{ note.bibleRef }}</span> · {% endif %}{{ note.createdAt|date('d/m/Y') }}</p>
+    </div>
+{% else %}
+    <p class="empty">Pas de note.</p>
+{% endfor %}
+
+<h2>Actions tirées de ce livre ({{ book.actions|length }})</h2>
+{% for action in book.actions %}
+    <div class="item">
+        <p>{% if action.done %}<span class="done">✓</span> {% endif %}{{ action.title }}</p>
+        <p class="meta">{{ action.planLabel }}{{ action.goalLabel ? ' · ' ~ action.goalLabel }}{{ action.source and action.source.page ? ' · inspirée par la p. ' ~ action.source.page }}</p>
+    </div>
+{% else %}
+    <p class="empty">Pas encore d'action.</p>
+{% endfor %}
+</body>
+</html>

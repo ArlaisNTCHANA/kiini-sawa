@@ -105,6 +105,7 @@
                                     {% else %}
                                         <p class="lv-reading__where">{{ t('livres.etagere.noter_page', 'Notez votre page pour suivre votre avancement') }}</p>
                                     {% endif %}
+                                    {% if book.lentTo %}<span class="lv-lent"><i data-lucide="hand-helping" aria-hidden="true"></i>{{ t('livres.pret.court', 'Prêté à {nom}', 'text', {nom: book.lentTo}) }}</span>{% endif %}
                                     {% if book.sharedWithCouple %}<span class="lv-shared-tag"><i data-lucide="heart" aria-hidden="true"></i>{{ t('livres.etagere.partage_couple', 'Partagé en couple') }}</span>{% endif %}
                                 </div>
                             </a>
@@ -114,7 +115,7 @@
                     <div class="lv-covers">
                         {% for book in onShelf %}
                             <a href="{{ path('app_livres_show', {id: book.id}) }}" class="lv-covers__item">
-                                <span class="lv-cover-wrap">{% include 'livres/_cover.html.twig' with {book: book, large: true} only %}{% if book.nextUp %}<span class="lv-pin" title="{{ t('livres.prochain.oui', 'Prochaine lecture') }}"><i data-lucide="pin" aria-hidden="true"></i></span>{% endif %}</span>
+                                <span class="lv-cover-wrap">{% include 'livres/_cover.html.twig' with {book: book, large: true} only %}{% if book.nextUp %}<span class="lv-pin" title="{{ t('livres.prochain.oui', 'Prochaine lecture') }}"><i data-lucide="pin" aria-hidden="true"></i></span>{% endif %}{% if book.lentTo %}<span class="lv-lent-badge">{{ t('livres.pret.court', 'Prêté à {nom}', 'text', {nom: book.lentTo}) }}</span>{% endif %}</span>
                                 <span class="lv-covers__title">{{ book.title }}</span>
                                 {% if book.rating %}<span class="lv-stars" role="img" aria-label="{{ book.rating }} sur 5">{% for i in 1..book.rating %}<i data-lucide="star" aria-hidden="true" style="width: 11px; height: 11px; fill: currentColor;"></i>{% endfor %}</span>{% endif %}
                             </a>
@@ -137,6 +138,7 @@
                         {% if book.tags is not empty %}
                         <div class="lv-tags">{% for tag in book.tags %}<span class="ks-badge ks-badge--muted">{{ tag.name }}</span>{% endfor %}</div>
                         {% endif %}
+                        {% if book.lentTo %}<span class="lv-lent"><i data-lucide="hand-helping" aria-hidden="true"></i>{{ t('livres.pret.court', 'Prêté à {nom}', 'text', {nom: book.lentTo}) }}</span>{% endif %}
                         {% if book.nextUp %}<span class="lv-next"><i data-lucide="pin" aria-hidden="true"></i>{{ t('livres.prochain.oui', 'Prochaine lecture') }}</span>{% endif %}
                         {# Recherche (09/12/2026) : la note ou la citation où le mot apparaît #}
                         {% if filters.q %}

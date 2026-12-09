@@ -104,6 +104,17 @@
                     {% endif %}
                 </form>
             {% endif %}
+            <p style="margin-top: .5rem;"><a href="{{ path('app_livres_pdf', {id: book.id}) }}" class="lv-pdf-link"><i data-lucide="file-down" aria-hidden="true"></i>{{ t('livres.pdf.lien', 'Fiche complète en PDF') }}</a></p>
+            {# « Prêté à… » (lot 3) #}
+            {% if book.lentTo %}
+                <form method="post" action="{{ path('app_livres_update', {id: book.id}) }}" data-turbo="false" class="lv-lent-line">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+                    <input type="hidden" name="onglet" value="{{ tab }}">
+                    <input type="hidden" name="lentTo" value="">
+                    <span class="lv-lent"><i data-lucide="hand-helping" aria-hidden="true"></i>{{ t('livres.pret.depuis', 'Prêté à {nom} depuis le {date}', 'text', {nom: book.lentTo, date: book.lentAt ? book.lentAt|date('d/m/Y') : '–'}) }}</span>
+                    <button type="submit" class="lv-linkbtn">{{ t('livres.pret.rendu', 'Il m\'a été rendu') }}</button>
+                </form>
+            {% endif %}
             {% if book.startedAt %}<p style="font-size: .78rem; color: var(--fg-muted); margin-top: .5rem;">Commencé le {{ book.startedAt|date('d/m/Y') }}{{ book.finishedAt ? ', fini le ' ~ book.finishedAt|date('d/m/Y') }}</p>{% endif %}
         </div>
     </div>
@@ -217,7 +228,7 @@
 
     {# ── Actions ───────────────────────────────────────────────────────── #}
     {% if tab == 'actions' %}
-        <form method="post" action="{{ path('app_livres_action_add', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--accent lv-form" id="nouvelle-action" style="margin-top: 1rem;" x-data="{ plan: '', form: 'A_FAIRE' }">
+        <form method="post" action="{{ path('app_livres_action_add', {id: book.id}) }}" data-turbo="false" class="ks-card ks-card--accent lv-form" id="nouvelle-action" style="margin-top: 1rem;" x-data="{ plan: '{{ prefill.plan|default('') }}', form: 'A_FAIRE' }">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
             <p class="lv-question" style="margin: 0;">J'en tire une action</p>
             {% if sourceNote %}
@@ -226,13 +237,13 @@
             {% endif %}
             <div class="ks-field">
                 <label class="ks-label" for="lv-action">L'action, en une phrase</label>
-                <input class="ks-input" id="lv-action" name="title" required maxlength="255" placeholder="Ex. : Prier 10 minutes avant d'ouvrir mes e-mails">
+                <input class="ks-input" id="lv-action" name="title" required maxlength="255" value="{{ prefill.title|default('') }}" placeholder="Ex. : Prier 10 minutes avant d'ouvrir mes e-mails" {{ prefill ? 'autofocus' }}>
             </div>
             <div class="ks-field">
                 <label class="ks-label" for="lv-plan">Le plan que cette action nourrit</label>
                 <select class="ks-input" id="lv-plan" name="plan" required x-model="plan">
                     <option value="">Choisir un plan…</option>
-                    {% for key, p in plans %}<option value="{{ key }}">{{ p.label }}</option>{% endfor %}
+                    {% for key, p in plans %}<option value="{{ key }}" {{ prefill and prefill.plan == key ? 'selected' }}>{{ p.label }}</option>{% endfor %}
                 </select>
             </div>
             {% for key, group in goals %}
@@ -328,12 +339,14 @@
                 <div class="ks-field">
                     <label class="ks-label lv-question" for="lv-willdo">Qu'est-ce que je vais faire ?</label>
                     <textarea class="ks-input" id="lv-willdo" name="willDo" rows="3" maxlength="4000">{{ book.willDo }}</textarea>
-                    <small><a href="{{ path('app_livres_show', {id: book.id, onglet: 'actions'}) }}#nouvelle-action">Transformer cela en action reliée à un plan</a></small>
+                    {# Lot 3 : la fiche est enregistrée, puis l'action s'ouvre avec cette phrase #}
+                    <div><button type="submit" name="puis" value="faire" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="arrow-right" aria-hidden="true" style="width: 14px; height: 14px;"></i> {{ t('livres.fiche.en_faire_action', 'En faire une action') }}</button></div>
                 </div>
                 <div class="ks-field">
                     <label class="ks-label lv-question" for="lv-passon">À qui vais-je le transmettre ?</label>
                     <textarea class="ks-input" id="lv-passon" name="passOn" rows="2" maxlength="4000">{{ book.passOn }}</textarea>
                     <small style="color: var(--fg-muted);">Transmettre fait partie de la méthode : une action « Plan de Transmission » peut naître ici.</small>
+                    <div><button type="submit" name="puis" value="transmettre" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="arrow-right" aria-hidden="true" style="width: 14px; height: 14px;"></i> {{ t('livres.fiche.action_transmission', 'En faire une action du Plan de Transmission') }}</button></div>
                 </div>
                 <div class="ks-field">
                     <label class="ks-label" for="lv-rating">Ma note</label>
@@ -354,6 +367,11 @@
                 <div class="lv-form__row">
                     <div class="ks-field"><label class="ks-label" for="lv-e-publisher">Éditeur</label><input class="ks-input" id="lv-e-publisher" name="publisher" maxlength="255" value="{{ book.publisher }}"></div>
                     <div class="ks-field"><label class="ks-label" for="lv-e-year">Année</label><input class="ks-input" id="lv-e-year" name="year" inputmode="numeric" maxlength="4" value="{{ book.year }}"></div>
+                </div>
+                <div class="ks-field">
+                    <label class="ks-label" for="lv-e-lent">{{ t('livres.pret.label', 'Prêté à (facultatif)') }}</label>
+                    <input class="ks-input" id="lv-e-lent" name="lentTo" maxlength="120" value="{{ book.lentTo }}" placeholder="{{ t('livres.pret.exemple', 'Ex. : Paul, ou la bibliothèque de l\'église') }}">
+                    <small style="color: var(--fg-muted);">{{ t('livres.pret.aide', 'Pour ne pas oublier où est votre livre papier. Videz la case quand il est rendu.') }}</small>
                 </div>
                 {% include 'livres/_shelves_picker.html.twig' with {allTags: allTags, selected: book.tags|map(tg => tg.name), suggestions: tagSuggestions} only %}
                 <div class="ks-field">

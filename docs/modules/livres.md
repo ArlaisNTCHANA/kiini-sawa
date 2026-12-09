@@ -33,6 +33,16 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
 - Ajout : un livre déjà présent (même ISBN, ou même titre et même auteur) n'est pas ajouté deux fois, on ouvre celui qui
   existe (`Library::duplicateOf`). La couverture vue dans les résultats (Open Library, `coverId`) est gardée quand la
   fiche de l'ISBN n'en donne pas.
+- Lot 3 (09/12/2026) :
+  - « Prêté à… » (`Book::lentTo`, `lentAt` posée quand le nom change) : champ dans « Informations », rappel en tête du
+    livre avec « Il m'a été rendu » (vide le champ), bandeau sur la couverture et ligne dans la bibliothèque. Privé.
+  - « En faire une action » depuis la fiche de fin de lecture : bouton `puis=faire` (« Qu'est-ce que je vais faire ? »)
+    ou `puis=transmettre` (« À qui vais-je le transmettre ? », Plan de Transmission choisi). La fiche est enregistrée,
+    puis l'onglet Actions s'ouvre avec la phrase (première ligne) déjà écrite (`?fiche=…`, `LivresController::prefill`).
+    Rien n'est créé sans « Ajouter » : le choix du plan reste à la personne.
+  - Fiche complète en PDF (`/mes-livres/{id}/fiche.pdf`, `templates/livres/fiche.pdf.twig`, `PdfFactory`) : couverture
+    (JPEG ou PNG ; une WebP est omise, Dompdf ne la lit pas), fiche de fin de lecture, citations et notes dans l'ordre
+    du livre, actions tirées. Seulement pour le propriétaire.
 - Décisions du fondateur (09/12/2026) : l'onglet garde le nom « Fiche du livre » ; un livre n'est relié à un plan que
   par une action (pas de choix de plan à l'ajout).
 - Partager sa lecture (09/12/2026), toujours livre par livre : avec le conjoint (`/mes-livres/{id}/partage-couple`,
@@ -58,7 +68,7 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
   couverture, résumé, statut (`TO_READ`, `READING`, `READ`, `PAUSED`), dates de lecture, note, fiche de fin de lecture,
   `pageCount` / `currentPage` / `progressAt` (suivi), `readingHabit` (rituel « Lire chaque jour », `SET NULL`),
   `sharedWithCouple` (« Nous lisons »), `notesForCouple` / `notesForPartner` (notes montrées, faux par défaut),
-  `nextUpAt` (« Prochain à lire »).
+  `nextUpAt` (« Prochain à lire »), `lentTo` / `lentAt` (« Prêté à… »).
 - `BookTag` (étiquettes de la personne, uniques par nom), table de liaison `book_tag_link`.
 - `BookNote` : `NOTE` ou `QUOTE`. Une citation fait au plus `BookNote::QUOTE_MAX` (1 000) caractères (droit
   d'auteur : un passage court, avec sa source). Aucune photo n'est gardée.
