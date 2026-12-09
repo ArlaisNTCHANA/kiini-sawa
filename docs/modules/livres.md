@@ -67,6 +67,17 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
   dans le Salon (conjoint), sur la page du Partenaire de Redevabilité (`/redevabilite/{token}`, engagement actif) et
   dans Partenaires. Ne plus partager le livre avec le conjoint remet ses notes en privé. `ReadingNews` envoie un mot
   sobre au début et à la fin du livre.
+- « Notre bibliothèque » (lot C, 10/12/2026), `/couple/bibliotheque` dans le cadre du couple
+  (`CoupleLibraryController`, service `CoupleLibrary`, `templates/couple/library.html.twig`) : les livres des deux
+  conjoints réunis. Chacun voit tous ses livres ; ceux de l'autre seulement s'il a choisi « Montrer toute ma
+  bibliothèque » (`Couple::libraryA/B`, éteint au départ ; une notification dans l'application la première fois),
+  sinon seulement ses livres partagés un par un. Un même livre (même ISBN, ou même titre et même auteur, sans accents
+  ni majuscules ; un livre sans auteur rejoint celui de même titre) n'apparaît qu'une fois, avec l'exemplaire de chacun
+  (statut, avancement, « Prêté à »). Filtres : Tous, Chez nous deux, En cours, Lus. « À lire ensemble »
+  (`Book::togetherAt`) : posé ou retiré par l'un ou l'autre, sur tous les exemplaires. Jamais les notes, citations ni
+  la fiche de fin de lecture ; le conjoint n'ouvre pas la fiche d'un livre qui n'est pas le sien. Réservé aux couples
+  dont les deux sont PRO (`CoupleService::canUse`). Liens : Mes livres (« Notre bibliothèque avec … ») et la
+  section « Nous lisons » du Salon. Tests : `tests/Livres/CoupleLibraryTest.php`.
 - `/mes-livres/ajouter` : recherche par titre ou ISBN (Google Books puis Open Library pour un titre ; Open Library
   puis Google Books pour un ISBN), ou saisie à la main.
 - `/mes-livres/{id}` : onglets Notes, Citations, Actions, Fiche du livre (informations, étiquettes, résumé, fiche de
@@ -83,7 +94,7 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
   couverture, résumé, statut (`TO_READ`, `READING`, `READ`, `PAUSED`), dates de lecture, note, fiche de fin de lecture,
   `pageCount` / `currentPage` / `progressAt` (suivi), `readingHabit` (rituel « Lire chaque jour », `SET NULL`),
   `sharedWithCouple` (« Nous lisons »), `notesForCouple` / `notesForPartner` (notes montrées, faux par défaut),
-  `nextUpAt` (« Prochain à lire »), `lentTo` / `lentAt` (« Prêté à… »).
+  `nextUpAt` (« Prochain à lire »), `lentTo` / `lentAt` (« Prêté à… »), `togetherAt` (« À lire ensemble »).
 - `BookTag` (étiquettes de la personne, uniques par nom), table de liaison `book_tag_link`.
 - `BookNote` : `NOTE` ou `QUOTE`. Une citation fait au plus `BookNote::QUOTE_MAX` (1 000) caractères (droit
   d'auteur : un passage court, avec sa source). Aucune photo n'est gardée.

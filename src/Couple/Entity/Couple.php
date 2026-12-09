@@ -52,6 +52,13 @@ class Couple
     #[ORM\Column]
     private bool $shareTestsB = true;
 
+    /** « Notre bibliothèque » (lot C, 10/12/2026) : chacun montre toute sa bibliothèque à l'autre, ou non (éteint au départ). */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $libraryA = false;
+
+    #[ORM\Column(options: ['default' => false])]
+    private bool $libraryB = false;
+
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
@@ -170,6 +177,16 @@ class Couple
     public function setSharesTests(User $user, bool $share): void
     {
         $user === $this->partnerA ? $this->shareTestsA = $share : $this->shareTestsB = $share;
+    }
+
+    public function sharesLibrary(User $user): bool
+    {
+        return $user === $this->partnerA ? $this->libraryA : ($user === $this->partnerB && $this->libraryB);
+    }
+
+    public function setSharesLibrary(User $user, bool $share): void
+    {
+        $user === $this->partnerA ? $this->libraryA = $share : $this->libraryB = $share;
     }
 
     /** @return CoupleItem[] */

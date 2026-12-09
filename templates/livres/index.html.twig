@@ -15,7 +15,8 @@
         lead: 'Les livres que vous lisez, vos notes, vos citations, et surtout ce que vous en faites : chaque lecture peut nourrir l\'un de vos six plans.'
     } %}
         {% block actions %}
-            <p style="margin-top: 1rem;"><a href="{{ path('app_livres_add') }}" class="ks-btn ks-btn--primary"><i data-lucide="plus" style="width: 16px; height: 16px;"></i> Ajouter un livre</a></p>
+            <p style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;"><a href="{{ path('app_livres_add') }}" class="ks-btn ks-btn--primary"><i data-lucide="plus" style="width: 16px; height: 16px;"></i> Ajouter un livre</a>
+                {% if spouse %}<a href="{{ path('app_couple_library') }}" class="ks-btn ks-btn--ghost"><i data-lucide="heart" style="width: 16px; height: 16px;" aria-hidden="true"></i> {{ t('livres.couple.notre_bibliotheque', 'Notre bibliothèque avec {prenom}', 'text', {prenom: spouse.displayName}) }}</a>{% endif %}</p>
         {% endblock %}
     {% endembed %}
 

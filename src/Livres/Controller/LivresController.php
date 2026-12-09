@@ -68,6 +68,7 @@ class LivresController extends AbstractController
             'statuses' => Book::STATUSES,
             'plans' => PlanCatalog::PLANS,
             'sorts' => BookRepository::SORTS,
+            'spouse' => $this->spouse($user),
         ]);
     }
 

@@ -1,0 +1,131 @@
+{% extends 'couple/_layout.html.twig' %}
+
+{% block title %}Notre bibliothèque · Sanctuaire du Couple{% endblock %}
+
+{#
+    « Notre bibliothèque » (lot C, 10/12/2026) : les livres des deux conjoints réunis, un même livre une seule fois avec
+    ses exemplaires. Chacun montre toute sa bibliothèque ou non (éteint au départ). Jamais les notes.
+    Contrôleur : App\Livres\Controller\CoupleLibraryController ; service : App\Livres\Service\CoupleLibrary.
+#}
+{% block body %}
+{% include 'couple/_styles.html.twig' %}
+{% include 'livres/_style.html.twig' %}
+<style>
+    .nb-switch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+    .nb-switch p { margin: 0; flex: 1 1 16rem; }
+    .nb-them { margin: .75rem 0 0; font-size: .88rem; color: var(--fg-muted); }
+    .nb-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.25rem 0 1rem; }
+    .nb-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: .85rem; }
+    .nb-book { display: flex; gap: .8rem; padding: .85rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card-bg); }
+    .nb-book .lv-cover { flex: 0 0 auto; width: 52px; height: 76px; border-radius: 5px; object-fit: cover; }
+    .nb-book__body { flex: 1; min-width: 0; }
+    .nb-book__title { font-family: var(--font-serif); font-weight: 600; margin: 0; line-height: 1.3; }
+    .nb-book__title a { color: inherit; text-decoration: none; }
+    .nb-book__author { font-size: .82rem; color: var(--fg-muted); margin: .1rem 0 0; }
+    .nb-copies { list-style: none; padding: 0; margin: .45rem 0 0; font-size: .82rem; }
+    .nb-copies li { margin-top: .15rem; }
+    .nb-copies strong { font-weight: 700; }
+    .nb-lent { color: var(--accent); }
+    .nb-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+    .nb-tag { font-size: .72rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: var(--gold-soft); color: var(--accent); }
+    .nb-together { margin-top: .5rem; }
+    .nb-together button { background: none; border: none; padding: 0; font: inherit; font-size: .82rem; font-weight: 600; color: var(--primary); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+</style>
+{% set token = csrf_token('couple') %}
+{% set them = partner.displayName %}
+
+<div class="cs-wrap cs-wrap--narrow">
+    <header class="cs-room-head">
+        <a href="{{ path('app_couple_salon') }}#nous-lisons" class="cs-room-head__back">
+            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> {{ t('couple.bibliotheque.retour', 'Le Salon') }}
+        </a>
+        <div><span class="cs-room-head__kicker"><i data-lucide="library-big" class="ks-ico" aria-hidden="true"></i> {{ t('couple.sanctuaire', 'Sanctuaire du Couple') }}</span></div>
+        <h1 class="ks-header__title cs-room-head__title">{{ t('couple.bibliotheque.titre', 'Notre bibliothèque') }}</h1>
+        <p class="cs-room-head__lead">{{ t('couple.bibliotheque.intro', 'Les livres de la maison, réunis : qui les a, qui les a lus, qui les lit. Pour ne pas acheter deux fois le même, et choisir ceux à lire ensemble. Vos notes restent privées.') }}</p>
+    </header>
+
+    {# Mon choix : montrer toute ma bibliothèque, ou seulement les livres partagés un par un #}
+    <section class="cs-card" id="partage">
+        <form method="post" action="{{ path('app_couple_library_share') }}" class="nb-switch">
+            <input type="hidden" name="_csrf_token" value="{{ token }}">
+            <input type="hidden" name="share" value="{{ iShare ? '0' : '1' }}">
+            {% if iShare %}
+                <p><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.bibliotheque.je_montre', '{prenom} voit toute votre bibliothèque : titres, statuts et « Prêté à ». Jamais vos notes.', 'text', {prenom: them}) }}</p>
+                <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('couple.bibliotheque.arreter', 'Ne plus la montrer') }}</button>
+            {% else %}
+                <p><i data-lucide="eye-off" class="ks-ico" aria-hidden="true"></i> {{ t('couple.bibliotheque.je_cache', '{prenom} ne voit que les livres que vous partagez un par un. Vous pouvez lui montrer toute votre bibliothèque (sans vos notes).', 'text', {prenom: them}) }}</p>
+                <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">{{ t('couple.bibliotheque.montrer', 'Montrer toute ma bibliothèque à {prenom}', 'text', {prenom: them}) }}</button>
+            {% endif %}
+        </form>
+        <p class="nb-them">{{ theyShare
+            ? t('couple.bibliotheque.elle_montre', '{prenom} vous montre toute sa bibliothèque.', 'text', {prenom: them})
+            : t('couple.bibliotheque.elle_cache', '{prenom} ne vous montre que les livres partagés un par un.', 'text', {prenom: them}) }}</p>
+    </section>
+
+    {% macro book_card(g, partner, token, view) %}
+        {% set first = g.copies|first %}
+        <article class="nb-book">
+            {% include 'livres/_cover.html.twig' with {book: g.cover ?? first} only %}
+            <div class="nb-book__body">
+                <p class="nb-book__title">
+                    {% set mineCopy = g.copies|filter(b => b.user == app.user)|first %}
+                    {% if mineCopy %}<a href="{{ path('app_livres_show', {id: mineCopy.id}) }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}
+                </p>
+                {% if g.author %}<p class="nb-book__author">{{ g.author }}</p>{% endif %}
+                <ul class="nb-copies">
+                    {% for b in g.copies %}
+                        <li><strong>{{ b.user == app.user ? t('couple.lisons.moi', 'Moi') : partner.displayName }}</strong> · {{ b.statusLabel|lower }}{% if b.status == 'READING' and b.progressPercent is not null %} ({{ b.progressPercent }} %){% endif %}{% if b.lentTo %} · <span class="nb-lent">{{ t('couple.bibliotheque.prete', 'prêté à {nom}', 'text', {nom: b.lentTo}) }}</span>{% endif %}</li>
+                    {% endfor %}
+                </ul>
+                {% if g.mine and g.theirs or g.together %}
+                    <div class="nb-tags">
+                        {% if g.mine and g.theirs %}<span class="nb-tag">{{ t('couple.bibliotheque.deux', 'Chez nous deux') }}</span>{% endif %}
+                        {% if g.together %}<span class="nb-tag">{{ t('couple.bibliotheque.ensemble', 'À lire ensemble') }}</span>{% endif %}
+                    </div>
+                {% endif %}
+                <form method="post" action="{{ path('app_couple_library_together', {id: first.id}) }}" class="nb-together">
+                    <input type="hidden" name="_csrf_token" value="{{ token }}">
+                    {% if view != 'tous' %}<input type="hidden" name="voir" value="{{ view }}">{% endif %}
+                    {% if g.together %}
+                        <input type="hidden" name="retirer" value="1">
+                        <button type="submit">{{ t('couple.bibliotheque.ensemble_retirer', 'Retirer de « À lire ensemble »') }}</button>
+                    {% else %}
+                        <button type="submit">{{ t('couple.bibliotheque.ensemble_ajouter', 'À lire ensemble') }}</button>
+                    {% endif %}
+                </form>
+            </div>
+        </article>
+    {% endmacro %}
+
+    {% if together is not empty %}
+        <section class="cs-card" id="ensemble">
+            <div class="cs-rule"><h2 style="margin: 0;"><i data-lucide="heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.bibliotheque.ensemble_titre', 'À lire ensemble') }}</h2></div>
+            <div class="nb-list" style="margin-top: .85rem;">
+                {% for g in together %}{{ _self.book_card(g, partner, token, view) }}{% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <section class="cs-card" id="livres">
+        <div class="cs-rule"><h2 style="margin: 0;"><i data-lucide="library-big" class="ks-ico" aria-hidden="true"></i> {{ t('couple.bibliotheque.tous_titre', 'Tous nos livres') }}</h2></div>
+        {% if counts.tous == 0 %}
+            <p class="cs-sub" style="margin-top: .75rem;">{{ t('couple.bibliotheque.vide', 'Aucun livre pour l\'instant. Ajoutez vos livres dans « Mes livres » : ils apparaîtront ici.') }}</p>
+            <a href="{{ path('app_livres_add') }}" class="ks-btn ks-btn--secondary ks-btn--sm">{{ t('couple.bibliotheque.ajouter', 'Ajouter un livre') }}</a>
+        {% else %}
+            <nav class="nb-filters" aria-label="{{ t('couple.bibliotheque.filtrer', 'Filtrer nos livres') }}">
+                <a href="{{ path('app_couple_library') }}#livres" class="lv-chip {{ view == 'tous' ? 'is-active' }}">{{ t('couple.bibliotheque.f_tous', 'Tous') }} <small>{{ counts.tous }}</small></a>
+                {% if counts.deux > 0 %}<a href="{{ path('app_couple_library', {voir: 'deux'}) }}#livres" class="lv-chip {{ view == 'deux' ? 'is-active' }}">{{ t('couple.bibliotheque.f_deux', 'Chez nous deux') }} <small>{{ counts.deux }}</small></a>{% endif %}
+                <a href="{{ path('app_couple_library', {voir: 'en-cours'}) }}#livres" class="lv-chip {{ view == 'en-cours' ? 'is-active' }}">{{ t('couple.bibliotheque.f_en_cours', 'En cours') }}</a>
+                <a href="{{ path('app_couple_library', {voir: 'lus'}) }}#livres" class="lv-chip {{ view == 'lus' ? 'is-active' }}">{{ t('couple.bibliotheque.f_lus', 'Lus') }}</a>
+            </nav>
+            {% if shelves is empty %}
+                <p class="cs-sub">{{ t('couple.bibliotheque.aucun_filtre', 'Aucun livre ici pour l\'instant.') }}</p>
+            {% else %}
+                <div class="nb-list">
+                    {% for g in shelves %}{{ _self.book_card(g, partner, token, view) }}{% endfor %}
+                </div>
+            {% endif %}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

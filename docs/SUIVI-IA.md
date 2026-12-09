@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Mes livres, lot C : « Notre bibliothèque » du couple — pas encore déployé
+
+- `/couple/bibliotheque` (cadre du couple, ouverte depuis « Nous lisons » du Salon et depuis Mes livres) :
+  `Livres\Controller\CoupleLibraryController`, `Livres\Service\CoupleLibrary`, `templates/couple/library.html.twig`.
+- Choix du fondateur : « Montrer toute ma bibliothèque » éteint au départ (`Couple::libraryA/B`) ; réservé aux couples
+  de deux PRO (ou Duo). Le conjoint voit titre, statut, avancement, « Prêté à » ; jamais les notes.
+- Un même livre une seule fois : même ISBN, ou même titre et auteur. **Piège trouvé à l'écran** : un exemplaire trouvé
+  par recherche a un ISBN, l'autre saisi à la main non ; grouper par ISBN seul les séparait. Regroupement par
+  union (ISBN ou titre + auteur sans accents) ; deux auteurs différents restent deux livres.
+- « À lire ensemble » (`Book::togetherAt`), posé par l'un ou l'autre sur tous les exemplaires.
+- Migration `Version20261209205332` (`book.together_at`, `couple.library_a/b`).
+- Tests : `tests/Livres/CoupleLibraryTest.php` (4). Vérifié dans le navigateur avec le couple d'essai local
+  (Esther et Samuel) : partage, regroupement, « À lire ensemble », au format téléphone.
+
 ## 10/12/2026 — Mes livres, lot B : sa propre photo comme couverture — déployé
 
 Demande du fondateur : remplacer une couverture introuvable par une photo du livre ou une image trouvée sur internet.

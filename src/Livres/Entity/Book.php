@@ -90,12 +90,17 @@ class Book
     #[ORM\Column(options: ['default' => false])]
     private bool $sharedWithCouple = false;
 
-    /** « Prêté à… » (lot 3, 09/12/2026) : à qui le livre papier est prêté, et depuis quand. Privé. */
+    /** « Prêté à… » (lot 3, 09/12/2026) : à qui le livre papier est prêté, et depuis quand. Vu aussi du conjoint quand la
+     * bibliothèque lui est montrée (« Notre bibliothèque », lot C). */
     #[ORM\Column(length: 120, nullable: true)]
     private ?string $lentTo = null;
 
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $lentAt = null;
+
+    /** « À lire ensemble » (lot C, 10/12/2026) : marqué par l'un ou l'autre conjoint dans « Notre bibliothèque ». */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $togetherAt = null;
 
     /** « Prochain à lire » (09/12/2026) : épinglé en tête de « À lire » (3 au plus), dans l'ordre où on l'a épinglé. */
     #[ORM\Column(nullable: true)]
@@ -392,6 +397,23 @@ class Book
     public function setNextUp(bool $next): static
     {
         $this->nextUpAt = $next && 'TO_READ' === $this->status ? ($this->nextUpAt ?? new \DateTimeImmutable()) : null;
+
+        return $this;
+    }
+
+    public function getTogetherAt(): ?\DateTimeImmutable
+    {
+        return $this->togetherAt;
+    }
+
+    public function isTogether(): bool
+    {
+        return null !== $this->togetherAt;
+    }
+
+    public function setTogether(bool $together): static
+    {
+        $this->togetherAt = $together ? ($this->togetherAt ?? new \DateTimeImmutable()) : null;
 
         return $this;
     }
