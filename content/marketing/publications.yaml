@@ -1,8 +1,9 @@
 # Admin › Marketing : la réserve d'idées à publier sur les réseaux sociaux (09/12/2026).
 #
-# Une idée = un sujet, décliné pour chaque réseau. L'ordre du fichier est l'ordre suggéré (une idée par jour).
+# Une idée = un sujet, décliné pour chaque réseau. L'ordre du fichier est l'ordre suggéré (une idée par jour) ;
+# 30 idées = un mois (mois 1 : idées 1 à 30, mois 2 : 31 à 60, ajouté le 09/12/2026). Ajouter un mois à la fin du fichier.
 # Règles (voir content/textes/marketing/message.md et docs/media/brief-lancement-media.md) :
-# - « quote » : une phrase du livre KIINI, MOT POUR MOT (vérifiée par tests/Marketing/MarketingLibraryTest.php) ;
+# - « quote » : une phrase du livre KIINI, MOT POUR MOT (vérifiée par tests/Marketing/MarketingTest.php) ;
 # - « verse » : la référence seulement ; le texte vient de la Bible du site (Louis Segond 1910) ;
 # - « {lien} » est remplacé par un lien suivi (source = réseau, contenu = identifiant de l'idée) ;
 # - « link » : la page d'arrivée (publique) ; Instagram et TikTok renvoient au lien de la bio ;
@@ -1494,3 +1495,1481 @@ ideas:
 
       APPEL (55-60 s)
       Ton Plan de Vie, gratuit. Lien en bio.
+
+  # ═══════════════════════════════ MOIS 2 (idées 31 à 60) ═══════════════════════════════
+
+  # ─────────────────────────────── Semaine 5 ───────────────────────────────
+
+  - id: kiini-le-noyau
+    theme: raison-d-etre
+    source: livre
+    title: KIINI, le noyau
+    link: /methode/comment-lire
+    quote: "KIINI est un mot swahili. Il signifie le noyau, le cœur, le centre d'une chose."
+    verse: "Proverbes 4:23"
+    facebook: |
+      Pourquoi « KIINI » ?
+
+      « KIINI est un mot swahili. Il signifie le noyau, le cœur, le centre d'une chose. »
+
+      Le livre KIINI, Bâtis la vie pour laquelle tu as été créé, part d'une conviction : une vie solide se construit depuis le centre. D'abord découvrir ce pour quoi Dieu t'a créé. Ensuite seulement, organiser autour : tes relations, ton travail, ton argent, ton temps, ce que tu laisseras.
+
+      Comme les cernes d'un arbre autour de son cœur.
+
+      La Bible dit : « Garde ton cœur plus que toute autre chose, Car de lui viennent les sources de la vie. » (Proverbes 4:23)
+
+      Les premières pages du livre se lisent gratuitement : {lien}
+    instagram: |
+      KIINI : un mot swahili. Le noyau, le cœur, le centre d'une chose.
+
+      Une vie solide se construit depuis le centre.
+
+      Les premières pages du livre sont gratuites : lien en bio.
+
+      #kiinisawa #foi #raisondetre #afrique #viechretienne
+    whatsapp: |
+      « Garde ton cœur plus que toute autre chose, Car de lui viennent les sources de la vie. » Proverbes 4:23
+
+      KIINI veut dire « le noyau » en swahili. Qu'est-ce qui est au centre de ta vie en ce moment ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu sais ce que veut dire KIINI ? »
+
+      TENSION (3-15 s)
+      On construit souvent sa vie par l'extérieur : le travail, l'image, les biens. Et le centre reste vide.
+
+      ENSEIGNEMENT (15-45 s)
+      KIINI est un mot swahili. Il signifie le noyau, le cœur, le centre d'une chose.
+      Un arbre grandit en cernes, autour de son cœur. Une vie aussi : d'abord ce pour quoi Dieu t'a créé, puis tout le reste autour.
+
+      ACTION (45-55 s)
+      Écris en un mot ce qui est au centre de ta vie aujourd'hui. Puis ce qui devrait y être.
+
+      APPEL (55-60 s)
+      Les premières pages du livre sont gratuites. Lien en bio.
+
+      À L'ÉCRAN : une coupe de tronc d'arbre, gros plan sur les cernes.
+
+  - id: coulisses-et-scene
+    theme: se-connaitre
+    source: livre
+    title: Tes coulisses, la scène des autres
+    link: /methode/danger-de-comparer
+    quote: "Comparer tes coulisses avec la scène des autres, c'est un combat perdu d'avance."
+    verse: "Jean 21:22"
+    facebook: |
+      Tu fais défiler les réseaux. Un mariage, une promotion, une maison, un voyage. Et toi, tu es là, avec tes factures et tes doutes.
+
+      Le livre KIINI le rappelle : tu n'as jamais accès à la réalité d'une vie, seulement à ce qu'on choisit d'en montrer.
+
+      « Comparer tes coulisses avec la scène des autres, c'est un combat perdu d'avance. »
+
+      Quand Pierre demande à Jésus ce qu'il adviendra d'un autre disciple, la réponse est ferme : « Si je veux qu'il demeure jusqu'à ce que je vienne, que t'importe ? Toi, suis-moi. » (Jean 21:22)
+
+      Dieu n'a pas fait de toi une copie, mais un original.
+
+      Le chapitre « Le danger de comparer » se lit gratuitement : {lien}
+    instagram: |
+      Tes coulisses. Leur scène. Le combat est perdu d'avance.
+
+      Dieu n'a pas fait de toi une copie, mais un original.
+
+      Le chapitre entier est gratuit : lien en bio.
+
+      #comparaison #identite #foi #reseauxsociaux #kiinisawa
+    whatsapp: |
+      « Jésus lui dit : Si je veux qu'il demeure jusqu'à ce que je vienne, que t'importe ? Toi, suis-moi. » Jean 21:22
+
+      Aujourd'hui, à qui te compares-tu ? Et que te demande Jésus, à toi ?
+
+      {lien}
+    video: |
+      ACCROCHE (0-3 s)
+      « Arrête de comparer tes coulisses à leur scène. »
+
+      TENSION (3-15 s)
+      Tu fais défiler : mariage, promotion, voyage. Et ta vie te paraît petite.
+
+      ENSEIGNEMENT (15-45 s)
+      Tu ne vois jamais la vie des autres. Tu vois ce qu'ils choisissent de montrer.
+      Pierre demande à Jésus : « Et lui ? » Réponse : « Que t'importe ? Toi, suis-moi. »
+      Dieu n'a pas fait de toi une copie, mais un original.
+
+      ACTION (45-55 s)
+      Cette semaine, coupe une heure de défilement. Mets-la dans ton propre chemin.
+
+      APPEL (55-60 s)
+      Le chapitre sur la comparaison est gratuit. Lien en bio.
+
+      À L'ÉCRAN : un téléphone qui défile, puis l'écran s'éteint.
+
+  - id: ne-peux-pas-t-empecher
+    theme: raison-d-etre
+    source: livre
+    title: Ce que tu ne peux pas t'empêcher de faire
+    link: /boussole
+    quote: "Ton but n'est pas ce que tu fais. C'est ce que tu ne peux pas t'empêcher de faire."
+    verse: "Jérémie 20:9"
+    facebook: |
+      Il y a des choses que tu fais parce qu'on te les demande. Et d'autres que tu fais même quand personne ne te les demande.
+
+      Tu organises tout, même en vacances. Tu écoutes tout le monde, même quand tu es fatigué ou fatiguée. Tu expliques, tu enseignes, tu répares, sans y penser.
+
+      Le livre KIINI le résume ainsi : « Ton but n'est pas ce que tu fais. C'est ce que tu ne peux pas t'empêcher de faire. »
+
+      Le prophète Jérémie le disait à sa manière : « Il y a dans mon cœur comme un feu dévorant Qui est renfermé dans mes os. Je m'efforce de le contenir, et je ne le puis. » (Jérémie 20:9)
+
+      Qu'est-ce que tu ne peux pas t'empêcher de faire ? Commence par faire le point, en 3 minutes : {lien}
+    instagram: |
+      Ce que tu fais même quand personne ne te le demande : c'est un indice.
+
+      Ton but n'est pas ce que tu fais. C'est ce que tu ne peux pas t'empêcher de faire.
+
+      Ma Boussole 360, gratuite : lien en bio.
+
+      #raisondetre #appel #jeremie #foi #kiinisawa
+    whatsapp: |
+      « Il y a dans mon cœur comme un feu dévorant Qui est renfermé dans mes os. Je m'efforce de le contenir, et je ne le puis. » (Jérémie 20:9, extrait)
+
+      Qu'est-ce que tu fais, même quand personne ne te le demande ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ton but, ce n'est pas ton métier. »
+
+      TENSION (3-15 s)
+      On cherche son but dans une fiche de poste. Et on passe à côté de ce qu'on fait partout, tout le temps.
+
+      ENSEIGNEMENT (15-45 s)
+      Ton but n'est pas ce que tu fais. C'est ce que tu ne peux pas t'empêcher de faire.
+      Jérémie : « un feu dévorant renfermé dans mes os… je m'efforce de le contenir, et je ne le puis ».
+
+      ACTION (45-55 s)
+      Complète : « Même en vacances, je ne peux pas m'empêcher de… »
+
+      APPEL (55-60 s)
+      Écris ta réponse en commentaire.
+
+  - id: sept-cercles
+    theme: vision
+    source: livre
+    title: Les sept cercles de ta vie
+    link: /inscription
+    quote: "Dieu au cœur, puis moi, ma famille, mes amis, la société, mon travail, mon ministère : les sept cercles de ma vie."
+    verse: "Matthieu 6:33"
+    slides:
+      - "Les sept cercles de ta vie. Lequel as-tu oublié ?"
+      - "Au centre : DIEU. La prière, la Parole, ton Église."
+      - "MOI : ton corps, tes émotions, ton repos."
+      - "FAMILLE et AMIS : ceux qui vivent avec toi, ceux que tu choisis."
+      - "SOCIÉTÉ : ton quartier, ton pays, ta place de citoyen."
+      - "TRAVAIL et MINISTÈRE : ton métier, et le service que tu rends."
+      - "Oublier un cercle une saison n'est pas une faute. Pendant des années, si. Ton Plan de Vie : kiinisawa.com"
+    facebook: |
+      L'erreur la plus courante quand on se fixe des objectifs ? Tout mettre sur le travail et l'argent, et laisser le reste à l'improvisation.
+
+      Le livre KIINI propose un contrôle simple : sept cercles, avec Dieu au centre.
+
+      « Dieu au cœur, puis moi, ma famille, mes amis, la société, mon travail, mon ministère : les sept cercles de ma vie. »
+
+      Tu n'as pas besoin d'un objectif pour chaque cercle. Mais passe tes objectifs devant chacun et demande-toi lequel est oublié. Oublier un cercle pendant une saison n'est pas une faute. L'oublier pendant des années, c'est le laisser se rappeler à toi, souvent au pire moment.
+
+      « Cherchez premièrement le royaume et la justice de Dieu ; et toutes ces choses vous seront données par-dessus. » (Matthieu 6:33)
+
+      Fais l'exercice dans ton Plan de Vie : {lien}
+    instagram: |
+      7 cercles. Lequel as-tu oublié ? Fais glisser.
+
+      Dis-le en commentaire, sans te juger.
+
+      #planDeVie #equilibre #priorites #foi #kiinisawa
+    whatsapp: |
+      « Cherchez premièrement le royaume et la justice de Dieu ; et toutes ces choses vous seront données par-dessus. » Matthieu 6:33
+
+      Dieu, moi, famille, amis, société, travail, ministère : quel cercle as-tu oublié ces derniers mois ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Un succès au travail peut cacher une faillite partout ailleurs. »
+
+      TENSION (3-15 s)
+      Tous tes objectifs parlent de carrière et d'argent. Et ta famille, ton corps, ta foi ?
+
+      ENSEIGNEMENT (15-45 s)
+      Sept cercles, avec Dieu au centre : Dieu, moi, famille, amis, société, travail, ministère.
+      Pas besoin d'un objectif partout. Mais un cercle oublié pendant des années finit par se rappeler à toi.
+
+      ACTION (45-55 s)
+      Dessine sept cercles. Colorie ceux qui ont reçu ton attention ce mois-ci.
+
+      APPEL (55-60 s)
+      Commente le cercle que tu as oublié.
+    youtube: |
+      TITRE
+      Les sept cercles de ta vie : l'exercice qui évite de tout miser sur le travail
+
+      PLAN (10 min)
+      1. Le piège : 90 % des objectifs sur le travail et l'argent
+      2. Les sept cercles du livre KIINI, avec Dieu au centre (Matthieu 6:33)
+      3. Un contrôle, pas une liste à remplir : passer ses objectifs devant chaque cercle
+      4. Une saison n'est pas une vie : ce qu'on peut laisser en pause, et pour combien de temps
+      5. Pourquoi les finances ne forment pas un cercle (elles font partie de ce qui t'est confié)
+      6. Exercice en direct : sept cercles, une couleur par cercle
+      7. Appel : poser ses objectifs dans son Plan de Vie
+
+      DESCRIPTION
+      Dieu, moi, famille, amis, société, travail, ministère : les sept cercles proposés par le livre KIINI pour vérifier qu'aucun domaine de ta vie n'est oublié.
+      Commencer ton Plan de Vie gratuitement : {lien}
+
+  - id: bible-gratuite
+    theme: application
+    source: application
+    title: La Bible, gratuite et sans compte
+    link: /bible
+    verse: "Psaume 119:105"
+    facebook: |
+      Tu cherches un verset, un chapitre, un passage pour méditer ? Sur kiinisawa.com, la Bible se lit gratuitement, sans créer de compte, sur téléphone comme sur ordinateur.
+
+      Tu peux chercher un mot, lire un livre entier ou suivre un plan de lecture.
+
+      « Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier. » (Psaume 119:105)
+
+      Ouvre-la ici : {lien}
+    instagram: |
+      La Bible, gratuite, sans compte, sur ton téléphone.
+
+      Lien en bio.
+
+      #bible #paroledeDieu #lecturebiblique #foi #kiinisawa
+    whatsapp: |
+      « Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier. » Psaume 119:105
+
+      La Bible se lit gratuitement ici, sans créer de compte : {lien}
+    video: |
+      ACCROCHE (0-3 s)
+      « Ta Bible tient dans ta poche. Sans publicité, sans compte. »
+
+      TENSION (3-15 s)
+      On ouvre le téléphone pour lire la Parole… et on finit sur autre chose.
+
+      ENSEIGNEMENT (15-45 s)
+      [Démonstration à l'écran] Sur kiinisawa.com/bible : chercher un mot, lire un chapitre, suivre un plan de lecture. Gratuit.
+      Psaume 119:105 : « Ta parole est une lampe à mes pieds. »
+
+      ACTION (45-55 s)
+      Mets la page en favori. Demain matin, ouvre-la avant tout le reste.
+
+      APPEL (55-60 s)
+      Lien en bio.
+
+  - id: talent-enterre
+    theme: intendance
+    source: livre
+    title: Le talent enterré
+    link: /inscription
+    quote: "Le problème n'est jamais d'avoir peu. Le problème est d'enterrer ce que l'on a reçu."
+    verse: "Matthieu 25:25"
+    slides:
+      - "Le serviteur qui a eu peur. Trois choses à remarquer."
+      - "1. Chacun a reçu quelque chose : personne n'a les mains vides."
+      - "2. Les quantités sont différentes, et le maître ne reproche à personne d'avoir moins."
+      - "3. Il ne condamne pas la petite quantité, mais le talent enterré."
+      - "Le problème n'est jamais d'avoir peu. Le problème est d'enterrer ce que l'on a reçu."
+      - "Qu'as-tu enterré ? Ton Plan de Vie, gratuit : kiinisawa.com"
+    facebook: |
+      Dans la parabole des talents, un serviteur reçoit cinq talents, un autre deux, un troisième un seul. Les deux premiers les font fructifier. Le troisième l'enterre.
+
+      Sa justification ? « j'ai eu peur, et je suis allé cacher ton talent dans la terre » (Matthieu 25:25)
+
+      Le livre KIINI remarque trois choses. Chacun a reçu quelque chose. Les quantités sont différentes, et le maître ne reproche à personne d'avoir moins. Il ne condamne pas la petite quantité, mais le talent enterré.
+
+      « Le problème n'est jamais d'avoir peu. Le problème est d'enterrer ce que l'on a reçu. »
+
+      Qu'as-tu enterré par peur ? Une idée, une voix, un savoir-faire ? Commence à le déterrer : {lien}
+    instagram: |
+      Tu as peu ? Ce n'est pas le problème.
+
+      Le problème est d'enterrer ce que l'on a reçu. Fais glisser.
+
+      #talents #parabole #peur #foi #kiinisawa
+    whatsapp: |
+      « j'ai eu peur, et je suis allé cacher ton talent dans la terre ; voici, prends ce qui est à toi. » Matthieu 25:25
+
+      Qu'est-ce que tu gardes enterré par peur ? Une petite étape pour le sortir, cette semaine ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Le serviteur n'a pas été puni parce qu'il avait peu. »
+
+      TENSION (3-15 s)
+      On se dit : « Moi, je n'ai pas grand-chose à apporter. » Alors on ne fait rien.
+
+      ENSEIGNEMENT (15-45 s)
+      Cinq talents, deux talents, un talent. Le troisième a eu peur et il l'a enterré.
+      Le maître ne condamne pas la petite quantité. Il condamne le talent enterré.
+      Le problème n'est jamais d'avoir peu. Le problème est d'enterrer ce que l'on a reçu.
+
+      ACTION (45-55 s)
+      Nomme une chose que tu as enterrée par peur. Fais un premier petit pas cette semaine.
+
+      APPEL (55-60 s)
+      Commente « DÉTERRER » si tu t'y engages.
+
+  - id: honorer-ce-qui-a-precede
+    theme: vision
+    source: livre
+    title: Honore ce qui a précédé, sans t'y installer
+    link: /methode
+    quote: "Honore ce qui a précédé, sans t'y installer."
+    verse: "Ésaïe 43:18-19"
+    facebook: |
+      Une saison peut avoir été bonne, et arriver pourtant à son terme.
+
+      Un poste, un ministère, une ville, une manière de faire. On y a été heureux, utile, reconnu. Et pourtant, quelque chose en nous sait que c'est fini.
+
+      Le livre KIINI propose une attitude : « Honore ce qui a précédé, sans t'y installer. » Remercier Dieu pour ce qui a été, sans s'accrocher à ce qui n'est plus.
+
+      La Bible dit : « Ne pensez plus aux événements passés, Et ne considérez plus ce qui est ancien. Voici, je vais faire une chose nouvelle… » (Ésaïe 43:18-19)
+
+      Quelle saison es-tu en train de quitter ? Le début du livre se lit gratuitement : {lien}
+    instagram: |
+      Merci pour ce qui a été. Place à ce qui vient.
+
+      Honore ce qui a précédé, sans t'y installer.
+
+      #transition #saisons #esaie #foi #kiinisawa
+    whatsapp: |
+      « Ne pensez plus aux événements passés, Et ne considérez plus ce qui est ancien. Voici, je vais faire une chose nouvelle… » (Ésaïe 43:18-19, extrait)
+
+      Écris trois mercis pour la saison qui s'achève. Puis une attente pour celle qui commence.
+    video: |
+      ACCROCHE (0-3 s)
+      « Une bonne saison peut aussi se terminer. »
+
+      TENSION (3-15 s)
+      Tu as aimé ce poste, ce groupe, cette ville. Et tu sens que c'est fini. Alors tu t'accroches.
+
+      ENSEIGNEMENT (15-45 s)
+      Honore ce qui a précédé, sans t'y installer.
+      Ésaïe 43 : « Ne pensez plus aux événements passés… Voici, je vais faire une chose nouvelle. »
+
+      ACTION (45-55 s)
+      Écris trois mercis pour la saison passée. Puis une chose que tu laisses derrière toi.
+
+      APPEL (55-60 s)
+      Partage à quelqu'un qui change de saison.
+
+  # ─────────────────────────────── Semaine 6 ───────────────────────────────
+
+  - id: preparation
+    theme: vision
+    source: livre
+    title: Les quatre saisons d'une vie
+    link: /methode
+    quote: "L'accomplissement ne vient pas en saison de préparation. Mais il ne vient jamais sans elle."
+    verse: "Galates 6:9"
+    slides:
+      - "Les quatre saisons d'une vie. Aucune n'est inférieure aux autres."
+      - "PRÉPARATION : travailler avec fidélité, bâtir les fondations. Piège : se décourager."
+      - "PROGRESSION : entretenir, protéger, rester constant. Piège : se disperser."
+      - "ACCOMPLISSEMENT : célébrer, rendre grâce, partager. Piège : s'attribuer la gloire."
+      - "REPOS : se reposer, épurer, préparer la suite. Piège : confondre repos et échec."
+      - "L'accomplissement ne vient pas en saison de préparation. Mais il ne vient jamais sans elle."
+    facebook: |
+      Tu travailles dans l'ombre depuis longtemps et rien ne semble bouger ? Tu es peut-être en saison de préparation.
+
+      Le livre KIINI décrit quatre saisons d'une vie : préparation, progression, accomplissement, repos. Aucune n'est inférieure aux autres. Chacune a son travail, et son piège.
+
+      Joseph a attendu en prison avant l'Égypte. David s'est préparé des années dans les champs avant de régner. Moïse a passé de longues années au désert : non une punition, mais un temps de préparation.
+
+      « L'accomplissement ne vient pas en saison de préparation. Mais il ne vient jamais sans elle. »
+
+      « Ne nous lassons pas de faire le bien ; car nous moissonnerons au temps convenable, si nous ne nous relâchons pas. » (Galates 6:9)
+
+      Le début du livre se lit gratuitement : {lien}
+    instagram: |
+      Préparation, progression, accomplissement, repos. Dans quelle saison es-tu ? Fais glisser.
+
+      #saisons #patience #galates #foi #kiinisawa
+    whatsapp: |
+      « Ne nous lassons pas de faire le bien ; car nous moissonnerons au temps convenable, si nous ne nous relâchons pas. » Galates 6:9
+
+      Si tu es en saison de préparation : continue. Rien n'est perdu.
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu ne vois pas de résultat ? Tu es peut-être exactement là où il faut. »
+
+      TENSION (3-15 s)
+      Tu bosses, tu te formes, tu sers. Et rien ne décolle.
+
+      ENSEIGNEMENT (15-45 s)
+      Quatre saisons : préparation, progression, accomplissement, repos. Chacune a son travail.
+      David dans les champs, Moïse au désert, Joseph en prison : des années de préparation.
+      L'accomplissement ne vient pas en saison de préparation. Mais il ne vient jamais sans elle.
+
+      ACTION (45-55 s)
+      Nomme ta saison, et le travail qu'elle te demande cette semaine.
+
+      APPEL (55-60 s)
+      Dis ta saison en commentaire.
+    youtube: |
+      TITRE
+      Les quatre saisons d'une vie : pourquoi tu ne vois pas encore de résultat
+
+      PLAN (10 à 12 min)
+      1. Compter ses jours (Psaume 90:12)
+      2. Le tableau des quatre saisons : ce qui s'y passe, le travail, le piège
+      3. David, Moïse, Joseph : la préparation n'est pas une punition
+      4. Galates 6:9 : moissonner au temps convenable
+      5. Honorer ce qui a précédé, sans s'y installer : traverser les transitions
+      6. Exercice : nommer sa saison et choisir son thème
+      7. Appel : lire gratuitement le début du livre KIINI
+
+      DESCRIPTION
+      Préparation, progression, accomplissement, repos : les quatre saisons d'une vie selon le livre KIINI, Bâtis la vie pour laquelle tu as été créé.
+      Le début du livre se lit gratuitement : {lien}
+
+  - id: trois-temoins
+    theme: se-connaitre
+    source: livre
+    title: Les trois témoins
+    link: /inscription
+    quote: "Celui qui a des preuves n'a plus besoin de se convaincre : il sait."
+    verse: "2 Corinthiens 13:1"
+    slides:
+      - "« Je suis un leader. » Vraiment ? Il te faut trois témoins."
+      - "1. LA PREUVE PERSONNELLE : un acte concret que tu as posé."
+      - "2. LE RÉSULTAT D'UN OUTIL : un test ou une mesure sérieuse."
+      - "3. LE TÉMOIGNAGE EXTÉRIEUR : ce que les autres ont vu."
+      - "Ils concordent : ta conviction est solide. Ils se contredisent : tu as trouvé un angle mort."
+      - "Celui qui a des preuves n'a plus besoin de se convaincre : il sait."
+    facebook: |
+      Tu peux te répéter chaque matin « je sais m'organiser ». Sans preuves, ton esprit continuera de douter.
+
+      La Bible pose un principe : « Toute affaire se réglera sur la déclaration de deux ou de trois témoins. » (2 Corinthiens 13:1)
+
+      Le livre KIINI l'applique à ce que tu crois de toi-même. Trois témoins : une preuve personnelle (un acte que tu as posé), le résultat d'un outil (un test sérieux), un témoignage extérieur (ce que les autres ont vu).
+
+      Quand ils concordent, ta conviction devient solide. Quand ils se contredisent, tu as découvert quelque chose de précieux : un angle mort.
+
+      « Celui qui a des preuves n'a plus besoin de se convaincre : il sait. »
+
+      Les tests de l'application t'apportent le deuxième témoin : {lien}
+    instagram: |
+      Une affirmation sans preuve reste une pensée positive.
+
+      Trois témoins pour savoir qui tu es. Fais glisser.
+
+      #connaissancedesoi #tests #foi #croissance #kiinisawa
+    whatsapp: |
+      « Toute affaire se réglera sur la déclaration de deux ou de trois témoins. » (2 Corinthiens 13:1, extrait)
+
+      Une qualité que tu crois avoir : quel acte récent la prouve ? Qui pourrait la confirmer ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Te répéter que tu es un leader ne suffit pas. »
+
+      TENSION (3-15 s)
+      Les affirmations positives, c'est bien. Mais ton esprit continue de douter.
+
+      ENSEIGNEMENT (15-45 s)
+      Trois témoins : une preuve personnelle, le résultat d'un test sérieux, le regard des autres.
+      Ils concordent : ta conviction est solide. Ils se contredisent : tu as trouvé un angle mort.
+      Celui qui a des preuves n'a plus besoin de se convaincre : il sait.
+
+      ACTION (45-55 s)
+      Choisis une qualité. Trouve un fait des trente derniers jours qui la montre.
+
+      APPEL (55-60 s)
+      Les tests sont dans l'application. Lien en bio.
+
+  - id: choisir-et-s-engager
+    theme: discipline
+    source: academie
+    title: Choisir ouvre la porte, s'engager mène au bout
+    link: /inscription
+    verse: "Luc 9:62"
+    facebook: |
+      Tu as déjà dit oui avec enthousiasme… puis lâché au premier obstacle ?
+
+      Choisir, c'est ouvrir une porte. S'engager, c'est franchir le seuil et marcher jusqu'à la destination.
+
+      Le parcours « Choix et engagement » de l'Académie KIINI SAWA t'aide à faire les deux : retrouver la puissance de tes choix quotidiens, même quand tes débuts ne dépendaient pas de toi, puis bâtir un engagement capable de traverser la friction, les émotions et le temps.
+
+      Jésus dit : « Quiconque met la main à la charrue, et regarde en arrière, n'est pas propre au royaume de Dieu. » (Luc 9:62)
+
+      Le parcours fait partie de l'offre PRO, que tu peux essayer 14 jours sans carte : {lien}
+    instagram: |
+      Choisir ouvre la porte. S'engager mène au bout.
+
+      Parcours « Choix et engagement » dans l'Académie : lien en bio.
+
+      #engagement #perseverance #choix #foi #kiinisawa
+    whatsapp: |
+      « Quiconque met la main à la charrue, et regarde en arrière, n'est pas propre au royaume de Dieu. » (Luc 9:62)
+
+      Quel engagement as-tu pris, que tu es tenté ou tentée d'abandonner ? Quelle est la prochaine petite étape ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Dire oui, c'est facile. Tenir, c'est autre chose. »
+
+      TENSION (3-15 s)
+      Tu commences fort : le projet, le régime, le groupe de prière. Puis la friction arrive.
+
+      ENSEIGNEMENT (15-45 s)
+      Choisir ouvre la porte. S'engager mène au bout.
+      Jésus : « Quiconque met la main à la charrue, et regarde en arrière… »
+      Un engagement solide traverse trois épreuves : la friction, les émotions, le temps.
+
+      ACTION (45-55 s)
+      Écris un engagement en cours. Et la prochaine étape, même minuscule.
+
+      APPEL (55-60 s)
+      Parcours « Choix et engagement » dans l'application. Lien en bio.
+
+  - id: colombe-et-serpent
+    theme: croissance
+    source: livre
+    title: La colombe et le serpent
+    link: /methode
+    quote: "Garde la bonté de la colombe. Ajoute-lui la prudence du serpent. Et demande à la sagesse d'être ta conseillère."
+    verse: "Matthieu 10:16"
+    facebook: |
+      Être bon ne veut pas dire être naïf.
+
+      Jésus a dit à ses disciples : « Voici, je vous envoie comme des brebis au milieu des loups. Soyez donc prudents comme les serpents, et simples comme les colombes. » (Matthieu 10:16)
+
+      Beaucoup de croyants ont la simplicité de la colombe. Moins nombreux sont ceux qui y ajoutent la prudence du serpent : vérifier, poser des limites, réfléchir avant de signer, demander conseil.
+
+      Le livre KIINI le résume : « Garde la bonté de la colombe. Ajoute-lui la prudence du serpent. Et demande à la sagesse d'être ta conseillère. »
+
+      Et toi : plutôt colombe, ou plutôt serpent ? Que te manque-t-il ?
+    instagram: |
+      Bon, oui. Naïf, non.
+
+      Garde la bonté de la colombe. Ajoute-lui la prudence du serpent.
+
+      #sagesse #discernement #matthieu10 #foi #kiinisawa
+    whatsapp: |
+      « Voici, je vous envoie comme des brebis au milieu des loups. Soyez donc prudents comme les serpents, et simples comme les colombes. » Matthieu 10:16
+
+      Dans quelle situation as-tu besoin d'un peu plus de prudence cette semaine ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Jésus t'a demandé d'être prudent comme un serpent. »
+
+      TENSION (3-15 s)
+      Tu prêtes, tu signes, tu fais confiance. Et tu te fais avoir. Encore.
+
+      ENSEIGNEMENT (15-45 s)
+      Matthieu 10:16 : « prudents comme les serpents, et simples comme les colombes ».
+      Garde la bonté de la colombe. Ajoute-lui la prudence du serpent. Et demande à la sagesse d'être ta conseillère.
+
+      ACTION (45-55 s)
+      Avant ta prochaine grande décision : dors une nuit dessus, et demande l'avis d'une personne sage.
+
+      APPEL (55-60 s)
+      Commente : colombe ou serpent ?
+
+  - id: dire-non
+    theme: hygiene
+    source: academie
+    title: La liberté de dire non
+    link: /inscription
+    verse: "Matthieu 5:37"
+    facebook: |
+      Tu dis oui à tout. Au travail, à l'église, à la famille. Puis tu t'épuises, tu deviens amer ou amère, et tu finis par lâcher… tout à la fois.
+
+      Dire non est difficile : peur de décevoir, de perdre sa place, de paraître manquer de foi. Pourtant, un non bien dit protège ton oui.
+
+      Jésus le dit simplement : « Que votre parole soit oui, oui, non, non ; ce qu'on y ajoute vient du malin. » (Matthieu 5:37)
+
+      Le parcours « Sous pression » de l'Académie KIINI SAWA consacre ses dernières séances à cela : dire non avec grâce et fermeté, sans culpabilité et sans dureté.
+
+      Le parcours fait partie de l'offre PRO, que tu peux essayer 14 jours sans carte : {lien}
+    instagram: |
+      Un non bien dit protège ton oui.
+
+      Dire non avec grâce et fermeté : parcours « Sous pression », lien en bio.
+
+      #direnon #limites #santementale #foi #kiinisawa
+    whatsapp: |
+      « Que votre parole soit oui, oui, non, non ; ce qu'on y ajoute vient du malin. » Matthieu 5:37
+
+      À quoi as-tu besoin de dire non cette semaine, pour pouvoir dire oui à l'essentiel ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ton oui ne vaut rien si tu ne sais pas dire non. »
+
+      TENSION (3-15 s)
+      Oui au patron, oui au pasteur, oui à la famille. Et un jour, tu n'as plus rien à donner.
+
+      ENSEIGNEMENT (15-45 s)
+      Jésus : « Que votre parole soit oui, oui, non, non. »
+      Un non clair, dit avec douceur, protège ce à quoi Dieu t'a appelé.
+      Une phrase simple : « Merci d'avoir pensé à moi. Cette fois, je ne peux pas. »
+
+      ACTION (45-55 s)
+      Repère une demande à laquelle tu dois dire non. Prépare ta phrase.
+
+      APPEL (55-60 s)
+      Parcours « Sous pression » dans l'application. Lien en bio.
+
+  - id: systeme-et-volonte
+    theme: discipline
+    source: livre
+    title: Le système bat la volonté
+    link: /inscription
+    quote: "Le système bat la volonté. Celui qui maîtrise ses vingt-quatre heures bâtit ses vingt-quatre prochaines années."
+    verse: "Philippiens 2:13"
+    facebook: |
+      Tu comptes sur ta motivation pour prier, lire ou faire du sport après une journée épuisante ? Le plus souvent, tu échoueras. Ce n'est pas un défaut de foi : c'est la fatigue.
+
+      Le livre KIINI compare la volonté à la batterie d'un téléphone : elle se décharge au fil de la journée. Le système prend le relais quand la volonté fait défaut. Une habitude, c'est une décision que tu n'as plus besoin de reprendre chaque jour.
+
+      Et vouloir ne dépend pas que de toi : « car c'est Dieu qui produit en vous le vouloir et le faire, selon son bon plaisir. » (Philippiens 2:13). Le système ne remplace pas la grâce : il lui fait de la place.
+
+      « Le système bat la volonté. Celui qui maîtrise ses vingt-quatre heures bâtit ses vingt-quatre prochaines années. »
+
+      Dans l'application, rituels et agenda forment ce système : {lien}
+    instagram: |
+      Ta volonté est une batterie. Elle se décharge.
+
+      Le système bat la volonté.
+
+      Rituels et agenda dans l'application : lien en bio.
+
+      #habitudes #discipline #rituels #foi #kiinisawa
+    whatsapp: |
+      « car c'est Dieu qui produit en vous le vouloir et le faire, selon son bon plaisir. » Philippiens 2:13
+
+      Quelle bonne décision pourrais-tu transformer en habitude, pour ne plus avoir à la reprendre chaque jour ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Arrête de compter sur ta motivation. »
+
+      TENSION (3-15 s)
+      Le soir, après le travail, tu voulais prier, lire, marcher. Et tu n'as rien fait. Encore.
+
+      ENSEIGNEMENT (15-45 s)
+      La volonté, c'est une batterie : elle se vide dans la journée.
+      Une habitude, c'est une décision que tu n'as plus besoin de reprendre chaque jour.
+      Le système bat la volonté.
+
+      ACTION (45-55 s)
+      Place ton action la plus importante le matin, avant que la batterie ne se vide.
+
+      APPEL (55-60 s)
+      Tes rituels dans l'application. Lien en bio.
+    youtube: |
+      TITRE
+      Pourquoi ta volonté ne suffit pas (et ce qui marche à la place)
+
+      PLAN (10 à 12 min)
+      1. La faillite de la volonté : la batterie du téléphone
+      2. Philippiens 2:13 : le système ne remplace pas la grâce, il lui fait de la place
+      3. Les quatre éléments de l'enracinement : intention, ancre, facilitateur, bénéfice
+      4. La loi de l'action minimale : commencer ridiculement petit
+      5. L'Organisateur : protéger ses heures
+      6. Démonstration : créer un rituel dans l'application (compte d'essai)
+      7. Appel : commencer gratuitement
+
+      DESCRIPTION
+      Le système bat la volonté : ce que propose le livre KIINI, Bâtis la vie pour laquelle tu as été créé, pour tenir ses bonnes résolutions.
+      Commencer gratuitement : {lien}
+
+  # ─────────────────────────────── Semaine 7 ───────────────────────────────
+
+  - id: action-minimale
+    theme: discipline
+    source: livre
+    title: Commence ridiculement petit
+    link: /inscription
+    quote: "Commence si petit qu'il serait ridicule de ne pas le faire."
+    verse: "Zacharie 4:10"
+    slides:
+      - "Enraciner une habitude en 4 éléments."
+      - "L'INTENTION : quelle habitude, et pourquoi ?"
+      - "L'ANCRE : « Après avoir posé ma tasse de café, j'ouvre ma Bible. »"
+      - "LE FACILITATEUR : laisser la Bible ouverte sur la table la veille."
+      - "LE BÉNÉFICE : cocher le jour, noter le verset qui m'a parlé."
+      - "Et surtout : commence si petit qu'il serait ridicule de ne pas le faire."
+    facebook: |
+      « Je vais courir une heure tous les matins. » Trois jours plus tard, tout s'arrête.
+
+      Le livre KIINI propose l'inverse : « Commence si petit qu'il serait ridicule de ne pas le faire. » Mettre tes chaussures et sortir sur le pas de ta porte. Lire un seul verset. Prier une minute. Si tu fais l'action minimale, tu as gagné la journée. L'élan fera souvent le reste.
+
+      La Bible parle de ceux qui « méprisaient le jour des faibles commencements » (Zacharie 4:10). Ne méprise pas le tien.
+
+      Choisis ton premier rituel dans l'application, gratuitement : {lien}
+    instagram: |
+      Une minute de prière. Un verset. Un pas dehors.
+
+      Commence si petit qu'il serait ridicule de ne pas le faire. Fais glisser.
+
+      #habitudes #petitspas #rituels #foi #kiinisawa
+    whatsapp: |
+      « Car ceux qui méprisaient le jour des faibles commencements se réjouiront… » (Zacharie 4:10, extrait)
+
+      Quelle est la version la plus petite possible de la bonne habitude que tu repousses ? Fais-la aujourd'hui.
+    video: |
+      ACCROCHE (0-3 s)
+      « Prie une minute. Pas une heure. Une minute. »
+
+      TENSION (3-15 s)
+      Tu vises trop grand dès le premier jour. Et tu abandonnes au troisième.
+
+      ENSEIGNEMENT (15-45 s)
+      Commence si petit qu'il serait ridicule de ne pas le faire.
+      Et accroche-le à quelque chose que tu fais déjà : « Après mon café, j'ouvre ma Bible. »
+      L'action minimale gagne la journée. L'élan fait le reste.
+
+      ACTION (45-55 s)
+      Écris ta phrase : « Après avoir…, je vais… »
+
+      APPEL (55-60 s)
+      Ton premier rituel, gratuit. Lien en bio.
+
+  - id: productivite-fecondite
+    theme: hygiene
+    source: academie
+    title: De la productivité à la fécondité
+    link: /inscription
+    verse: "Jean 15:5"
+    facebook: |
+      On t'a appris à produire comme on fait tourner une usine : plus vite, plus longtemps, avec moins. Et ton sommeil, ton repos, tes relations en paient le prix.
+
+      Le parcours « De la productivité à la fécondité » de l'Académie KIINI SAWA propose un autre modèle : celui du vivant. Une graine, une racine, une saison, une taille. Accomplir plus, sans s'épuiser.
+
+      Jésus le dit : « Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire. » (Jean 15:5)
+
+      Le parcours fait partie de l'offre PRO, que tu peux essayer 14 jours sans carte : {lien}
+    instagram: |
+      Tu n'es pas une usine. Tu es une vigne.
+
+      Parcours « De la productivité à la fécondité » : lien en bio.
+
+      #productivite #repos #fecondite #foi #kiinisawa
+    whatsapp: |
+      « Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire. » Jean 15:5
+
+      Qu'est-ce que tu pourrais tailler cette semaine pour porter plus de fruit ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu n'es pas une machine. »
+
+      TENSION (3-15 s)
+      Plus vite, plus longtemps, avec moins. Et un jour, le corps dit stop.
+
+      ENSEIGNEMENT (15-45 s)
+      L'usine produit. Le vivant porte du fruit.
+      Jésus ne dit pas « soyez productifs ». Il dit : « Celui qui demeure en moi porte beaucoup de fruit. »
+      Une vigne a besoin de racines, de saisons… et d'être taillée.
+
+      ACTION (45-55 s)
+      Choisis une chose à tailler cette semaine : une réunion, une appli, un engagement de trop.
+
+      APPEL (55-60 s)
+      Le parcours est dans l'application. Lien en bio.
+
+  - id: corps-ame-esprit
+    theme: hygiene
+    source: livre
+    title: Corps, âme, esprit
+    link: /inscription
+    quote: "Corps, âme, esprit : prends soin de l'instrument de ton appel."
+    verse: "1 Thessaloniciens 5:23"
+    slides:
+      - "Ton corps, ton âme, ton esprit : l'instrument de ton appel."
+      - "LE CORPS : sommeil, mouvement, alimentation, prévention."
+      - "L'ÂME : repérer son stress, du silence, des relations qui nourrissent, du vrai repos."
+      - "L'ESPRIT : prière, Parole, communauté, sabbat."
+      - "Demander de l'aide fait partie de la sagesse."
+      - "Corps, âme, esprit : prends soin de l'instrument de ton appel."
+    facebook: |
+      Tu veux accomplir ce que Dieu t'a confié ? Alors prends soin de l'instrument.
+
+      Le livre KIINI regarde la santé en trois dimensions. Le corps, temple du Saint-Esprit : sommeil, mouvement, alimentation, prévention. L'âme, la santé mentale et émotionnelle, encore trop souvent taboue dans nos milieux. L'esprit, la source : prière, Parole, communauté, repos.
+
+      La Bible les tient ensemble : « que tout votre être, l'esprit, l'âme et le corps, soit conservé irrépréhensible… » (1 Thessaloniciens 5:23)
+
+      « Corps, âme, esprit : prends soin de l'instrument de ton appel. »
+
+      Et si tu traverses une période sombre qui dure, parles-en à un responsable spirituel de confiance et consulte un professionnel de santé. Demander de l'aide fait partie de la sagesse.
+
+      Ton Plan d'Hygiène de vie : {lien}
+    instagram: |
+      Prendre soin de ton âme est un acte de foi, pas de faiblesse.
+
+      Corps, âme, esprit. Fais glisser.
+
+      #santementale #santé #foi #equilibre #kiinisawa
+    whatsapp: |
+      « Que le Dieu de paix vous sanctifie lui-même tout entiers, et que tout votre être, l'esprit, l'âme et le corps, soit conservé irrépréhensible… » (1 Thessaloniciens 5:23, extrait)
+
+      Corps, âme, esprit : lequel des trois a le plus besoin de toi cette semaine ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ta santé mentale aussi, c'est spirituel. »
+
+      TENSION (3-15 s)
+      On prie pour tout. Mais on ne dort pas, on ne bouge pas, et on garde tout pour soi.
+
+      ENSEIGNEMENT (15-45 s)
+      Trois dimensions : le corps, le temple. L'âme, tes émotions. L'esprit, la source.
+      1 Thessaloniciens 5:23 : « l'esprit, l'âme et le corps ».
+      Prendre soin de ton âme est un acte de foi, pas de faiblesse.
+
+      ACTION (45-55 s)
+      Choisis une seule action cette semaine, dans la dimension la plus négligée.
+
+      APPEL (55-60 s)
+      Partage à quelqu'un qui porte trop.
+
+      ATTENTION : en réponse aux commentaires de détresse, orienter vers une aide professionnelle ou les urgences.
+
+  - id: feedback-nourricier
+    theme: croissance
+    source: livre
+    title: Le feedback nourricier
+    link: /inscription
+    quote: "Celui qui t'aime assez pour te dire une vérité difficile te fait un cadeau."
+    verse: "Proverbes 27:6"
+    facebook: |
+      Quand quelqu'un te fait une remarque, ta première réaction est de te justifier ?
+
+      Le livre KIINI propose de voir le retour des autres autrement : le feedback nourricier, une ressource gratuite qu'on t'offre pour voir tes angles morts.
+
+      « Les blessures d'un ami prouvent sa fidélité, Mais les baisers d'un ennemi sont trompeurs. » (Proverbes 27:6)
+
+      « Celui qui t'aime assez pour te dire une vérité difficile te fait un cadeau. »
+
+      Trois apprentissages : recevoir (ne te justifie pas, dis merci), filtrer (garde ce qui nourrit ton but), demander (pose des questions précises).
+
+      Dans l'application, tu peux demander un feedback à tes proches : {lien}
+    instagram: |
+      Une vérité difficile, dite par quelqu'un qui t'aime, est un cadeau.
+
+      Recevoir. Filtrer. Demander.
+
+      #feedback #humilite #croissance #proverbes #kiinisawa
+    whatsapp: |
+      « Les blessures d'un ami prouvent sa fidélité, Mais les baisers d'un ennemi sont trompeurs. » Proverbes 27:6
+
+      À qui pourrais-tu demander cette semaine : « Qu'est-ce que je pourrais faire mieux ? »
+    video: |
+      ACCROCHE (0-3 s)
+      « La personne qui te critique t'aime peut-être plus que celle qui t'applaudit. »
+
+      TENSION (3-15 s)
+      Une remarque, et tu te braques. Tu te justifies. Tu rumines toute la soirée.
+
+      ENSEIGNEMENT (15-45 s)
+      Proverbes 27:6 : « Les blessures d'un ami prouvent sa fidélité. »
+      Trois réflexes : recevoir sans te justifier, filtrer ce qui nourrit ton but, demander des retours précis.
+
+      ACTION (45-55 s)
+      Envoie à une personne de confiance : « Une chose que je pourrais améliorer ? » Réponds seulement : merci.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+  - id: le-temps-confie
+    theme: intendance
+    source: livre
+    title: Où vont réellement tes heures ?
+    link: /inscription
+    quote: "Où vont réellement mes heures, et quelle porte ouverte risque de se refermer ?"
+    verse: "Éphésiens 5:16"
+    facebook: |
+      Le temps est la seule ressource que tout le monde reçoit chaque jour en quantité égale, et la seule qu'on ne récupère jamais.
+
+      Le livre KIINI le range parmi les sept champs qui te sont confiés, avec une question d'intendant : « Où vont réellement mes heures, et quelle porte ouverte risque de se refermer ? »
+
+      Car le temps porte aussi les occasions. Une porte ouverte a une durée de vie.
+
+      La Bible dit : « rachetez le temps, car les jours sont mauvais. » (Éphésiens 5:16)
+
+      L'agenda de l'application relie tes heures à tes plans : {lien}
+    instagram: |
+      Le temps : la seule ressource qu'on ne récupère jamais.
+
+      Où vont réellement tes heures ?
+
+      #temps #organisation #intendance #foi #kiinisawa
+    whatsapp: |
+      « rachetez le temps, car les jours sont mauvais. » Éphésiens 5:16
+
+      Quelle porte ouverte risque de se refermer si tu attends encore ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu as autant d'heures que les gens que tu admires. »
+
+      TENSION (3-15 s)
+      Vingt-quatre heures pour tout le monde. Et pourtant, certains bâtissent, d'autres subissent.
+
+      ENSEIGNEMENT (15-45 s)
+      Le temps, c'est la seule ressource qu'on ne récupère jamais.
+      Deux questions : où vont réellement mes heures ? Quelle porte ouverte risque de se refermer ?
+      Éphésiens 5:16 : « rachetez le temps ».
+
+      ACTION (45-55 s)
+      Note pendant une journée où passent tes heures. Le soir, compare avec tes priorités.
+
+      APPEL (55-60 s)
+      L'agenda de l'application relie tes heures à tes plans. Lien en bio.
+
+  - id: sous-pression
+    theme: hygiene
+    source: academie
+    title: Les cinq voix qui prennent le volant
+    link: /inscription
+    verse: "Matthieu 11:28"
+    slides:
+      - "Sous pression, une petite voix prend le volant. Laquelle ?"
+      - "« Sois parfait. » La parole qui libère : suffisamment bien, c'est bien."
+      - "« Fais plaisir. » La parole qui libère : je peux dire mon désaccord."
+      - "« Dépêche-toi. » La parole qui libère : je peux prendre mon temps."
+      - "« Sois fort. » La parole qui libère : je peux demander de l'aide."
+      - "« Fais des efforts. » La parole qui libère : je peux aller au bout."
+      - "Parcours « Sous pression », dans l'Académie : kiinisawa.com"
+    facebook: |
+      Sous pression, on ne choisit plus vraiment. Une petite voix intérieure prend les commandes.
+
+      « Sois parfait. » « Fais plaisir. » « Dépêche-toi. » « Sois fort. » « Fais des efforts. »
+
+      Ces cinq voix nous ont souvent aidés à grandir. Mais laissées seules au volant, elles épuisent le corps, abîment nos relations et nous éloignent de ce que Dieu nous a confié.
+
+      Le parcours « Sous pression » de l'Académie KIINI SAWA t'aide, en huit séances courtes, à reconnaître tes deux voix les plus fortes, à découvrir la force cachée derrière chacune, et à recevoir la parole qui libère.
+
+      Jésus dit : « Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos. » (Matthieu 11:28)
+
+      Le parcours fait partie de l'offre PRO, que tu peux essayer 14 jours sans carte : {lien}
+    instagram: |
+      Laquelle de ces cinq voix prend ton volant ? Fais glisser.
+
+      Dis-le en commentaire.
+
+      #stress #perfectionnisme #santementale #foi #kiinisawa
+    whatsapp: |
+      « Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos. » Matthieu 11:28
+
+      Sois parfait, fais plaisir, dépêche-toi, sois fort, fais des efforts : laquelle de ces voix te pousse le plus en ce moment ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Sous pression, ce n'est plus toi qui conduis. »
+
+      TENSION (3-15 s)
+      Tu sais ce qui est bon pour toi. Mais dès que ça s'accélère, tu redeviens perfectionniste, ou tu dis oui à tout.
+
+      ENSEIGNEMENT (15-45 s)
+      Cinq voix : « Sois parfait. » « Fais plaisir. » « Dépêche-toi. » « Sois fort. » « Fais des efforts. »
+      Elles t'ont fait grandir. Mais seules au volant, elles t'épuisent.
+      À chacune, une parole qui libère. « Sois fort » ? Tu peux demander de l'aide.
+
+      ACTION (45-55 s)
+      Repère ta voix la plus forte. Note la dernière fois qu'elle a pris le volant.
+
+      APPEL (55-60 s)
+      Parcours « Sous pression » dans l'application. Lien en bio.
+    youtube: |
+      TITRE
+      Sous pression : les cinq voix qui prennent le volant (et la parole qui libère)
+
+      PLAN (12 min)
+      1. Ce qui se passe en nous quand tout s'accélère
+      2. Les cinq voix : sois parfait, fais plaisir, dépêche-toi, sois fort, fais des efforts
+      3. La force cachée derrière chacune (elles nous ont aidés à grandir)
+      4. La parole qui libère, voix par voix
+      5. Matthieu 11:28 : le repos que Jésus donne
+      6. La liberté de dire non (Matthieu 5:37)
+      7. Appel : le parcours complet dans l'Académie
+
+      DESCRIPTION
+      Sois parfait, fais plaisir, dépêche-toi, sois fort, fais des efforts : reconnaître la voix qui te pousse sous pression, et recevoir la parole qui libère. D'après le parcours « Sous pression » de l'Académie KIINI SAWA.
+      Essayer gratuitement : {lien}
+
+  - id: excellence
+    theme: croissance
+    source: livre
+    title: Quand les dons et les compétences se rencontrent
+    link: /inscription
+    quote: "Les dons sont reçus. Les compétences se construisent. L'excellence naît quand les deux se rencontrent."
+    verse: "Colossiens 3:23"
+    facebook: |
+      Certains comptent sur leur don et négligent le travail. D'autres travaillent dur dans un domaine qui ne leur correspond pas.
+
+      Le livre KIINI propose de faire se rencontrer les deux : « Les dons sont reçus. Les compétences se construisent. L'excellence naît quand les deux se rencontrent. »
+
+      L'excellence chrétienne n'est pas du perfectionnisme. C'est faire de son mieux pour Celui qui nous a confié le travail : « Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur et non pour des hommes » (Colossiens 3:23)
+
+      Quel don vas-tu travailler cette année ? Ton Plan de Développement personnel : {lien}
+    instagram: |
+      Le don est reçu. La compétence se construit.
+
+      L'excellence naît quand les deux se rencontrent.
+
+      #excellence #talents #travail #foi #kiinisawa
+    whatsapp: |
+      « Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur et non pour des hommes » (Colossiens 3:23)
+
+      Quel travail de cette semaine peux-tu faire « comme pour le Seigneur » ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Le talent ne suffit pas. Le travail non plus. »
+
+      TENSION (3-15 s)
+      Du talent sans travail. Ou beaucoup de travail dans un domaine qui n'est pas le sien.
+
+      ENSEIGNEMENT (15-45 s)
+      Les dons sont reçus. Les compétences se construisent. L'excellence naît quand les deux se rencontrent.
+      Colossiens 3:23 : « faites-le de bon cœur, comme pour le Seigneur ».
+
+      ACTION (45-55 s)
+      Prends ton don principal. Quelle compétence le rendrait plus utile ? Note-la.
+
+      APPEL (55-60 s)
+      Commente ton don et ta compétence.
+
+  # ─────────────────────────────── Semaine 8 ───────────────────────────────
+
+  - id: structure-et-serenite
+    theme: vision
+    source: livre
+    title: La structure est la mère de la sérénité
+    link: /inscription
+    quote: "La confusion est la mère du stress. La structure est la mère de la sérénité."
+    verse: "1 Corinthiens 14:33"
+    facebook: |
+      Tu as l'impression de courir dans tous les sens ? Le problème n'est peut-être pas ta charge, mais ton manque de structure.
+
+      Le livre KIINI le dit ainsi : « La confusion est la mère du stress. La structure est la mère de la sérénité. »
+
+      Quand tu sais pourquoi tu fais ce que tu fais, tu peux dire non sans culpabilité à ce qui ne sert pas ta mission, et dire oui de tout ton cœur à ce qui la sert.
+
+      « car Dieu n'est pas un Dieu de désordre, mais de paix. » (1 Corinthiens 14:33)
+
+      Trois questions pour vérifier ta structure : un objectif majeur sans plan ni habitude pour le soutenir ? Une habitude isolée, sans lien avec un but ? Un de tes six plans absent ?
+
+      La carte stratégique de l'application te montre tout sur une page : {lien}
+    instagram: |
+      La confusion est la mère du stress.
+      La structure est la mère de la sérénité.
+
+      #organisation #paix #stress #foi #kiinisawa
+    whatsapp: |
+      « car Dieu n'est pas un Dieu de désordre, mais de paix. » (1 Corinthiens 14:33, extrait)
+
+      Qu'est-ce qui crée de la confusion dans ta semaine ? Quelle petite structure pourrait y remettre de la paix ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ton stress vient peut-être de ton désordre. »
+
+      TENSION (3-15 s)
+      Trop de projets, aucune priorité, et ce sentiment de courir sans avancer.
+
+      ENSEIGNEMENT (15-45 s)
+      La confusion est la mère du stress. La structure est la mère de la sérénité.
+      Quand tu sais pourquoi tu fais ce que tu fais, tu peux dire non sans culpabilité.
+      1 Corinthiens 14:33 : « Dieu n'est pas un Dieu de désordre, mais de paix ».
+
+      ACTION (45-55 s)
+      Écris tes trois priorités de la semaine. Pas quatre. Trois.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+  - id: rattrapage-bienveillant
+    theme: discipline
+    source: livre
+    title: Le rattrapage bienveillant
+    link: /inscription
+    quote: "La culpabilité est le poison de la croissance ; la responsabilité en est le remède."
+    verse: "Lamentations 3:22-23"
+    facebook: |
+      Une semaine sans prière. Un mois sans sport. Une revue sautée. Et cette petite voix : « Tu vois, tu n'y arriveras jamais. »
+
+      Le danger n'est pas de manquer une fois. Le danger est de conclure « j'ai raté, donc j'abandonne ».
+
+      Le livre KIINI propose un rattrapage bienveillant : quand tu chutes, reprends le lendemain, sans te flageller. Ta valeur ne dépend pas de ta régularité.
+
+      « La culpabilité est le poison de la croissance ; la responsabilité en est le remède. »
+
+      « Les bontés de l'Éternel ne sont pas épuisées, Ses compassions ne sont pas à leur terme ; Elles se renouvellent chaque matin. » (Lamentations 3:22-23)
+
+      Reprends aujourd'hui : {lien}
+    instagram: |
+      Tu as raté ? Reprends demain matin. Sans te flageller.
+
+      La culpabilité est le poison de la croissance ; la responsabilité en est le remède.
+
+      #grace #discipline #nouveaudepart #foi #kiinisawa
+    whatsapp: |
+      « Les bontés de l'Éternel ne sont pas épuisées, Ses compassions ne sont pas à leur terme ; Elles se renouvellent chaque matin. Oh ! Que ta fidélité est grande ! » Lamentations 3:22-23
+
+      Ce que tu as lâché : reprends-le aujourd'hui, en petit.
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu as raté une semaine ? Bonne nouvelle : demain matin existe. »
+
+      TENSION (3-15 s)
+      Tu rates. Tu culpabilises. Et la culpabilité te fait lâcher pour de bon.
+
+      ENSEIGNEMENT (15-45 s)
+      La culpabilité est le poison de la croissance ; la responsabilité en est le remède.
+      Lamentations 3 : ses compassions « se renouvellent chaque matin ».
+      Reprends le lendemain, sans te flageller.
+
+      ACTION (45-55 s)
+      Choisis ce que tu as lâché. Refais-le demain, en version minuscule.
+
+      APPEL (55-60 s)
+      Partage à quelqu'un qui croit avoir tout raté.
+
+  - id: defis-collectifs
+    theme: application
+    source: application
+    title: La croissance n'est pas un sport solitaire
+    link: /defis
+    quote: "La croissance n'est pas un sport solitaire."
+    verse: "Hébreux 10:24"
+    facebook: |
+      Trente jours de lecture biblique. Vingt et un jours sans réseaux sociaux le matin. Seul, c'est dur. À plusieurs, ça change tout.
+
+      Le livre KIINI le dit : « La croissance n'est pas un sport solitaire. » Un défi de croissance, c'est une action limitée dans le temps, relevée avec d'autres. L'émulation, la redevabilité, la célébration : une victoire partagée en vaut deux.
+
+      « Veillons les uns sur les autres, pour nous exciter à la charité et aux bonnes œuvres. » (Hébreux 10:24)
+
+      Découvre les défis collectifs de KIINI SAWA : {lien}
+    instagram: |
+      Seul, on commence. Ensemble, on tient.
+
+      Les défis collectifs de KIINI SAWA : lien en bio.
+
+      #defi #ensemble #croissance #foi #kiinisawa
+    whatsapp: |
+      « Veillons les uns sur les autres, pour nous exciter à la charité et aux bonnes œuvres. » Hébreux 10:24
+
+      Et si on relevait un défi ensemble ? Regarde ici : {lien}
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu abandonnes seul. Tu tiens à plusieurs. »
+
+      TENSION (3-15 s)
+      Tes défis personnels meurent en silence, parce que personne ne sait que tu les as commencés.
+
+      ENSEIGNEMENT (15-45 s)
+      La croissance n'est pas un sport solitaire.
+      Un défi de croissance : une action, une durée, des compagnons. Tu vois les autres avancer, tu sais qu'on compte sur toi, et vous célébrez ensemble.
+
+      ACTION (45-55 s)
+      Invite une personne à relever un défi avec toi ce mois-ci.
+
+      APPEL (55-60 s)
+      Les défis collectifs sont sur kiinisawa.com/defis. Lien en bio.
+
+  - id: esther
+    theme: transmission
+    source: livre
+    title: Pour un temps comme celui-ci
+    link: /inscription
+    quote: "Au service de quoi est-ce que je mets ma voix ?"
+    verse: "Esther 4:14"
+    facebook: |
+      Ton poste, ta signature, ta réputation, tes réseaux sociaux : tout cela est une forme d'influence.
+
+      Esther n'avait pas cherché sa position. Mais une fois placée là, elle avait à en rendre compte. Mardochée lui pose la question : « Et qui sait si ce n'est pas pour un temps comme celui-ci que tu es parvenue à la royauté ? » (Esther 4:14)
+
+      Le livre KIINI range l'influence parmi ce qui t'est confié, avec une question simple : « Au service de quoi est-ce que je mets ma voix ? »
+
+      Ton Plan d'Intendance t'aide à y répondre : {lien}
+    instagram: |
+      Ta position n'est pas un hasard.
+
+      Au service de quoi mets-tu ta voix ?
+
+      #esther #influence #leadership #foi #kiinisawa
+    whatsapp: |
+      « Et qui sait si ce n'est pas pour un temps comme celui-ci que tu es parvenue à la royauté ? » (Esther 4:14, extrait)
+
+      Là où tu es placé ou placée aujourd'hui, au service de quoi mets-tu ta voix ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu n'es peut-être pas à ce poste par hasard. »
+
+      TENSION (3-15 s)
+      Tu te dis que ta voix ne compte pas. Que ton influence est trop petite.
+
+      ENSEIGNEMENT (15-45 s)
+      Esther n'a pas cherché sa place. Mais Mardochée lui demande : « Qui sait si ce n'est pas pour un temps comme celui-ci ? »
+      Ton poste, ton nom, tes réseaux : c'est une influence confiée.
+
+      ACTION (45-55 s)
+      Une cause, une personne, une vérité que tu pourrais servir avec ta voix cette semaine.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+  - id: joie-dans-toutes-les-saisons
+    theme: raison-d-etre
+    source: livre
+    title: Ta joie peut reposer en lui
+    link: /methode
+    quote: "Le plan est ta part. Le résultat appartient à Dieu. Ta joie, elle, peut reposer en lui dans toutes les saisons."
+    verse: "Psaume 42:6"
+    facebook: |
+      Il existe un piège dans une partie du développement personnel chrétien : traiter l'absence de résultat comme la preuve d'une mauvaise exécution. « Tu n'as pas assez prié. Pas assez cru. »
+
+      Le livre KIINI refuse ce poids-là. Si tu as fait ta part avec sincérité et que ta vie ne ressemble pas à ce que tu avais écrit, le problème n'est pas forcément toi.
+
+      « Le plan est ta part. Le résultat appartient à Dieu. Ta joie, elle, peut reposer en lui dans toutes les saisons. »
+
+      Le psalmiste parle à sa propre âme : « Pourquoi t'abats-tu, mon âme, et gémis-tu au-dedans de moi ? Espère en Dieu, car je le louerai encore ; Il est mon salut et mon Dieu. » (Psaume 42:6)
+
+      Le début du livre se lit gratuitement : {lien}
+    instagram: |
+      Ton résultat ne dit pas ta valeur.
+
+      Le plan est ta part. Le résultat appartient à Dieu. Ta joie peut reposer en lui.
+
+      #esperance #epreuve #psaumes #foi #kiinisawa
+    whatsapp: |
+      « Pourquoi t'abats-tu, mon âme, et gémis-tu au-dedans de moi ? Espère en Dieu, car je le louerai encore ; Il est mon salut et mon Dieu. » Psaume 42:6
+
+      Si ta saison est sans résultat visible : tu as fait ta part. Laisse le reste à Dieu aujourd'hui.
+    video: |
+      ACCROCHE (0-3 s)
+      « Non, ce n'est pas forcément parce que tu n'as pas assez prié. »
+
+      TENSION (3-15 s)
+      Ça n'a pas marché, et on te dit : « Tu n'as pas assez cru. » Tu portes l'échec, et la culpabilité en plus.
+
+      ENSEIGNEMENT (15-45 s)
+      Le plan est ta part. Le résultat appartient à Dieu. Ta joie, elle, peut reposer en lui dans toutes les saisons.
+      Psaume 42 : « Pourquoi t'abats-tu, mon âme ? Espère en Dieu. »
+
+      ACTION (45-55 s)
+      Écris ce qui ne dépend pas de toi. Remets-le à Dieu, à voix haute.
+
+      APPEL (55-60 s)
+      Partage à quelqu'un qui porte un échec.
+
+      ATTENTION : en réponse aux commentaires de détresse, orienter vers une aide professionnelle ou les urgences.
+
+  - id: conseillers
+    theme: vision
+    source: livre
+    title: N'attends pas les conditions parfaites
+    link: /inscription
+    quote: "N'attends pas les conditions parfaites. Formule bien la question, puis entoure-toi des bons conseillers."
+    verse: "Proverbes 15:22"
+    facebook: |
+      Tu attends d'être sûr ou sûre à cent pour cent avant d'avancer ? Tu risques d'attendre longtemps.
+
+      Le livre KIINI propose une autre voie : « N'attends pas les conditions parfaites. Formule bien la question, puis entoure-toi des bons conseillers. »
+
+      Un objectif bien formulé, c'est déjà la moitié du chemin. Et quelques personnes sages autour de la table valent mieux que des nuits à tourner seul ou seule la question.
+
+      « Les projets échouent, faute d'une assemblée qui délibère ; Mais ils réussissent quand il y a de nombreux conseillers. » (Proverbes 15:22)
+
+      Écris tes objectifs dans ton Plan de Vie : {lien}
+    instagram: |
+      Les conditions parfaites ne viendront pas.
+
+      Formule bien la question. Entoure-toi des bons conseillers.
+
+      #decision #conseil #objectifs #foi #kiinisawa
+    whatsapp: |
+      « Les projets échouent, faute d'une assemblée qui délibère ; Mais ils réussissent quand il y a de nombreux conseillers. » Proverbes 15:22
+
+      Une décision qui t'attend : à quelles deux personnes sages pourrais-tu demander conseil ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Le moment parfait n'existe pas. »
+
+      TENSION (3-15 s)
+      Tu attends d'être prêt ou prête. D'avoir plus d'argent, plus de temps, plus de certitude.
+
+      ENSEIGNEMENT (15-45 s)
+      N'attends pas les conditions parfaites. Formule bien la question, puis entoure-toi des bons conseillers.
+      Proverbes 15:22 : les projets « réussissent quand il y a de nombreux conseillers ».
+
+      ACTION (45-55 s)
+      Écris ta question en une phrase. Envoie-la à deux personnes sages.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+  - id: graine-et-foret
+    theme: transmission
+    source: livre
+    title: Chaque graine porte une forêt
+    link: /inscription
+    quote: "Chaque graine porte en elle le potentiel d'une forêt. Toi aussi."
+    verse: "Matthieu 13:31-32"
+    facebook: |
+      Tu te trouves petit ou petite ? Ton influence te paraît minuscule ?
+
+      Jésus compare le royaume des cieux à « un grain de sénevé… C'est la plus petite de toutes les semences ; mais, quand il a poussé, il est plus grand que les légumes et devient un arbre, de sorte que les oiseaux du ciel viennent habiter dans ses branches. » (Matthieu 13:31-32)
+
+      Le livre KIINI se termine sur cette image : « Chaque graine porte en elle le potentiel d'une forêt. Toi aussi. »
+
+      Ce que tu sèmes aujourd'hui dans une personne, une famille, un quartier, peut porter du fruit bien après toi.
+
+      Commence ton Plan de Transmission : {lien}
+    instagram: |
+      Petite graine. Grande forêt.
+
+      Chaque graine porte en elle le potentiel d'une forêt. Toi aussi.
+
+      #transmission #heritage #esperance #foi #kiinisawa
+    whatsapp: |
+      « C'est la plus petite de toutes les semences ; mais, quand il a poussé, il est plus grand que les légumes et devient un arbre… » (Matthieu 13:32, extrait)
+
+      Quelle petite graine peux-tu semer aujourd'hui dans la vie de quelqu'un ?
+    video: |
+      ACCROCHE (0-3 s)
+      « La plus petite graine devient un arbre. »
+
+      TENSION (3-15 s)
+      Tu penses que ce que tu fais est trop petit pour compter.
+
+      ENSEIGNEMENT (15-45 s)
+      Jésus : le grain de sénevé, la plus petite des semences, devient un arbre où les oiseaux font leur nid.
+      Chaque graine porte en elle le potentiel d'une forêt. Toi aussi.
+
+      ACTION (45-55 s)
+      Sème une chose aujourd'hui : un encouragement, une heure, un conseil, à quelqu'un de plus jeune.
+
+      APPEL (55-60 s)
+      Commente « GRAINE » si tu le fais.
+
+      À L'ÉCRAN : une graine dans une main, puis une forêt.
+
+  # ─────────────────────────────── Fin du mois 2 ───────────────────────────────
+
+  - id: revue-de-la-semaine
+    theme: application
+    source: application
+    title: Quinze minutes le dimanche soir
+    link: /inscription
+    verse: "Lamentations 3:40"
+    facebook: |
+      Une semaine passe vite. Si tu ne t'arrêtes jamais pour la regarder, elle passe sans rien t'apprendre.
+
+      Le livre KIINI propose un rendez-vous simple : la revue de la semaine, le dimanche soir, quinze à trente minutes. Tes actions, ton engagement, tes trois priorités pour la semaine suivante.
+
+      Et une manière de lire ta semaine : fluidité (tout avançait), résilience (c'était dur mais tu as tenu) ou préparation (rien de visible, mais le travail se fait en profondeur). Les trois sont des progrès.
+
+      « Recherchons nos voies et sondons, Et retournons à l'Éternel… » (Lamentations 3:40)
+
+      Dans l'application, la revue de la semaine te guide pas à pas : {lien}
+    instagram: |
+      Dimanche soir. 15 minutes. Ta semaine, devant Dieu.
+
+      Fluidité, résilience ou préparation : les trois sont des progrès.
+
+      #revue #organisation #reflexion #foi #kiinisawa
+    whatsapp: |
+      « Recherchons nos voies et sondons, Et retournons à l'Éternel… » (Lamentations 3:40)
+
+      Ta semaine : fluidité, résilience ou préparation ? Et tes trois priorités pour la prochaine ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Le rendez-vous de 15 minutes qui change ta semaine. »
+
+      TENSION (3-15 s)
+      Les semaines s'enchaînent. Tu cours. Et tu ne sais plus si tu avances.
+
+      ENSEIGNEMENT (15-45 s)
+      Dimanche soir, 15 minutes. Qu'est-ce qui a avancé ? Qu'est-ce qui a coincé ? Mes trois priorités pour la suite.
+      Et lis ta semaine : fluidité, résilience ou préparation. Les trois sont des progrès.
+
+      ACTION (45-55 s)
+      Bloque ce rendez-vous dans ton agenda, dès ce dimanche.
+
+      APPEL (55-60 s)
+      La revue de la semaine est dans l'application. Lien en bio.
+
+  - id: ce-livre-se-vit
+    theme: raison-d-etre
+    source: livre
+    title: Ce livre ne se lit pas, il se vit
+    link: /methode/comment-lire
+    quote: "Ce livre ne se lit pas, il se vit."
+    verse: "Jacques 1:22"
+    facebook: |
+      Combien de livres chrétiens t'ont inspiré… sans rien changer à ton lundi ?
+
+      Le livre KIINI, Bâtis la vie pour laquelle tu as été créé, s'ouvre sur une phrase : « Ce livre ne se lit pas, il se vit. » À la fin, tu ne devrais pas seulement avoir compris des idées. Tu devrais avoir écrit tes six plans.
+
+      C'est pour cela qu'il existe une application : chaque chapitre a sa place pour écrire, décider, suivre.
+
+      « Mettez en pratique la parole, et ne vous bornez pas à l'écouter… » (Jacques 1:22)
+
+      Les premières pages se lisent gratuitement : {lien}
+    instagram: |
+      Un livre qui ne se lit pas. Il se vit.
+
+      Les premières pages sont gratuites : lien en bio.
+
+      #lecture #livrechretien #planDeVie #foi #kiinisawa
+    whatsapp: |
+      « Mettez en pratique la parole, et ne vous bornez pas à l'écouter, en vous trompant vous-mêmes par de faux raisonnements. » Jacques 1:22
+
+      Ce que tu as lu de beau récemment : qu'est-ce que tu en fais aujourd'hui ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ce livre, il ne faut pas le lire. »
+
+      TENSION (3-15 s)
+      Tu as lu des dizaines de livres inspirants. Ton lundi n'a pas changé.
+
+      ENSEIGNEMENT (15-45 s)
+      Le livre KIINI commence ainsi : « Ce livre ne se lit pas, il se vit. »
+      À la fin, pas seulement des idées comprises : six plans écrits.
+
+      ACTION (45-55 s)
+      Lis les premières pages ce soir, un stylo à la main.
+
+      APPEL (55-60 s)
+      Les premières pages sont gratuites. Lien en bio.
+
+  - id: partenaire-invitation
+    theme: application
+    source: application
+    title: Inviter un Partenaire de Redevabilité
+    link: /inscription
+    verse: "Proverbes 17:17"
+    facebook: |
+      Tu as un objectif important ce mois-ci ? Ne le garde pas pour toi.
+
+      Dans KIINI SAWA, tu peux inviter un Partenaire de Redevabilité : une personne de confiance à qui tu confies un objectif précis. Elle reçoit de tes nouvelles quand tu avances, peut t'encourager quand tu ralentis, et ne voit que ce que tu choisis de partager. Pas ton journal, pas le reste de tes plans.
+
+      Même si elle n'a pas de compte, elle peut suivre ce que tu lui confies.
+
+      « L'ami aime en tout temps, Et dans le malheur il se montre un frère. » (Proverbes 17:17)
+
+      Invite-la depuis l'application : {lien}
+    instagram: |
+      Un objectif. Une personne de confiance. Tu ne lâches plus.
+
+      Partenaire de Redevabilité : lien en bio.
+
+      #redevabilite #amitie #objectifs #foi #kiinisawa
+    whatsapp: |
+      Un objectif important ce mois-ci ? Choisis une personne de confiance et confie-le lui. Dans KIINI SAWA, elle peut suivre seulement ce que tu partages, même sans compte.
+
+      {lien}
+    video: |
+      ACCROCHE (0-3 s)
+      « Ton objectif a besoin d'un témoin. »
+
+      TENSION (3-15 s)
+      Les objectifs gardés secrets meurent en silence.
+
+      ENSEIGNEMENT (15-45 s)
+      [Démonstration à l'écran, compte d'essai] J'invite un Partenaire de Redevabilité. Je choisis l'objectif à partager. Il ou elle voit mes progrès, rien d'autre, et peut m'encourager.
+
+      ACTION (45-55 s)
+      Pense à une personne fiable. Envoie-lui l'invitation aujourd'hui.
+
+      APPEL (55-60 s)
+      Lien en bio.

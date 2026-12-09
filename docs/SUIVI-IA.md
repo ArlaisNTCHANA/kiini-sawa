@@ -27,6 +27,29 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 09/12/2026 — Passe linguistique approfondie (« Mieux et plus grand » et « Choix et engagement ») — en local, pas encore déployé
+
+- Relecture intégrale (titres, corps, puces, commentaires/notes de l'orateur, schémas, quiz, exercices, manuels, guides et descriptions) de tous les supports créés pour **« Mieux et plus grand »** et **« Choix et engagement »** :
+  - `web/content/academie/mieux-et-plus-grand.yaml` : 15 corrections (métaphores cassées *sortir d'un plafond*, *foulées aux pieds*, *bâtir un impact*, *changer de dépendance*, *renouveler sa clarté* ; suppression du juridisme répétitif *précédent* ; suppression de l'anglicisme *intentionnels* ; écriture neutre). Textes mis à jour en base locale (`app:academie:import --textes`).
+  - `livre-et-ressources/sources/formation/content_mc_mieux_et_plus_grand.js` (19 corrections), `content_ll_mieux_et_plus_grand.js` (2), `build_manuel_mieux_et_plus_grand.js` (4), `build_guide_mieux_et_plus_grand.js` (1), `content_mc_choix_et_engagement.js` (5), `build_manuel_choix_et_engagement.js` (1) : suppression des `**` Markdown bruts dans les notes PowerPoint, suppression des métaphores cassées (*quitter un plafond*, *plafond qui bouge*), correction des accords au masculin par défaut dans les notes et diapositives, espaces insécables avant `:`.
+- Régénération locale de tous les `.pptx`, `.docx`, `parcours-mieux-et-plus-grand.json` et export PDF via Word ; validation XML OK ; 96 tests PHPUnit (`tests/Academie`, `DesignRulesTest`, `LexiconTest`, 1318 assertions) OK.
+- En attente de validation du fondateur avant envoi sur Hostinger (`envoyer-bibliotheque.sh`) et mise à jour de `mieux-et-plus-grand.yaml` en production.
+
+## 09/12/2026 — Admin › Marketing : deuxième mois de publications — pas encore déployé
+
+- `content/marketing/publications.yaml` : idées 31 à 60 (mois 2). 30 publications Facebook, Instagram, WhatsApp et
+  vidéo courte, 4 plans YouTube (sept cercles, saisons, système et volonté, sous pression), 7 carrousels. Sources :
+  livre (citations encore inutilisées : comparaison, sept cercles, saisons, trois témoins, colombe et serpent, talent
+  enterré, système, action minimale, feedback nourricier, quand le plan échoue…), Académie (Choix et engagement, De la
+  productivité à la fécondité, Sous pression : PRO, essai 14 jours), application (Bible gratuite, défis collectifs,
+  revue de la semaine, Partenaire de Redevabilité).
+- Calendrier : une idée déjà datée ou publiée ne prend plus de jour, le mois 2 s'enchaîne donc sans trou ; la date
+  proposée est le lendemain de la dernière publication prévue. Filtre « Mois » et mention « Mois n » dans la liste
+  (30 idées par mois, `MarketingLibrary::IDEAS_PER_MONTH`).
+- Les citations peuvent venir de « Comment lire ce livre » (`00_COMMENT_LIRE.md`, page publique), plus seulement des
+  chapitres.
+- Images : espace insécable avant « ? ! : ; » et après « (un « ? » se retrouvait seul sur sa ligne).
+
 ## 09/12/2026 — Admin › Marketing : publications pour les réseaux sociaux — déployé
 
 Demande du fondateur : un espace marketing **dans l'administration**, limité à ce qui se publie sur Facebook,

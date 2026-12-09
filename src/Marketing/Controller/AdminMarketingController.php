@@ -36,10 +36,14 @@ class AdminMarketingController extends AbstractController
         $theme = $request->query->getString('theme');
         $network = $request->query->getString('reseau');
         $state = $request->query->getString('etat'); // a-publier, publie
+        $month = $request->query->getInt('mois');
         $tracking = $this->publications->byIdea();
         $ideas = [];
         foreach ($this->library->ideas() as $id => $idea) {
             if ('' !== $theme && $idea['theme'] !== $theme) {
+                continue;
+            }
+            if ($month > 0 && $idea['month'] !== $month) {
                 continue;
             }
             if ('' !== $network && null === $this->library->text($idea, $network)) {
@@ -62,7 +66,9 @@ class AdminMarketingController extends AbstractController
             'themes' => $this->library->themes(),
             'networks' => MarketingLibrary::NETWORKS,
             'sources' => MarketingLibrary::SOURCES,
-            'filters' => ['theme' => $theme, 'reseau' => $network, 'etat' => $state],
+            'filters' => ['theme' => $theme, 'reseau' => $network, 'etat' => $state, 'mois' => $month],
+            'months' => array_values(array_unique(array_column($this->library->ideas(), 'month'))),
+            'nextStart' => $this->nextStart($tracking),
             'agenda' => $this->agenda($tracking),
             'total' => \count($this->library->ideas()),
             'publishedCount' => array_sum(array_map(static fn (array $byNetwork) => \count(array_filter($byNetwork, static fn (MarketingPublication $p) => null !== $p->getPublishedOn())), $tracking)),
@@ -164,6 +170,13 @@ class AdminMarketingController extends AbstractController
         $count = 0;
         $day = 0;
         foreach ($this->library->ideas() as $id => $idea) {
+            // Une idée déjà datée ou publiée (même sur un seul réseau) garde ses dates et ne prend pas de jour :
+            // le mois suivant s'enchaîne ainsi sans trou après le précédent.
+            foreach ($tracking[$id] ?? [] as $p) {
+                if (null !== $p->getPlannedOn() || null !== $p->getPublishedOn()) {
+                    continue 2;
+                }
+            }
             $date = $start->modify('+'.$day.' days');
             ++$day;
             foreach (array_keys($idea['texts']) as $network) {
@@ -171,9 +184,6 @@ class AdminMarketingController extends AbstractController
                     continue;
                 }
                 $p = $tracking[$id][$network] ?? new MarketingPublication($id, $network);
-                if (null !== $p->getPlannedOn() || null !== $p->getPublishedOn()) {
-                    continue;
-                }
                 $p->setPlannedOn($date);
                 $this->em->persist($p);
                 ++$count;
@@ -183,6 +193,26 @@ class AdminMarketingController extends AbstractController
         $this->addFlash('success', 0 === $count ? 'Tout avait déjà une date.' : $count.' publications ont reçu une date, à partir du '.$start->format('d/m/Y').'.');
 
         return $this->redirectToRoute('admin_marketing');
+    }
+
+    /**
+     * Date proposée pour « Préparer le calendrier » : le lendemain de la dernière publication prévue, ou demain.
+     *
+     * @param array<string, array<string, MarketingPublication>> $tracking
+     */
+    private function nextStart(array $tracking): \DateTimeImmutable
+    {
+        $next = new \DateTimeImmutable('tomorrow');
+        foreach ($tracking as $byNetwork) {
+            foreach ($byNetwork as $p) {
+                $after = $p->getPlannedOn()?->modify('+1 day');
+                if (null !== $after && $after > $next) {
+                    $next = $after;
+                }
+            }
+        }
+
+        return $next;
     }
 
     /**

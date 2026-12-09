@@ -34,7 +34,7 @@
         <form method="post" action="{{ path('admin_marketing_plan') }}" class="mk-row" style="margin-top: .9rem;">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_marketing') }}">
             <label class="ks-label" for="mk-start" style="margin: 0;">Première publication le</label>
-            <input class="ks-input" type="date" id="mk-start" name="start" value="{{ 'tomorrow'|date('Y-m-d') }}" required style="width: auto;">
+            <input class="ks-input" type="date" id="mk-start" name="start" value="{{ nextStart|date('Y-m-d') }}" required style="width: auto;">
             <button type="submit" class="ks-btn ks-btn--secondary">Donner une date aux idées qui n'en ont pas</button>
         </form>
     </section>
@@ -42,6 +42,12 @@
     <section class="ks-card">
         <h2 class="ks-card__title"><i data-lucide="lightbulb"></i> La réserve d'idées <span class="ks-badge ks-badge--muted">{{ total }} idées · {{ publishedCount }} publication{{ publishedCount > 1 ? 's' }} faite{{ publishedCount > 1 ? 's' }}</span></h2>
         <form method="get" class="mk-row" aria-label="Filtrer les idées">
+            {% if months|length > 1 %}
+                <select class="ks-input" name="mois" aria-label="Mois" onchange="this.form.submit()">
+                    <option value="">Tous les mois</option>
+                    {% for m in months %}<option value="{{ m }}" {{ filters.mois == m ? 'selected' }}>Mois {{ m }}</option>{% endfor %}
+                </select>
+            {% endif %}
             <select class="ks-input" name="theme" aria-label="Thème" onchange="this.form.submit()">
                 <option value="">Tous les thèmes</option>
                 {% for key, label in themes %}<option value="{{ key }}" {{ filters.theme == key ? 'selected' }}>{{ label }}</option>{% endfor %}
@@ -68,7 +74,7 @@
                             <span class="mk-idea__day">{{ idea.day }}</span>
                             <span class="mk-idea__body">
                                 <strong>{{ idea.title }}</strong>
-                                <span class="mk-idea__meta">{{ themes[idea.theme]|default(idea.theme) }} · {{ sources[idea.source]|default(idea.source) }}{% if idea.problems is not empty %} · <span style="color: var(--danger);">à vérifier</span>{% endif %}</span>
+                                <span class="mk-idea__meta">{% if months|length > 1 %}Mois {{ idea.month }} · {% endif %}{{ themes[idea.theme]|default(idea.theme) }} · {{ sources[idea.source]|default(idea.source) }}{% if idea.problems is not empty %} · <span style="color: var(--danger);">à vérifier</span>{% endif %}</span>
                                 <span class="mk-idea__nets">
                                     {% for key, n in idea.networks %}
                                         <span class="ks-badge {{ n.published ? 'ks-badge--success' : (n.planned ? 'ks-badge--gold' : 'ks-badge--muted') }}" title="{{ n.published ? 'Publié le ' ~ n.published|date('d/m/Y') : (n.planned ? 'Prévu le ' ~ n.planned|date('d/m/Y') : 'À publier') }}">

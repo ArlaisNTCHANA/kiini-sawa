@@ -25,7 +25,9 @@
         const lines = [];
         for (const para of String(text).split('\n')) {
             let line = '';
-            for (const word of para.split(/\s+/).filter(Boolean)) {
+            // Typographie française : « ? ! : ; » ne commencent jamais une ligne, « ne la termine jamais (espace fine insécable).
+            const typo = para.replace(/[ \u00a0]+([?!:;»])/g, '\u202f$1').replace(/«[ \u00a0]+/g, '«\u202f');
+            for (const word of typo.split(/[ \t]+/).filter(Boolean)) {
                 const test = line ? line + ' ' + word : word;
                 if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; } else { line = test; }
             }

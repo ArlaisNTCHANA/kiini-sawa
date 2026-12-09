@@ -31,6 +31,8 @@ final class MarketingLibrary
         'FACEBOOK' => ['facebook', 'post'], 'WHATSAPP' => ['whatsapp', 'message'], 'YOUTUBE' => ['youtube', 'video'],
         'INSTAGRAM' => ['instagram', 'bio'], 'VIDEO' => ['tiktok', 'bio'],
     ];
+    /** Une idée par jour : les idées se lisent par mois de 30 (1 à 30 = mois 1, 31 à 60 = mois 2…). */
+    public const IDEAS_PER_MONTH = 30;
     public const SOURCES = ['livre' => 'Le livre KIINI', 'academie' => 'Un parcours de l\'Académie', 'application' => 'L\'application'];
 
     /** @var array{themes: array<string, string>, ideas: array<string, array<string, mixed>>}|null */
@@ -190,7 +192,7 @@ final class MarketingLibrary
                 }
             }
             $ideas[$id] = [
-                'id' => $id, 'day' => $day,
+                'id' => $id, 'day' => $day, 'month' => intdiv($day - 1, self::IDEAS_PER_MONTH) + 1,
                 'theme' => (string) ($row['theme'] ?? ''),
                 'source' => (string) ($row['source'] ?? 'livre'),
                 'title' => (string) ($row['title'] ?? $id),
@@ -213,7 +215,7 @@ final class MarketingLibrary
         if (null === $this->book) {
             $this->book = [];
             foreach (glob($this->bookDir.'/*.md') ?: [] as $path) {
-                if (str_starts_with(basename($path), '00_') || 'README.md' === basename($path)) {
+                if ('README.md' === basename($path)) {
                     continue;
                 }
                 $md = (string) file_get_contents($path);

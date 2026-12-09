@@ -133,6 +133,15 @@ class MarketingTest extends WebTestCase
         $this->assertSame('2027-01-05', $find()->getPlannedOn()?->format('Y-m-d'));
         $first = $em->getRepository(MarketingPublication::class)->findOneBy(['idea' => 'mauvaise-direction', 'network' => 'WHATSAPP']);
         $this->assertSame('2027-02-01', $first?->getPlannedOn()?->format('Y-m-d'));
+        // L'idée déjà datée ne prend pas de jour : la suivante s'enchaîne au lendemain, sans trou.
+        $third = $em->getRepository(MarketingPublication::class)->findOneBy(['idea' => 'boussole-360', 'network' => 'FACEBOOK']);
+        $this->assertSame('2027-02-02', $third?->getPlannedOn()?->format('Y-m-d'));
+        $this->assertNull($em->getRepository(MarketingPublication::class)->findOneBy(['idea' => 'but-fonction', 'network' => 'WHATSAPP'])?->getPlannedOn());
+
+        // La date proposée ensuite est le lendemain de la dernière publication prévue.
+        $last = $em->createQuery('SELECT MAX(p.plannedOn) FROM '.MarketingPublication::class.' p')->getSingleScalarResult();
+        $crawler = $client->request('GET', '/admin/marketing');
+        $this->assertSame((new \DateTimeImmutable($last))->modify('+1 day')->format('Y-m-d'), $crawler->filter('#mk-start')->attr('value'));
 
         $em->createQuery('DELETE FROM '.MarketingPublication::class.' p')->execute();
     }

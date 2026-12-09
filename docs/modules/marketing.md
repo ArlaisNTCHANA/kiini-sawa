@@ -9,8 +9,9 @@ fondateur **publie** lui-même : rien ne part automatiquement, aucun compte de r
 - **Le message** : `doc('marketing.message')` (`content/textes/marketing/message.md`), modifiable dans Admin › Textes
   du site : KIINI SAWA en une phrase et en 30 secondes, pour qui, ton, mots à employer, interdits, appels à l'action.
 - **Les 14 prochains jours** : publications datées, retards, et « Préparer le calendrier » (une idée par jour à partir
-  d'une date, sur tous ses réseaux, sans toucher à ce qui est déjà daté ou publié).
-- **La réserve d'idées** : filtres thème / réseau / état. Chaque idée a sa page (`/admin/marketing/idee/{id}`) :
+  d'une date, sur tous ses réseaux ; une idée déjà datée ou publiée garde ses dates et ne prend pas de jour, si bien
+  qu'un nouveau mois s'enchaîne au précédent ; la date proposée est le lendemain de la dernière publication prévue).
+- **La réserve d'idées** : filtres mois (30 idées par mois, dans l'ordre du fichier) / thème / réseau / état. Chaque idée a sa page (`/admin/marketing/idee/{id}`) :
   les mots de départ (citation du livre avec son chapitre, verset de la Bible du site), les images, puis un bloc par
   réseau (texte à copier, lien suivi, « Retoucher », « C'est publié », date prévue).
 
