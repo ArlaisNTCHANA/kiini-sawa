@@ -1,0 +1,110 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Marketing{% endblock %}
+{% block page_title %}Marketing : les réseaux sociaux{% endblock %}
+{% block page_lead %}Des idées prêtes à publier sur Facebook, Instagram, WhatsApp, TikTok, Reels, Shorts et YouTube, tirées du livre KIINI, des parcours et de l'application. Rien ne part d'ici : vous copiez le texte, téléchargez l'image, publiez, puis notez « publié ».{% endblock %}
+
+{% block content %}
+<div class="ks-stack">
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="target"></i> Le message</h2>
+        <div class="mk-doc">{{ doc('marketing.message') }}</div>
+        <p class="ks-help" style="margin-top: .8rem;"><a href="{{ path('admin_site_text_edit', {code: 'marketing.message'}) }}">Modifier le message</a> (Textes du site, avec brouillon et historique).</p>
+    </section>
+
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="calendar-days"></i> Les 14 prochains jours</h2>
+        {% if agenda.late is not empty %}
+            <p class="mk-late"><strong>En retard :</strong>
+                {% for it in agenda.late %}<a href="{{ path('admin_marketing_idea', {id: it.idea.id}) }}#reseau-{{ it.network|lower }}">{{ it.idea.title }} ({{ networks[it.network][0] }}, prévu le {{ it.date|date('d/m') }})</a>{{ not loop.last ? ' · ' }}{% endfor %}
+            </p>
+        {% endif %}
+        {% if agenda.days is empty %}
+            <p class="ks-help">Rien de prévu. Choisissez la date de la première publication : chaque idée reçoit un jour, dans l'ordre proposé (une idée par jour, sur tous ses réseaux). Vous pourrez changer chaque date ensuite.</p>
+        {% else %}
+            <ol class="mk-agenda">
+                {% for day, items in agenda.days %}
+                    <li>
+                        <span class="mk-agenda__day">{{ day|format_date(pattern: 'EEEE d MMMM', locale: 'fr')|capitalize }}</span>
+                        <span>{% for it in items %}<a href="{{ path('admin_marketing_idea', {id: it.idea.id}) }}#reseau-{{ it.network|lower }}" class="ks-badge ks-badge--muted">{{ networks[it.network][0] }} · {{ it.idea.title }}</a> {% endfor %}</span>
+                    </li>
+                {% endfor %}
+            </ol>
+        {% endif %}
+        <form method="post" action="{{ path('admin_marketing_plan') }}" class="mk-row" style="margin-top: .9rem;">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_marketing') }}">
+            <label class="ks-label" for="mk-start" style="margin: 0;">Première publication le</label>
+            <input class="ks-input" type="date" id="mk-start" name="start" value="{{ 'tomorrow'|date('Y-m-d') }}" required style="width: auto;">
+            <button type="submit" class="ks-btn ks-btn--secondary">Donner une date aux idées qui n'en ont pas</button>
+        </form>
+    </section>
+
+    <section class="ks-card">
+        <h2 class="ks-card__title"><i data-lucide="lightbulb"></i> La réserve d'idées <span class="ks-badge ks-badge--muted">{{ total }} idées · {{ publishedCount }} publication{{ publishedCount > 1 ? 's' }} faite{{ publishedCount > 1 ? 's' }}</span></h2>
+        <form method="get" class="mk-row" aria-label="Filtrer les idées">
+            <select class="ks-input" name="theme" aria-label="Thème" onchange="this.form.submit()">
+                <option value="">Tous les thèmes</option>
+                {% for key, label in themes %}<option value="{{ key }}" {{ filters.theme == key ? 'selected' }}>{{ label }}</option>{% endfor %}
+            </select>
+            <select class="ks-input" name="reseau" aria-label="Réseau" onchange="this.form.submit()">
+                <option value="">Tous les réseaux</option>
+                {% for key, n in networks %}<option value="{{ key }}" {{ filters.reseau == key ? 'selected' }}>{{ n[0] }}</option>{% endfor %}
+            </select>
+            <select class="ks-input" name="etat" aria-label="État" onchange="this.form.submit()">
+                <option value="">Publiées ou non</option>
+                <option value="a-publier" {{ filters.etat == 'a-publier' ? 'selected' }}>Reste à publier</option>
+                <option value="publie" {{ filters.etat == 'publie' ? 'selected' }}>Déjà publiées</option>
+            </select>
+            <noscript><button type="submit" class="ks-btn ks-btn--ghost">Filtrer</button></noscript>
+        </form>
+
+        {% if ideas is empty %}
+            <p class="ks-help" style="margin-top: 1rem;">Aucune idée avec ces filtres.</p>
+        {% else %}
+            <ul class="mk-ideas">
+                {% for idea in ideas %}
+                    <li>
+                        <a href="{{ path('admin_marketing_idea', {id: idea.id}) }}" class="mk-idea">
+                            <span class="mk-idea__day">{{ idea.day }}</span>
+                            <span class="mk-idea__body">
+                                <strong>{{ idea.title }}</strong>
+                                <span class="mk-idea__meta">{{ themes[idea.theme]|default(idea.theme) }} · {{ sources[idea.source]|default(idea.source) }}{% if idea.problems is not empty %} · <span style="color: var(--danger);">à vérifier</span>{% endif %}</span>
+                                <span class="mk-idea__nets">
+                                    {% for key, n in idea.networks %}
+                                        <span class="ks-badge {{ n.published ? 'ks-badge--success' : (n.planned ? 'ks-badge--gold' : 'ks-badge--muted') }}" title="{{ n.published ? 'Publié le ' ~ n.published|date('d/m/Y') : (n.planned ? 'Prévu le ' ~ n.planned|date('d/m/Y') : 'À publier') }}">
+                                            {% if n.published %}<i data-lucide="check" aria-hidden="true"></i>{% endif %}{{ networks[key][0] }}{% if not n.published and n.planned %} · {{ n.planned|date('d/m') }}{% endif %}
+                                        </span>
+                                    {% endfor %}
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+</div>
+<style>
+    .mk-doc p { margin: 0 0 .6rem; line-height: 1.6; }
+    .mk-doc h3 { font-family: var(--font-serif); font-size: 1.05rem; margin: 1rem 0 .4rem; color: var(--primary-dark); }
+    .mk-doc ul { margin: .2rem 0 .6rem 1.2rem; }
+    .mk-doc li { margin: .2rem 0; line-height: 1.5; }
+    .mk-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+    .mk-row select.ks-input { width: auto; flex: 0 1 auto; }
+    .mk-late { margin: 0 0 .8rem; padding: .6rem .8rem; border-radius: var(--r-md); background: var(--warning-soft); color: var(--fg); line-height: 1.6; }
+    .mk-late a { color: var(--fg); }
+    .mk-agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+    .mk-agenda li { display: grid; grid-template-columns: 11rem 1fr; gap: .6rem; align-items: start; }
+    .mk-agenda__day { font-weight: 600; color: var(--fg); }
+    .mk-agenda .ks-badge { text-decoration: none; margin: 0 .2rem .25rem 0; }
+    @media (max-width: 640px) { .mk-agenda li { grid-template-columns: 1fr; gap: .2rem; } }
+    .mk-ideas { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .5rem; }
+    .mk-idea { display: flex; gap: .8rem; padding: .75rem .9rem; border: 1px solid var(--border); border-radius: var(--r-md); color: var(--fg); text-decoration: none; }
+    .mk-idea:hover { border-color: var(--primary-light); background: var(--primary-soft); }
+    .mk-idea__day { flex: 0 0 2rem; height: 2rem; border-radius: 50%; background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; font-size: .8rem; display: inline-flex; align-items: center; justify-content: center; }
+    .mk-idea__body { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+    .mk-idea__meta { font-size: .82rem; color: var(--fg-muted); }
+    .mk-idea__nets { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; }
+    .mk-idea__nets svg { width: 12px; height: 12px; }
+</style>
+{% endblock %}

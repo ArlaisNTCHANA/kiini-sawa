@@ -19,6 +19,7 @@ Le code de KIINI SAWA est rangé **par module métier**. Chaque module regroupe 
 | [Journal](modules/journal.md) | Journal de réflexion et collections | 2 | 6 | Oui |
 | [Livres](modules/livres.md) | « Mes livres » (PRO, menu du compte) : bibliothèque, notes, citations courtes, actions reliées aux 6 plans, fiche de fin de lecture ; API mobile | 5 | 25 | Oui |
 | [Listes](modules/listes.md) | Listes personnelles (UserList / ListItem) | 2 | 0 | Non |
+| [Marketing](modules/marketing.md) | Admin › Marketing : idées à publier sur les réseaux sociaux (livre, Académie, application), images générées, liens suivis, calendrier | 1 | 4 | Admin |
 | [Methode](modules/methode.md) | La méthode : chapitres du livre et encarts « Comprendre cette étape » | 0 | 2 | Oui |
 | [Mobile](modules/mobile.md) | API mobile versionnée (`/api/mobile/v1`), jetons Bearer et rotation sécurisée | 1 | 18 | API JSON |
 | [Notification](modules/notification.md) | Centre de notifications, préférences, rappels par email | 3 | 5 | Oui |

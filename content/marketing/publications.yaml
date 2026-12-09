@@ -1,0 +1,1496 @@
+# Admin › Marketing : la réserve d'idées à publier sur les réseaux sociaux (09/12/2026).
+#
+# Une idée = un sujet, décliné pour chaque réseau. L'ordre du fichier est l'ordre suggéré (une idée par jour).
+# Règles (voir content/textes/marketing/message.md et docs/media/brief-lancement-media.md) :
+# - « quote » : une phrase du livre KIINI, MOT POUR MOT (vérifiée par tests/Marketing/MarketingLibraryTest.php) ;
+# - « verse » : la référence seulement ; le texte vient de la Bible du site (Louis Segond 1910) ;
+# - « {lien} » est remplacé par un lien suivi (source = réseau, contenu = identifiant de l'idée) ;
+# - « link » : la page d'arrivée (publique) ; Instagram et TikTok renvoient au lien de la bio ;
+# - tutoiement sur les réseaux ; la Bible « dit », le livre KIINI « propose » ; aucun chiffre ni témoignage inventé.
+
+themes:
+  raison-d-etre: Raison d'être et foi
+  discipline: Discipline et rituels
+  vision: Vision et organisation
+  croissance: Caractère et relations
+  intendance: Gérer ce qui est confié
+  hygiene: Prendre soin de soi
+  transmission: Leadership et transmission
+  couple: Couple
+  se-connaitre: Se connaître
+  application: Découvrir l'application
+
+ideas:
+
+  # ─────────────────────────────── Semaine 1 ───────────────────────────────
+
+  - id: mauvaise-direction
+    theme: raison-d-etre
+    source: livre
+    title: La vitesse ne sert à rien dans la mauvaise direction
+    link: /methode/introduction
+    quote: "La vitesse n'a pas d'importance si tu vas dans la mauvaise direction."
+    verse: "Galates 6:4"
+    facebook: |
+      Tu n'as peut-être pas un problème de motivation. Tu as peut-être un problème de direction.
+
+      Imagine un coureur qui s'entraîne pendant des années. Le jour de la course, il part plus vite que tous les autres… mais dans la mauvaise direction. Plus il est bon, plus il s'éloigne de l'arrivée.
+
+      Notre génération n'a jamais autant travaillé, servi, couru. Et pourtant, beaucoup se demandent le soir : « À quoi tout cela sert-il vraiment ? »
+
+      Le livre KIINI, Bâtis la vie pour laquelle tu as été créé, commence là : avant d'accélérer, savoir pour quoi Dieu t'a fait.
+
+      L'introduction se lit gratuitement ici : {lien}
+    instagram: |
+      La vitesse n'a pas d'importance si tu vas dans la mauvaise direction.
+
+      Avant d'accélérer, demande-toi pour quoi Dieu t'a fait. Tout le reste en découle.
+
+      L'introduction du livre KIINI se lit gratuitement : lien en bio.
+
+      #foi #raisondetre #developpementpersonnel #chretien #kiinisawa
+    whatsapp: |
+      « Que chacun examine ses propres œuvres, et alors il aura sujet de se glorifier pour lui seul, et non par rapport à autrui. » Galates 6:4
+
+      Aujourd'hui, une seule question : est-ce que je cours dans ma direction, ou dans celle de quelqu'un d'autre ?
+
+      Pour aller plus loin : {lien}
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu n'as pas un problème de motivation. Tu as un problème de direction. »
+
+      TENSION (3-15 s)
+      Tu te lèves tôt, tu sers à l'église, tu travailles dur. Et le soir, une question revient : à quoi tout ça sert ?
+
+      ENSEIGNEMENT (15-45 s)
+      Imagine un coureur. Des années d'entraînement. Le jour de la course, il part plus vite que tout le monde… dans la mauvaise direction. Plus il est bon, plus il s'éloigne de l'arrivée.
+      Le livre KIINI le résume en une phrase : « La vitesse n'a pas d'importance si tu vas dans la mauvaise direction. »
+
+      ACTION (45-55 s)
+      Ce soir, écris une phrase : « Je crois que Dieu m'a fait pour… » Même si elle est incomplète.
+
+      APPEL (55-60 s)
+      L'introduction du livre se lit gratuitement. Lien en bio.
+
+      À L'ÉCRAN : un coureur seul sur une piste, de dos ; texte incrusté phrase par phrase.
+    youtube: |
+      TITRE
+      Tu n'as pas un problème de motivation, mais de direction
+
+      PLAN (8 à 10 min)
+      1. La question du soir : « À quoi tout cela sert-il vraiment ? » (les trois phrases de l'introduction du livre KIINI)
+      2. Le coureur dans la mauvaise direction, et le cheval dans un manège : beaucoup de mouvement, peu de progrès
+      3. Le paradoxe du Faire sans l'Être : pourquoi on commence par l'agenda au lieu de commencer par l'identité
+      4. Galates 6:4 : se mesurer à ce que Dieu nous a confié, pas aux autres
+      5. L'exercice : écrire sa première phrase « Je crois que Dieu m'a fait pour… »
+      6. Appel : lire gratuitement l'introduction et passer Ma Boussole 360
+
+      DESCRIPTION
+      Et si ton problème n'était pas la motivation, mais la direction ? Dans cette vidéo, on part de l'introduction du livre KIINI, Bâtis la vie pour laquelle tu as été créé.
+      Lire l'introduction gratuitement : {lien}
+
+  - id: but-fonction
+    theme: raison-d-etre
+    source: livre
+    title: Ton but est une fonction, pas un projet
+    link: /boussole
+    quote: "Ton but n'est pas un projet à accomplir. C'est une fonction que tu exerces à chaque instant."
+    verse: "Éphésiens 2:10"
+    slides:
+      - "Ton but n'est pas un projet. C'est une fonction."
+      - "Prends un couteau. Pour quoi est-il fait ? Pour couper."
+      - "Il ne coupe pas seulement « un jour ». Il coupe chaque fois qu'il rencontre une matière."
+      - "Toi aussi : ta fonction travaille déjà, aujourd'hui, là où tu es."
+      - "Le bon poste, la bonne ville, le bon ministère : n'attends pas pour être ce que Dieu t'a fait."
+      - "Où en es-tu ? Ma Boussole 360, gratuite, en 3 minutes : kiinisawa.com"
+    facebook: |
+      Beaucoup imaginent leur but comme une destination lointaine : « Un jour, je ferai ce pour quoi je suis fait. » Alors ils attendent. Le bon poste. Le bon ministère. La bonne ville.
+
+      Le livre KIINI propose une autre image : le couteau. Pour quoi est-il fait ? Pour couper. Et il ne coupe pas seulement à la fin de sa vie : il coupe chaque fois qu'il rencontre une matière, dans une cuisine modeste comme dans un grand restaurant.
+
+      « Ton but n'est pas un projet à accomplir. C'est une fonction que tu exerces à chaque instant. »
+
+      Ta fonction travaille déjà, aujourd'hui, là où tu es. La question n'est pas « quand ? », mais « quoi ? ».
+
+      Commence par savoir où tu en es, en 3 minutes et gratuitement : {lien}
+    instagram: |
+      Arrête d'attendre « le bon poste » pour vivre ton but.
+
+      Un couteau coupe chaque fois qu'il rencontre une matière. Ta fonction, elle aussi, travaille déjà, là où tu es.
+
+      Fais Ma Boussole 360 (3 minutes, gratuite) : lien en bio.
+
+      #raisondetre #appel #foi #viechretienne #kiinisawa
+    whatsapp: |
+      « Car nous sommes son ouvrage, ayant été créés en Jésus-Christ pour de bonnes œuvres, que Dieu a préparées d'avance, afin que nous les pratiquions. » Éphésiens 2:10
+
+      Tu n'es pas un brouillon. Ta fonction travaille déjà aujourd'hui.
+
+      Question du jour : qu'est-ce que tu fais naturellement, partout où tu passes ?
+    video: |
+      ACCROCHE (0-3 s)
+      [Un couteau posé sur une planche] « Ce couteau va t'expliquer ta raison d'être. »
+
+      TENSION (3-15 s)
+      Tu attends le jour où tu feras enfin « ce pour quoi Dieu t'a fait ». Le bon poste. La bonne ville.
+
+      ENSEIGNEMENT (15-45 s)
+      Pour quoi est fait un couteau ? Pour couper. Mais il ne coupe pas seulement le jour de son grand projet. Il coupe chaque fois qu'il rencontre une matière : du pain, une corde, un fruit.
+      « Ton but n'est pas un projet à accomplir. C'est une fonction que tu exerces à chaque instant. »
+
+      ACTION (45-55 s)
+      Note trois situations où les gens viennent naturellement vers toi. Cherche ce qu'elles ont en commun.
+
+      APPEL (55-60 s)
+      Ma Boussole 360, gratuite, 3 minutes. Lien en bio.
+
+      À L'ÉCRAN : gros plans du couteau sur différentes matières ; une matière par phrase.
+
+  - id: boussole-360
+    theme: application
+    source: application
+    title: Trois minutes pour savoir où tu en es
+    link: /boussole
+    facebook: |
+      Tu as l'impression d'avancer dans certains domaines et de faire du surplace dans d'autres ? C'est normal. Mais encore faut-il savoir lesquels.
+
+      Ma Boussole 360 te pose quelques questions sur les six plans de ta vie : qui tu es, qui tu deviens, ce que tu développes, ce qui te soutient, ce que tu gères et ce que tu laisses.
+
+      En 3 minutes, tu obtiens ton score de cohérence et une image claire de tes six plans. Gratuit, sans créer de compte.
+
+      Fais-le maintenant : {lien}
+    instagram: |
+      3 minutes. 6 plans. Une image claire de ta vie aujourd'hui.
+
+      Ma Boussole 360 : gratuite, sans compte, tu as ton score de cohérence tout de suite.
+
+      Lien en bio.
+
+      #planDeVie #organisation #croissancepersonnelle #foi #kiinisawa
+    whatsapp: |
+      Petit exercice de 3 minutes, gratuit : Ma Boussole 360. Tu vois tout de suite où tu en es sur les six plans de ta vie (pas besoin de créer un compte).
+
+      {lien}
+
+      Partage-le à quelqu'un avec qui tu aimerais en parler.
+    video: |
+      ACCROCHE (0-3 s)
+      « Dans quel domaine de ta vie fais-tu du surplace sans le savoir ? »
+
+      TENSION (3-15 s)
+      On a souvent un domaine qui avance très bien, et cinq autres qu'on ne regarde plus.
+
+      ENSEIGNEMENT (15-45 s)
+      [Démonstration à l'écran] Ma Boussole 360 : quelques questions sur tes six plans. Qui tu es. Qui tu deviens. Ce que tu développes. Ce qui te soutient. Ce que tu gères. Ce que tu laisses.
+      À la fin : ton score de cohérence, et le radar de tes six plans.
+
+      ACTION (45-55 s)
+      Fais-la maintenant. Regarde le plan le plus bas : c'est par lui que tu commences.
+
+      APPEL (55-60 s)
+      Gratuit, sans compte. Lien en bio.
+
+      À L'ÉCRAN : enregistrement de l'écran du téléphone sur kiinisawa.com/boussole (avec un compte d'essai, jamais de vraies données).
+
+  - id: plan-et-providence
+    theme: vision
+    source: livre
+    title: Le plan est ta part, la providence est celle de Dieu
+    link: /methode
+    quote: "Le plan est ta part. La providence reste celle de Dieu."
+    verse: "Proverbes 16:9"
+    facebook: |
+      « Si je planifie, est-ce que je manque de foi ? » Beaucoup de croyants se posent la question.
+
+      La Bible dit : « Le cœur de l'homme médite sa voie, Mais c'est l'Éternel qui dirige ses pas. » (Proverbes 16:9)
+
+      Les deux sont vrais en même temps. Néhémie prie, puis prépare sa demande au roi, prévoit le bois, organise les équipes. Joseph, lui, traverse la fosse et la prison sans voir la suite, mais reste fidèle à chaque étape.
+
+      Le livre KIINI, Bâtis la vie pour laquelle tu as été créé, le dit simplement : « Le plan est ta part. La providence reste celle de Dieu. »
+
+      Planifier n'est pas un contrat avec Dieu. C'est un exercice de clarté et de fidélité.
+
+      Les premiers chapitres se lisent gratuitement : {lien}
+    instagram: |
+      Prier ET planifier. Ce n'est pas contradictoire.
+
+      Le plan est ta part. La providence reste celle de Dieu.
+
+      Lis gratuitement le début du livre KIINI : lien en bio.
+
+      #foi #planification #proverbes #chretien #kiinisawa
+    whatsapp: |
+      « Le cœur de l'homme médite sa voie, Mais c'est l'Éternel qui dirige ses pas. » Proverbes 16:9
+
+      Ma prière aujourd'hui : « Seigneur, je fais ma part. Je te confie le calendrier et l'issue. »
+
+      Dans quel domaine as-tu besoin de mieux préparer, et dans lequel de mieux lâcher prise ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Planifier sa vie, c'est manquer de foi ? »
+
+      TENSION (3-15 s)
+      On entend souvent : « Laisse Dieu faire. » Et parfois : « Si tu exécutes bien ton plan, tu réussiras forcément. » Les deux sont faux.
+
+      ENSEIGNEMENT (15-45 s)
+      Néhémie prie, puis il prépare tout : sa demande au roi, le bois, les équipes. Joseph, lui, ne pilote rien : vendu, emprisonné, oublié. Mais fidèle à chaque étape.
+      Proverbes 16:9 : « Le cœur de l'homme médite sa voie, Mais c'est l'Éternel qui dirige ses pas. »
+      Le plan est ta part. La providence reste celle de Dieu.
+
+      ACTION (45-55 s)
+      Écris une prière de planification : « Je fais ma part. Je te confie le calendrier et l'issue. »
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+  - id: si-je-mourais-demain
+    theme: raison-d-etre
+    source: livre
+    title: Si je mourais demain
+    link: /methode/introduction
+    quote: "Si je mourais demain, aurais-je vécu ma vie, ou la vie que les autres attendaient de moi ?"
+    verse: "Psaume 90:12"
+    facebook: |
+      Il y a une question que la plupart des gens évitent. Pas parce qu'elle est difficile à formuler, mais parce qu'elle est difficile à affronter :
+
+      « Si je mourais demain, aurais-je vécu ma vie, ou la vie que les autres attendaient de moi ? »
+
+      Elle n'a rien de morbide. Elle libère. Elle oblige à regarder sa vie en face : es-tu l'architecte de ta vie, ou le locataire d'une vie que quelqu'un d'autre a conçue pour toi ?
+
+      C'est la question qui ouvre le livre KIINI, Bâtis la vie pour laquelle tu as été créé. L'introduction se lit gratuitement : {lien}
+    instagram: |
+      Architecte de ta vie, ou locataire d'une vie que quelqu'un d'autre a conçue pour toi ?
+
+      Une question inconfortable. Une réponse utile.
+
+      L'introduction du livre KIINI se lit gratuitement : lien en bio.
+
+      #raisondetre #foi #introspection #viechretienne #kiinisawa
+    whatsapp: |
+      « Enseigne-nous à bien compter nos jours, Afin que nous appliquions notre cœur à la sagesse. » Psaume 90:12
+
+      Une question pour aujourd'hui, à garder pour toi : est-ce que je vis ma vie, ou celle que les autres attendent de moi ?
+
+      {lien}
+    video: |
+      ACCROCHE (0-3 s)
+      « Si tu mourais demain, aurais-tu vécu TA vie ? »
+
+      TENSION (3-15 s)
+      Beaucoup vivent selon les attentes des parents, de l'église, du travail. Ils sont utiles, félicités… et vides le soir.
+
+      ENSEIGNEMENT (15-45 s)
+      Cette question n'est pas morbide. Elle libère. Elle demande : es-tu l'architecte de ta vie, ou le locataire d'une vie que quelqu'un d'autre a conçue pour toi ?
+      Psaume 90:12 : « Enseigne-nous à bien compter nos jours, Afin que nous appliquions notre cœur à la sagesse. »
+
+      ACTION (45-55 s)
+      Écris une chose que tu fais seulement parce qu'on l'attend de toi. Et une chose que tu repousses depuis trop longtemps.
+
+      APPEL (55-60 s)
+      L'introduction du livre KIINI se lit gratuitement. Lien en bio.
+
+  - id: valeur-vecue
+    theme: vision
+    source: livre
+    title: Ton agenda dit la vérité sur tes valeurs
+    link: /boussole
+    quote: "Ta valeur vécue ne se proclame pas. Elle se lit dans ton agenda."
+    verse: "Matthieu 6:21"
+    facebook: |
+      « La famille est ma priorité. » On l'a tous déjà dit. Puis on ouvre son agenda.
+
+      Le livre KIINI fait la différence entre la valeur déclarée (ce qu'on dit) et la valeur vécue (ce qu'on choisit, semaine après semaine, même quand personne ne regarde).
+
+      « Ta valeur vécue ne se proclame pas. Elle se lit dans ton agenda. »
+
+      Jésus le dit autrement : « Car là où est ton trésor, là aussi sera ton cœur. » (Matthieu 6:21)
+
+      L'alignement commence quand on réduit l'écart entre les deux. Pas en culpabilisant : en regardant honnêtement, puis en déplaçant une heure.
+
+      Où en es-tu ? {lien}
+    instagram: |
+      Tu dis que c'est ta priorité. Ton agenda, lui, dit quoi ?
+
+      « Ta valeur vécue ne se proclame pas. Elle se lit dans ton agenda. » Le livre KIINI.
+
+      Lien en bio pour faire le point sur tes six plans.
+
+      #valeurs #priorites #organisation #foi #kiinisawa
+    whatsapp: |
+      « Car là où est ton trésor, là aussi sera ton cœur. » Matthieu 6:21
+
+      Exercice : ouvre ton agenda de la semaine passée. Qu'est-ce qu'il dit de tes vraies priorités ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Montre-moi ton agenda, je te dirai ce qui compte pour toi. »
+
+      TENSION (3-15 s)
+      On dit : « Ma famille d'abord. » Et la semaine compte quatorze heures de travail par jour et pas un seul repas ensemble.
+
+      ENSEIGNEMENT (15-45 s)
+      Il y a la valeur déclarée, celle qu'on dit. Et la valeur vécue, celle qu'on choisit chaque semaine.
+      « Ta valeur vécue ne se proclame pas. Elle se lit dans ton agenda. »
+      Jésus : « Là où est ton trésor, là aussi sera ton cœur. »
+
+      ACTION (45-55 s)
+      Choisis une valeur. Bloque une heure pour elle cette semaine, dans ton agenda, pas dans ta tête.
+
+      APPEL (55-60 s)
+      Commente « AGENDA » si tu le fais.
+
+  - id: dons-qui-coutent-peu
+    theme: se-connaitre
+    source: livre
+    title: Ce qui te coûte peu est souvent un don
+    link: /inscription
+    quote: "Ce qui te coûte peu et rapporte beaucoup aux autres est presque toujours un don."
+    verse: "1 Pierre 4:10"
+    slides:
+      - "4 indices pour reconnaître tes dons"
+      - "1. Ce que les autres remarquent en toi."
+      - "2. Ce qui te coûte peu mais rapporte beaucoup."
+      - "3. Ce que tu faisais spontanément dans l'enfance."
+      - "4. Les moments où tu étais « dans la zone »."
+      - "Tes dons ne sont pas pour toi : ils sont pour servir. Découvre les tiens sur kiinisawa.com"
+    facebook: |
+      Le piège avec nos dons, c'est qu'ils nous semblent faciles. Tellement faciles qu'on sous-estime leur valeur.
+
+      « Ah, ça ? Tout le monde sait faire ça. » Non. Toi, tu le fais sans effort. Les autres, non.
+
+      Le livre KIINI propose un repère simple : « Ce qui te coûte peu et rapporte beaucoup aux autres est presque toujours un don. »
+
+      Et la Bible dit pourquoi Dieu les a donnés : « Comme de bons dispensateurs des diverses grâces de Dieu, que chacun de vous mette au service des autres le don qu'il a reçu. » (1 Pierre 4:10)
+
+      Dans l'application, le test des dons bibliques t'aide à discerner les tiens. Crée ton compte gratuitement : {lien}
+    instagram: |
+      Ce qui te semble facile n'est pas « normal ». C'est peut-être ton don.
+
+      Fais glisser pour les 4 indices.
+
+      Découvre tes dons dans l'application : lien en bio.
+
+      #dons #talents #1pierre4 #servir #kiinisawa
+    whatsapp: |
+      « Comme de bons dispensateurs des diverses grâces de Dieu, que chacun de vous mette au service des autres le don qu'il a reçu. » 1 Pierre 4:10
+
+      Question : qu'est-ce que tu fais facilement, et qui aide vraiment les autres ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ce que tu trouves facile, les autres le trouvent difficile. Et c'est ça, ton don. »
+
+      TENSION (3-15 s)
+      On cherche ses dons dans ce qui est spectaculaire. Et on passe à côté de ce qu'on fait chaque jour sans y penser.
+
+      ENSEIGNEMENT (15-45 s)
+      Quatre indices : ce que les autres remarquent en toi ; ce qui te coûte peu mais rapporte beaucoup ; ce que tu faisais spontanément enfant ; les moments où tu étais « dans la zone ».
+      1 Pierre 4:10 : chacun doit mettre « au service des autres le don qu'il a reçu ».
+
+      ACTION (45-55 s)
+      Demande à trois proches : « Qu'est-ce que je fais bien, sans m'en rendre compte ? »
+
+      APPEL (55-60 s)
+      Le test des dons bibliques est dans l'application. Lien en bio.
+
+  # ─────────────────────────────── Semaine 2 ───────────────────────────────
+
+  - id: constance
+    theme: discipline
+    source: livre
+    title: Ne cherche pas à être brillant, cherche à être constant
+    link: /inscription
+    quote: "Ne cherche pas à être brillant aujourd'hui. Cherche à être constant."
+    verse: "Psaume 1:3"
+    facebook: |
+      Tu recommences chaque lundi ? Grand plan, grosse motivation… et au troisième jour, tout s'arrête.
+
+      Le problème n'est pas ta volonté. C'est que tu cherches l'intensité au lieu de la constance.
+
+      Le livre KIINI le résume ainsi : « Ne cherche pas à être brillant aujourd'hui. Cherche à être constant. »
+
+      La Bible parle d'un arbre « planté près d'un courant d'eau, Qui donne son fruit en sa saison » (Psaume 1:3). Un arbre ne pousse pas en une nuit. Il s'enracine.
+
+      Dans l'application, un rituel = une petite action, toujours au même moment, reliée à ce qui compte pour toi. Commence par un seul : {lien}
+    instagram: |
+      Arrête de recommencer chaque lundi.
+
+      Ne cherche pas à être brillant aujourd'hui. Cherche à être constant.
+
+      Un seul rituel, chaque jour. Commence gratuitement : lien en bio.
+
+      #discipline #constance #rituels #foi #kiinisawa
+    whatsapp: |
+      « Il est comme un arbre planté près d'un courant d'eau, Qui donne son fruit en sa saison, Et dont le feuillage ne se flétrit point : Tout ce qu'il fait lui réussit. » Psaume 1:3
+
+      Aujourd'hui, choisis UNE petite action à refaire demain, au même moment.
+    video: |
+      ACCROCHE (0-3 s)
+      « Pourquoi tu abandonnes toujours au jour 3. »
+
+      TENSION (3-15 s)
+      Lundi : grand plan, réveil à 5 h, sport, Bible, lecture. Mercredi : plus rien. Et lundi prochain, on recommence.
+
+      ENSEIGNEMENT (15-45 s)
+      Tu as choisi l'intensité. Il faut choisir la constance.
+      « Ne cherche pas à être brillant aujourd'hui. Cherche à être constant. »
+      Psaume 1 : un arbre planté près d'un courant d'eau donne son fruit en sa saison. Il ne pousse pas en une nuit.
+
+      ACTION (45-55 s)
+      Garde UNE seule action. Petite. Toujours au même moment. Pendant 21 jours.
+
+      APPEL (55-60 s)
+      Ton premier rituel dans l'application, gratuit. Lien en bio.
+
+  - id: inconfort-et-echec
+    theme: vision
+    source: livre
+    title: Ne confonds pas inconfort et échec
+    link: /methode
+    quote: "Ne confonds pas inconfort et échec."
+    verse: "Ecclésiaste 3:1"
+    facebook: |
+      Ce n'est pas parce que c'est difficile que tu fais fausse route.
+
+      Il y a des saisons de préparation, d'attente, de désert. Elles sont inconfortables. Elles ne sont pas des échecs.
+
+      La Bible dit : « Il y a un temps pour tout, un temps pour toute chose sous les cieux. » (Ecclésiaste 3:1)
+
+      Le livre KIINI rappelle : « Ne confonds pas inconfort et échec. » Et aussi : la difficulté du chemin ne remet pas en question la réalité de la destination.
+
+      Dans quelle saison es-tu ? Préparation, croissance, accomplissement, désert ? Discerner sa saison, c'est savoir quel travail elle demande.
+
+      Le début du livre se lit gratuitement : {lien}
+    instagram: |
+      C'est difficile. Ça ne veut pas dire que c'est raté.
+
+      Ne confonds pas inconfort et échec.
+
+      #saisons #perseverance #foi #ecclesiaste #kiinisawa
+    whatsapp: |
+      « Il y a un temps pour tout, un temps pour toute chose sous les cieux. » Ecclésiaste 3:1
+
+      Si ta saison est difficile, rappelle-toi : inconfort ne veut pas dire échec.
+
+      Quelle est ta saison en ce moment ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ce n'est pas parce que c'est dur que tu fais fausse route. »
+
+      TENSION (3-15 s)
+      Tu as commencé quelque chose avec foi. Et maintenant tout résiste. Alors tu te demandes si Dieu était vraiment dedans.
+
+      ENSEIGNEMENT (15-45 s)
+      Ecclésiaste 3 : « Il y a un temps pour tout. » Il y a des saisons de préparation, d'attente, de désert.
+      Le désert fait partie du voyage. Ne confonds pas inconfort et échec.
+
+      ACTION (45-55 s)
+      Nomme ta saison : préparation, croissance, accomplissement ou désert. Puis demande-toi quel travail elle te demande.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite sur les saisons.
+
+  - id: joseph-ou-nehemie
+    theme: vision
+    source: livre
+    title: Saison de Joseph ou saison de Néhémie ?
+    link: /methode
+    quote: "Fais ta part avec sérieux. Le calendrier et l'issue appartiennent à Dieu."
+    verse: "Genèse 50:20"
+    slides:
+      - "Es-tu dans une saison de Joseph, ou de Néhémie ?"
+      - "Joseph : la fosse, la prison, l'attente. Des saisons qu'il n'a pas choisies."
+      - "Sa réponse : rester fidèle et excellent là où il est, sans voir la suite."
+      - "Néhémie : une porte s'ouvre, une vision naît."
+      - "Sa réponse : traduire tout de suite la vision en plan rigoureux, et l'exécuter."
+      - "Les deux sont bibliques, et aussi fidèles l'une que l'autre."
+      - "Fais ta part avec sérieux. Le calendrier et l'issue appartiennent à Dieu."
+    facebook: |
+      Deux hommes de la Bible, deux manières d'être fidèle.
+
+      Joseph traverse des saisons qu'il n'a pas choisies : vendu par ses frères, emprisonné sur une fausse accusation, oublié deux ans de plus. Il ne pilote rien. Mais il reste fidèle et excellent à chaque étape.
+
+      Néhémie, lui, voit une porte s'ouvrir. Il prie, puis prépare tout : sa demande au roi, le bois, les équipes, la défense.
+
+      Le livre KIINI propose de les tenir ensemble : dans les saisons que tu ne choisis pas, sois comme Joseph ; quand tu peux agir, sois comme Néhémie.
+
+      « Fais ta part avec sérieux. Le calendrier et l'issue appartiennent à Dieu. »
+
+      Et toi, quelle saison vis-tu ? Dis-le en commentaire.
+    instagram: |
+      Joseph ou Néhémie : quelle saison vis-tu ?
+
+      Fais glisser. Puis dis-le en commentaire.
+
+      #joseph #nehemie #saisons #foi #kiinisawa
+    whatsapp: |
+      « Vous aviez médité de me faire du mal : Dieu l'a changé en bien… » (Genèse 50:20, extrait)
+
+      Aujourd'hui : es-tu dans une saison de Joseph (attendre en restant fidèle) ou de Néhémie (agir avec un plan) ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Es-tu Joseph ou Néhémie en ce moment ? »
+
+      TENSION (3-15 s)
+      Parfois on nous dit d'attendre Dieu. Parfois de foncer. Comment savoir ?
+
+      ENSEIGNEMENT (15-45 s)
+      Joseph : la fosse, la prison, l'oubli. Il ne choisit rien. Il reste fidèle et excellent là où il est.
+      Néhémie : une porte s'ouvre. Il prie, puis il planifie tout, avec rigueur.
+      Les deux sont bibliques. La question, c'est ta saison.
+
+      ACTION (45-55 s)
+      Écris : « Ma saison est celle de… » Et le travail qu'elle te demande cette semaine.
+
+      APPEL (55-60 s)
+      Dis-le en commentaire : Joseph ou Néhémie ?
+    youtube: |
+      TITRE
+      Joseph ou Néhémie : comment être fidèle dans chaque saison
+
+      PLAN (10 à 12 min)
+      1. Les deux discours qu'on entend : « attends Dieu » et « exécute ton plan »
+      2. Joseph n'avait pas de plan de carrière : les songes, la fosse, la prison, l'oubli (Genèse 37 à 41)
+      3. Ce que dit vraiment Genèse 50:20 : une déclaration de providence, pas de planification réussie
+      4. Néhémie : prier et préparer (Néhémie 1 et 2)
+      5. Le tableau du livre KIINI : saisons qu'on ne choisit pas / saisons où l'on peut agir
+      6. Exercice : nommer sa saison, et le travail qu'elle demande
+      7. Appel : lire gratuitement le début du livre KIINI
+
+      DESCRIPTION
+      Faut-il attendre Dieu ou planifier ? Joseph et Néhémie montrent deux manières d'être fidèle, selon la saison.
+      Le début du livre KIINI, Bâtis la vie pour laquelle tu as été créé, se lit gratuitement : {lien}
+
+  - id: partenaire-de-redevabilite
+    theme: croissance
+    source: livre
+    title: Personne n'accomplit quelque chose de grand seul
+    link: /inscription
+    quote: "Personne n'accomplit quelque chose de grand seul. Choisis tes compagnons de route comme tu choisirais ta destination."
+    verse: "Ecclésiaste 4:9-10"
+    facebook: |
+      Tu as pris une bonne résolution. Personne n'est au courant. Trois semaines plus tard, elle a disparu… et personne ne l'a remarqué.
+
+      La Bible dit : « Deux valent mieux qu'un… Car, s'ils tombent, l'un relève son compagnon ; mais malheur à celui qui est seul et qui tombe, sans avoir un second pour le relever ! » (Ecclésiaste 4:9-10)
+
+      Le livre KIINI le dit sans détour : « Personne n'accomplit quelque chose de grand seul. Choisis tes compagnons de route comme tu choisirais ta destination. »
+
+      Dans l'application, tu peux choisir un Partenaire de Redevabilité : une personne de confiance qui t'encourage quand tu ralentis, sans voir ton journal ni tes autres plans. Juste ce que tu lui confies.
+
+      Commence gratuitement : {lien}
+    instagram: |
+      Ta résolution a besoin d'un témoin.
+
+      Personne n'accomplit quelque chose de grand seul.
+
+      Choisis ton Partenaire de Redevabilité dans l'application : lien en bio.
+
+      #redevabilite #amitie #croissance #foi #kiinisawa
+    whatsapp: |
+      « Deux valent mieux qu'un, parce qu'ils retirent un bon salaire de leur travail. » Ecclésiaste 4:9
+
+      Qui pourrait t'encourager cette saison, si tu lui confiais un objectif ? Envoie-lui un message aujourd'hui.
+    video: |
+      ACCROCHE (0-3 s)
+      « La personne qui peut changer ta prochaine année, tu la connais déjà. »
+
+      TENSION (3-15 s)
+      Tu prends des résolutions en secret. Et en secret, tu les abandonnes.
+
+      ENSEIGNEMENT (15-45 s)
+      Ecclésiaste 4 : « Deux valent mieux qu'un… s'ils tombent, l'un relève son compagnon. »
+      Un Partenaire de Redevabilité, c'est quelqu'un à qui tu confies un objectif précis, et qui a le droit de te demander où tu en es.
+
+      ACTION (45-55 s)
+      Pense à une personne fiable. Envoie-lui : « Est-ce que tu accepterais de m'encourager sur ce projet ? »
+
+      APPEL (55-60 s)
+      Tu peux l'inviter depuis l'application. Lien en bio.
+
+  - id: tout-est-confie
+    theme: intendance
+    source: livre
+    title: Rien ne t'appartient vraiment, tout t'est confié
+    link: /inscription
+    quote: "Rien de ce que tu as ne t'appartient vraiment. Tout t'est confié."
+    verse: "Matthieu 25:21"
+    facebook: |
+      Le propriétaire se demande : « Qu'est-ce que je possède ? » L'intendant se demande : « Qu'est-ce qui m'est confié ? »
+
+      Ce simple changement de question change la manière de gérer son argent, son temps, son foyer, ses dons, son influence.
+
+      Le livre KIINI le rappelle : « Rien de ce que tu as ne t'appartient vraiment. Tout t'est confié. »
+
+      Dans la parabole des talents, le maître ne compare pas les montants. Il regarde la fidélité : « C'est bien, bon et fidèle serviteur ; tu as été fidèle en peu de chose, je te confierai beaucoup. » (Matthieu 25:21)
+
+      Le Plan d'Intendance de l'application t'aide à faire le point sur ce qui t'est confié, domaine par domaine. Commence gratuitement : {lien}
+    instagram: |
+      Propriétaire ou intendant ?
+
+      Rien de ce que tu as ne t'appartient vraiment. Tout t'est confié.
+
+      #intendance #fidelite #gestion #foi #kiinisawa
+    whatsapp: |
+      « C'est bien, bon et fidèle serviteur ; tu as été fidèle en peu de chose, je te confierai beaucoup. » Matthieu 25:21
+
+      Qu'est-ce qui t'est confié cette semaine, et que Dieu te demande de gérer fidèlement ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ton argent, ton temps, ta maison : rien n'est à toi. Et c'est une bonne nouvelle. »
+
+      TENSION (3-15 s)
+      Quand on se croit propriétaire, on a peur de perdre. On compare. On garde.
+
+      ENSEIGNEMENT (15-45 s)
+      L'intendant ne se demande pas « qu'est-ce que je possède ? », mais « qu'est-ce qui m'est confié ? ».
+      Dans la parabole des talents, le maître ne compare pas les montants. Il regarde la fidélité.
+      « Tu as été fidèle en peu de chose, je te confierai beaucoup. »
+
+      ACTION (45-55 s)
+      Choisis un domaine : argent, temps, foyer. Écris une chose à gérer plus fidèlement ce mois-ci.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+      ATTENTION : aucun conseil financier personnalisé dans les réponses aux commentaires.
+
+  - id: recipient-vide
+    theme: hygiene
+    source: livre
+    title: On ne peut pas verser d'un récipient vide
+    link: /inscription
+    quote: "Prendre soin de toi n'est pas égoïste. On ne peut pas verser d'un récipient vide."
+    verse: "1 Rois 19:5"
+    facebook: |
+      Tu sers tout le monde : ta famille, ton église, ton travail. Et toi, qui prend soin de toi ?
+
+      Après la victoire du mont Carmel, le prophète Élie s'effondre dans le désert. Et que fait Dieu en premier ? Pas un sermon. « Il se coucha et s'endormit sous un genêt. Et voici, un ange le toucha, et lui dit : Lève-toi, mange. » (1 Rois 19:5)
+
+      Le livre KIINI en tire une leçon simple : « Prendre soin de toi n'est pas égoïste. On ne peut pas verser d'un récipient vide. »
+
+      Corps, âme et esprit : le Plan d'Hygiène de vie t'aide à poser des rythmes qui te font durer. Commence gratuitement : {lien}
+
+      (Si tu traverses une détresse profonde, parle à un médecin ou à un professionnel : tu n'as pas à porter ça sans aide.)
+    instagram: |
+      Dormir et manger, c'est aussi spirituel.
+
+      Prendre soin de toi n'est pas égoïste. On ne peut pas verser d'un récipient vide.
+
+      #repos #santementale #foi #elie #kiinisawa
+    whatsapp: |
+      « Il se coucha et s'endormit sous un genêt. Et voici, un ange le toucha, et lui dit : Lève-toi, mange. » 1 Rois 19:5
+
+      Ce soir : couche-toi un peu plus tôt. C'est aussi une manière d'honorer Dieu.
+    video: |
+      ACCROCHE (0-3 s)
+      « Le premier remède de Dieu pour un prophète épuisé ? Dormir. »
+
+      TENSION (3-15 s)
+      Tu donnes tout. Tu dis oui à tout le monde. Et tu culpabilises dès que tu te reposes.
+
+      ENSEIGNEMENT (15-45 s)
+      Élie, après une grande victoire, s'effondre. Dieu ne commence pas par un reproche. Un ange le réveille : « Lève-toi, mange. » Puis il le laisse dormir encore.
+      Prendre soin de toi n'est pas égoïste. On ne peut pas verser d'un récipient vide.
+
+      ACTION (45-55 s)
+      Choisis une heure de coucher pour cette semaine, et tiens-la.
+
+      APPEL (55-60 s)
+      Partage cette vidéo à quelqu'un qui en a besoin.
+
+  # ─────────────────────────────── Semaine 3 ───────────────────────────────
+
+  - id: semer-dans-les-autres
+    theme: transmission
+    source: livre
+    title: La vraie mesure d'une vie
+    link: /inscription
+    quote: "La vraie mesure d'une vie n'est pas ce que tu as accumulé. C'est ce que tu as semé dans la vie des autres."
+    verse: "2 Timothée 2:2"
+    facebook: |
+      Un jour, tu ne seras plus là. Qu'est-ce qui continuera de porter du fruit après toi ?
+
+      Le livre KIINI pose la question sans détour : « La vraie mesure d'une vie n'est pas ce que tu as accumulé. C'est ce que tu as semé dans la vie des autres. »
+
+      Paul l'écrit à Timothée : « Et ce que tu as entendu de moi en présence de beaucoup de témoins, confie-le à des hommes fidèles, qui soient capables de l'enseigner aussi à d'autres. » (2 Timothée 2:2)
+
+      Des valeurs, des œuvres, des personnes : c'est ce que bâtit le Plan de Transmission.
+
+      À qui transmets-tu, cette année ? Commence ton plan gratuitement : {lien}
+    instagram: |
+      Qu'est-ce qui portera du fruit après toi ?
+
+      La vraie mesure d'une vie, c'est ce que tu as semé dans la vie des autres.
+
+      #transmission #mentorat #heritage #leadership #kiinisawa
+    whatsapp: |
+      « Et ce que tu as entendu de moi… confie-le à des hommes fidèles, qui soient capables de l'enseigner aussi à d'autres. » (2 Timothée 2:2, extrait)
+
+      À qui pourrais-tu transmettre ce que tu sais, cette année ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ta richesse ne se compte pas sur ton compte en banque. »
+
+      TENSION (3-15 s)
+      On mesure souvent sa vie à ce qu'on a accumulé : diplômes, biens, titres.
+
+      ENSEIGNEMENT (15-45 s)
+      Paul à Timothée : transmets à des personnes fidèles, qui transmettront à d'autres. Quatre générations dans un seul verset.
+      La vraie mesure d'une vie, c'est ce que tu as semé dans la vie des autres.
+
+      ACTION (45-55 s)
+      Écris le prénom d'une personne plus jeune que tu pourrais accompagner cette année.
+
+      APPEL (55-60 s)
+      Commente « SEMER » si tu t'y engages.
+
+  - id: vision-grandit
+    theme: vision
+    source: livre
+    title: Ton but ne change pas, ta vision grandit
+    link: /inscription
+    quote: "Ton but ne change pas. Ta vision grandit à la mesure de ta préparation."
+    verse: "Habacuc 2:2"
+    facebook: |
+      « Je ne sais pas où je serai dans cinq ans. » C'est normal. Mais savoir pour quoi Dieu t'a fait, ça, c'est possible.
+
+      Le livre KIINI fait une différence utile : ton but ne change pas ; ta vision, si. Elle s'agrandit à mesure que tu te prépares, que tu grandis, que Dieu ouvre des portes.
+
+      « Ton but ne change pas. Ta vision grandit à la mesure de ta préparation. »
+
+      Et la Bible invite à l'écrire : « Écris la prophétie : Grave-la sur des tables, Afin qu'on la lise couramment. » (Habacuc 2:2)
+
+      Une vision écrite se relit, se partage, se vérifie. Écris la tienne dans ton Plan de Vie : {lien}
+    instagram: |
+      Ta vision a le droit de grandir.
+
+      Ton but ne change pas. Ta vision grandit à la mesure de ta préparation.
+
+      Écris-la : lien en bio.
+
+      #vision #habacuc #planDeVie #foi #kiinisawa
+    whatsapp: |
+      « Écris la prophétie : Grave-la sur des tables, Afin qu'on la lise couramment. » Habacuc 2:2
+
+      As-tu écrit ta vision quelque part ? Prends 10 minutes aujourd'hui pour en écrire trois lignes.
+    video: |
+      ACCROCHE (0-3 s)
+      « Ta vision d'il y a cinq ans était trop petite. Et c'est normal. »
+
+      TENSION (3-15 s)
+      On a peur d'écrire une vision, parce qu'on pense qu'elle doit être parfaite et définitive.
+
+      ENSEIGNEMENT (15-45 s)
+      Ton but, ce pour quoi Dieu t'a fait, ne change pas. Ta vision, l'image de ton avenir, grandit avec ta préparation.
+      Habacuc 2:2 : « Écris la prophétie : Grave-la sur des tables, Afin qu'on la lise couramment. »
+
+      ACTION (45-55 s)
+      Écris trois lignes : où je me vois dans trois ans, si je reste fidèle à ce que Dieu m'a confié.
+
+      APPEL (55-60 s)
+      Écris-la dans ton Plan de Vie, gratuit. Lien en bio.
+
+  - id: equation-du-but
+    theme: raison-d-etre
+    source: livre
+    title: Ta vie tient en une phrase
+    link: /inscription
+    quote: "À ce jour, je discerne que Dieu m'a fait pour [ACTION] afin que [CHANGEMENT]."
+    slides:
+      - "Ta raison d'être peut tenir en une phrase."
+      - "À ce jour, je discerne que Dieu m'a fait pour [ACTION] afin que [CHANGEMENT]."
+      - "L'ACTION : ce que tu fais naturellement, partout où tu passes. Structurer, éclairer, apaiser, protéger, restaurer…"
+      - "Le CHANGEMENT : ce qui est différent après ton passage."
+      - "« À ce jour » : ta compréhension grandira. La phrase d'aujourd'hui n'est pas la dernière."
+      - "Écris la tienne dans ton Plan de Vie, gratuitement : kiinisawa.com"
+    facebook: |
+      Et si ta raison d'être tenait en une phrase ?
+
+      Le livre KIINI propose une formule, l'Équation du But :
+
+      « À ce jour, je discerne que Dieu m'a fait pour [ACTION] afin que [CHANGEMENT]. »
+
+      L'action, c'est ce que tu fais naturellement, partout où tu passes : structurer, éclairer, apaiser, protéger, restaurer. Le changement, c'est ce qui est différent après ton passage.
+
+      Pourquoi « à ce jour » ? Parce que ton but ne change pas, mais ta compréhension grandit. La phrase que tu écris aujourd'hui est la plus juste que tu puisses écrire aujourd'hui, pas la dernière.
+
+      L'application t'accompagne pour l'écrire, étape par étape. Gratuit : {lien}
+    instagram: |
+      Ta raison d'être en une phrase. Fais glisser.
+
+      Écris la tienne en commentaire, ou dans ton Plan de Vie (lien en bio).
+
+      #raisondetre #planDeVie #appel #foi #kiinisawa
+    whatsapp: |
+      Exercice du jour, en une phrase :
+      « À ce jour, je discerne que Dieu m'a fait pour … afin que … »
+
+      Écris-la, même imparfaite. Tu pourras l'affiner.
+    video: |
+      ACCROCHE (0-3 s)
+      « Je te donne la phrase qui résume ta raison d'être. »
+
+      TENSION (3-15 s)
+      « Quel est ton but ? » Beaucoup ne savent pas répondre, ou répondent par un métier.
+
+      ENSEIGNEMENT (15-45 s)
+      [Texte à l'écran] « À ce jour, je discerne que Dieu m'a fait pour [ACTION] afin que [CHANGEMENT]. »
+      L'action : ce que tu fais partout où tu passes. Le changement : ce qui est différent après toi.
+      Et « à ce jour », parce que ta compréhension va grandir.
+
+      ACTION (45-55 s)
+      Remplis-la maintenant. Même imparfaite.
+
+      APPEL (55-60 s)
+      L'application t'aide à l'écrire, étape par étape. Lien en bio.
+    youtube: |
+      TITRE
+      Écrire sa raison d'être en une phrase : l'Équation du But
+
+      PLAN (10 à 12 min)
+      1. Pourquoi « quel est ton but ? » nous paralyse
+      2. Le couteau : une fonction, pas un projet (Éphésiens 2:10)
+      3. Joseph : même nature, matière différente (berger, intendant, détenu, premier ministre)
+      4. Les six indices du passé : ce que Dieu t'a dit, ce que les autres voient, ce que tu fais sans effort, ce qui te trouble, là où tu te sens inutile, le changement que tu provoques
+      5. L'Équation du But, et pourquoi « à ce jour »
+      6. Démonstration : écrire sa phrase dans l'application (compte d'essai)
+      7. Appel : commencer son Plan de Vie gratuitement
+
+      DESCRIPTION
+      Ta raison d'être peut tenir en une phrase. La formule vient du livre KIINI, Bâtis la vie pour laquelle tu as été créé.
+      Commencer ton Plan de Vie gratuitement : {lien}
+
+  - id: etre-faire-avoir-donner
+    theme: vision
+    source: livre
+    title: Être, Faire, Avoir, Donner
+    link: /inscription
+    quote: "L'Être vient d'abord parce que c'est lui qui rend le reste possible."
+    slides:
+      - "La plupart commencent par ce qu'ils veulent AVOIR. Essaie l'autre ordre."
+      - "ÊTRE : qui dois-je devenir ?"
+      - "FAIRE : quelles actions dois-je poser ?"
+      - "AVOIR : de quoi ai-je besoin, ou que vais-je obtenir ?"
+      - "DONNER : qu'est-ce que je vais apporter aux autres ?"
+      - "L'Être vient d'abord parce que c'est lui qui rend le reste possible."
+      - "Écris un objectif dans chaque case. Ton Plan de Vie, gratuit : kiinisawa.com"
+    facebook: |
+      Quand on fixe des objectifs, on commence presque toujours par ce qu'on veut avoir : une maison, une voiture, un diplôme.
+
+      La méthode KIINI propose un autre ordre, en quatre questions :
+      Être : qui dois-je devenir ?
+      Faire : quelles actions dois-je poser ?
+      Avoir : de quoi ai-je besoin, ou que vais-je obtenir ?
+      Donner : qu'est-ce que je vais apporter aux autres ?
+
+      « L'Être vient d'abord parce que c'est lui qui rend le reste possible. » Et le Donner est l'aboutissement : une vie alignée finit toujours par se donner. (Ce n'est pas un calendrier : tu peux donner dès aujourd'hui.)
+
+      Écris un objectif dans chaque case : {lien}
+    instagram: |
+      Un objectif dans chaque case. Fais glisser.
+
+      Être · Faire · Avoir · Donner
+
+      Ton Plan de Vie, gratuit : lien en bio.
+
+      #objectifs #planDeVie #organisation #foi #kiinisawa
+    whatsapp: |
+      Exercice du jour : un objectif dans chaque case.
+      Être (qui je deviens) · Faire (ce que je pose) · Avoir (ce dont j'ai besoin) · Donner (ce que j'apporte).
+
+      Commence par « Être ».
+    video: |
+      ACCROCHE (0-3 s)
+      « Tes objectifs sont dans le mauvais ordre. »
+
+      TENSION (3-15 s)
+      On commence par avoir : la maison, la voiture. Et on oublie qui il faut devenir pour les porter.
+
+      ENSEIGNEMENT (15-45 s)
+      Quatre cases. Être : qui dois-je devenir ? Faire : quelles actions poser ? Avoir : de quoi ai-je besoin ? Donner : qu'est-ce que j'apporte aux autres ?
+      L'Être vient d'abord : c'est lui qui rend le reste possible.
+
+      ACTION (45-55 s)
+      Prends une feuille, quatre cases, un objectif par case.
+
+      APPEL (55-60 s)
+      Ou fais-le dans ton Plan de Vie, gratuit. Lien en bio.
+
+  - id: caractere
+    theme: croissance
+    source: livre
+    title: Qui tu es quand personne ne regarde
+    link: /inscription
+    quote: "Le caractère, c'est qui tu es quand personne ne regarde."
+    verse: "Proverbes 4:23"
+    facebook: |
+      Le talent peut t'ouvrir une porte. Seul le caractère te permet de rester dans la pièce.
+
+      Le livre KIINI le définit simplement : « Le caractère, c'est qui tu es quand personne ne regarde. » C'est la cohérence entre ce que tu professes et ce que tu pratiques.
+
+      La Bible dit : « Garde ton cœur plus que toute autre chose, Car de lui viennent les sources de la vie. » (Proverbes 4:23)
+
+      Dans le Plan de Croissance, la méthode propose trois gestes : un trait à développer, un à affermir, un à abandonner.
+
+      Lequel choisis-tu cette saison ? {lien}
+    instagram: |
+      Ton talent ouvre la porte. Ton caractère te garde dans la pièce.
+
+      Le caractère, c'est qui tu es quand personne ne regarde.
+
+      #caractere #integrite #proverbes #foi #kiinisawa
+    whatsapp: |
+      « Garde ton cœur plus que toute autre chose, Car de lui viennent les sources de la vie. » Proverbes 4:23
+
+      Un trait à développer, un à affermir, un à abandonner : lesquels pour toi ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ce que tu fais quand personne ne regarde, c'est ça, ton vrai niveau. »
+
+      TENSION (3-15 s)
+      On travaille son image, ses compétences, son réseau. Et le caractère ne suit pas.
+
+      ENSEIGNEMENT (15-45 s)
+      Le caractère, c'est qui tu es quand personne ne regarde. La cohérence entre ce que tu dis et ce que tu fais.
+      Proverbes 4:23 : « Garde ton cœur plus que toute autre chose. »
+
+      ACTION (45-55 s)
+      Choisis un trait à développer, un à affermir, un à abandonner. Un seul à travailler cette saison.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+  - id: samson
+    theme: croissance
+    source: livre
+    title: Samson avait tout
+    link: /methode
+    quote: "Samson ne manquait ni de but, ni de don. Il avait tout."
+    verse: "Juges 13:5"
+    facebook: |
+      Un appel prophétisé avant sa naissance. Une force hors du commun. Et pourtant, une fin tragique.
+
+      Le livre KIINI s'arrête sur cette histoire : « Samson ne manquait ni de but, ni de don. Il avait tout. »
+
+      Ce qui lui a manqué ? L'intentionnalité. Quand les désirs du moment l'emportent sur le but, la croissance s'arrête.
+
+      La leçon est pour nous : ne laisse pas tes dons détruire ta destinée. Fais grandir ton caractère à la hauteur de ton appel.
+
+      Le début du livre se lit gratuitement : {lien}
+    instagram: |
+      Il avait un appel, un don, une force. Il n'avait pas de plan.
+
+      Samson ne manquait ni de but, ni de don. Il avait tout.
+
+      #samson #intentionnalite #croissance #foi #kiinisawa
+    whatsapp: |
+      « … cet enfant sera consacré à Dieu dès le ventre de sa mère… » (Juges 13:5, extrait)
+
+      Un grand appel ne suffit pas. Quelle décision intentionnelle protège ton appel cette semaine ?
+    video: |
+      ACCROCHE (0-3 s)
+      « L'homme le plus fort de la Bible n'a pas échoué par faiblesse. »
+
+      TENSION (3-15 s)
+      Un appel annoncé avant sa naissance. Une force surnaturelle. Et une vie qui finit dans la captivité.
+
+      ENSEIGNEMENT (15-45 s)
+      Samson ne manquait ni de but, ni de don. Il avait tout. Il lui manquait l'intentionnalité.
+      Quand les désirs du moment passent avant le but, la croissance s'arrête.
+
+      ACTION (45-55 s)
+      Nomme un « désir du moment » qui menace ce que Dieu t'a confié. Pose une limite cette semaine.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+  # ─────────────────────────────── Semaine 4 ───────────────────────────────
+
+  - id: don-et-competence
+    theme: croissance
+    source: livre
+    title: Un don sans compétence reste brut
+    link: /inscription
+    quote: "Un don sans compétence reste brut. Un don travaillé devient un instrument de précision."
+    verse: "Proverbes 22:29"
+    facebook: |
+      « J'ai un don pour ça. » Très bien. L'as-tu travaillé ?
+
+      Le livre KIINI fait une différence importante : tes dons sont ce que Dieu a déposé en toi ; tes compétences, ce que tu bâtis.
+
+      « Un don sans compétence reste brut. Un don travaillé devient un instrument de précision. »
+
+      La Bible dit : « Si tu vois un homme habile dans son ouvrage, Il se tient auprès des rois. » (Proverbes 22:29)
+
+      Et un conseil réaliste du livre : trois compétences par an, travaillées sérieusement, valent mieux que quinze effleurées.
+
+      Quelles sont tes trois ? Écris-les dans ton Plan de Développement personnel : {lien}
+    instagram: |
+      Ton don est réel. Mais il reste brut tant que tu ne le travailles pas.
+
+      Trois compétences par an, travaillées sérieusement. Lesquelles ?
+
+      #competences #talents #excellence #foi #kiinisawa
+    whatsapp: |
+      « Si tu vois un homme habile dans son ouvrage, Il se tient auprès des rois ; Il ne se tient pas auprès des gens obscurs. » Proverbes 22:29
+
+      Quelle compétence vas-tu travailler sérieusement cette année ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Avoir un don ne suffit pas. »
+
+      TENSION (3-15 s)
+      Beaucoup ont un vrai talent. Et dix ans plus tard, il est au même niveau.
+
+      ENSEIGNEMENT (15-45 s)
+      Les dons sont reçus. Les compétences se construisent.
+      « Un don sans compétence reste brut. Un don travaillé devient un instrument de précision. »
+      Proverbes 22:29 : l'homme habile dans son ouvrage se tient auprès des rois.
+
+      ACTION (45-55 s)
+      Choisis trois compétences pour cette année. Pas quinze. Trois.
+
+      APPEL (55-60 s)
+      Commente tes trois compétences.
+
+  - id: carte-strategique
+    theme: vision
+    source: livre
+    title: Distraction ou illusion
+    link: /inscription
+    quote: "Si une habitude ne remonte pas jusqu'à ta vision, c'est une distraction. Si une vision ne descend pas jusqu'à une habitude, c'est une illusion."
+    verse: "Luc 14:28"
+    facebook: |
+      Deux pièges guettent ceux qui veulent bien faire.
+
+      Le premier : des habitudes sans but. On se lève tôt, on lit, on court… sans savoir à quoi cela sert.
+      Le second : une belle vision sans aucune action quotidienne. On en parle, on en rêve, rien ne bouge.
+
+      Le livre KIINI le dit en une phrase : « Si une habitude ne remonte pas jusqu'à ta vision, c'est une distraction. Si une vision ne descend pas jusqu'à une habitude, c'est une illusion. »
+
+      Jésus demande : « Car, lequel de vous, s'il veut bâtir une tour, ne s'assied d'abord pour calculer la dépense… » (Luc 14:28)
+
+      Dans l'application, la carte stratégique relie ta vision, tes plans et tes rituels sur une seule page. Commence gratuitement : {lien}
+    instagram: |
+      Habitude sans vision = distraction.
+      Vision sans habitude = illusion.
+
+      Relie les deux : lien en bio.
+
+      #vision #habitudes #rituels #strategie #kiinisawa
+    whatsapp: |
+      « Car, lequel de vous, s'il veut bâtir une tour, ne s'assied d'abord pour calculer la dépense et voir s'il a de quoi la terminer… » Luc 14:28
+
+      Ta vision a-t-elle au moins une action quotidienne qui la porte ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ton réveil à 5 h ne sert peut-être à rien. »
+
+      TENSION (3-15 s)
+      Routines du matin, lectures, sport… Mais vers quoi ?
+
+      ENSEIGNEMENT (15-45 s)
+      Si une habitude ne remonte pas jusqu'à ta vision, c'est une distraction. Si une vision ne descend pas jusqu'à une habitude, c'est une illusion.
+      Luc 14 : avant de bâtir une tour, on s'assied et on calcule.
+
+      ACTION (45-55 s)
+      Prends ta vision. Écris en dessous UNE action quotidienne qui la porte.
+
+      APPEL (55-60 s)
+      La carte stratégique de l'application relie tout. Lien en bio.
+
+  - id: jamais-deux-fois
+    theme: discipline
+    source: livre
+    title: Ne manque jamais deux fois de suite
+    link: /inscription
+    quote: "Ne manque jamais deux fois de suite."
+    verse: "Psaume 139:23"
+    facebook: |
+      Tu as raté ton rituel hier ? Ce n'est pas grave. Ce qui compte, c'est aujourd'hui.
+
+      Le livre KIINI propose une règle simple, qui sauve beaucoup de bonnes résolutions : « Ne manque jamais deux fois de suite. »
+
+      Une fois, c'est un accident. Deux fois, c'est le début d'une nouvelle habitude.
+
+      Et chaque semaine, un moment pour regarder honnêtement : qu'est-ce qui a marché ? Qu'est-ce qui a coincé ? Qu'est-ce que je change ? C'est la revue de la semaine. « Sonde-moi, ô Dieu, et connais mon cœur ! » (Psaume 139:23)
+
+      Dans l'application, la revue de la semaine prend quelques minutes. Commence gratuitement : {lien}
+    instagram: |
+      Tu as raté hier ? Ne rate pas aujourd'hui.
+
+      Ne manque jamais deux fois de suite.
+
+      #discipline #rituels #constance #foi #kiinisawa
+    whatsapp: |
+      « Sonde-moi, ô Dieu, et connais mon cœur ! Éprouve-moi, et connais mes pensées ! » Psaume 139:23
+
+      Règle du jour : si tu as manqué hier, reprends aujourd'hui. Jamais deux fois de suite.
+    video: |
+      ACCROCHE (0-3 s)
+      « La règle qui sauve tes bonnes résolutions. »
+
+      TENSION (3-15 s)
+      Tu rates un jour. Tu culpabilises. Tu lâches tout.
+
+      ENSEIGNEMENT (15-45 s)
+      Rater une fois, c'est un accident. Rater deux fois, c'est le début d'une nouvelle habitude.
+      Une seule règle : ne manque jamais deux fois de suite.
+      Et chaque dimanche, quelques minutes pour regarder ta semaine avec Dieu.
+
+      ACTION (45-55 s)
+      Si tu as raté hier, fais-le aujourd'hui, même en version courte.
+
+      APPEL (55-60 s)
+      La revue de la semaine est dans l'application. Lien en bio.
+
+  - id: quand-le-plan-echoue
+    theme: raison-d-etre
+    source: livre
+    title: Quand le plan échoue
+    link: /methode
+    quote: "Un plan de vie est un instrument de fidélité dans la durée, pas un système de garanties."
+    verse: "Habacuc 3:17-18"
+    facebook: |
+      Et si tu fais tout bien… et que ça ne marche pas ?
+
+      La maladie, la perte d'un emploi, un projet qui s'effondre. Le livre KIINI ne fait pas semblant : il consacre un chapitre entier à ce moment-là.
+
+      « Un plan de vie est un instrument de fidélité dans la durée, pas un système de garanties. »
+
+      Habacuc l'a vécu : « Car le figuier ne fleurira pas, La vigne ne produira rien… Toutefois, je veux me réjouir en l'Éternel, Je veux me réjouir dans le Dieu de mon salut. » (Habacuc 3:17-18)
+
+      Ta joie et ta valeur ne dépendent pas de l'accomplissement de tes objectifs.
+
+      Le début du livre se lit gratuitement : {lien}
+    instagram: |
+      Ton plan peut échouer. Ta valeur, non.
+
+      Un plan de vie est un instrument de fidélité dans la durée, pas un système de garanties.
+
+      #foi #epreuve #habacuc #esperance #kiinisawa
+    whatsapp: |
+      « Toutefois, je veux me réjouir en l'Éternel, Je veux me réjouir dans le Dieu de mon salut. » (Habacuc 3:18)
+
+      Si quelque chose s'est effondré pour toi, tu n'es pas ton résultat. Quelqu'un à qui envoyer ce message aujourd'hui ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu as tout bien fait. Et ça n'a pas marché. »
+
+      TENSION (3-15 s)
+      On nous a vendu : « Prie, planifie, exécute, et tu réussiras. » Et quand ça s'effondre, on croit que Dieu s'est éloigné.
+
+      ENSEIGNEMENT (15-45 s)
+      Habacuc : plus de figues, plus de vigne, plus de troupeau. « Toutefois, je veux me réjouir en l'Éternel. »
+      Un plan de vie est un instrument de fidélité dans la durée, pas un système de garanties.
+
+      ACTION (45-55 s)
+      Écris une chose que tu ne contrôles pas, et remets-la à Dieu. Puis une petite chose que tu peux faire aujourd'hui.
+
+      APPEL (55-60 s)
+      Partage à quelqu'un qui traverse une saison difficile.
+
+      ATTENTION : en réponse aux commentaires de détresse, orienter vers une aide professionnelle ou les urgences.
+
+  - id: eternite
+    theme: transmission
+    source: livre
+    title: Ce que tu traverses n'est pas toute la réalité
+    link: /methode
+    quote: "Ce que tu traverses est réel. Mais ce n'est pas toute la réalité."
+    verse: "2 Corinthiens 4:18"
+    facebook: |
+      Qu'est-ce qui aura encore de la valeur quand cette vie sera terminée ?
+
+      Le livre KIINI invite à regarder sa vie à la lumière de l'éternité. Pas pour fuir le présent, mais pour lui donner son vrai poids.
+
+      « Ce que tu traverses est réel. Mais ce n'est pas toute la réalité. »
+
+      La Bible dit : « nous regardons, non point aux choses visibles, mais à celles qui sont invisibles ; car les choses visibles sont passagères, et les invisibles sont éternelles. » (2 Corinthiens 4:18)
+
+      Le début du livre se lit gratuitement : {lien}
+    instagram: |
+      Ce que tu traverses est réel. Mais ce n'est pas toute la réalité.
+
+      #eternite #esperance #foi #2corinthiens #kiinisawa
+    whatsapp: |
+      « … les choses visibles sont passagères, et les invisibles sont éternelles. » (2 Corinthiens 4:18, extrait)
+
+      Qu'est-ce que tu fais cette semaine qui aura encore de la valeur dans l'éternité ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Dans cent ans, qu'est-ce qui restera de ta semaine ? »
+
+      TENSION (3-15 s)
+      On s'épuise pour des choses qui seront oubliées. Et on néglige celles qui demeurent.
+
+      ENSEIGNEMENT (15-45 s)
+      2 Corinthiens 4:18 : les choses visibles sont passagères, les invisibles sont éternelles.
+      Ce que tu traverses est réel. Mais ce n'est pas toute la réalité.
+
+      ACTION (45-55 s)
+      Note une chose de ta semaine qui aura encore de la valeur dans l'éternité. Fais-en plus.
+
+      APPEL (55-60 s)
+      Abonne-toi pour la suite.
+
+  - id: couple-vision
+    theme: couple
+    source: application
+    title: Un couple a besoin d'une vision commune
+    link: /
+    verse: "Amos 3:3"
+    facebook: |
+      Vous vous aimez. Mais avez-vous la même direction ?
+
+      Beaucoup de couples avancent côte à côte, chacun avec ses projets, ses priorités, son agenda. Et un jour, ils se rendent compte qu'ils ne vont plus au même endroit.
+
+      La Bible pose la question : « Deux hommes marchent-ils ensemble, Sans en être convenus ? » (Amos 3:3)
+
+      Dans KIINI SAWA, l'espace couple vous aide à bâtir à deux : vos valeurs communes, vos projets, vos rituels de couple, une méditation à deux et une revue de votre mois.
+
+      Découvrez-le : {lien}
+    instagram: |
+      Vous vous aimez. Allez-vous dans la même direction ?
+
+      Écrivez votre vision à deux.
+
+      #couplechretien #mariage #vision #foi #kiinisawa
+    whatsapp: |
+      « Deux hommes marchent-ils ensemble, Sans en être convenus ? » Amos 3:3
+
+      Pour les couples : ce soir, posez-vous une question ensemble. « Où voulons-nous être dans un an, tous les deux ? »
+    video: |
+      ACCROCHE (0-3 s)
+      « Vous dormez dans le même lit, mais vous n'allez pas au même endroit. »
+
+      TENSION (3-15 s)
+      Chacun ses projets, ses priorités, son agenda. On s'aime, mais on s'éloigne sans s'en rendre compte.
+
+      ENSEIGNEMENT (15-45 s)
+      Amos 3:3 : « Deux hommes marchent-ils ensemble, Sans en être convenus ? »
+      Un couple a besoin d'une vision commune, écrite, relue ensemble.
+
+      ACTION (45-55 s)
+      Ce soir, une question à deux : « Qu'est-ce qu'on veut bâtir ensemble cette année ? »
+
+      APPEL (55-60 s)
+      Identifie ton conjoint ou ta conjointe en commentaire.
+
+  # ─────────────────────────────── Fin du mois ───────────────────────────────
+
+  - id: edition-unique
+    theme: se-connaitre
+    source: livre
+    title: Tu es une édition unique
+    link: /inscription
+    quote: "Dieu ne te demande pas d'être quelqu'un d'autre. Il t'appelle à être pleinement toi-même, au service de son dessein."
+    verse: "Psaume 139:14"
+    facebook: |
+      De nature réservée ? Tu peux diriger. Tu adores le contact ? Ta réflexion peut être profonde. Il n'y a pas un « bon » profil.
+
+      Le livre KIINI propose de regarder sa personnalité comme une édition unique : la manière dont tu perçois le monde, prends tes décisions, recharges ton énergie.
+
+      « Dieu ne te demande pas d'être quelqu'un d'autre. Il t'appelle à être pleinement toi-même, au service de son dessein. »
+
+      La Bible dit : « Je te loue de ce que je suis une créature si merveilleuse. Tes œuvres sont admirables, Et mon âme le reconnaît bien. » (Psaume 139:14)
+
+      Dans l'application, des tests sérieux t'aident à mieux te connaître. Commence gratuitement : {lien}
+    instagram: |
+      Pas une copie. Un original.
+
+      Dieu ne te demande pas d'être quelqu'un d'autre.
+
+      #personnalite #identite #psaume139 #foi #kiinisawa
+    whatsapp: |
+      « Je te loue de ce que je suis une créature si merveilleuse. Tes œuvres sont admirables, Et mon âme le reconnaît bien. » Psaume 139:14
+
+      Qu'est-ce que tu essaies d'être, et qui n'est pas toi ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Arrête d'essayer d'être un autre leader. »
+
+      TENSION (3-15 s)
+      Tu admires quelqu'un, et tu essaies de parler comme lui, de diriger comme lui. Et tu t'épuises.
+
+      ENSEIGNEMENT (15-45 s)
+      Psaume 139 : « Je suis une créature si merveilleuse. »
+      Dieu ne te demande pas d'être quelqu'un d'autre. Il t'appelle à être pleinement toi-même, au service de son dessein.
+
+      ACTION (45-55 s)
+      Note une manière de faire qui t'épuise parce qu'elle n'est pas la tienne. Et ta manière à toi.
+
+      APPEL (55-60 s)
+      Fais les tests de l'application, gratuitement. Lien en bio.
+
+  - id: passion-au-service
+    theme: se-connaitre
+    source: livre
+    title: Ta passion est-elle assez noble ?
+    link: /inscription
+    quote: "La question n'est donc pas : « Ma passion est-elle assez noble ? » La question est : « Comment Dieu veut-il que je l'exerce au service des autres ? »"
+    verse: "Psaume 37:4"
+    facebook: |
+      La cuisine, la mode, le football, la musique, les chiffres… Beaucoup de croyants se méfient de leurs passions. Comme si ce qui est agréable était forcément suspect.
+
+      Le livre KIINI propose de changer de question :
+      « La question n'est donc pas : « Ma passion est-elle assez noble ? » La question est : « Comment Dieu veut-il que je l'exerce au service des autres ? » »
+
+      Quatre indices pour reconnaître une passion : ce dont tu parles sans t'arrêter, ce que tu fais quand personne ne te le demande, ce qui te touche profondément, ce que tu ferais même sans salaire.
+
+      Écris tes passions dans ton Plan de Vie : {lien}
+    instagram: |
+      Ta passion n'a pas besoin d'être « spirituelle » pour servir.
+
+      La vraie question : comment Dieu veut-il que tu l'exerces au service des autres ?
+
+      #passion #vocation #servir #foi #kiinisawa
+    whatsapp: |
+      « Fais de l'Éternel tes délices, Et il te donnera ce que ton cœur désire. » Psaume 37:4
+
+      Qu'est-ce que tu ferais même sans salaire ? Et qui pourrait en profiter ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Ta passion pour la cuisine peut servir Dieu. »
+
+      TENSION (3-15 s)
+      On a appris à se méfier de ce qu'on aime. Comme si Dieu n'utilisait que le « spirituel ».
+
+      ENSEIGNEMENT (15-45 s)
+      La question n'est pas : « Ma passion est-elle assez noble ? » La question est : « Comment Dieu veut-il que je l'exerce au service des autres ? »
+      Psaume 37:4 : « Fais de l'Éternel tes délices… »
+
+      ACTION (45-55 s)
+      Écris ta passion. Puis une personne que tu pourrais servir avec elle cette semaine.
+
+      APPEL (55-60 s)
+      Commente ta passion.
+
+  - id: mes-livres
+    theme: application
+    source: application
+    title: Lire, puis faire
+    link: /inscription
+    verse: "Jacques 1:22"
+    facebook: |
+      Combien de livres as-tu lus cette année ? Et qu'est-ce qui a vraiment changé dans ta vie après les avoir lus ?
+
+      On souligne, on est inspiré… puis on referme le livre et on passe au suivant.
+
+      La Bible dit : « Mettez en pratique la parole, et ne vous bornez pas à l'écouter, en vous trompant vous-mêmes par de faux raisonnements. » (Jacques 1:22)
+
+      Dans KIINI SAWA, « Mes livres » garde tes notes et tes citations, suit ta lecture page après page, et surtout transforme ce que tu lis en actions : un rituel, une tâche dans l'agenda, un objectif dans l'un de tes plans. Tu peux même dire à ton Partenaire de Redevabilité ou à ton conjoint que tu as commencé un livre.
+
+      Essaie-le avec l'essai PRO offert : {lien}
+    instagram: |
+      Lire ne suffit pas. Ce qui compte, c'est ce que tu en fais.
+
+      Notes, citations, avancement, et une action pour chaque idée qui te touche.
+
+      #lecture #livres #croissance #foi #kiinisawa
+    whatsapp: |
+      « Mettez en pratique la parole, et ne vous bornez pas à l'écouter. » (Jacques 1:22, extrait)
+
+      Le dernier livre que tu as lu : quelle action en as-tu tirée ?
+    video: |
+      ACCROCHE (0-3 s)
+      « Tu as lu 10 livres cette année. Qu'est-ce qui a changé ? »
+
+      TENSION (3-15 s)
+      On souligne, on poste une citation, on referme. Et on oublie.
+
+      ENSEIGNEMENT (15-45 s)
+      [Démonstration à l'écran, compte d'essai] Dans « Mes livres » : je note ma page, je garde une citation, et je transforme une idée en action, un rituel ou une tâche dans mon agenda.
+
+      ACTION (45-55 s)
+      Prends le dernier livre que tu as lu. Écris UNE action à faire cette semaine.
+
+      APPEL (55-60 s)
+      « Mes livres » est dans l'application. Lien en bio.
+
+  - id: plan-de-vie-gratuit
+    theme: application
+    source: academie
+    title: Ton Plan de Vie, une séance par jour
+    link: /inscription
+    facebook: |
+      Écrire son Plan de Vie, ça fait peur. Par où commencer ? Combien de temps ça prend ?
+
+      Dans KIINI SAWA, le parcours « Mon Plan de Vie » te guide une séance à la fois : ta raison d'être, tes valeurs, tes passions, tes dons, ta vision, tes objectifs. Quelques minutes par jour, à ton rythme, avec à chaque étape le passage du livre KIINI qui l'éclaire.
+
+      Ce parcours est gratuit.
+
+      Commence aujourd'hui : {lien}
+    instagram: |
+      Ton Plan de Vie, une séance par jour.
+
+      Raison d'être, valeurs, dons, vision, objectifs. Gratuit.
+
+      Lien en bio.
+
+      #planDeVie #organisation #foi #croissance #kiinisawa
+    whatsapp: |
+      Tu repousses depuis longtemps le moment de « poser ta vie à plat » ? Le parcours « Mon Plan de Vie » te guide une séance par jour, gratuitement.
+
+      {lien}
+    video: |
+      ACCROCHE (0-3 s)
+      « Écrire son Plan de Vie en un week-end ? Mauvaise idée. »
+
+      TENSION (3-15 s)
+      On veut tout faire d'un coup. On s'épuise. Et le cahier reste dans un tiroir.
+
+      ENSEIGNEMENT (15-45 s)
+      [Démonstration à l'écran, compte d'essai] Une séance par jour : aujourd'hui tes valeurs, demain tes dons, après-demain ta vision. Quelques minutes, à ton rythme.
+
+      ACTION (45-55 s)
+      Commence la première séance ce soir.
+
+      APPEL (55-60 s)
+      Le parcours est gratuit. Lien en bio.
+
+  - id: ose-rever
+    theme: raison-d-etre
+    source: livre
+    title: Ose rêver, ose planifier, ose vivre pleinement
+    link: /inscription
+    quote: "Ose rêver. Ose planifier. Ose vivre pleinement. Le meilleur reste à venir."
+    verse: "Philippiens 1:6"
+    facebook: |
+      Trois mots pour la route, que propose le livre KIINI, Bâtis la vie pour laquelle tu as été créé :
+
+      Choix : fais le choix de vivre ta vie, et non celle de quelqu'un d'autre.
+      Constance : ne sois pas un spécialiste des commencements. Va jusqu'au bout.
+      Intentionnalité : vis de façon intentionnelle dans chaque domaine de ton existence.
+
+      Et une promesse de la Bible pour tenir : « Je suis persuadé que celui qui a commencé en vous cette bonne œuvre la rendra parfaite pour le jour de Jésus-Christ. » (Philippiens 1:6)
+
+      « Ose rêver. Ose planifier. Ose vivre pleinement. Le meilleur reste à venir. »
+
+      Commence gratuitement : {lien}
+    instagram: |
+      Choix. Constance. Intentionnalité.
+
+      Ose rêver. Ose planifier. Ose vivre pleinement. Le meilleur reste à venir.
+
+      Lien en bio.
+
+      #foi #esperance #philippiens #planDeVie #kiinisawa
+    whatsapp: |
+      « Je suis persuadé que celui qui a commencé en vous cette bonne œuvre la rendra parfaite pour le jour de Jésus-Christ. » Philippiens 1:6
+
+      Ce que Dieu a commencé en toi, il le mènera à bien. Fais ta part aujourd'hui.
+    video: |
+      ACCROCHE (0-3 s)
+      « Ne sois pas un spécialiste des commencements. »
+
+      TENSION (3-15 s)
+      Combien de projets as-tu commencés cette année ? Et combien as-tu finis ?
+
+      ENSEIGNEMENT (15-45 s)
+      Trois mots. Choix : vis ta vie, pas celle d'un autre. Constance : va jusqu'au bout. Intentionnalité : dans chaque domaine.
+      Philippiens 1:6 : celui qui a commencé en toi cette bonne œuvre la rendra parfaite.
+
+      ACTION (45-55 s)
+      Choisis UN projet commencé. Écris la prochaine petite étape pour le finir.
+
+      APPEL (55-60 s)
+      Ton Plan de Vie, gratuit. Lien en bio.

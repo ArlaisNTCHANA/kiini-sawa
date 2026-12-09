@@ -1,0 +1,132 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ idea.title }} · Marketing{% endblock %}
+{% block page_title %}{{ idea.title }}{% endblock %}
+{% block page_lead %}Idée n° {{ idea.day }} · {{ themes[idea.theme]|default(idea.theme) }} · {{ sources[idea.source]|default(idea.source) }}{% endblock %}
+
+{% block content %}
+<div class="ks-stack">
+    <p class="mk-nav">
+        <a href="{{ path('admin_marketing') }}">← Toutes les idées</a>
+        <span>
+            {% if previous %}<a href="{{ path('admin_marketing_idea', {id: previous}) }}">Idée précédente</a>{% endif %}
+            {% if next %}<a href="{{ path('admin_marketing_idea', {id: next}) }}">Idée suivante →</a>{% endif %}
+        </span>
+    </p>
+
+    {% if problems is not empty %}
+        <div class="ks-alert ks-alert--danger" role="alert">{% for p in problems %}<p>{{ p }}</p>{% endfor %}<p>Ne publiez pas cette idée telle quelle.</p></div>
+    {% endif %}
+
+    {% if idea.quote or idea.verse %}
+        <section class="ks-card">
+            <h2 class="ks-card__title"><i data-lucide="quote"></i> Les mots de départ</h2>
+            {% if idea.quote %}
+                <blockquote class="mk-quote">« {{ idea.quote }} »<cite>Le livre KIINI{{ idea.chapter ? ' · ' ~ idea.chapter }}</cite></blockquote>
+            {% endif %}
+            {% if idea.verse %}
+                <blockquote class="mk-quote mk-quote--verse">{{ idea.verseText ? '« ' ~ idea.verseText ~ ' »' : '(verset introuvable)' }}<cite>{{ idea.verse }} (Segond 1910)</cite></blockquote>
+            {% endif %}
+            <p class="ks-help">Citations du livre et versets mot pour mot : les cartes ci-dessous les reprennent tels quels.</p>
+        </section>
+    {% endif %}
+
+    <section class="ks-card" id="images">
+        <h2 class="ks-card__title"><i data-lucide="image"></i> Les images</h2>
+        <p class="ks-help">Fabriquées ici, aux couleurs de KIINI SAWA. Cliquez sur « Télécharger », puis publiez l'image depuis votre téléphone ou votre ordinateur.</p>
+        <div class="mk-images" id="mk-images"
+             data-quote="{{ idea.quote ?? '' }}" data-source="{{ idea.quote ? 'KIINI, Bâtis la vie pour laquelle tu as été créé' : '' }}"
+             data-verse="{{ idea.verseText ?? '' }}" data-verse-ref="{{ idea.verse ?? '' }}"
+             data-title="{{ idea.title }}" data-slides='{{ idea.slides|json_safe }}' data-file="{{ idea.id }}">
+        </div>
+        <noscript><p class="ks-help">Les images demandent JavaScript.</p></noscript>
+    </section>
+
+    {% for key, n in networks %}
+        <section class="ks-card" id="reseau-{{ key|lower }}">
+            <h2 class="ks-card__title">
+                <i data-lucide="{{ labels[key][1] }}"></i> {{ labels[key][0] }}
+                {% if n.published %}<span class="ks-badge ks-badge--success">Publié le {{ n.published|date('d/m/Y') }}</span>
+                {% elseif n.planned %}<span class="ks-badge ks-badge--gold">Prévu le {{ n.planned|date('d/m/Y') }}</span>
+                {% else %}<span class="ks-badge ks-badge--muted">À publier</span>{% endif %}
+                {% if n.edited %}<span class="ks-badge ks-badge--muted">texte retouché</span>{% endif %}
+            </h2>
+            <p class="ks-help">{{ labels[key][2] }}{{ key == 'VIDEO' ? ' : à filmer par vous ou par quelqu\'un de confiance.' : '' }}</p>
+
+            <div x-data="{ edit: false, copied: false }">
+                <pre class="mk-text" x-show="!edit" id="mk-text-{{ key|lower }}">{{ n.text }}</pre>
+                <div class="mk-row" x-show="!edit">
+                    <button type="button" class="ks-btn ks-btn--primary ks-btn--sm" @click="navigator.clipboard.writeText(document.getElementById('mk-text-{{ key|lower }}').innerText).then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
+                        <i data-lucide="copy" aria-hidden="true"></i> <span x-text="copied ? 'Copié' : 'Copier le texte'">Copier le texte</span>
+                    </button>
+                    <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" @click="edit = true">Retoucher</button>
+                </div>
+                <form method="post" action="{{ path('admin_marketing_update', {id: idea.id, network: key}) }}" x-show="edit" x-cloak>
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_marketing') }}">
+                    <input type="hidden" name="action" value="text">
+                    <label class="sr-only" for="mk-edit-{{ key|lower }}">Texte pour {{ labels[key][0] }}</label>
+                    <textarea class="ks-input mk-textarea" id="mk-edit-{{ key|lower }}" name="text" rows="12">{{ n.raw }}</textarea>
+                    <p class="ks-help">« {lien} » sera remplacé par le lien suivi de ce réseau.</p>
+                    <div class="mk-row" style="margin-top: .5rem;">
+                        <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">Enregistrer</button>
+                        <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" @click="edit = false">Annuler</button>
+                    </div>
+                </form>
+            </div>
+
+            <p class="mk-link" x-data="{ copied: false }">
+                <span>{{ key in ['INSTAGRAM', 'VIDEO'] ? 'Lien à mettre dans la bio' : 'Lien suivi' }} :</span>
+                <code>{{ n.link }}</code>
+                <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-link="{{ n.link }}" @click="navigator.clipboard.writeText($el.dataset.link).then(() => { copied = true; setTimeout(() => copied = false, 2000) })"><span x-text="copied ? 'Copié' : 'Copier le lien'">Copier le lien</span></button>
+            </p>
+            <div class="mk-row mk-actions">
+                <form method="post" action="{{ path('admin_marketing_update', {id: idea.id, network: key}) }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_marketing') }}">
+                    {% if n.published %}
+                        <input type="hidden" name="action" value="unpublished">
+                        <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">Remettre « à publier »</button>
+                    {% else %}
+                        <input type="hidden" name="action" value="published">
+                        <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm"><i data-lucide="check" aria-hidden="true"></i> C'est publié</button>
+                    {% endif %}
+                </form>
+                {% if not n.published %}
+                    <form method="post" action="{{ path('admin_marketing_update', {id: idea.id, network: key}) }}" class="mk-row">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_marketing') }}">
+                        <input type="hidden" name="action" value="plan">
+                        <label class="sr-only" for="mk-date-{{ key|lower }}">Date prévue</label>
+                        <input class="ks-input ks-input--sm" type="date" id="mk-date-{{ key|lower }}" name="date" value="{{ n.planned ? n.planned|date('Y-m-d') }}" style="width: auto;">
+                        <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">Prévoir</button>
+                    </form>
+                {% endif %}
+                {% if n.edited %}
+                    <form method="post" action="{{ path('admin_marketing_update', {id: idea.id, network: key}) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('admin_marketing') }}">
+                        <input type="hidden" name="action" value="reset">
+                        <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">Remettre le texte d'origine</button>
+                    </form>
+                {% endif %}
+            </div>
+        </section>
+    {% endfor %}
+</div>
+<style>
+    .mk-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 0; }
+    .mk-nav span { display: inline-flex; gap: 1rem; }
+    .mk-quote { margin: .6rem 0; padding: .8rem 1rem; border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 var(--r-md) var(--r-md) 0; font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.5; color: var(--fg); }
+    .mk-quote--verse { border-left-color: var(--primary); background: var(--primary-soft); }
+    .mk-quote cite { display: block; margin-top: .4rem; font-family: var(--font-sans); font-style: normal; font-size: .8rem; color: var(--fg-muted); }
+    .mk-text { white-space: pre-wrap; word-wrap: break-word; font-family: var(--font-sans); font-size: .92rem; line-height: 1.6; background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--r-md); padding: .9rem 1rem; margin: .4rem 0 .6rem; color: var(--fg); }
+    .mk-textarea { width: 100%; font-family: var(--font-sans); line-height: 1.55; }
+    .mk-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .mk-row form { margin: 0; }
+    .mk-link { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-size: .82rem; color: var(--fg-muted); margin: .2rem 0 0; }
+    .mk-link code { font-size: .78rem; background: var(--bg-alt); padding: .15rem .4rem; border-radius: var(--r-sm); word-break: break-all; color: var(--fg); }
+    .mk-actions { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--border); }
+    .mk-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin-top: .6rem; }
+    .mk-image { display: flex; flex-direction: column; gap: .4rem; }
+    .mk-image canvas { width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--bg-alt); }
+    .mk-image p { margin: 0; font-size: .82rem; color: var(--fg-muted); }
+</style>
+<script src="{{ asset('js/marketing-cards.js') }}" defer></script>
+{% endblock %}

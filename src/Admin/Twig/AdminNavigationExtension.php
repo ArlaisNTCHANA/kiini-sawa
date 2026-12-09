@@ -38,6 +38,7 @@ final class AdminNavigationExtension extends AbstractExtension
             ['Bibliothèque', 'admin_library', 'library', ['admin_library']],
             ['Textes du site', 'admin_site_texts', 'file-pen-line', ['admin_site_texts', 'admin_site_text'], 'drafts'],
             ['Citations du jour', 'admin_quotes', 'quote', ['admin_quotes']],
+            ['Marketing (réseaux sociaux)', 'admin_marketing', 'share-2', ['admin_marketing']],
             ['Défis collectifs', 'admin_challenges', 'trophy', ['admin_challenges']],
         ]],
         'tests' => ['label' => 'Les tests', 'items' => [

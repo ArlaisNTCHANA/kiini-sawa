@@ -27,6 +27,28 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 09/12/2026 — Admin › Marketing : publications pour les réseaux sociaux — pas encore déployé
+
+Demande du fondateur : un espace marketing **dans l'administration**, limité à ce qui se publie sur Facebook,
+Instagram, WhatsApp, TikTok / Reels / Shorts et YouTube (pas de présentations ni de flyers). Détail :
+`docs/modules/marketing.md`.
+
+- Nouveau module `src/Marketing` (entité `MarketingPublication`, migration `Version20261209125717`), pages
+  `/admin/marketing` et `/admin/marketing/idee/{id}`, entrée « Marketing (réseaux sociaux) » dans Les contenus.
+- Contenu : `content/textes/marketing/message.md` (le message, modifiable dans Textes du site) et
+  `content/marketing/publications.yaml` : **30 idées** (un mois), chacune pour Facebook, Instagram, WhatsApp et une
+  vidéo courte (30 scripts), 4 plans de vidéo YouTube, 6 carrousels. Sources : livre KIINI (citations mot pour mot),
+  application (Boussole 360, Mes livres, couple, Plan de Vie de l'Académie). Tutoiement (brief média).
+- Images dessinées dans le navigateur (`assets/js/marketing-cards.js`) : carré, vertical, verset, carrousel ; PNG.
+- Liens suivis par réseau et par idée (`{lien}`), lisibles dans Provenance des inscrits.
+- Garde-fous testés (`tests/Marketing/MarketingTest.php`) : citations retrouvées dans le livre, versets cités
+  conformes à Segond (la vérification a corrigé une vingtaine de majuscules et de coupes), nom du fondateur absent.
+- Piège : un verset cité dans un texte doit reprendre la Bible du site, majuscules de début de vers comprises
+  (« Mais c'est l'Éternel… ») ; une coupe se marque par « … ».
+- Reste ouvert (brief média § 13, décisions du fondateur) : visage ou voix dans les vidéos, noms de séries et
+  signature, rythme de validation, pays prioritaires. Lots suivants possibles : parcours de l'Académie, témoignages
+  réels (avec accord écrit), idées par saison (Noël, rentrée).
+
 ## 09/12/2026 — Mes livres : suivi de lecture et partage (Lots 1 et 2) — déployé
 
 Demande du fondateur (« Lots 1 et 2 ») : mieux présenter Mes livres, suivre sa lecture, et pouvoir dire à un proche
