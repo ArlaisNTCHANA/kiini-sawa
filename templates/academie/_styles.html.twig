@@ -72,6 +72,19 @@
     .academie-vignette__acces--libre { color: var(--primary-dark); }
     .academie-progress { height: 6px; border-radius: var(--r-full); background: var(--bg-alt); overflow: hidden; }
     .academie-progress span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+    /* Ordinateur, dans un parcours (09/12/2026) : la colonne montre déjà le sommaire, l'avancée et le retour.
+       Le lien de retour et la ligne de stations restent sur téléphone (pas de colonne) et dans l'aperçu du studio. */
+    @media (min-width: 1024px) {
+        body:has(#ks-top-nav .sp-outline) [data-academie-course] > .ks-header__back,
+        body:has(#ks-top-nav .sp-outline) [data-academie-course] .academie-metro,
+        body:has(#ks-top-nav .sp-outline) .academie-reader__main > .ks-header__back,
+        body:has(#ks-top-nav .sp-outline) .academie-reader__main > .academie-metro,
+        body:has(#ks-top-nav .sp-outline) .academie-reader__main > .academie-progress { display: none; }
+    }
+    .academie-continue { display: flex; align-items: center; gap: .7rem; margin-top: 1.4rem; padding: .85rem 1.1rem; border-radius: var(--r-lg); background: var(--card-bg); border: 1px solid var(--border); color: var(--fg); font-weight: 600; text-decoration: none; transition: border-color .15s; }
+    .academie-continue:hover { border-color: var(--primary); }
+    .academie-continue span { flex: 1; min-width: 0; }
+    .academie-continue svg { width: 18px; height: 18px; color: var(--primary); flex: none; }
     /* Reprendre (Mes parcours, 09/12/2026) : couleur du plan du parcours */
     .academie-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 1.4rem; padding: 1.4rem 1.5rem; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--resume-soft), var(--card-bg) 70%); border: 1px solid var(--border); box-shadow: var(--card-shadow); }
     .academie-resume__icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--card-bg); color: var(--resume-accent); box-shadow: 0 0 0 1px var(--border); }

@@ -27,7 +27,18 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — L'Académie, un espace à part avec un mode leçon — pas encore déployé
+## 09/12/2026 — Cinq retouches de design (« 1 à 5 ») — pas encore déployé
+- **Mon profil** : un seul formulaire « Mes informations » (`#mes-informations`) avec date de naissance et « Vous êtes »,
+  un seul bouton. `ProfileController::updateInfo` enregistre aussi la date (mêmes contrôles) et le genre. Les adresses
+  `/profil/date-de-naissance` et `/profil/vous-etes` restent (encadrés de l'accueil).
+- **Inscription** : deux groupes, « Votre compte » et « Vous » (`fieldset.auth-group`) ; libellés par `t()`.
+- **Académie, ordinateur** : dans un parcours, le lien de retour et la ligne de stations sont masqués (la colonne les
+  montre) ; ils restent sur téléphone et dans l'aperçu du studio (`body:has(#ks-top-nav .sp-outline)`).
+- **Catalogue** : « Mes parcours en cours » remplacé par un rappel « Reprendre… » vers Mes parcours.
+- **Membres d'une organisation, téléphone** : une fiche par membre (`data-label` sur chaque case).
+- Couleur en dur `#EAD49A` (parcours terminé) remplacée.
+
+## 09/12/2026 — L'Académie, un espace à part avec un mode leçon — déployé
 Accord du fondateur : « A à E OK ».
 - Cadre `templates/academie/_layout.html.twig` ; nouvelle page **Mes parcours** (`/academie/mes-parcours`) ; le
   catalogue garde son adresse `/academie`. Mode leçon : sommaire du parcours dans la colonne, couleur du plan.

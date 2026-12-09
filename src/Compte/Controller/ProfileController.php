@@ -85,7 +85,7 @@ class ProfileController extends AbstractController
     }
 
     #[Route('/informations', name: '_info', methods: ['POST'])]
-    public function updateInfo(Request $request, \App\Compte\Service\CountryList $countries): Response
+    public function updateInfo(Request $request, \App\Compte\Service\CountryList $countries, \App\Contenu\Service\SiteTexts $texts): Response
     {
         $user = $this->currentUser();
         $payload = $request->getPayload();
@@ -101,14 +101,30 @@ class ProfileController extends AbstractController
 
             return $this->redirectToRoute('app_profile');
         }
+        // Date de naissance (même formulaire depuis le 09/12/2026) : vide = effacée ; trop jeune ou impossible = refusée
+        $birth = $payload->has('dateOfBirth') ? trim($payload->getString('dateOfBirth')) : null;
+        if (null !== $birth && '' !== $birth && ($problem = BirthDate::checkInput($birth, new \DateTimeImmutable('today')))) {
+            $this->addFlash('error', BirthdayTexts::text($texts, $problem));
+
+            return $this->redirectToRoute('app_profile', ['_fragment' => 'informations']);
+        }
         foreach (self::PROFILE_FIELDS as $field => $max) {
-            $value = trim($payload->getString($field));
-            if (mb_strlen($value) > $max) {
+            if (mb_strlen(trim($payload->getString($field))) > $max) {
                 $this->addFlash('error', 'Un des champs est trop long.');
 
                 return $this->redirectToRoute('app_profile');
             }
+        }
+        foreach (self::PROFILE_FIELDS as $field => $max) {
+            $value = trim($payload->getString($field));
             $profile->{'set'.ucfirst($field)}('' === $value ? null : $value);
+        }
+        if (null !== $birth) {
+            $profile->setDateOfBirth('' === $birth ? null : \DateTime::createFromImmutable(BirthDate::parse($birth)));
+        }
+        // « Vous êtes » : une réponse de la liste ; sans réponse, rien ne change
+        if (isset(UserProfile::GENDERS[$payload->getString('gender')])) {
+            $profile->setGender($payload->getString('gender'));
         }
         if (null === $user->getUserProfile()) {
             $user->setUserProfile($profile);

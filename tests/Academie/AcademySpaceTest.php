@@ -46,6 +46,11 @@ final class AcademySpaceTest extends WebTestCase
         $this->assertSame('/academie/'.$course->getSlug().'/lecon-2', $crawler->filter('.academie-resume a.ks-btn--primary')->attr('href'));
         $this->assertStringContainsString('1 parcours en cours', $crawler->filter('#ks-top-nav')->text());
         $this->assertStringContainsString('1 séance faite', $crawler->filter('#ks-top-nav')->text());
+
+        // Le catalogue n'affiche plus les parcours en cours : un rappel mène à Mes parcours
+        $crawler = $client->request('GET', '/academie');
+        $this->assertSame('/academie/mes-parcours', $crawler->filter('[data-academie-continue]')->attr('href'));
+        $this->assertStringContainsString($course->getTitle(), $crawler->filter('[data-academie-continue]')->text());
     }
 
     public function testLessonModeShowsTheCourseOutline(): void

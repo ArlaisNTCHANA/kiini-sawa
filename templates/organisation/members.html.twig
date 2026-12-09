@@ -14,8 +14,8 @@
     } only %}
 
     <section class="ks-card og-card">
-        <div class="ks-table-wrap">
-        <table class="ks-table">
+        <div class="ks-table-wrap og-members">
+        <table class="ks-table og-members__table">
             <thead><tr>
                 <th>{{ t('organisation.membres.col_membre', 'Membre') }}</th>
                 <th>{{ t('organisation.membres.col_engagement', 'Engagement') }}</th>
@@ -28,22 +28,22 @@
             {% for m in members %}
                 {% set s = stats[m.id] %}
                 <tr>
-                    <td><strong>{{ m.user.displayName }}</strong>{% if m == me %} <span class="og-mini">{{ t('organisation.membres.vous', '(vous)') }}</span>{% endif %}<br>
+                    <td class="og-who" data-label="{{ t('organisation.membres.col_membre', 'Membre') }}"><strong>{{ m.user.displayName }}</strong>{% if m == me %} <span class="og-mini">{{ t('organisation.membres.vous', '(vous)') }}</span>{% endif %}<br>
                         <span class="og-mini">{{ m.roleLabel }}{{ m.mentor ? ' · ' ~ t('organisation.membres.suivi_par', 'suivi par {prenom}', 'text', {prenom: m.mentor.user.displayName}) }}</span>
                         {% if m != me and m.sharePlans %}<br><a href="{{ path('app_organisation_member_plan', {id: org.id, memberId: m.id}) }}" style="font-size: .8rem; font-weight: 600;">{{ t('organisation.membres.lire_plans', 'Lire ses plans →') }}</a>
                         {% elseif m != me %}<br><span class="og-mini"><i data-lucide="lock" class="ks-ico" aria-hidden="true"></i> {{ t('organisation.membres.non_partages', 'plans non partagés') }}</span>{% endif %}
                     </td>
-                    <td>
+                    <td data-label="{{ t('organisation.membres.col_engagement', 'Engagement') }}">
                         {% if not s.onboarded %}<span class="ks-badge ks-badge--gold">{{ t('organisation.membres.pas_demarre', 'Pas démarré') }}</span>
                         {% elseif s.activeThisWeek %}<span class="ks-badge ks-badge--success">{{ t('organisation.membres.actif', 'Actif') }}</span>
                         {% else %}<span class="ks-badge ks-badge--muted">{{ t('organisation.membres.inactif', 'Inactif') }}</span>{% endif %}
                         <br><span class="og-mini">{{ s.lastActive ? t('organisation.membres.vu_le', 'vu le {date}', 'text', {date: s.lastActive|date('d/m')}) : t('organisation.membres.jamais', 'jamais connecté') }}</span>
                     </td>
-                    <td>{% for p in s.plans %}<span class="ks-badge ks-badge--muted" style="margin: 0 .2rem .2rem 0;">{{ p }}</span>{% else %}<span class="og-mini">—</span>{% endfor %}</td>
-                    <td>{{ s.reviews4w }}/4</td>
-                    <td>{{ s.habitRate is not null ? s.habitRate ~ ' %' : '—' }}</td>
+                    <td data-label="{{ t('organisation.membres.col_plans', 'Plans') }}">{% for p in s.plans %}<span class="ks-badge ks-badge--muted" style="margin: 0 .2rem .2rem 0;">{{ p }}</span>{% else %}<span class="og-mini">—</span>{% endfor %}</td>
+                    <td data-label="{{ t('organisation.membres.col_revues', 'Revues') }}">{{ s.reviews4w }}/4</td>
+                    <td data-label="{{ t('organisation.membres.col_rituels', 'Rituels 7 j') }}">{{ s.habitRate is not null ? s.habitRate ~ ' %' : '—' }}</td>
                     {% if me.manager %}
-                        <td style="min-width: 240px;">
+                        <td class="og-role" data-label="{{ t('organisation.membres.col_role', 'Rôle et accompagnateur') }}">
                             <form method="post" action="{{ path('app_organisation_member_update', {id: org.id, memberId: m.id}) }}" class="og-inline">
                                 <input type="hidden" name="action" value="role"><input type="hidden" name="_csrf_token" value="{{ csrf_token('org_manage') }}">
                                 <select name="role" class="ks-input ks-input--sm" aria-label="{{ t('organisation.membres.role_de', 'Rôle de {prenom}', 'text', {prenom: m.user.displayName}) }}">

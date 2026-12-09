@@ -13,4 +13,17 @@
     .og-howto { white-space: pre-line; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--r-md); padding: .9rem; font-size: .9rem; margin-bottom: .75rem; }
     .og-choice[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
     .og-pending { border-left: 4px solid var(--warning); padding-left: .75rem; }
+    /* Membres sur téléphone (09/12/2026) : une fiche par membre au lieu d'un tableau à faire glisser */
+    .og-members__table td.og-role { min-width: 240px; }
+    @media (max-width: 720px) {
+        .og-members { overflow: visible; border: 0; background: none; box-shadow: none; }
+        .og-members__table, .og-members__table tbody { display: block; }
+        .og-members__table thead { display: none; }
+        .og-members__table tr { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1rem; padding: 1rem; margin-bottom: .8rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card-bg); }
+        .og-members__table td { display: block; padding: 0; border: 0; }
+        .og-members__table td[data-label]::before { content: attr(data-label); display: block; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: .15rem; }
+        .og-members__table td.og-who, .og-members__table td.og-role, .og-members__table td[colspan] { grid-column: 1 / -1; min-width: 0; }
+        .og-members__table td.og-who::before { display: none; }
+        .og-members__table td.og-role { padding-top: .6rem; border-top: 1px solid var(--border); }
+    }
 </style>

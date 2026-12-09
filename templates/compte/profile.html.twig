@@ -42,41 +42,28 @@
     <section class="p-card" id="informations">
         <h2><i data-lucide="user" style="width:20px;height:20px;"></i> Mes informations</h2>
         <p class="p-sub">Seul votre prénom est visible par les Partenaires de Redevabilité que vous invitez.</p>
-        <form method="post" action="{{ path('app_profile_info') }}">
+        {# Un seul formulaire, un seul bouton (09/12/2026) ; la date de naissance et « Vous êtes » y sont rangés #}
+        <form method="post" action="{{ path('app_profile_info') }}" id="mes-informations">
             <div class="p-grid">
-                <div class="p-field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" maxlength="100" value="{{ profile.firstName ?? '' }}" autocomplete="given-name"></div>
-                <div class="p-field"><label for="lastName">Nom</label><input id="lastName" name="lastName" maxlength="100" value="{{ profile.lastName ?? '' }}" autocomplete="family-name"></div>
-                <div class="p-field"><label for="city">Ville</label><input id="city" name="city" maxlength="100" value="{{ profile.city ?? '' }}" autocomplete="address-level2"></div>
+                <div class="p-field"><label for="firstName">{{ t('profil.infos.prenom', 'Prénom') }}</label><input id="firstName" name="firstName" maxlength="100" value="{{ profile.firstName ?? '' }}" autocomplete="given-name"></div>
+                <div class="p-field"><label for="lastName">{{ t('profil.infos.nom', 'Nom') }}</label><input id="lastName" name="lastName" maxlength="100" value="{{ profile.lastName ?? '' }}" autocomplete="family-name"></div>
+                <div class="p-field" id="date-de-naissance">
+                    <label for="dateOfBirth">{{ t('profil.naissance.libelle', 'Date de naissance') }}</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth" value="{{ profile and profile.dateOfBirth ? profile.dateOfBirth|date('Y-m-d') : '' }}" autocomplete="bday" max="{{ 'now'|date('Y-m-d') }}">
+                    <span class="p-hint">{{ t('profil.naissance.aide', 'Pour vérifier l\'âge requis. Laissez vide pour l\'effacer.') }}</span>
+                </div>
+                <div class="p-field" id="vous-etes">
+                    <label id="profileGenderLabel">{{ t('profil.genre.libelle', 'Vous êtes') }}</label>
+                    {% include 'compte/_gender_choice.html.twig' with {selected: profile ? profile.gender : null, prefix: 'profile'} only %}
+                    <span class="p-hint">{{ t('profil.genre.aide', 'Dans l\'espace couple, le prénom de la femme s\'affiche en premier.') }}</span>
+                </div>
+                <div class="p-field"><label for="city">{{ t('profil.infos.ville', 'Ville') }}</label><input id="city" name="city" maxlength="100" value="{{ profile.city ?? '' }}" autocomplete="address-level2"></div>
                 <div class="p-field"><label for="country">{{ t('profil.pays.libelle', 'Pays de résidence') }}</label>{% include 'compte/_country_select.html.twig' with {id: 'country', selected: profile.country ?? null} only %}</div>
-                <div class="p-field full"><label for="profession">Profession</label><input id="profession" name="profession" maxlength="150" value="{{ profile.profession ?? '' }}" autocomplete="organization-title"></div>
-                <div class="p-field full"><label for="bio">En quelques mots</label><textarea id="bio" name="bio" rows="3" maxlength="2000">{{ profile.bio ?? '' }}</textarea></div>
+                <div class="p-field full"><label for="profession">{{ t('profil.infos.profession', 'Profession') }}</label><input id="profession" name="profession" maxlength="150" value="{{ profile.profession ?? '' }}" autocomplete="organization-title"></div>
+                <div class="p-field full"><label for="bio">{{ t('profil.infos.bio', 'En quelques mots') }}</label><textarea id="bio" name="bio" rows="3" maxlength="2000">{{ profile.bio ?? '' }}</textarea></div>
             </div>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('profile_info') }}">
-            <div class="p-actions"><button type="submit" class="p-btn">Enregistrer</button></div>
-        </form>
-
-        <div class="p-sep"></div>
-
-        <form method="post" action="{{ path('app_profile_birth_date') }}" id="date-de-naissance">
-            <div class="p-field" style="max-width: 260px;">
-                <label for="dateOfBirth">{{ t('profil.naissance.libelle', 'Date de naissance') }}</label>
-                <input type="date" id="dateOfBirth" name="dateOfBirth" value="{{ profile and profile.dateOfBirth ? profile.dateOfBirth|date('Y-m-d') : '' }}" autocomplete="bday" max="{{ 'now'|date('Y-m-d') }}">
-                <span class="p-hint">{{ t('profil.naissance.aide', 'Pour vérifier l\'âge requis. Laissez vide pour l\'effacer.') }}</span>
-            </div>
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('profile_birth_date') }}">
-            <div class="p-actions"><button type="submit" class="p-btn secondary">{{ t('profil.naissance.enregistrer', 'Enregistrer la date') }}</button></div>
-        </form>
-
-        <div class="p-sep"></div>
-
-        <form method="post" action="{{ path('app_profile_gender') }}" id="vous-etes">
-            <div class="p-field">
-                <label id="profileGenderLabel">{{ t('profil.genre.libelle', 'Vous êtes') }}</label>
-                {% include 'compte/_gender_choice.html.twig' with {selected: profile ? profile.gender : null, prefix: 'profile'} only %}
-                <span class="p-hint">{{ t('profil.genre.aide', 'Dans l\'espace couple, le prénom de la femme s\'affiche en premier.') }}</span>
-            </div>
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('profile_gender') }}">
-            <div class="p-actions"><button type="submit" class="p-btn secondary">{{ t('profil.genre.enregistrer', 'Enregistrer') }}</button></div>
+            <div class="p-actions"><button type="submit" class="p-btn">{{ t('profil.infos.enregistrer', 'Enregistrer') }}</button></div>
         </form>
     </section>
 

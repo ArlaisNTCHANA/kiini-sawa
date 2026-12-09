@@ -67,9 +67,14 @@ final class GenderTest extends WebTestCase
 
         // Dans le profil : modifiable ; une valeur inconnue est refusée
         $crawler = $this->client->request('GET', '/profil');
-        $this->client->submit($crawler->filter('#vous-etes')->form(), ['gender' => 'HOMME']);
-        $this->assertSame('HOMME', $this->findUser($user->getEmail())->getUserProfile()->getGender());
-        $this->client->request('POST', '/profil/vous-etes', ['gender' => 'AUTRE', '_csrf_token' => $crawler->filter('#vous-etes input[name=_csrf_token]')->attr('value')]);
+        // Un seul formulaire, un seul bouton (09/12/2026) : prénom, date et « Vous êtes » enregistrés ensemble
+        $this->assertCount(1, $crawler->filter('#informations button[type=submit]'));
+        $this->client->submit($crawler->filter('#mes-informations')->form(), ['gender' => 'HOMME', 'firstName' => 'Paul', 'dateOfBirth' => '1985-06-07']);
+        $profile = $this->findUser($user->getEmail())->getUserProfile();
+        $this->assertSame('HOMME', $profile->getGender());
+        $this->assertSame('Paul', $profile->getFirstName());
+        $this->assertSame('1985-06-07', $profile->getDateOfBirth()->format('Y-m-d'));
+        $this->client->request('POST', '/profil/vous-etes', ['gender' => 'AUTRE', '_csrf_token' => \App\Tests\Support\FixedCsrfTokenManager::VALUE]);
         $this->assertSame('HOMME', $this->findUser($user->getEmail())->getUserProfile()->getGender());
 
         // « Plus tard » : l'invitation ne revient plus

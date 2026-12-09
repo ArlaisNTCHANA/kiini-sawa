@@ -163,18 +163,18 @@ final class BirthDateTest extends WebTestCase
         $crawler = $this->client->request('GET', '/profil');
         $this->assertSame('1980-01-01', $crawler->filter('#dateOfBirth')->attr('value'));
 
-        $this->client->submit($crawler->filter('#date-de-naissance')->form(), ['dateOfBirth' => '1981-02-03']);
+        $this->client->submit($crawler->filter('#mes-informations')->form(), ['dateOfBirth' => '1981-02-03']);
         $this->assertResponseRedirects();
         $this->assertSame('1981-02-03', $this->findUser($user->getEmail())->getUserProfile()->getDateOfBirth()->format('Y-m-d'));
 
         // Trop jeune ou impossible : refusé, la date d'avant reste
         $crawler = $this->client->request('GET', '/profil');
-        $this->client->submit($crawler->filter('#date-de-naissance')->form(), ['dateOfBirth' => $this->yearsAgo(10)]);
+        $this->client->submit($crawler->filter('#mes-informations')->form(), ['dateOfBirth' => $this->yearsAgo(10)]);
         $this->assertSame('1981-02-03', $this->findUser($user->getEmail())->getUserProfile()->getDateOfBirth()->format('Y-m-d'));
 
         // Vide : effacée
         $crawler = $this->client->request('GET', '/profil');
-        $this->client->submit($crawler->filter('#date-de-naissance')->form(), ['dateOfBirth' => '']);
+        $this->client->submit($crawler->filter('#mes-informations')->form(), ['dateOfBirth' => '']);
         $this->assertNull($this->findUser($user->getEmail())->getUserProfile()->getDateOfBirth());
     }
 

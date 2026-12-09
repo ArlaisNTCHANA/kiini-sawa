@@ -35,6 +35,8 @@ Les pages des membres ont leur propre cadre (`templates/academie/_layout.html.tw
   parcours thématique ouvre toutes ses leçons.
 - Indications : `AcademyNavigation` (`rooms`, `overview`, `outline`, `paceState`), fonctions Twig `academie_pieces`,
   `academie_avancee`, `academie_sommaire`, `academie_rythme` ; textes `academie.cadre.*`.
+- Sur ordinateur, dans un parcours, le lien de retour et la ligne de stations de la page sont masqués (la colonne les
+  montre) ; le catalogue ne liste plus les parcours en cours, il renvoie à Mes parcours.
 - Piège : `mes-parcours` et `par-ou-commencer` sont des adresses réservées (route prioritaire) : ne pas donner ces
   adresses à un parcours.
 

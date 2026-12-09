@@ -18,15 +18,13 @@
         </section>
     {% endif %}
 
+    {# Les parcours en cours ont leur page, Mes parcours (09/12/2026) : ici, un simple rappel #}
     {% if in_progress|length and place is null %}
-        <section style="margin-top: 2rem;" aria-labelledby="progress-title">
-            <h2 class="ks-section-title" id="progress-title">{{ t('academie.catalogue.en_cours', 'Mes parcours en cours') }}</h2>
-            <div class="academie-grid">
-                {% for e in in_progress %}
-                    {% include 'academie/_course_card.html.twig' with {course: e.course, enrollment: e} %}
-                {% endfor %}
-            </div>
-        </section>
+        <a href="{{ path('app_academie_mine') }}" class="academie-continue" data-academie-continue>
+            <i data-lucide="bookmark" aria-hidden="true"></i>
+            <span>{{ in_progress|length > 1 ? t('academie.catalogue.reprendre_plusieurs', 'Reprendre mes {n} parcours en cours', 'text', {n: in_progress|length}) : t('academie.catalogue.reprendre_un', 'Reprendre mon parcours en cours : {titre}', 'text', {titre: (in_progress|first).course.title}) }}</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </a>
     {% endif %}
 
     {% if journeys|default([])|length %}

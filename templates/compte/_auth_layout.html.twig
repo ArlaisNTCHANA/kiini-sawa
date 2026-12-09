@@ -24,6 +24,10 @@
         .auth-tagline { font-size: .95rem; color: var(--fg-muted); margin: 0 auto 1.5rem; max-width: 32ch; line-height: 1.55; }
         form { display: flex; flex-direction: column; gap: 1.1rem; text-align: left; }
         .form-group { display: flex; flex-direction: column; gap: .4rem; }
+        /* Groupes de l'inscription (09/12/2026) */
+        .auth-group { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: inherit; }
+        .auth-group + .auth-group { margin-top: .6rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+        .auth-group legend { padding: 0; margin-bottom: .2rem; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
         label { font-size: .85rem; font-weight: 600; color: var(--fg); }
         input[type="email"], input[type="password"], input[type="text"], input[type="date"], .form-group select {
             width: 100%; padding: .8rem 1rem; background: var(--card-bg); border: 1.5px solid var(--border-strong); border-radius: 12px;

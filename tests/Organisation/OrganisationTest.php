@@ -168,6 +168,9 @@ class OrganisationTest extends WebTestCase
             $this->assertResponseIsSuccessful($url);
             $this->assertSelectorExists('main h1.ks-header__title', $url);
         }
+        // Sur téléphone, chaque ligne devient une fiche : chaque case porte le nom de sa colonne (09/12/2026)
+        $this->client->request('GET', "/organisation/$id/membres");
+        $this->assertSelectorExists('.og-members__table td[data-label="Engagement"]');
 
         // Une action ramène à sa pièce
         $this->client->request('POST', "/organisation/$id/membre/{$m->getId()}", ['action' => 'role', 'role' => 'MENTOR', '_csrf_token' => \App\Tests\Support\FixedCsrfTokenManager::VALUE]);
