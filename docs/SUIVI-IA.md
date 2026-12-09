@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Barre du haut : plus de débordement sur les écrans moyens — pas encore déployé
+## 10/12/2026 — Barre du haut : plus de débordement sur les écrans moyens — déployé
 
 Le contenu de la barre du haut (logo, six rubriques, pastille, cloche, compte) fait ≈ 1300 px : entre 1024 et 1440 px,
 la droite sortait de l'écran (compte et cloche coupés). `templates/base.html.twig` la resserre par étapes, sans retirer
