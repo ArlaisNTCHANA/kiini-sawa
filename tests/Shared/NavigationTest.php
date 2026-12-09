@@ -119,4 +119,21 @@ class NavigationTest extends WebTestCase
             $this->assertStringNotContainsString('&lt;i data-lucide', (string) $client->getResponse()->getContent(), $route);
         }
     }
+
+    /**
+     * La barre du haut débordait entre 1024 et 1440 px (10/12/2026) : elle se resserre par étapes, sans jamais perdre
+     * les mots des rubriques. La mise en page se vérifie dans un navigateur ; ici, on garde les règles en place.
+     */
+    public function testTopBarTightensOnSmallerComputerScreens(): void
+    {
+        $client = static::createClient();
+        $client->loginUser($this->createUser());
+        $client->request('GET', '/mes-tests/');
+        $html = (string) $client->getResponse()->getContent();
+
+        $this->assertMatchesRegularExpression('/@media \(max-width: 1440px\) \{\s*\.topnav-item \{ padding/', $html, 'Espacements réduits');
+        $this->assertStringContainsString('@media (max-width: 1240px) { .topnav-item .ti-icon { display: none; } }', $html, 'Icônes des rubriques retirées');
+        $this->assertStringContainsString('@media (max-width: 1100px) { .topnav-logo .ks-logo__text { display: none; }', $html, 'Nom à côté du logo retiré');
+        $this->assertSelectorTextContains('#ks-top-nav .topnav-links', 'Mon quotidien', 'Les mots des rubriques restent');
+    }
 }

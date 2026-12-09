@@ -27,6 +27,14 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Barre du haut : plus de débordement sur les écrans moyens — pas encore déployé
+
+Le contenu de la barre du haut (logo, six rubriques, pastille, cloche, compte) fait ≈ 1300 px : entre 1024 et 1440 px,
+la droite sortait de l'écran (compte et cloche coupés). `templates/base.html.twig` la resserre par étapes, sans retirer
+les mots des rubriques : ≤ 1440 px espacements réduits ; ≤ 1240 px icônes des rubriques masquées ; ≤ 1100 px nom
+« KIINI SAWA » masqué à côté du logo (le carré KS reste). Mesuré dans le navigateur : aucun débord de 1024 à 1600 px.
+Test : `tests/Shared/NavigationTest.php::testTopBarTightensOnSmallerComputerScreens`. Détail : `docs/design.md`.
+
 ## 10/12/2026 — « Commencer ici » : une pastille dans la barre du haut au lieu du bandeau — déployé
 
 Le fondateur trouvait le bandeau doré sous le menu (ordinateur) trop intrusif ; il a choisi une petite pastille.
@@ -36,7 +44,7 @@ Le fondateur trouvait le bandeau doré sous le menu (ordinateur) trop intrusif ;
   pastille). D'où trois formes : « Commencer ici · 1/4 » ≥ 1600 px, « 1/4 » de 1381 à 1599 px, l'icône seule en dessous ;
   `title` et `aria-label` donnent le pas en entier.
 - Test : `tests/Dashboard/StartHereTest.php` (pastille présente ailleurs, absente sur l'accueil, plus de bandeau).
-- Reste ouvert : la barre du haut déborde entre 1024 et ~1270 px (déjà avant ce changement).
+- La barre du haut débordait entre 1024 et ~1270 px : corrigé juste après (entrée suivante).
 
 ## 10/12/2026 — Mes livres : chercher ou changer la couverture d'un livre — déployé
 

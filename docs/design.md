@@ -99,6 +99,12 @@ sur toutes les pages sauf l'accueil (`.ks-start-pill`, 10/12/2026 : le bandeau `
 La barre du haut est pleine : la pastille montre « Commencer ici · 1/4 » dès 1600 px, « 1/4 » de 1381 à 1599 px, l'icône
 seule en dessous (le titre et `aria-label` donnent le pas en entier). Tout disparaît quand les premiers pas sont faits.
 
+### Barre du haut sur les écrans moyens (10/12/2026)
+Son contenu fait ≈ 1300 px : elle débordait entre 1024 et 1440 px. Elle se resserre par étapes, sans jamais perdre les
+mots des rubriques : ≤ 1440 px espacements réduits ; ≤ 1380 px accroche du logo et nom de la personne masqués (déjà) ;
+≤ 1240 px icônes des rubriques masquées ; ≤ 1100 px nom « KIINI SAWA » masqué (le carré KS reste). Mesuré sans débord
+de 1024 à 1600 px. Toute nouvelle entrée dans la barre doit être mesurée à 1024, 1280 et 1440 px.
+
 ### Mes livres : étagères et avancement (09/12/2026)
 
 - Étagère « En cours » : cartes avec liseré `--gold` à gauche, barre d'avancement `.lv-progress` (fond `--border`,

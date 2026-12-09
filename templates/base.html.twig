@@ -316,6 +316,16 @@
         .np-title { font-weight: 700; font-size: .9rem; line-height: 1.25; }
         .np-desc { font-size: .75rem; color: var(--fg-muted); line-height: 1.35; margin-top: 1px; }
         @media (max-width: 1240px) { .topnav-item .ti-label-long { display: none; } }
+        /* Barre du haut entre 1024 et 1280 px (10/12/2026) : elle débordait (≈ 1300 px de contenu). On la resserre par étapes,
+           en gardant toujours les mots des rubriques : espacements, puis icônes des rubriques, puis nom à côté du logo. */
+        @media (max-width: 1440px) {
+            .topnav-item { padding: .5rem .6rem; gap: .4rem; }
+            .topnav-links { gap: .15rem; }
+            .topnav-user-zone { gap: .5rem; }
+            .topnav-logo { margin-right: .5rem; }
+        }
+        @media (max-width: 1240px) { .topnav-item .ti-icon { display: none; } }
+        @media (max-width: 1100px) { .topnav-logo .ks-logo__text { display: none; } #ks-top-nav { padding: 0 1rem !important; } }
         /* Menu du téléphone */
         .ks-sheet { position: fixed; inset: 0; z-index: 120; background: rgba(15,23,42,.35); display: flex; align-items: flex-end; }
         .ks-sheet__panel { width: 100%; max-height: 86vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 1rem 1rem 6.5rem; }
