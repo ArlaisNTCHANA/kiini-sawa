@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Partenaires, lot D : « Mes lectures » par Partenaire de Redevabilité — pas encore déployé
+## 10/12/2026 — Partenaires, lot D : « Mes lectures » par Partenaire de Redevabilité — déployé
 
 - **Interrupteur par partenaire, éteint au départ** : `PartnerFollowPage.showReadings` (+ `readingsSharedAt`,
   migration `Version20261209220643`), donc par personne et par adresse du partenaire, comme le lien de suivi. Dans
