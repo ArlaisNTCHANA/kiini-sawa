@@ -250,13 +250,49 @@ class LivresController extends AbstractController
         $book->setSharedWithCouple($share);
         $this->em->flush();
         $this->addFlash('success', $share
-            ? $spouse->getDisplayName().' voit maintenant ce livre et votre avancement dans l\'espace couple (jamais vos notes).'
+            ? $spouse->getDisplayName().' voit maintenant ce livre et votre avancement dans l\'espace couple (vos notes seulement si vous le choisissez).'
             : 'Ce livre n\'est plus montré à '.$spouse->getDisplayName().'.');
 
         return $this->redirectToRoute('app_livres_show', ['id' => $id]);
     }
 
     /** Vignette d'un résultat de recherche (09/12/2026), copiée sur notre serveur depuis Open Library. */
+    /** Montrer aussi ses notes et citations au conjoint ou au Partenaire de Redevabilité, livre par livre (09/12/2026). */
+    #[Route('/{id}/partage-notes', name: '_share_notes', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function shareNotes(int $id, Request $request): RedirectResponse
+    {
+        $book = $this->own($id);
+        if ($expired = $this->expired($request, 'app_livres_show', ['id' => $id])) {
+            return $expired;
+        }
+        $share = $request->request->getBoolean('share');
+        if ('partenaire' === $request->request->getString('pour')) {
+            $followers = $this->news->commitments($book);
+            if ([] === $followers) {
+                $this->addFlash('warning', 'Confiez d\'abord ce livre à un Partenaire de Redevabilité.');
+
+                return $this->redirectToRoute('app_livres_show', ['id' => $id]);
+            }
+            $book->setNotesForPartner($share);
+            $names = implode(', ', array_map(fn ($c) => $c->getPartnerName(), $followers));
+        } else {
+            $spouse = $this->spouse($book->getUser());
+            if (null === $spouse || !$book->isSharedWithCouple()) {
+                $this->addFlash('warning', 'Partagez d\'abord ce livre avec votre conjoint.');
+
+                return $this->redirectToRoute('app_livres_show', ['id' => $id]);
+            }
+            $book->setNotesForCouple($share);
+            $names = (string) $spouse->getDisplayName();
+        }
+        $this->em->flush();
+        $this->addFlash('success', $share
+            ? $names.' peut maintenant lire vos notes et citations de ce livre, sans pouvoir les modifier.'
+            : 'Vos notes et citations de ce livre ne sont plus montrées à '.$names.'.');
+
+        return $this->redirectToRoute('app_livres_show', ['id' => $id, '_fragment' => 'partage']);
+    }
+
     #[Route('/apercu/{coverId}', name: '_search_cover', requirements: ['coverId' => '\d{1,12}'], methods: ['GET'])]
     public function searchCover(int $coverId, CoverStore $covers): Response
     {

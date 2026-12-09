@@ -12,7 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
 /**
  * Un livre de la bibliothèque personnelle (« Mes livres », décision du fondateur du 08/12/2026).
  * Privé : jamais montré à un autre membre, sauf choix de la personne (09/12/2026) : son conjoint (« Nous lisons ») ou un
- * Partenaire de Redevabilité à qui elle confie ce livre (titre, auteur, avancement ; jamais les notes). Le résumé (quatrième de couverture) est un aide-mémoire personnel.
+ * Partenaire de Redevabilité à qui elle confie ce livre (titre, auteur, avancement ; les notes et citations seulement si elle le choisit, livre par livre). Le résumé (quatrième de couverture) est un aide-mémoire personnel.
  */
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 #[ORM\Table(name: 'book')]
@@ -89,6 +89,14 @@ class Book
     /** « Nous lisons » (09/12/2026) : le conjoint voit ce livre et l'avancement dans l'espace couple. */
     #[ORM\Column(options: ['default' => false])]
     private bool $sharedWithCouple = false;
+
+    /** Notes et citations visibles par le conjoint (livre partagé en couple), seulement si la personne le choisit (09/12/2026). */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $notesForCouple = false;
+
+    /** Notes et citations visibles par le Partenaire de Redevabilité qui suit ce livre, seulement si la personne le choisit. */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $notesForPartner = false;
 
     /** Fiche de fin de lecture : « Qu'est-ce que ce livre m'a appris ? » */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -333,6 +341,30 @@ class Book
         return $this;
     }
 
+    public function isNotesForCouple(): bool
+    {
+        return $this->sharedWithCouple && $this->notesForCouple;
+    }
+
+    public function setNotesForCouple(bool $show): static
+    {
+        $this->notesForCouple = $show && $this->sharedWithCouple;
+
+        return $this;
+    }
+
+    public function isNotesForPartner(): bool
+    {
+        return $this->notesForPartner;
+    }
+
+    public function setNotesForPartner(bool $show): static
+    {
+        $this->notesForPartner = $show;
+
+        return $this;
+    }
+
     public function isSharedWithCouple(): bool
     {
         return $this->sharedWithCouple;
@@ -341,6 +373,9 @@ class Book
     public function setSharedWithCouple(bool $shared): static
     {
         $this->sharedWithCouple = $shared;
+        if (!$shared) {
+            $this->notesForCouple = false; // un nouveau partage repart sans les notes
+        }
 
         return $this;
     }

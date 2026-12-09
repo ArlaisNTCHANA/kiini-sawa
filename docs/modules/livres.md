@@ -10,11 +10,18 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
 
 - `/mes-livres` : la bibliothèque en étagères (En cours avec l'avancement, À lire, Lus, Mis de côté) ; les filtres
   statut, étiquette, plan nourri par les actions donnent la liste d'avant.
-- Suivi de lecture (09/12/2026) : « J'en suis à la page… » (`/mes-livres/{id}/page`), pourcentage lu, statut en
-  boutons, bouton « Noter » (page en cours pré-remplie), rituel « Lire chaque jour » (`/mes-livres/{id}/rituel`).
-- Partager sa lecture (09/12/2026), toujours livre par livre et jamais les notes : avec le conjoint
-  (`/mes-livres/{id}/partage-couple`, section « Nous lisons » du Salon du couple) ; avec un Partenaire de
-  Redevabilité (engagement de cible `BOOK`, voir `docs/modules/social.md` si présent). `ReadingNews` envoie un mot
+- Page d'un livre, dans l'ordre (réorganisée le 09/12/2026, soir) : en-tête (couverture, statut en simple rappel
+  avec « Changer »), grand bouton « Écrire une note » (`#noter` : note ou citation, page en cours pré-remplie),
+  « Page … sur … OK » sur une ligne (`/mes-livres/{id}/page`), onglets, puis « Lire et partager » (`#partage`) :
+  rituel « Lire chaque jour » (`/mes-livres/{id}/rituel`), partage couple et Partenaire de Redevabilité. Les boutons
+  de statut (À lire, En cours, Lu, Mis de côté) sont dans l'onglet « Fiche du livre » (`#statut`) ; le statut passe
+  seul à « En cours » quand on note sa page. Le bouton flottant « Noter » reste pour les autres onglets.
+- Partager sa lecture (09/12/2026), toujours livre par livre : avec le conjoint (`/mes-livres/{id}/partage-couple`,
+  section « Nous lisons » du Salon du couple) ; avec un Partenaire de Redevabilité (engagement de cible `BOOK`).
+  Titre et avancement seulement, sauf si la personne choisit « Montrer mes notes » (`/mes-livres/{id}/partage-notes`,
+  `pour` = `couple` ou `partenaire`) : notes et citations en lecture seule (`templates/livres/_shared_notes.html.twig`)
+  dans le Salon (conjoint), sur la page du Partenaire de Redevabilité (`/redevabilite/{token}`, engagement actif) et
+  dans Partenaires. Ne plus partager le livre avec le conjoint remet ses notes en privé. `ReadingNews` envoie un mot
   sobre au début et à la fin du livre.
 - `/mes-livres/ajouter` : recherche par titre ou ISBN (Google Books puis Open Library pour un titre ; Open Library
   puis Google Books pour un ISBN), ou saisie à la main.
@@ -31,7 +38,7 @@ de lecture. Décision du fondateur du 08/12/2026 (proposition :
 - `Book` (privé, `ON DELETE CASCADE` depuis `user`) : titre, auteur, ISBN-13, éditeur, année (`pub_year`),
   couverture, résumé, statut (`TO_READ`, `READING`, `READ`, `PAUSED`), dates de lecture, note, fiche de fin de lecture,
   `pageCount` / `currentPage` / `progressAt` (suivi), `readingHabit` (rituel « Lire chaque jour », `SET NULL`),
-  `sharedWithCouple` (« Nous lisons »).
+  `sharedWithCouple` (« Nous lisons »), `notesForCouple` / `notesForPartner` (notes montrées, faux par défaut).
 - `BookTag` (étiquettes de la personne, uniques par nom), table de liaison `book_tag_link`.
 - `BookNote` : `NOTE` ou `QUOTE`. Une citation fait au plus `BookNote::QUOTE_MAX` (1 000) caractères (droit
   d'auteur : un passage court, avec sa source). Aucune photo n'est gardée.

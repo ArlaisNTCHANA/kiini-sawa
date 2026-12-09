@@ -27,13 +27,26 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 09/12/2026 — Passe linguistique approfondie (« Mieux et plus grand » et « Choix et engagement ») — en local, pas encore déployé
+## 09/12/2026 — Mes livres : « Écrire une note » en haut, notes montrées au choix — pas encore déployé
+
+- Demande du fondateur : en ouvrant un livre, pouvoir écrire tout de suite ; les boutons « À lire / En cours / Lu /
+  Mis de côté » en tête de page ne servaient pas. Page réorganisée (`templates/livres/show.html.twig`) : bouton
+  « Écrire une note » (note ou citation) sous l'en-tête, page en cours sur une ligne, statut déplacé dans « Fiche du
+  livre » (`#statut`, rappel + « Changer » en tête), rituel et partage descendus sous les onglets (« Lire et partager »).
+  Rien n'est retiré.
+- Notes et citations montrées au conjoint et/ou au Partenaire de Redevabilité, livre par livre, seulement si la
+  personne le choisit (auparavant : jamais). `Book::notesForCouple` / `notesForPartner` (migration
+  `Version20261209135003`), route `app_livres_share_notes`, vue en lecture seule `livres/_shared_notes.html.twig`.
+  Piège : la page `/redevabilite/{token}` est ouverte sans connexion ; les notes n'y paraissent que pour un engagement
+  actif et si la personne l'a choisi (dit dans le message de confirmation).
+- Tests : `tests/Livres/ReadingTrackTest.php` (2 nouveaux).
+
+## 09/12/2026 — Passe linguistique approfondie (« Mieux et plus grand » et « Choix et engagement ») — déployé
 
 - Relecture intégrale (titres, corps, puces, commentaires/notes de l'orateur, schémas, quiz, exercices, manuels, guides et descriptions) de tous les supports créés pour **« Mieux et plus grand »** et **« Choix et engagement »** :
-  - `web/content/academie/mieux-et-plus-grand.yaml` : 15 corrections (métaphores cassées *sortir d'un plafond*, *foulées aux pieds*, *bâtir un impact*, *changer de dépendance*, *renouveler sa clarté* ; suppression du juridisme répétitif *précédent* ; suppression de l'anglicisme *intentionnels* ; écriture neutre). Textes mis à jour en base locale (`app:academie:import --textes`).
-  - `livre-et-ressources/sources/formation/content_mc_mieux_et_plus_grand.js` (19 corrections), `content_ll_mieux_et_plus_grand.js` (2), `build_manuel_mieux_et_plus_grand.js` (4), `build_guide_mieux_et_plus_grand.js` (1), `content_mc_choix_et_engagement.js` (5), `build_manuel_choix_et_engagement.js` (1) : suppression des `**` Markdown bruts dans les notes PowerPoint, suppression des métaphores cassées (*quitter un plafond*, *plafond qui bouge*), correction des accords au masculin par défaut dans les notes et diapositives, espaces insécables avant `:`.
-- Régénération locale de tous les `.pptx`, `.docx`, `parcours-mieux-et-plus-grand.json` et export PDF via Word ; validation XML OK ; 96 tests PHPUnit (`tests/Academie`, `DesignRulesTest`, `LexiconTest`, 1318 assertions) OK.
-- En attente de validation du fondateur avant envoi sur Hostinger (`envoyer-bibliotheque.sh`) et mise à jour de `mieux-et-plus-grand.yaml` en production.
+  - `web/content/academie/mieux-et-plus-grand.yaml` : corrections de fond (métaphores cassées *sortir d'un plafond*, *foulées aux pieds*, *bâtir un impact*, *changer de dépendance*, *renouveler sa clarté* ; suppression du juridisme *précédent* et de l'anglicisme *intentionnels* ; « le Saint-Esprit » partout hors citations bibliques ; « changer sa méthode / de méthode » ; écriture neutre). Textes mis à jour en local et en production (`app:academie:import --textes`, 6 leçons mises à jour) ; commit `ad05b27` poussé sur `main`.
+  - `livre-et-ressources/sources/formation/content_mc_mieux_et_plus_grand.js`, `content_ll_mieux_et_plus_grand.js`, `build_manuel_mieux_et_plus_grand.js`, `build_guide_mieux_et_plus_grand.js`, `content_mc_choix_et_engagement.js`, `build_manuel_choix_et_engagement.js` : suppression des `**` Markdown bruts dans les notes PowerPoint, métaphores cassées, accords au masculin par défaut, espaces insécables, « le Saint-Esprit » et « changer sa méthode ».
+- Bibliothèque envoyée sur Hostinger (`envoyer-bibliotheque.sh`, 13 nouveaux fichiers versionnés : `Mieux et plus grand` en `2026-12-09-2`, `Choix et engagement` en `2026-12-09-2` pour le Manuel et `2026-12-09-3` pour Master Class & Guide). 96 tests PHPUnit (1 318 assertions) OK.
 
 ## 09/12/2026 — Admin › Marketing : deuxième mois de publications — déployé
 

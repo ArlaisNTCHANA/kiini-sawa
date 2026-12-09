@@ -14,7 +14,8 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 /**
  * « Mes livres », Lots 1 et 2 (09/12/2026) : suivi de lecture (page, pourcentage, étagères), rituel « Lire chaque
- * jour », partage avec le conjoint (« Nous lisons ») et avec un Partenaire de Redevabilité. Jamais les notes.
+ * jour », partage avec le conjoint (« Nous lisons ») et avec un Partenaire de Redevabilité. Les notes seulement si
+ * la personne le choisit, livre par livre.
  */
 class ReadingTrackTest extends WebTestCase
 {
@@ -72,7 +73,10 @@ class ReadingTrackTest extends WebTestCase
         // Le pied de page « Noter » reprend la page en cours
         $this->client->request('GET', '/mes-livres/'.$book->getId().'?onglet=notes');
         $this->assertSelectorExists('#lv-note-page[value="120"]');
-        $this->assertSelectorExists('button.lv-status.is-active[value="READING"]');
+        $this->assertSelectorExists('#lv-quick-page[value="120"]', 'Le bouton « Écrire une note » en haut reprend aussi la page');
+        $this->assertSelectorTextContains('#noter', 'Écrire une note');
+        $this->client->request('GET', '/mes-livres/'.$book->getId().'?onglet=fiche');
+        $this->assertSelectorExists('#statut button.lv-status.is-active[value="READING"]');
 
         // Fini : 100 %
         $this->client->request('POST', '/mes-livres/'.$book->getId(), ['_csrf_token' => self::TOKEN, 'status' => 'READ']);
@@ -175,6 +179,80 @@ class ReadingTrackTest extends WebTestCase
 
         $service = static::getContainer()->get(\App\Social\Service\AccountabilityService::class);
         $this->assertTrue($service->targetExists($this->em()->find(AccountabilityCommitment::class, $c->getId())));
+    }
+
+    public function testNotesAreShownToTheSpouseOnlyWhenChosen(): void
+    {
+        $user = $this->createUser(pro: true);
+        $spouse = $this->createUser(pro: true);
+        $couple = new Couple($user, null);
+        $couple->join($spouse, false);
+        $this->em()->persist($couple);
+        $this->em()->flush();
+
+        $this->client->loginUser($user);
+        $book = $this->book($user);
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/notes', ['_csrf_token' => self::TOKEN, 'kind' => 'QUOTE', 'content' => 'Servir, c\'est régner.', 'page' => '12']);
+        // Pas encore partagé : refusé
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/partage-notes', ['_csrf_token' => self::TOKEN, 'pour' => 'couple', 'share' => '1']);
+        $this->assertFalse($this->reload($book)->isNotesForCouple());
+
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/partage-couple', ['_csrf_token' => self::TOKEN, 'share' => '1']);
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/partage-notes', ['_csrf_token' => self::TOKEN, 'pour' => 'couple', 'share' => '1']);
+        $this->assertTrue($this->reload($book)->isNotesForCouple());
+
+        $this->client->loginUser($spouse);
+        $this->client->request('GET', '/couple/salon');
+        $this->assertSelectorTextContains('#nous-lisons .lv-snotes', 'Servir, c\'est régner.');
+        $this->assertSelectorTextContains('#nous-lisons .lv-snotes', 'p. 12');
+        // Le conjoint lit, mais ne peut rien modifier
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/notes', ['_csrf_token' => self::TOKEN, 'kind' => 'NOTE', 'content' => 'Intrusion']);
+        $this->assertCount(1, $this->reload($book)->getNotes());
+
+        // Ne plus partager le livre retire aussi les notes ; un nouveau partage repart sans elles
+        $this->client->loginUser($user);
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/partage-couple', ['_csrf_token' => self::TOKEN, 'share' => '0']);
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/partage-couple', ['_csrf_token' => self::TOKEN, 'share' => '1']);
+        $this->assertFalse($this->reload($book)->isNotesForCouple());
+        $this->client->loginUser($spouse);
+        $this->client->request('GET', '/couple/salon');
+        $this->assertSelectorNotExists('#nous-lisons .lv-snotes');
+    }
+
+    public function testNotesAreShownToTheAccountabilityPartnerOnlyWhenChosen(): void
+    {
+        $user = $this->createUser(pro: true);
+        $partner = $this->createUser();
+        $this->client->loginUser($user);
+        $book = $this->book($user);
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/notes', ['_csrf_token' => self::TOKEN, 'kind' => 'NOTE', 'content' => 'Je veux apprendre à écouter.']);
+
+        $user = $this->em()->find(User::class, $user->getId());
+        $partner = $this->em()->find(User::class, $partner->getId());
+        $c = new AccountabilityCommitment($user, 'Paul', (string) $partner->getEmail(), AccountabilityCommitment::TARGET_BOOK, $book->getId(), (string) $book->getTitle(), null);
+        $c->setPartnerUser($partner);
+        $c->accept();
+        $this->em()->persist($c);
+        $this->em()->flush();
+
+        $this->client->request('GET', '/redevabilite/'.$c->getPartnerToken());
+        $this->assertSelectorTextNotContains('main', 'Je veux apprendre à écouter.');
+
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/partage-notes', ['_csrf_token' => self::TOKEN, 'pour' => 'partenaire', 'share' => '1']);
+        $this->assertTrue($this->reload($book)->isNotesForPartner());
+        $this->client->request('GET', '/mes-livres/'.$book->getId());
+        $this->assertSelectorTextContains('#partage', 'Garder mes notes pour moi');
+
+        $this->client->request('GET', '/redevabilite/'.$c->getPartnerToken());
+        $this->assertSelectorTextContains('main .lv-snotes', 'Je veux apprendre à écouter.');
+        $this->client->loginUser($partner);
+        $this->client->request('GET', '/social');
+        $this->assertSelectorTextContains('main', 'Je veux apprendre à écouter.');
+
+        $this->client->loginUser($user);
+        $this->client->request('POST', '/mes-livres/'.$book->getId().'/partage-notes', ['_csrf_token' => self::TOKEN, 'pour' => 'partenaire', 'share' => '0']);
+        $this->client->request('GET', '/redevabilite/'.$c->getPartnerToken());
+        $this->assertSelectorNotExists('main .lv-snotes');
     }
 
     public function testSearchResultsShowPagesAndCover(): void

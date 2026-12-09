@@ -1,0 +1,25 @@
+{# Notes et citations d'un livre, en lecture seule, pour le conjoint ou le Partenaire de Redevabilité à qui la personne
+   a choisi de les montrer (09/12/2026). Paramètres : book, owner (prénom affiché). Fermé par défaut : une liste
+   peut être longue. #}
+<style>
+    .lv-snotes { margin-top: .75rem; border-top: 1px solid var(--border); padding-top: .6rem; }
+    .lv-snotes summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: var(--primary); }
+    .lv-snotes__list { display: grid; gap: .6rem; margin-top: .6rem; }
+    .lv-snotes__item { margin: 0; font-size: .88rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+    .lv-snotes__item blockquote { margin: 0; font-family: var(--font-serif); font-style: italic; }
+    .lv-snotes__meta { display: block; font-size: .72rem; color: var(--fg-muted); margin-top: .15rem; }
+</style>
+{% set items = book.notes|sort((a, b) => b.createdAt <=> a.createdAt) %}
+<details class="lv-snotes">
+    <summary>{{ t('livres.partage.notes_de', 'Notes et citations de {prenom} ({n})', 'text', {prenom: owner, n: items|length}) }}</summary>
+    <div class="lv-snotes__list">
+        {% for note in items %}
+            <div class="lv-snotes__item">
+                {% if note.quote %}<blockquote>« {{ note.content }} »</blockquote>{% if note.comment %}<p style="margin: .25rem 0 0;">{{ note.comment }}</p>{% endif %}{% else %}{{ note.content }}{% endif %}
+                <span class="lv-snotes__meta">{{ note.page ? 'p. ' ~ note.page ~ ' · ' }}{{ note.bibleRef ? note.bibleRef ~ ' · ' }}{{ note.createdAt|date('d/m/Y') }}</span>
+            </div>
+        {% else %}
+            <p class="lv-snotes__item" style="color: var(--fg-muted);">{{ t('livres.partage.notes_vide', 'Pas encore de note sur ce livre.') }}</p>
+        {% endfor %}
+    </div>
+</details>

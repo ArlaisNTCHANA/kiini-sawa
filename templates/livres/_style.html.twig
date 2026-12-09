@@ -52,11 +52,21 @@
     .lv-statuses { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .75rem; }
     .lv-status { min-height: 40px; padding: .4rem .85rem; border-radius: var(--r-full); border: 1px solid var(--border); background: var(--card-bg); color: var(--fg-muted); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
     .lv-status.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .lv-track { margin: 0 0 1.25rem; padding: 1rem 1.1rem; }
+    .lv-track { margin: 0 0 1.25rem; }
+    .lv-track .ks-label { font-size: .78rem; }
+    .lv-track .lv-track__row { flex-wrap: nowrap; gap: .45rem; }
+    .lv-track .lv-track__row .ks-input { width: 4.6rem; min-height: 40px; padding: .35rem .5rem; }
+    .lv-track .lv-track__row .ks-btn { min-height: 40px; padding: .35rem .8rem; white-space: nowrap; }
+    .lv-quick { margin: 0 0 1rem; padding: 1rem 1.1rem; }
+    .lv-quick__btn { width: 100%; justify-content: center; min-height: 52px; font-size: 1rem; }
+    .lv-quick__btn svg { width: 20px; height: 20px; }
+    .lv-quick__kinds { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .lv-quick__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem; }
+    .lv-quick__row .ks-input { width: 6.5rem; }
     .lv-track__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem; }
     .lv-track__row .ks-input { width: 6.5rem; }
     .lv-track__pct { font-family: var(--font-serif); font-size: 1.6rem; color: var(--primary-dark); line-height: 1; }
-    .lv-share { display: grid; gap: .75rem; margin: 0 0 1.25rem; }
+    .lv-share { display: grid; gap: .75rem; margin: 2rem 0 1.25rem; }
     .lv-share__item { display: flex; gap: .75rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: .85rem 1rem; }
     .lv-share__item p { margin: 0; }
     .lv-note-fab { position: fixed; right: 1rem; bottom: 6.5rem; z-index: 40; display: inline-flex; align-items: center; gap: .45rem; padding: .75rem 1.1rem; border-radius: var(--r-full); background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 10px 24px -8px rgba(31, 77, 58, .55); }

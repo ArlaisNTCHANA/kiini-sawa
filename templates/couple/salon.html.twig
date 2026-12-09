@@ -152,7 +152,7 @@
     <section class="cs-card" id="nous-lisons">
         <div class="cs-rule"><h2 style="margin: 0;"><i data-lucide="library-big" class="ks-ico" aria-hidden="true"></i> {{ t('couple.lisons.titre', 'Nous lisons') }}</h2></div>
         {% if readings is empty %}
-            <p style="color: var(--fg-muted); font-size: .9rem;">{{ t('couple.lisons.vide', 'Aucun livre partagé pour l\'instant. Dans « Mes livres », ouvrez un livre et choisissez « Partager » : votre conjoint verra le titre et votre avancement, jamais vos notes.') }}</p>
+            <p style="color: var(--fg-muted); font-size: .9rem;">{{ t('couple.lisons.vide', 'Aucun livre partagé pour l\'instant. Dans « Mes livres », ouvrez un livre et choisissez « Partager » : votre conjoint verra le titre et votre avancement ; vos notes seulement si vous le choisissez.') }}</p>
         {% else %}
             {% set titles = {} %}
             {% for b in readings %}{% set key = b.title|lower|trim %}{% set titles = titles|merge({(key): (titles[key]|default(0)) + 1}) %}{% endfor %}
@@ -163,6 +163,7 @@
                         {% if b.user == app.user %}<a href="{{ path('app_livres_show', {id: b.id}) }}" style="text-decoration: none; color: inherit;">{% endif %}
                         {% include 'livres/_shared_progress.html.twig' with {book: b, cover: true} only %}
                         {% if b.user == app.user %}</a>{% endif %}
+                        {% if b.user != app.user and b.notesForCouple %}{% include 'livres/_shared_notes.html.twig' with {book: b, owner: b.user.displayName} only %}{% endif %}
                     </div>
                 {% endfor %}
             </div>
