@@ -27,6 +27,18 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple : « Nos jeux à deux » repris après relecture — pas encore déployé
+
+Relecture du travail d'Antigravity (976a0e4), corrections demandées par le fondateur :
+- Textes : les deux pages et le bloc du Salon passent par `t()` ; les 30 cartes et les titres des paquets sont
+  modifiables dans Admin › Textes du site (`CoupleGameCatalog` implémente `EditableTextProvider`).
+- Cartes réécrites : accords, tournures sans inversion, prénom répété, passif ; écriture neutre.
+- Retourner les cartes : chacun réagit seulement à la devinette faite sur lui, à son rythme (la carte vient de
+  l'adresse, `currentIndex` n'est plus utilisé) ; la partie se termine quand les deux ont réagi partout. Réaction et
+  carte inconnues refusées.
+- Une seule partie en cours par paquet. « Belle surprise » → « Mettre au prochain Salon » (`CoupleTopic` source `jeu`).
+- Pas de migration. Tests : `CoupleGameTest` (déroulé à deux, une partie par paquet, réactions refusées, textes).
+
 ## 10/12/2026 — Couple : « Nos jeux à deux » (cartes de complicité dans Le Salon) — en local, pas encore déployé
 
 - Nouveau jeu de cartes à deux dans **Le Salon** (`/couple/salon/jeux`) :

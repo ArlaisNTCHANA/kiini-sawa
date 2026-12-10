@@ -80,6 +80,18 @@ l'accueil et la page de l'abonnement Duo) ; sinon, l'ordre d'arrivée. La logiqu
   partiel `templates/couple/_topics.html.twig` en haut du Salon (fonction Twig `couple_topics`). 20 sujets ouverts
   au plus, pas de doublon.
 
+## Nos jeux à deux (Le Salon, 10/12/2026)
+
+- Paquets de 6 cartes dans `content/couple/jeux.yaml` (`CoupleGameCatalog`). Titres, thèmes et questions sont
+  modifiables dans Admin › Textes du site (codes `couple.jeux.<paquet>.titre`, `.sous_titre`, `.<carte>.theme`,
+  `.<carte>.moi`, `.<carte>.devine`) ; `CoupleGameService::decks()` applique ces modifications.
+- Déroulé (`CoupleGameController`, `/couple/salon/jeux`) : chacun répond pour lui en secret, puis devine l'autre ; une
+  fois les deux prêts, chacun retourne les cartes à son rythme (`?carte=N`) et réagit **seulement à la devinette faite
+  sur lui** (`CoupleGame::sideJudgedBy`). La partie se termine quand les deux ont réagi à toutes les cartes.
+- Une seule partie en cours par paquet (relancer rouvre la partie, sans nouvelle notification).
+- Une carte « Belle surprise » peut être mise au prochain Salon (liste « À aborder », source `jeu`).
+- Écriture des cartes : neutre (pas d'accord au masculin ou au féminin), tournure « Quelle est la … que {prenom} … ».
+
 ## Dans le code
 
 - `CoupleHomeService` : « Aujourd'hui, à deux », fil « Entre nous », souvenirs de l'accueil.

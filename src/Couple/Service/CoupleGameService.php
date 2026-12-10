@@ -3,6 +3,7 @@
 namespace App\Couple\Service;
 
 use App\Compte\Entity\User;
+use App\Contenu\Service\SiteTexts;
 use App\Couple\Entity\Couple;
 use App\Couple\Entity\CoupleGame;
 use App\Notification\Enum\NotificationType;
@@ -18,7 +19,43 @@ final class CoupleGameService
         private readonly EntityManagerInterface $em,
         private readonly CoupleGameCatalog $catalog,
         private readonly Notifier $notifier,
+        private readonly SiteTexts $texts,
     ) {
+    }
+
+    /**
+     * Les paquets, avec les textes modifiés dans Admin › Textes du site.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function decks(): array
+    {
+        $out = [];
+        foreach ($this->catalog->all() as $code => $deck) {
+            foreach (CoupleGameCatalog::DECK_FIELDS as $key => $field) {
+                $deck[$key] = $this->texts->get(CoupleGameCatalog::code($code, $field), (string) ($deck[$key] ?? ''));
+            }
+            foreach ($deck['questions'] as $i => $q) {
+                foreach (CoupleGameCatalog::CARD_FIELDS as $key => $field) {
+                    $deck['questions'][$i][$key] = $this->texts->get(CoupleGameCatalog::code($code, $field, (string) $q['id']), (string) ($q[$key] ?? ''));
+                }
+            }
+            $out[$code] = $deck;
+        }
+
+        return $out;
+    }
+
+    /** @return array<string, mixed>|null */
+    public function deck(string $code): ?array
+    {
+        return $this->decks()[$code] ?? null;
+    }
+
+    /** @return list<string> */
+    public static function questionIds(array $deck): array
+    {
+        return array_map(static fn (array $q) => (string) $q['id'], $deck['questions']);
     }
 
     /** @return list<CoupleGame> */
@@ -40,11 +77,26 @@ final class CoupleGameService
         );
     }
 
+    /** Une seule partie en cours par paquet : relancer un paquet déjà en cours rouvre cette partie, sans notification. */
+    public function activeGameFor(Couple $couple, string $deckCode): ?CoupleGame
+    {
+        foreach ($this->activeGames($couple) as $game) {
+            if ($game->getDeckCode() === $deckCode) {
+                return $game;
+            }
+        }
+
+        return null;
+    }
+
     public function start(Couple $couple, User $by, string $deckCode): CoupleGame
     {
-        $deck = $this->catalog->find($deckCode);
+        $deck = $this->deck($deckCode);
         if (null === $deck) {
             throw new \InvalidArgumentException('Paquet de cartes introuvable.');
+        }
+        if ($existing = $this->activeGameFor($couple, $deckCode)) {
+            return $existing;
         }
         $game = new CoupleGame($couple, $deckCode);
         $this->em->persist($game);
@@ -67,12 +119,11 @@ final class CoupleGameService
     /** @param array<string, mixed> $raw */
     public function saveAnswers(CoupleGame $game, User $by, array $raw): void
     {
-        $deck = $this->catalog->find($game->getDeckCode());
-        if (null === $deck) {
-            throw new \InvalidArgumentException('Paquet de cartes introuvable.');
+        $deck = $this->requireDeck($game);
+        if (CoupleGame::STATUS_ANSWERING !== $game->getStatus()) {
+            return;
         }
-        $clean = $this->sanitize($deck, $raw);
-        $game->setAnswersFor($by, $clean);
+        $game->setAnswersFor($by, $this->sanitize($deck, $raw));
         $this->checkReady($game, $by, $deck['title']);
         $this->em->flush();
     }
@@ -80,38 +131,38 @@ final class CoupleGameService
     /** @param array<string, mixed> $raw */
     public function saveGuesses(CoupleGame $game, User $by, array $raw): void
     {
-        $deck = $this->catalog->find($game->getDeckCode());
-        if (null === $deck) {
-            throw new \InvalidArgumentException('Paquet de cartes introuvable.');
+        $deck = $this->requireDeck($game);
+        if (CoupleGame::STATUS_ANSWERING !== $game->getStatus()) {
+            return;
         }
-        $clean = $this->sanitize($deck, $raw);
-        $game->setGuessesFor($by, $clean);
+        $game->setGuessesFor($by, $this->sanitize($deck, $raw));
         $this->checkReady($game, $by, $deck['title']);
         $this->em->flush();
     }
 
-    public function revealStep(CoupleGame $game, string $qid, ?string $verdictA, ?string $verdictB, string $move = 'next'): void
+    /**
+     * Ma réaction à la devinette faite sur moi pour une carte. La partie se termine quand les deux ont réagi partout.
+     */
+    public function react(CoupleGame $game, User $by, string $qid, string $verdict): void
     {
-        $deck = $this->catalog->find($game->getDeckCode());
-        if (null === $deck || CoupleGame::STATUS_REVEALING !== $game->getStatus()) {
-            return;
+        $deck = $this->requireDeck($game);
+        $qids = self::questionIds($deck);
+        if (CoupleGame::STATUS_REVEALING !== $game->getStatus() || !\in_array($qid, $qids, true) || !isset(CoupleGame::VERDICTS[$verdict])) {
+            throw new \InvalidArgumentException('Choisissez votre réaction pour cette carte.');
         }
-        if (null !== $verdictA) {
-            $game->setVerdict($qid, 'a', $verdictA);
-        }
-        if (null !== $verdictB) {
-            $game->setVerdict($qid, 'b', $verdictB);
-        }
-        $total = \count($deck['questions']);
-        if ('prev' === $move) {
-            $game->setCurrentIndex(max(0, $game->getCurrentIndex() - 1));
-        } elseif ('finish' === $move || $game->getCurrentIndex() + 1 >= $total) {
+        $game->setVerdict($qid, $game->sideJudgedBy($by), $verdict);
+        $partner = $game->getCouple()->partnerOf($by);
+        if ($game->hasReactedToAll($by, $qids) && null !== $partner && $game->hasReactedToAll($partner, $qids)) {
             $game->finish();
             $game->getCouple()->recordActivity();
-        } else {
-            $game->setCurrentIndex($game->getCurrentIndex() + 1);
         }
         $this->em->flush();
+    }
+
+    /** @return array<string, mixed> */
+    private function requireDeck(CoupleGame $game): array
+    {
+        return $this->deck($game->getDeckCode()) ?? throw new \InvalidArgumentException('Paquet de cartes introuvable.');
     }
 
     /**
@@ -140,13 +191,12 @@ final class CoupleGameService
             return;
         }
         $game->setStatus(CoupleGame::STATUS_REVEALING);
-        $game->setCurrentIndex(0);
         if ($partner = $game->getCouple()->partnerOf($by)) {
             $this->notifier->notify(
                 $partner,
                 NotificationType::COUPLE_SANCTUARY,
-                'Les cartes sont prêtes à être révélées !',
-                $by->getDisplayName().' a terminé le paquet « '.$title.' ». Ouvrez votre Salon pour découvrir vos réponses ensemble.',
+                'Les cartes sont prêtes à être retournées',
+                $by->getDisplayName().' a terminé le paquet « '.$title.' ». Ouvrez votre Salon pour découvrir vos réponses.',
                 '/couple/salon/jeux/'.$game->getId(),
                 'couple-game-reveal-'.$game->getId()
             );

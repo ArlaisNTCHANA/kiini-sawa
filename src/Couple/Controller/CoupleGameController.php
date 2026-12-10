@@ -5,9 +5,9 @@ namespace App\Couple\Controller;
 use App\Compte\Entity\User;
 use App\Couple\Entity\Couple;
 use App\Couple\Entity\CoupleGame;
-use App\Couple\Service\CoupleGameCatalog;
 use App\Couple\Service\CoupleGameService;
 use App\Couple\Service\CoupleService;
+use App\Couple\Service\CoupleTopicService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,8 +24,8 @@ class CoupleGameController extends AbstractController
 {
     public function __construct(
         private readonly CoupleService $couples,
-        private readonly CoupleGameCatalog $catalog,
         private readonly CoupleGameService $games,
+        private readonly CoupleTopicService $topics,
         private readonly EntityManagerInterface $em,
     ) {
     }
@@ -42,7 +42,7 @@ class CoupleGameController extends AbstractController
         return $this->render('couple/games/index.html.twig', [
             'couple' => $couple,
             'partner' => $couple->partnerOf($this->user()),
-            'decks' => $this->catalog->all(),
+            'decks' => $this->games->decks(),
             'activeGames' => $this->games->activeGames($couple),
             'finishedGames' => $finished,
             'playedCodes' => array_values(array_unique(array_map(static fn (CoupleGame $g) => $g->getDeckCode(), $finished))),
@@ -54,7 +54,11 @@ class CoupleGameController extends AbstractController
     {
         $couple = $this->postedCouple($request);
         try {
-            $game = $this->games->start($couple, $this->user(), $request->request->getString('deck'));
+            $deckCode = $request->request->getString('deck');
+            if (null !== $this->games->activeGameFor($couple, $deckCode)) {
+                $this->addFlash('info', 'Une partie de ce paquet est déjà en cours : la voici.');
+            }
+            $game = $this->games->start($couple, $this->user(), $deckCode);
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('error', $e->getMessage());
 
@@ -65,42 +69,53 @@ class CoupleGameController extends AbstractController
     }
 
     #[Route('/{id}', name: '_play', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function play(int $id): Response
+    public function play(int $id, Request $request): Response
     {
         $couple = $this->usableCouple();
         if (null === $couple) {
             return $this->redirectToRoute('app_couple');
         }
         $game = $this->ownGame($couple, $id);
-        $deck = $this->catalog->find($game->getDeckCode());
-        if (null === $deck) {
-            throw $this->createNotFoundException();
-        }
+        $deck = $this->games->deck($game->getDeckCode()) ?? throw $this->createNotFoundException();
         $me = $this->user();
         $partner = $couple->partnerOf($me);
+        $qids = CoupleGameService::questionIds($deck);
         $phase = match (true) {
             CoupleGame::STATUS_FINISHED === $game->getStatus() => 'finished',
+            CoupleGame::STATUS_REVEALING === $game->getStatus() && $game->hasReactedToAll($me, $qids) => 'finished',
             CoupleGame::STATUS_REVEALING === $game->getStatus() => 'reveal',
             !$game->hasAnswered($me) => 'self',
             !$game->hasGuessed($me) => 'guess',
             default => 'waiting',
         };
 
-        $questions = $deck['questions'];
-        $idx = min($game->getCurrentIndex(), max(0, \count($questions) - 1));
+        // La carte affichée vient de l'adresse (?carte=2) : chacun avance à son rythme. Par défaut, la première sans ma réaction.
+        $idx = $request->query->getInt('carte', 0) - 1;
+        if ($idx < 0 || $idx >= \count($qids)) {
+            $idx = 0;
+            foreach ($qids as $i => $qid) {
+                if (null === $game->reactionOf($me, $qid)) {
+                    $idx = $i;
+                    break;
+                }
+            }
+        }
+        if ($request->query->has('revoir') && 'finished' === $phase && CoupleGame::STATUS_REVEALING === $game->getStatus()) {
+            $phase = 'reveal'; // changer une réaction tant que la partie n'est pas terminée
+        }
 
         return $this->render('couple/games/play.html.twig', [
             'couple' => $couple,
             'me' => $me,
             'partner' => $partner,
-            'partnerA' => $couple->getPartnerA(),
-            'partnerB' => $couple->getPartnerB(),
             'game' => $game,
             'deck' => $deck,
             'phase' => $phase,
             'currentIndex' => $idx,
-            'currentQuestion' => $questions[$idx] ?? null,
+            'currentQuestion' => $deck['questions'][$idx] ?? null,
             'verdicts' => CoupleGame::VERDICTS,
+            'partnerDone' => null !== $partner && $game->hasReactedToAll($partner, $qids),
+            'openTopics' => array_map(static fn ($t) => mb_strtolower($t->getText()), $this->topics->list($couple)['open']),
         ]);
     }
 
@@ -137,13 +152,23 @@ class CoupleGameController extends AbstractController
     {
         $couple = $this->postedCouple($request);
         $game = $this->ownGame($couple, $id);
-        $qid = $request->request->getString('qid');
-        $verdictA = $request->request->getString('verdictA') ?: null;
-        $verdictB = $request->request->getString('verdictB') ?: null;
+        $card = $request->request->getInt('carte', 1);
         $move = $request->request->getString('move', 'next');
-        $this->games->revealStep($game, $qid, $verdictA, $verdictB, $move);
+        $verdict = $request->request->getString('verdict');
+        if ('' !== $verdict || 'prev' !== $move) {
+            try {
+                $this->games->react($game, $this->user(), $request->request->getString('qid'), $verdict);
+            } catch (\InvalidArgumentException $e) {
+                $this->addFlash('error', $e->getMessage());
 
-        return $this->redirectToRoute('app_couple_game_play', ['id' => $game->getId()]);
+                return $this->redirectToRoute('app_couple_game_play', ['id' => $game->getId(), 'carte' => $card, 'revoir' => 1, '_fragment' => 'revelation']);
+            }
+        }
+        if ('finish' === $move) {
+            return $this->redirectToRoute('app_couple_game_play', ['id' => $game->getId(), '_fragment' => 'bilan']);
+        }
+
+        return $this->redirectToRoute('app_couple_game_play', ['id' => $game->getId(), 'carte' => max(1, 'prev' === $move ? $card - 1 : $card + 1), 'revoir' => 1, '_fragment' => 'revelation']);
     }
 
     private function ownGame(Couple $couple, int $id): CoupleGame

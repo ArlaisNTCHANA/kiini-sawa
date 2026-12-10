@@ -10,6 +10,8 @@ use Doctrine\ORM\Mapping as ORM;
  * Partie de « Nos jeux à deux » dans le Salon du Sanctuaire du Couple (10/12/2026).
  * Phase 1 : chaque conjoint écrit ses vraies réponses (secrètes) puis devine celles de l'autre.
  * Phase 2 : révélation carte par carte avec réactions bienveillantes (Dans le mille / Presque / Belle surprise).
+ * Chacun réagit seulement à la devinette faite sur lui, à son rythme ; la partie se termine quand les deux ont réagi
+ * à toutes les cartes (10/12/2026). `currentIndex` n'est plus utilisé (la carte affichée vient de l'adresse).
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'couple_game')]
@@ -142,6 +144,32 @@ class CoupleGame
     public function isReadyToReveal(): bool
     {
         return null !== $this->answersA && null !== $this->answersB && null !== $this->guessesA && null !== $this->guessesB;
+    }
+
+    /**
+     * Côté des réactions que donne cette personne : chacun réagit à la devinette faite sur lui
+     * (« a » = la devinette de A sur B, donc jugée par B).
+     */
+    public function sideJudgedBy(User $user): string
+    {
+        return $this->isA($user) ? 'b' : 'a';
+    }
+
+    public function reactionOf(User $user, string $qid): ?string
+    {
+        return $this->verdicts[$qid][$this->sideJudgedBy($user)] ?? null;
+    }
+
+    /** @param list<string> $qids */
+    public function hasReactedToAll(User $user, array $qids): bool
+    {
+        foreach ($qids as $qid) {
+            if (null === $this->reactionOf($user, $qid)) {
+                return false;
+            }
+        }
+
+        return [] !== $qids;
     }
 
     /** @return array<string, array{a?: string, b?: string}> */
