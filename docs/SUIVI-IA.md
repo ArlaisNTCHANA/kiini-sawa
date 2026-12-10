@@ -50,7 +50,7 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - **Surveillance de la file d'e-mails asynchrones** dans *Santé du site* (`SiteHealth::checks`) : alerte en cas de messages en échec (`failed`) ou en attente depuis plus de 30 min (`default`).
 - Tests : `104 tests, 1407 assertions` OK (`Shared`, `SiteHealthTest`, `Notification`, `Abonnement`, `CoupleGameTest`).
 
-## 10/12/2026 — Couple : « Nos jeux à deux » repris après relecture — pas encore déployé
+## 10/12/2026 — Couple : « Nos jeux à deux » repris après relecture — déployé (avec 3005e22 et b3e9a3a d'Antigravity)
 
 Relecture du travail d'Antigravity (976a0e4), corrections demandées par le fondateur :
 - Textes : les deux pages et le bloc du Salon passent par `t()` ; les 30 cartes et les titres des paquets sont
@@ -61,6 +61,10 @@ Relecture du travail d'Antigravity (976a0e4), corrections demandées par le fond
   carte inconnues refusées.
 - Une seule partie en cours par paquet. « Belle surprise » → « Mettre au prochain Salon » (`CoupleTopic` source `jeu`).
 - Pas de migration. Tests : `CoupleGameTest` (déroulé à deux, une partie par paquet, réactions refusées, textes).
+- Piège : la suite complète s'arrêtait par manque de mémoire sur `DosProtectionTest` (rappels envoyés aux 2 899
+  comptes de la base de test). Base de test recréée (AGENTS.md §5) : 905 tests OK.
+- Journal de production : nouvelles coupures d'accès à la base chez l'hébergeur à 09 h 46 et 10 h 09
+  (« SQLSTATE[HY000] [2002] Operation not permitted »), comme à 07 h 39. Pas lié au code ; à surveiller.
 
 ## 10/12/2026 — Couple : « Nos jeux à deux » (cartes de complicité dans Le Salon) — en local, pas encore déployé
 
