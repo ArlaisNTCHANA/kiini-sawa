@@ -2,10 +2,101 @@
 
 {% block title %}Le Salon · Sanctuaire du Couple{% endblock %}
 
-{# Le Salon : thèmes de croissance, rituels de couple, revue du mois et décisions passées. #}
+{#
+    Le Salon : question du soir, thèmes de croissance, rituels de couple, lectures partagées (« Nous lisons »),
+    revue du mois (mise en avant à partir du 20 si pas encore enregistrée) et journal complet des revues passées.
+#}
 {% block body %}
 {% include 'couple/_styles.html.twig' %}
 <style>
+    .sl-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin: -.5rem 0 1.5rem;
+    }
+    .sl-nav a {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .36rem .78rem;
+        border-radius: var(--r-full);
+        border: 1px solid color-mix(in srgb, var(--couple) 16%, var(--border));
+        background: color-mix(in srgb, var(--card-bg) 88%, transparent);
+        color: var(--fg-muted);
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+    }
+    .sl-nav a:hover {
+        border-color: var(--couple);
+        color: var(--couple);
+        background: var(--card-bg);
+    }
+    .sl-nav a .ks-ico { width: 13px; height: 13px; }
+    .sl-nav a.is-highlight {
+        border-color: color-mix(in srgb, var(--couple) 40%, transparent);
+        background: var(--couple-soft);
+        color: var(--couple);
+    }
+
+    /* ── Une question pour ce soir ── */
+    .sl-spark {
+        position: relative;
+        border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--border));
+        background:
+            radial-gradient(28rem 16rem at 100% 0%, color-mix(in srgb, var(--gold-soft) 78%, transparent), transparent 72%),
+            var(--card-bg);
+        border-radius: var(--r-xl);
+        padding: 1.35rem 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 28px -20px color-mix(in srgb, var(--couple) 28%, transparent);
+    }
+    .sl-spark__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        flex-wrap: wrap;
+        margin-bottom: .65rem;
+    }
+    .sl-spark__kicker {
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--couple);
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+    }
+    .sl-spark__kicker .ks-ico { width: 14px; height: 14px; }
+    .sl-spark__tag {
+        font-size: .72rem;
+        font-weight: 600;
+        padding: .16rem .6rem;
+        border-radius: var(--r-full);
+        background: var(--gold-soft);
+        color: var(--accent);
+    }
+    .sl-spark__q {
+        font-family: var(--font-serif);
+        font-size: clamp(1.18rem, 2.5vw, 1.38rem);
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--fg);
+        margin: 0 0 .95rem;
+    }
+    .sl-spark__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        flex-wrap: wrap;
+    }
+
+    /* ── Thèmes de croissance ── */
     .sl-themes {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
@@ -47,9 +138,81 @@
         gap: 1rem;
         align-items: flex-start;
     }
-    .sl-q {
-        margin-bottom: 1.25rem;
+    .sl-commitment {
+        margin: .55rem 0 0;
+        font-size: .94rem;
+        line-height: 1.5;
+        color: var(--fg);
+        display: flex;
+        align-items: baseline;
+        gap: .6rem;
+        flex-wrap: wrap;
     }
+    .sl-edit-link {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        font-size: .78rem;
+        font-weight: 600;
+        color: var(--couple);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    /* ── Rituels ── */
+    .sl-ritual-ideas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin: .75rem 0 .25rem;
+    }
+    .sl-ritual-idea {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .38rem .78rem;
+        border-radius: var(--r-full);
+        border: 1px dashed color-mix(in srgb, var(--couple) 34%, var(--border));
+        background: color-mix(in srgb, var(--couple-soft) 35%, var(--card-bg));
+        color: var(--fg);
+        font-size: .82rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color .2s var(--ease), background .2s var(--ease);
+    }
+    .sl-ritual-idea:hover {
+        border-style: solid;
+        border-color: var(--couple);
+        background: var(--couple-soft);
+    }
+    .sl-ritual-idea .ks-ico { width: 13px; height: 13px; color: var(--couple); }
+    .sl-ritual-actions {
+        display: flex;
+        align-items: center;
+        gap: .45rem;
+        flex-shrink: 0;
+    }
+    .sl-lived-date {
+        font-size: .76rem;
+        color: var(--fg-muted);
+    }
+
+    /* ── Nous lisons ── */
+    .sl-rule-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        flex-wrap: wrap;
+    }
+    .cs-reading { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-top: .85rem; }
+    .cs-reading__item { padding: .85rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card-bg); }
+    .cs-reading__who { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-muted); margin: 0 0 .5rem; }
+
+    /* ── Revue du mois ── */
+    .sl-q { margin-bottom: 1.25rem; }
     .sl-q label {
         font-family: var(--font-serif);
         font-size: 1.08rem;
@@ -58,18 +221,196 @@
         display: block;
         margin-bottom: .2rem;
     }
+    .sl-recall {
+        border-left: 3px solid var(--gold);
+        background: color-mix(in srgb, var(--gold-soft) 55%, var(--card-bg));
+        border-radius: 0 var(--r-md) var(--r-md) 0;
+        padding: .85rem 1.05rem;
+        margin: 0 0 1.35rem;
+    }
+    .sl-recall__kicker {
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 .25rem;
+    }
+    .sl-recall__text {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 1.02rem;
+        color: var(--fg);
+    }
+    .sl-review-opts {
+        display: flex;
+        flex-direction: column;
+        gap: .85rem;
+        padding: 1rem 1.1rem;
+        margin: 1.1rem 0 1.25rem;
+        border-radius: var(--r-lg);
+        border: 1px solid color-mix(in srgb, var(--couple) 14%, var(--border));
+        background: color-mix(in srgb, var(--bg) 55%, var(--card-bg));
+    }
+    .sl-check {
+        display: flex;
+        align-items: flex-start;
+        gap: .55rem;
+        font-size: .88rem;
+        color: var(--fg);
+        cursor: pointer;
+    }
+    .sl-check input { margin-top: .2rem; accent-color: var(--couple); }
+    .sl-next-row {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        flex-wrap: wrap;
+    }
+    .sl-next-row label {
+        font-size: .86rem;
+        font-weight: 600;
+        color: var(--fg);
+    }
     .sl-past {
         margin-top: 1.75rem;
         padding-top: 1.25rem;
         border-top: 1px solid color-mix(in srgb, var(--couple) 14%, var(--border));
     }
-    .sl-past p {
-        padding: .55rem 0;
-        border-top: 1px solid color-mix(in srgb, var(--couple) 8%, var(--border));
+    .sl-past-item {
+        border: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));
+        border-radius: var(--r-md);
+        background: color-mix(in srgb, var(--card-bg) 88%, transparent);
+        padding: .7rem .95rem;
+        margin-top: .6rem;
     }
-    .sl-past p:first-of-type { border-top: none; }
+    .sl-past-item summary {
+        cursor: pointer;
+        font-size: .9rem;
+        color: var(--fg);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .75rem;
+        flex-wrap: wrap;
+        list-style: none;
+    }
+    .sl-past-item summary::-webkit-details-marker { display: none; }
+    .sl-past-item__more {
+        font-size: .76rem;
+        font-weight: 600;
+        color: var(--couple);
+    }
+    .sl-past-item__body {
+        margin-top: .75rem;
+        padding-top: .75rem;
+        border-top: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border));
+        display: flex;
+        flex-direction: column;
+        gap: .55rem;
+    }
+    .sl-past-item__body dt {
+        font-size: .74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: var(--fg-muted);
+    }
+    .sl-past-item__body dd {
+        margin: .1rem 0 0;
+        font-size: .9rem;
+        color: var(--fg);
+        white-space: pre-line;
+    }
 </style>
 {% set token = csrf_token('couple') %}
+
+{# Macro de la Revue du mois : placée en haut à partir du 20 si pas encore enregistrée, sinon en bas #}
+{% macro review_section(month, review, lastReview, pastReviews, questions, token, reviewFirst) %}
+    <section class="cs-card cs-card--featured" id="revue">
+        <div class="sl-rule-head" style="margin-bottom: .25rem;">
+            <h2 style="margin: 0;"><i data-lucide="calendar" class="ks-ico" aria-hidden="true"></i> {{ t('couple.revue.titre', 'Notre revue de {mois}', 'text', {mois: month|format_date(pattern: 'MMMM', locale: 'fr')}) }}</h2>
+            {% if reviewFirst %}
+                <span class="cs-pill">{{ t('couple.revue.moment', 'Le rendez-vous du mois') }}</span>
+            {% endif %}
+        </div>
+        <p class="cs-sub">{{ t('couple.revue.intro', 'À faire ensemble, une fois par mois, dans un moment calme. Chacun peut la compléter.') }}</p>
+
+        {% if review %}
+            <p style="margin-bottom: 1.15rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;">
+                <span class="cs-pill cs-pill--green">
+                    <i data-lucide="check" class="ks-ico" aria-hidden="true"></i>
+                    {% if review.answers._updatedBy|default(null) %}
+                        {{ t('couple.revue.enregistree_par', 'Enregistrée le {date} par {prenom}', 'text', {date: review.updatedAt|format_date(pattern: 'd MMMM', locale: 'fr'), prenom: review.answers._updatedBy}) }}
+                    {% else %}
+                        {{ t('couple.revue.enregistree', 'Enregistrée le {date}', 'text', {date: review.updatedAt|format_date(pattern: 'd MMMM', locale: 'fr')}) }}
+                    {% endif %}
+                </span>
+                {% if review.answers.nextDate|default(null) %}
+                    <span class="cs-pill">
+                        <i data-lucide="clock" class="ks-ico" aria-hidden="true"></i>
+                        {{ t('couple.revue.prochain_rdv', 'Prochain rendez-vous : {date}', 'text', {date: review.answers.nextDate|format_date(pattern: 'd MMMM y', locale: 'fr')}) }}
+                    </span>
+                {% endif %}
+            </p>
+        {% endif %}
+
+        {% if lastReview and lastReview.answers.decision|default('') is not empty %}
+            <div class="sl-recall">
+                <p class="sl-recall__kicker">{{ t('couple.revue.rappel_mois', 'Votre décision de {mois}', 'text', {mois: lastReview.month|format_date(pattern: 'MMMM y', locale: 'fr')}) }}</p>
+                <p class="sl-recall__text">« {{ lastReview.answers.decision }} »</p>
+            </div>
+        {% endif %}
+
+        <form method="post" action="{{ path('app_couple_review') }}">
+            {% for key, q in questions %}
+                <div class="sl-q">
+                    <label for="r-{{ key }}">{{ q[0] }}</label>
+                    <p class="cs-mini" style="margin-bottom: .4rem;">{{ q[1] }}</p>
+                    <textarea id="r-{{ key }}" name="answers[{{ key }}]" class="cs-input" rows="2" style="width: 100%;">{{ review ? review.answers[key] ?? '' }}</textarea>
+                </div>
+            {% endfor %}
+
+            <div class="sl-review-opts">
+                <label class="sl-check">
+                    <input type="checkbox" name="addToAltar" value="1">
+                    <span>{{ t('couple.revue.vers_autel', 'Déposer aussi nos sujets de prière sur notre Autel') }}</span>
+                </label>
+                <div class="sl-next-row">
+                    <label for="r-next-date"><i data-lucide="calendar-heart" class="ks-ico" style="width: 15px; height: 15px; vertical-align: -2px; color: var(--couple);" aria-hidden="true"></i> {{ t('couple.revue.prochain_label', 'Notre prochain moment au Salon (facultatif)') }}</label>
+                    <input id="r-next-date" type="date" name="nextDate" class="cs-input" value="{{ review ? review.answers.nextDate ?? '' : '' }}" style="width: auto;">
+                </div>
+            </div>
+
+            <input type="hidden" name="_csrf_token" value="{{ token }}">
+            <button class="ks-btn ks-btn--primary" type="submit">{{ t('couple.revue.enregistrer', 'Enregistrer notre revue') }}</button>
+        </form>
+
+        {% if pastReviews is not empty %}
+            <div class="sl-past">
+                <p class="cs-kicker" style="margin-bottom: .4rem;">{{ t('couple.revue.passees_journal', 'Notre journal des revues passées') }}</p>
+                {% for r in pastReviews %}
+                    <details class="sl-past-item">
+                        <summary>
+                            <span><strong style="color: var(--fg);">{{ r.month|format_date(pattern: 'MMMM y', locale: 'fr')|capitalize }}</strong> : {{ r.answers.decision|default('') ?: '—' }}</span>
+                            <span class="sl-past-item__more">{{ t('couple.revue.relire', 'Relire') }}</span>
+                        </summary>
+                        <dl class="sl-past-item__body">
+                            {% for key, q in questions %}
+                                {% if r.answers[key]|default('') is not empty %}
+                                    <div>
+                                        <dt>{{ q[0] }}</dt>
+                                        <dd>{{ r.answers[key] }}</dd>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </dl>
+                    </details>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+{% endmacro %}
 
 <div class="cs-wrap cs-wrap--narrow">
     <header class="cs-room-head">
@@ -78,23 +419,69 @@
         </a>
         <div><span class="cs-room-head__kicker"><i data-lucide="sofa" class="ks-ico" aria-hidden="true"></i> {{ t('couple.sanctuaire', 'Sanctuaire du Couple') }} · Pièce IV</span></div>
         <h1 class="ks-header__title cs-room-head__title">Le Salon</h1>
-        <p class="cs-room-head__lead">{{ t('couple.salon.intro', 'La pièce où l\'on s\'assoit ensemble : vos thèmes de croissance, vos rituels de couple et, une fois par mois, votre revue.') }}</p>
+        <p class="cs-room-head__lead">{{ t('couple.salon.intro_v2', 'La pièce où l\'on s\'assoit ensemble : une question pour ce soir, vos thèmes de croissance, vos rituels, vos lectures partagées et votre revue du mois.') }}</p>
     </header>
+
+    <nav class="sl-nav" aria-label="{{ t('couple.salon.navigation', 'Accès rapide dans le Salon') }}">
+        <a href="#question-du-soir"><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_question', 'Question du soir') }}</a>
+        {% if reviewFirst %}
+            <a href="#revue" class="is-highlight"><i data-lucide="calendar" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_revue', 'Revue du mois') }}</a>
+        {% endif %}
+        <a href="#theme"><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_themes', 'Thèmes') }}</a>
+        <a href="#ritual"><i data-lucide="repeat" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_rituels', 'Rituels') }}</a>
+        <a href="#nous-lisons"><i data-lucide="library-big" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_lectures', 'Nous lisons') }}</a>
+        {% if not reviewFirst %}
+            <a href="#revue"><i data-lucide="calendar" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_revue', 'Revue du mois') }}</a>
+        {% endif %}
+    </nav>
+
+    {# ── Une question pour ce soir ──────────── #}
+    <section class="sl-spark" id="question-du-soir"
+             x-data="{ idx: {{ questionIndex }}, items: {{ salonQuestions|json_encode|e('html_attr') }} }">
+        <div class="sl-spark__top">
+            <span class="sl-spark__kicker"><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.question_titre', 'Une question pour ce soir') }}</span>
+            <span class="sl-spark__tag" x-text="items[idx][0]">{{ salonQuestions[questionIndex][0] }}</span>
+        </div>
+        <p class="sl-spark__q" x-text="items[idx][1]">{{ salonQuestions[questionIndex][1] }}</p>
+        <div class="sl-spark__foot">
+            <span class="cs-mini">{{ t('couple.salon.question_aide', 'À se poser simplement autour d\'un repas, d\'un café ou en fin de journée.') }}</span>
+            <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" @click="idx = (idx + 1) % items.length">
+                <i data-lucide="refresh-cw" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.question_autre', 'Une autre question') }}
+            </button>
+        </div>
+    </section>
+
+    {# À partir du 20 du mois (si pas encore faite), la Revue du mois passe en premier #}
+    {% if reviewFirst %}
+        {{ _self.review_section(month, review, lastReview, pastReviews, questions, token, true) }}
+    {% endif %}
 
     {# ── Thèmes de croissance ───────────────── #}
     <section class="cs-card" id="theme">
         <div class="cs-rule"><h2 style="margin: 0;"><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i> {{ t('couple.themes.titre', 'Nos thèmes de croissance') }}</h2></div>
-        <p class="cs-sub">{{ t('couple.themes.intro', 'Choisissez un à trois thèmes à travailler en ce moment, et notez votre engagement.') }}</p>
         {% set chosen = couple.itemsOfKind('THEME') %}
+        <p class="cs-sub">{{ t('couple.themes.intro', 'Choisissez un à trois thèmes à travailler en ce moment, et notez votre engagement.') }}</p>
+        {% if chosen|length >= 3 %}
+            <p class="cs-mini" style="margin: -.4rem 0 .85rem; color: var(--couple);">{{ t('couple.themes.trois_choisis', 'Vous avez déjà trois thèmes en cours : gardez votre énergie concentrée sur ceux-ci avant d\'en ajouter d\'autres.') }}</p>
+        {% endif %}
         {% for th in chosen %}
             {% set meta = themes[th.category] ?? null %}
-            <div class="sl-chosen">
+            <div class="sl-chosen" x-data="{ editing: {{ th.details ? 'false' : 'true' }} }">
                 <div class="cs-item__body">
                     <strong style="font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500;">{% if meta %}<i data-lucide="{{ meta[1] }}" class="ks-ico" style="width: 16px; height: 16px; color: var(--couple); vertical-align: -3px;" aria-hidden="true"></i> {% endif %}{{ th.title }}</strong>{% if meta %}<span class="cs-mini"> · {{ meta[2] }}</span>{% endif %}
-                    <form method="post" action="{{ path('app_couple_item_update', {id: th.id}) }}" style="display: flex; gap: .55rem; margin-top: .65rem; flex-wrap: wrap;">
+                    {% if th.details %}
+                        <p class="sl-commitment" x-show="!editing">
+                            <span>{{ th.details }}</span>
+                            <button type="button" class="sl-edit-link" @click="editing = true">{{ t('couple.themes.modifier', 'Modifier') }}</button>
+                        </p>
+                    {% endif %}
+                    <form method="post" action="{{ path('app_couple_item_update', {id: th.id}) }}" style="display: flex; gap: .55rem; margin-top: .65rem; flex-wrap: wrap;" x-show="editing" {{ th.details ? 'x-cloak' }}>
                         <input name="details" class="cs-input" style="flex: 1; min-width: 200px;" value="{{ th.details }}" placeholder="{{ meta ? 'Idée : ' ~ meta[3] : 'Notre engagement' }}" aria-label="Notre engagement">
                         <input type="hidden" name="_csrf_token" value="{{ token }}">
                         <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">OK</button>
+                        {% if th.details %}
+                            <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" @click="editing = false">{{ t('commun.annuler', 'Annuler') }}</button>
+                        {% endif %}
                     </form>
                 </div>
                 <form method="post" action="{{ path('app_couple_item_update', {id: th.id}) }}">
@@ -121,23 +508,47 @@
         </details>
     </section>
 
-    {# ── Rituels ───────────────────────────── #}
+    {# ── Rituels de couple ─────────────────── #}
     <section class="cs-card" id="ritual">
         <div class="cs-rule"><h2 style="margin: 0;"><i data-lucide="repeat" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rituels.titre', 'Nos rituels de couple') }}</h2></div>
         <p class="cs-sub">{{ t('couple.rituels.intro', 'Les petites habitudes qui font les grands couples.') }}</p>
-        {% for r in couple.itemsOfKind('RITUAL') %}
+        {% set rituals = couple.itemsOfKind('RITUAL') %}
+        {% for r in rituals %}
             <div class="cs-item">
                 <div class="cs-item__body" style="display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;">
                     <span class="cs-pill">{{ frequencies[r.category] ?? '' }}</span>
                     <strong style="font-family: var(--font-serif); font-size: 1.06rem; font-weight: 500;">{{ r.title }}</strong>
+                    {% if r.livedAt %}
+                        <span class="sl-lived-date">· {{ t('couple.rituels.vecu_le', 'Dernière fois : {date}', 'text', {date: r.livedAt|format_date(pattern: 'd MMM', locale: 'fr')}) }}</span>
+                    {% endif %}
                 </div>
-                <form method="post" action="{{ path('app_couple_item_update', {id: r.id}) }}">
-                    <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                    <button class="cs-icon-btn" type="submit" aria-label="Retirer"><i data-lucide="x" class="ks-ico" aria-hidden="true"></i></button>
-                </form>
+                <div class="sl-ritual-actions">
+                    <form method="post" action="{{ path('app_couple_item_update', {id: r.id}) }}">
+                        <input type="hidden" name="action" value="lived">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button class="ks-btn ks-btn--ghost ks-btn--sm" type="submit" title="{{ t('couple.rituels.marquer_vecu', 'Noter ce rituel comme vécu ensemble aujourd\'hui') }}">
+                            <i data-lucide="check" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rituels.vecu', 'Vécu') }}
+                        </button>
+                    </form>
+                    <form method="post" action="{{ path('app_couple_item_update', {id: r.id}) }}">
+                        <input type="hidden" name="action" value="delete"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button class="cs-icon-btn" type="submit" aria-label="Retirer"><i data-lucide="x" class="ks-ico" aria-hidden="true"></i></button>
+                    </form>
+                </div>
             </div>
         {% else %}
-            <p class="cs-mini">{{ t('couple.rituels.vide', 'Idées : prière du soir, rendez-vous amoureux mensuel, point budget, marche du dimanche.') }}</p>
+            <p class="cs-mini">{{ t('couple.rituels.vide_v2', 'Choisissez une idée en un clic pour commencer, ou écrivez votre propre rituel :') }}</p>
+            <div class="sl-ritual-ideas">
+                {% for idea in ritualIdeas %}
+                    <form method="post" action="{{ path('app_couple_item_add') }}" style="margin: 0;">
+                        <input type="hidden" name="kind" value="RITUAL">
+                        <input type="hidden" name="title" value="{{ idea[0] }}">
+                        <input type="hidden" name="category" value="{{ idea[1] }}">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button type="submit" class="sl-ritual-idea"><i data-lucide="plus" class="ks-ico" aria-hidden="true"></i> {{ idea[0] }}</button>
+                    </form>
+                {% endfor %}
+            </div>
         {% endfor %}
         <form method="post" action="{{ path('app_couple_item_add') }}" style="display: flex; gap: .55rem; margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border)); flex-wrap: wrap;">
             <input type="hidden" name="kind" value="RITUAL"><input type="hidden" name="_csrf_token" value="{{ token }}">
@@ -147,13 +558,14 @@
         </form>
     </section>
 
-    {# ── Revue de couple ───────────────────── #}
-    {# « Nous lisons » (09/12/2026) : les livres que chacun montre à l'autre, depuis « Mes livres » #}
+    {# ── « Nous lisons » ───────────────────── #}
     <section class="cs-card" id="nous-lisons">
-        <div class="cs-rule"><h2 style="margin: 0;"><i data-lucide="library-big" class="ks-ico" aria-hidden="true"></i> {{ t('couple.lisons.titre', 'Nous lisons') }}</h2></div>
-        <p style="margin: .6rem 0 0;"><a href="{{ path('app_couple_library') }}" class="ks-btn ks-btn--secondary ks-btn--sm"><i data-lucide="library-big" aria-hidden="true"></i> {{ t('couple.lisons.bibliotheque', 'Notre bibliothèque') }}</a></p>
+        <div class="cs-rule sl-rule-head">
+            <h2 style="margin: 0;"><i data-lucide="library-big" class="ks-ico" aria-hidden="true"></i> {{ t('couple.lisons.titre', 'Nous lisons') }}</h2>
+            <a href="{{ path('app_couple_library') }}" class="ks-btn ks-btn--secondary ks-btn--sm"><i data-lucide="library-big" aria-hidden="true"></i> {{ t('couple.lisons.bibliotheque', 'Notre bibliothèque') }}</a>
+        </div>
         {% if readings is empty %}
-            <p style="color: var(--fg-muted); font-size: .9rem;">{{ t('couple.lisons.vide', 'Aucun livre partagé pour l\'instant. Dans « Mes livres », ouvrez un livre et choisissez « Partager » : votre conjoint verra le titre et votre avancement ; vos notes seulement si vous le choisissez.') }}</p>
+            <p class="cs-sub" style="margin-bottom: 0;">{{ t('couple.lisons.vide', 'Aucun livre partagé pour l\'instant. Dans « Mes livres », ouvrez un livre et choisissez « Partager » : votre conjoint verra le titre et votre avancement ; vos notes seulement si vous le choisissez.') }}</p>
         {% else %}
             {% set titles = {} %}
             {% for b in readings %}{% set key = b.title|lower|trim %}{% set titles = titles|merge({(key): (titles[key]|default(0)) + 1}) %}{% endfor %}
@@ -171,34 +583,10 @@
             </div>
         {% endif %}
     </section>
-    <style>
-        .cs-reading { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-top: .75rem; }
-        .cs-reading__item { padding: .85rem; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card-bg); }
-        .cs-reading__who { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-muted); margin: 0 0 .5rem; }
-    </style>
 
-    <section class="cs-card cs-card--featured" id="revue">
-        <h2><i data-lucide="calendar" class="ks-ico" aria-hidden="true"></i> {{ t('couple.revue.titre', 'Notre revue de {mois}', 'text', {mois: month|format_date(pattern: 'MMMM', locale: 'fr')}) }}</h2>
-        <p class="cs-sub">{{ t('couple.revue.intro', 'À faire ensemble, une fois par mois, dans un moment calme. Chacun peut la compléter.') }}</p>
-        {% if review %}<p style="margin-bottom: 1.15rem;"><span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> {{ t('couple.revue.enregistree', 'Enregistrée le {date}', 'text', {date: review.updatedAt|format_date(pattern: 'd MMMM', locale: 'fr')}) }}</span></p>{% endif %}
-        <form method="post" action="{{ path('app_couple_review') }}">
-            {% for key, q in questions %}
-                <div class="sl-q">
-                    <label for="r-{{ key }}">{{ q[0] }}</label>
-                    <p class="cs-mini" style="margin-bottom: .4rem;">{{ q[1] }}</p>
-                    <textarea id="r-{{ key }}" name="answers[{{ key }}]" class="cs-input" rows="2" style="width: 100%;">{{ review ? review.answers[key] ?? '' }}</textarea>
-                </div>
-            {% endfor %}
-            <input type="hidden" name="_csrf_token" value="{{ token }}">
-            <button class="ks-btn ks-btn--primary" type="submit">Enregistrer notre revue</button>
-        </form>
-        {% set past = reviews|filter(r => not review or r.id != review.id) %}
-        {% if past|length %}
-            <div class="sl-past">
-                <p class="cs-kicker" style="margin-bottom: .4rem;">{{ t('couple.revue.passees', 'Nos décisions des mois précédents') }}</p>
-                {% for r in past %}<p class="cs-mini"><strong style="color: var(--fg);">{{ r.month|format_date(pattern: 'MMMM y', locale: 'fr')|capitalize }}</strong> : {{ r.answers.decision ?? '—' }}</p>{% endfor %}
-            </div>
-        {% endif %}
-    </section>
+    {# Revue du mois (position habituelle avant le 20 ou déjà enregistrée) #}
+    {% if not reviewFirst %}
+        {{ _self.review_section(month, review, lastReview, pastReviews, questions, token, false) }}
+    {% endif %}
 </div>
 {% endblock %}

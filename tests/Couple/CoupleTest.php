@@ -260,4 +260,68 @@ class CoupleTest extends WebTestCase
         $this->assertNull($this->couples()->coupleOf($this->findUser($a->getEmail())));
         $this->assertSame('Mon but personnel', $this->findUser($a->getEmail())->getPlanDeVie()->getPurpose()->getStatement());
     }
+
+    /** Salon (10/12/2026) : question du soir, rituel « Vécu », rappel du mois précédent, journal et pont vers l'Autel. */
+    public function testSalonEnhancements(): void
+    {
+        [$couple, $a] = $this->activeCouple();
+
+        // Revue du mois précédent pour tester le rappel et le journal complet
+        $lastMonth = new \DateTimeImmutable('first day of last month midnight');
+        $past = (new \App\Couple\Entity\CoupleReview($couple, $lastMonth))->setAnswers([
+            'gratitude' => 'Un week-end paisible',
+            'good' => 'Notre écoute mutuelle',
+            'improve' => 'Moins d\'écrans le soir',
+            'decision' => 'Dîner sans téléphone chaque vendredi',
+            'prayer' => 'Sagesse pour les enfants',
+        ]);
+        $this->em()->persist($past);
+        $this->em()->flush();
+
+        $this->client->loginUser($a);
+        $crawler = $this->client->request('GET', '/couple/salon');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('#question-du-soir', 'Une question pour ce soir');
+        $this->assertSelectorTextContains('#revue', 'Dîner sans téléphone chaque vendredi');
+        $this->assertSelectorTextContains('#revue', 'Un week-end paisible');
+
+        // Ajouter un rituel via une idée puis le marquer comme vécu
+        $token = $crawler->filter('input[name="_csrf_token"]')->first()->attr('value');
+        $this->client->request('POST', '/couple/elements', [
+            'kind' => 'RITUAL', 'title' => 'Notre marche du dimanche', 'category' => 'WEEKLY', '_csrf_token' => $token,
+        ]);
+        $this->em()->clear();
+        $ritual = $this->em()->find(Couple::class, $couple->getId())->itemsOfKind('RITUAL')[0];
+        $this->assertNull($ritual->getLivedAt());
+
+        $this->client->request('POST', '/couple/elements/'.$ritual->getId(), ['action' => 'lived', '_csrf_token' => $token]);
+        $this->em()->clear();
+        $this->assertNotNull($this->em()->find(CoupleItem::class, $ritual->getId())->getLivedAt());
+
+        // Enregistrer la revue du mois avec prochain rendez-vous et dépôt des sujets de prière sur l'Autel (sans doublon)
+        $payload = [
+            'answers' => [
+                'gratitude' => 'Paix dans la maison',
+                'good' => 'Nos lectures du soir',
+                'improve' => 'Le rythme du matin',
+                'decision' => 'Bloquer le samedi matin à deux',
+                'prayer' => 'Paix et clarté pour notre projet',
+            ],
+            'nextDate' => '2027-01-25',
+            'addToAltar' => '1',
+            '_csrf_token' => $token,
+        ];
+        $this->client->request('POST', '/couple/revue', $payload);
+        $this->client->request('POST', '/couple/revue', $payload);
+
+        $this->em()->clear();
+        $freshCouple = $this->em()->find(Couple::class, $couple->getId());
+        $intentions = $freshCouple->itemsOfKind('INTENTION');
+        $this->assertCount(1, $intentions, 'Le sujet de prière est déposé une seule fois sur l\'Autel');
+        $this->assertSame('Paix et clarté pour notre projet', $intentions[0]->getTitle());
+
+        $this->client->request('GET', '/couple/salon');
+        $this->assertSelectorTextContains('#revue', 'par '.$a->getDisplayName());
+        $this->assertSelectorTextContains('#revue', '25 janvier 2027');
+    }
 }

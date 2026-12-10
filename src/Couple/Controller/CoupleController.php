@@ -145,14 +145,24 @@ class CoupleController extends AbstractController
             return $this->redirectToRoute('app_couple');
         }
         $month = new \DateTimeImmutable('first day of this month midnight');
+        $review = $this->couples->reviewFor($couple, $month);
+        $reviews = $this->couples->reviews($couple);
+        $pastReviews = array_values(array_filter($reviews, static fn (CoupleReview $r) => null === $review || $r->getId() !== $review->getId()));
+        $lastReview = $pastReviews[0] ?? null;
 
         return $this->render('couple/salon.html.twig', [
             'couple' => $couple,
             'partner' => $couple->partnerOf($this->user()),
             'themes' => CoupleService::THEMES,
             'frequencies' => CoupleService::RITUAL_FREQUENCIES,
-            'review' => $this->couples->reviewFor($couple, $month),
-            'reviews' => $this->couples->reviews($couple),
+            'ritualIdeas' => CoupleService::RITUAL_IDEAS,
+            'salonQuestions' => CoupleService::SALON_QUESTIONS,
+            'questionIndex' => ((int) date('z') + (int) $couple->getId()) % \count(CoupleService::SALON_QUESTIONS),
+            'review' => $review,
+            'reviews' => $reviews,
+            'pastReviews' => $pastReviews,
+            'lastReview' => $lastReview,
+            'reviewFirst' => null === $review && (int) date('j') >= 20,
             'questions' => CoupleReview::QUESTIONS,
             'month' => $month,
             'readings' => $this->readings($couple),
@@ -294,6 +304,9 @@ class CoupleController extends AbstractController
             $this->em->flush();
         } else {
             $this->couples->updateItem($item, $request->request->all(), $this->user());
+            if ('RITUAL' === $item->getKind() && 'lived' === $request->request->getString('action')) {
+                $this->addFlash('success', 'Rituel noté comme vécu ensemble.');
+            }
         }
 
         return $this->redirectToRoute($this->pageOf($item->getKind()), ['_fragment' => $fragment]);
@@ -318,8 +331,14 @@ class CoupleController extends AbstractController
     public function review(Request $request): Response
     {
         $couple = $this->activeCouple($request);
-        $this->couples->saveReview($couple, $this->user(), $request->request->all('answers'));
-        $this->addFlash('success', 'Revue de couple enregistrée.');
+        $answers = $request->request->all('answers');
+        $nextDate = $request->request->getString('nextDate') ?: null;
+        $addToAltar = $request->request->getBoolean('addToAltar');
+        $this->couples->saveReview($couple, $this->user(), $answers, $nextDate, $addToAltar);
+        $hasPrayer = '' !== trim((string) ($answers['prayer'] ?? ''));
+        $this->addFlash('success', $addToAltar && $hasPrayer
+            ? 'Revue de couple enregistrée, et vos sujets de prière ont été déposés sur l\'Autel.'
+            : 'Revue de couple enregistrée.');
 
         return $this->redirectToRoute('app_couple_salon', ['_fragment' => 'revue']);
     }

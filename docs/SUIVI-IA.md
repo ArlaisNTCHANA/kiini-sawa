@@ -27,6 +27,22 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Organisation, lot E1 : « Mes lectures » pour l'accompagnateur — pas encore déployé
+
+- **Interrupteur côté membre, éteint au départ** : `Membership.shareReadings` (migration `Version20261210054946`),
+  case « Je montre mes lectures à mon accompagnateur » dans « Ma place » (`organisation/me.html.twig`), affichée
+  seulement si le membre a un accompagnateur ; enregistrée avec le partage des plans (`app_organisation_self`).
+- **Qui voit** : son accompagnateur seulement (`OrganisationService::canSeeReadings`), pas les responsables. Lien
+  « Ses lectures → » dans la liste des membres, page `/organisation/{id}/membre/{memberId}/lectures`
+  (`app_organisation_member_readings`, gabarit `organisation/readings.html.twig`).
+- **Ce qui est montré** : comme pour le Partenaire de Redevabilité (lot D) : livres en cours avec avancement et les
+  5 derniers lus ; jamais les notes. Requête commune déplacée dans `Livres/Service/SharedReadings`
+  (utilisée aussi par `PartnerFollowPages::readings`).
+- Si l'accompagnateur change, le nouveau voit les lectures (l'accord porte sur « mon accompagnateur », comme pour
+  les plans). Pas de notification à l'accompagnateur.
+- Tests : `tests/Organisation/MemberReadingsTest.php` (2). Pas vérifié à l'écran : aucun compte local
+  d'accompagnateur avec un mot de passe de démonstration connu.
+
 ## 10/12/2026 — Tarifs : un prix mensuel en FCFA, des remises en pour cent — déployé
 
 Demande du fondateur : un seul prix saisi (le mensuel PRO), tout le reste calculé ; parité fixe, donc pas de prix
@@ -239,6 +255,15 @@ Le fondateur trouvait le bandeau doré sous le menu (ordinateur) trop intrusif ;
   Piège : la page `/redevabilite/{token}` est ouverte sans connexion ; les notes n'y paraissent que pour un engagement
   actif et si la personne l'a choisi (dit dans le message de confirmation).
 - Tests : `tests/Livres/ReadingTrackTest.php` (2 nouveaux).
+
+## 10/12/2026 — Sanctuaire du Couple › Le Salon : enrichissement UX et continuité — en local, pas encore déployé
+
+- `src/Couple/Service/CoupleService.php`, `src/Couple/Controller/CoupleController.php`, `templates/couple/salon.html.twig` (zéro migration SQL) :
+  - **Une question pour ce soir** : 18 questions de couple en écriture neutre (`CoupleService::SALON_QUESTIONS`), tirées selon la date et changeables en un clic sans rechargement (Alpine.js).
+  - **Mémoire et continuité de la Revue du mois** : rappel de la décision du mois précédent au-dessus du formulaire, affichage de la personne qui a complété en dernier (`_updatedBy`), champ « Notre prochain moment au Salon » (`nextDate`), journal complet des revues passées repliable en accordéon par mois, et case « Déposer aussi nos sujets de prière sur notre Autel » (crée l'intention sans doublon).
+  - **Rituels de couple vivants** : bouton discret « Vécu » qui note `livedAt` (dernière fois vécue), et pastilles d'idées cliquables en 1 clic quand la liste est vide (`CoupleService::RITUAL_IDEAS`).
+  - **Hiérarchie et finitions** : barre d'accès rapide en haut, remontée automatique de la Revue du mois en tête à partir du 20 si pas encore enregistrée, bouton « Notre bibliothèque » aligné dans l'en-tête de « Nous lisons », engagement des thèmes affiché en phrase posée avec lien discret « Modifier ».
+- Tests ajoutés : `CoupleTest::testSalonEnhancements`.
 
 ## 09/12/2026 — Passe linguistique approfondie (« Mieux et plus grand » et « Choix et engagement ») — déployé
 

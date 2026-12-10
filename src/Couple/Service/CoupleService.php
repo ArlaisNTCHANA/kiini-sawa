@@ -44,6 +44,36 @@ final class CoupleService
     public const PROJECT_CATEGORIES = ['BE' => 'Être', 'DO' => 'Faire', 'HAVE' => 'Avoir', 'GIVE' => 'Donner'];
     public const RITUAL_FREQUENCIES = ['DAILY' => 'Chaque jour', 'WEEKLY' => 'Chaque semaine', 'MONTHLY' => 'Chaque mois'];
 
+    /** Idées de rituels de couple cliquables en un clic quand la liste est vide (10/12/2026). */
+    public const RITUAL_IDEAS = [
+        ['Prier ensemble avant de dormir', 'DAILY'],
+        ['Notre marche du dimanche', 'WEEKLY'],
+        ['Rendez-vous amoureux à deux', 'MONTHLY'],
+        ['Point budget dans la paix', 'MONTHLY'],
+    ];
+
+    /** Questions pour « Une question pour ce soir » dans le Salon (écriture neutre, 10/12/2026). */
+    public const SALON_QUESTIONS = [
+        ['Gratitude', 'Quel petit geste de ma part t\'a fait du bien cette semaine ?'],
+        ['Souvenir', 'Quel souvenir à deux te fait encore sourire aujourd\'hui ?'],
+        ['Écoute', 'Qu\'est-ce qui occupe le plus ton esprit en ce moment ?'],
+        ['Soutien', 'Comment puis-je alléger ta charge dans les prochains jours ?'],
+        ['Foi', 'Pour quel sujet aimerais-tu que nous priions ensemble ce soir ?'],
+        ['Complicité', 'Qu\'est-ce qui te manque de nos moments simples à deux ?'],
+        ['Rêve', 'Si nous avions un week-end libre sans contrainte, où aimerais-tu aller ?'],
+        ['Gratitude', 'Quelle qualité chez moi t\'a fait du bien ces derniers temps ?'],
+        ['Paix', 'Y a-t-il un petit non-dit que nous pourrions déposer dans la douceur ce soir ?'],
+        ['Avenir', 'À quoi aimerais-tu que ressemble notre maison dans trois ans ?'],
+        ['Souvenir', 'Quel défi traversé ensemble a le plus fortifié notre couple ?'],
+        ['Joie', 'Quelle petite habitude rendrait nos soirées de semaine plus douces ?'],
+        ['Foi', 'Quel passage biblique ou quelle pensée t\'encourage en cette saison ?'],
+        ['Transmission', 'Quelle valeur essentielle souhaites-tu que notre foyer rayonne autour de lui ?'],
+        ['Écoute', 'Dans quel domaine as-tu le plus besoin d\'encouragement en ce moment ?'],
+        ['Complicité', 'Qu\'est-ce qui te fait rire à coup sûr quand nous sommes tous les deux ?'],
+        ['Repos', 'De quelle forme de repos as-tu le plus besoin cette semaine ?'],
+        ['Gratitude', 'Quelle grâce inattendue avons-nous reçue ce mois-ci ?'],
+    ];
+
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly CoupleRepository $couples,
@@ -215,6 +245,9 @@ final class CoupleService
                 $item->setLivedAt(new \DateTimeImmutable('today'));
             }
         }
+        if ('RITUAL' === $item->getKind() && 'lived' === ($data['action'] ?? null)) {
+            $item->setLivedAt(new \DateTimeImmutable('today'));
+        }
         if (\array_key_exists('deadline', $data)) {
             $item->setDeadline(\DateTimeImmutable::createFromFormat('!Y-m-d', (string) $data['deadline']) ?: null);
         }
@@ -228,7 +261,7 @@ final class CoupleService
         return $this->em->getRepository(CoupleReview::class)->findOneBy(['couple' => $couple, 'month' => $month]);
     }
 
-    public function saveReview(Couple $couple, User $by, array $answers): CoupleReview
+    public function saveReview(Couple $couple, User $by, array $answers, ?string $nextDate = null, bool $addToAltar = false): CoupleReview
     {
         $month = new \DateTimeImmutable('first day of this month midnight');
         $review = $this->reviewFor($couple, $month) ?? new CoupleReview($couple, $month);
@@ -236,8 +269,29 @@ final class CoupleService
         foreach (array_keys(CoupleReview::QUESTIONS) as $k) {
             $clean[$k] = mb_substr(trim((string) ($answers[$k] ?? '')), 0, 3000);
         }
+        $clean['_updatedBy'] = $by->getDisplayName();
+        $parsedNext = null !== $nextDate && '' !== trim($nextDate) ? \DateTimeImmutable::createFromFormat('!Y-m-d', trim($nextDate)) : false;
+        if (false !== $parsedNext && $parsedNext->format('Y-m-d') === trim((string) $nextDate)) {
+            $clean['nextDate'] = $parsedNext->format('Y-m-d');
+        }
         $review->setAnswers($clean);
         $this->em->persist($review);
+
+        if ($addToAltar && '' !== $clean['prayer']) {
+            $title = mb_substr($clean['prayer'], 0, 255);
+            $exists = false;
+            foreach ($couple->itemsOfKind('INTENTION') as $existing) {
+                if (mb_strtolower($existing->getTitle()) === mb_strtolower($title)) {
+                    $exists = true;
+                    break;
+                }
+            }
+            if (!$exists) {
+                $intention = new CoupleItem($couple, 'INTENTION', $title, $by);
+                $this->em->persist($intention);
+            }
+        }
+
         $this->em->flush();
         if ($partner = $couple->partnerOf($by)) {
             $this->notifier->notify($partner, NotificationType::MONTHLY_REVIEW_REMINDER, 'Revue de couple mise à jour',
