@@ -27,6 +27,26 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Mes livres, lot A : scanner les codes-barres et ajouter plusieurs livres — pas encore déployé
+
+- **Page « Ajouter un livre »**, section « Plusieurs livres d'un coup » (`livres/add.html.twig`) : bouton « Scanner
+  avec la caméra », liste des numéros ISBN (un par ligne, modifiable à la main), statut commun, étagères choisies en
+  haut de page. Bouton « Ajouter ces N livres ».
+- **Scan** : contrôleur Stimulus `assets/controllers/isbn_scanner_controller.js` (chargé seulement sur cette page),
+  lecteur intégré au navigateur `BarcodeDetector` (Chrome, Android, Edge ; macOS avec Chrome). Seuls les EAN-13
+  978/979 au chiffre de contrôle juste entrent dans la liste ; vibration à chaque livre. L'image reste sur l'appareil.
+  **Safari (iPhone) et Firefox n'ont pas ce lecteur** : le bouton est caché et un message invite à taper les numéros.
+  Pour l'iPhone il faudrait une bibliothèque de lecture (ZXing, hébergée sur le site) : ajout d'une dépendance refusé
+  par l'outil sans accord du fondateur, question posée.
+- **Caméra** : `Permissions-Policy` passe à `camera=(self)` sur `/mes-livres/ajouter` seulement
+  (`SecurityHeadersSubscriber`) ; partout ailleurs `camera=()`.
+- **Envoi** : `POST /mes-livres/ajouter-plusieurs` (`app_livres_bulk`), 20 numéros au plus. Pour chacun : déjà là
+  (même ISBN, ou même titre et auteur sous une autre édition) → signalé ; fiche trouvée → livre créé avec couverture ;
+  introuvable → signalé (à ajouter à la main) ; limite `book_lookup` atteinte ou plus de 20 → numéros restants remis
+  dans la liste (`?isbns=`). La présentation de l'éditeur n'est pas cherchée (bouton « Compléter » sur la fiche).
+- Tests : `tests/Livres/BulkAddTest.php` (4). Vérifié au format téléphone (affichage, contrôle des numéros, compte du
+  bouton) ; la caméra elle-même n'a pas pu être essayée ici.
+
 ## 10/12/2026 — Admin › Réglages : tableaux des prix plus lisibles — déployé
 
 - Déploiement : le premier `cache:clear` de `mise-a-jour.sh` a échoué (« Failed opening required

@@ -48,6 +48,9 @@ class LivresController extends AbstractController
     ) {
     }
 
+    /** Plusieurs livres d'un coup : nombre de numéros ISBN traités par envoi. */
+    private const BULK_MAX = 20;
+
     #[Route('', name: '', methods: ['GET'])]
     public function index(Request $request): Response
     {
@@ -99,6 +102,8 @@ class LivresController extends AbstractController
             'limited' => $limited,
             'statuses' => Book::STATUSES,
             'tags' => $this->library->tags($user),
+            // Numéros restés en attente d'un ajout groupé (limite atteinte), remis dans la liste
+            'pendingIsbns' => trim(mb_substr((string) preg_replace('/[^0-9Xx ]/', '', $request->query->getString('isbns')), 0, 600)),
         ]);
     }
 
@@ -155,6 +160,93 @@ class LivresController extends AbstractController
         $this->addFlash('success', '« '.$book->getTitle().' » est dans votre bibliothèque.');
 
         return $this->redirectToRoute('app_livres_show', ['id' => $book->getId()]);
+    }
+
+    /**
+     * Plusieurs livres d'un coup (lot A, 10/12/2026) : des numéros ISBN scannés ou tapés, un par ligne (20 au plus).
+     * Chaque numéro est cherché dans les bases ouvertes ; les livres trouvés entrent avec leur couverture, ceux qui
+     * sont déjà là ou introuvables sont signalés. La présentation de l'éditeur n'est pas cherchée ici (bouton
+     * « Compléter » sur la fiche), pour ménager la limite de recherches.
+     */
+    #[Route('/ajouter-plusieurs', name: '_bulk', methods: ['POST'])]
+    public function bulk(Request $request): RedirectResponse
+    {
+        $user = $this->pro();
+        if ($expired = $this->expired($request, 'app_livres_add')) {
+            return $expired;
+        }
+        $raw = preg_split('/[\s,;]+/', $request->request->getString('isbns'), -1, \PREG_SPLIT_NO_EMPTY) ?: [];
+        $isbns = $invalid = [];
+        foreach ($raw as $r) {
+            $isbn = Isbn::normalize($r);
+            null !== $isbn ? $isbns[$isbn] = true : $invalid[] = mb_substr($r, 0, 20);
+        }
+        $isbns = array_keys($isbns);
+        if ([] === $isbns) {
+            $this->addFlash('warning', [] === $invalid ? 'Scannez ou tapez au moins un numéro ISBN.' : 'Ces numéros ne sont pas des ISBN valides : '.implode(', ', $invalid).'.');
+
+            return $this->redirectToRoute('app_livres_add');
+        }
+        $tooMany = \array_slice($isbns, self::BULK_MAX);
+        $isbns = \array_slice($isbns, 0, self::BULK_MAX);
+        $status = \array_key_exists($request->request->getString('status'), Book::STATUSES) ? $request->request->getString('status') : 'TO_READ';
+        $shelves = $this->shelves($request);
+        $added = $already = $missing = $later = [];
+        foreach ($isbns as $isbn) {
+            if (null !== ($existing = $this->library->duplicateOf($user, ['title' => '', 'author' => '', 'isbn' => $isbn]))) {
+                $already[] = '« '.$existing->getTitle().' »';
+                continue;
+            }
+            if (!$this->lookup->allow((int) $user->getId())) {
+                $later[] = $isbn;
+                continue;
+            }
+            $card = $this->lookup->byIsbn($isbn);
+            if (null === $card) {
+                $missing[] = $isbn;
+                continue;
+            }
+            // Le même livre, déjà là sous une autre édition (même titre et même auteur)
+            if (null !== ($existing = $this->library->duplicateOf($user, ['title' => $card['title'], 'author' => $card['author']]))) {
+                $already[] = '« '.$existing->getTitle().' »';
+                continue;
+            }
+            try {
+                $book = $this->library->create($user, [
+                    'title' => $card['title'], 'author' => $card['author'], 'isbn' => $isbn, 'publisher' => $card['publisher'],
+                    'year' => $card['year'], 'status' => $status,
+                ]);
+            } catch (\InvalidArgumentException) {
+                $missing[] = $isbn;
+                continue;
+            }
+            if (null !== $shelves) {
+                $this->library->setTags($book, $shelves);
+            }
+            $added[] = '« '.$book->getTitle().' »';
+        }
+        $this->em->flush();
+
+        if ([] !== $added) {
+            $this->addFlash('success', (1 === \count($added) ? '1 livre ajouté : ' : \count($added).' livres ajoutés : ').implode(', ', $added).'.');
+        }
+        if ([] !== $already) {
+            $this->addFlash('info', 'Déjà dans votre bibliothèque : '.implode(', ', $already).'.');
+        }
+        if ([] !== $missing) {
+            $this->addFlash('warning', 'Aucune base ne connaît ces numéros : '.implode(', ', $missing).'. Ajoutez ces livres à la main, avec leur titre.');
+        }
+        if ([] !== $invalid) {
+            $this->addFlash('warning', 'Numéros non valides, ignorés : '.implode(', ', $invalid).'.');
+        }
+        if ([] !== $later || [] !== $tooMany) {
+            $rest = array_merge($later, $tooMany);
+            $this->addFlash('warning', ([] !== $later ? 'Limite de recherches de l\'heure atteinte. ' : self::BULK_MAX.' livres au plus à la fois. ').'Ces numéros restent à ajouter : '.implode(', ', $rest).'.');
+
+            return $this->redirectToRoute('app_livres_add', ['isbns' => implode(' ', $rest)]);
+        }
+
+        return $this->redirectToRoute([] !== $added ? 'app_livres' : 'app_livres_add');
     }
 
     #[Route('/{id}', name: '_show', requirements: ['id' => '\d+'], methods: ['GET'])]

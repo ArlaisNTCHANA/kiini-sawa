@@ -55,7 +55,9 @@ final class SecurityHeadersSubscriber implements EventSubscriberInterface
         $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('X-Frame-Options', 'DENY');
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+        // Caméra permise au site lui-même sur la seule page « Ajouter un livre » (scan du code-barres, 10/12/2026)
+        $camera = '/mes-livres/ajouter' === $event->getRequest()->getPathInfo() ? 'camera=(self)' : 'camera=()';
+        $headers->set('Permissions-Policy', $camera.', microphone=(), geolocation=(), payment=()');
         // HTTPS imposé au navigateur pendant un an, uniquement quand la page est déjà servie en HTTPS
         if ($event->getRequest()->isSecure()) {
             $headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

@@ -34,7 +34,7 @@
         back: {url: path('app_livres'), label: 'Mes livres'},
         eyebrow: 'Mes livres', icon: 'library-big',
         title: 'Ajouter un livre',
-        lead: 'Tapez le titre, ou le numéro ISBN imprimé au dos du livre près du code-barres. Sur le téléphone, l\'application le scanne pour vous.'
+        lead: 'Tapez le titre, ou le numéro ISBN imprimé au dos du livre près du code-barres. Plusieurs livres ? Scannez-les ou tapez leurs numéros plus bas.'
     } %}
 
     <form method="get" action="{{ path('app_livres_add') }}" class="ks-card ks-card--flat lv-form" role="search">
@@ -92,6 +92,44 @@
             <p style="font-size: .78rem; color: var(--fg-muted); margin-top: .6rem;">Résultats proposés par Google Books ou Open Library, bases ouvertes. Vous pourrez tout corriger ensuite.</p>
         {% endif %}
     {% endif %}
+
+    {# Plusieurs livres d'un coup (lot A, 10/12/2026) : scan des codes-barres (caméra) ou numéros tapés, un par ligne #}
+    <h2 class="ks-section-title" id="plusieurs">{{ t('livres.ajout.plusieurs.titre', 'Plusieurs livres d\'un coup') }}</h2>
+    <form method="post" action="{{ path('app_livres_bulk') }}" data-turbo="false" class="ks-card ks-card--flat lv-form lv-scan" data-controller="isbn-scanner">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
+        <p class="lv-scan__lead">{{ t('livres.ajout.plusieurs.intro', 'Scannez le code-barres au dos de chaque livre, l\'un après l\'autre, ou tapez leurs numéros ISBN. Vous vérifiez la liste, puis vous ajoutez tout en une fois.') }}</p>
+        <div>
+            <button type="button" class="ks-btn ks-btn--primary" data-isbn-scanner-target="start" data-action="isbn-scanner#start" hidden><i data-lucide="scan-barcode" style="width: 16px; height: 16px;"></i> {{ t('livres.ajout.plusieurs.scanner', 'Scanner avec la caméra') }}</button>
+            <p class="lv-scan__note" data-isbn-scanner-target="unsupported" hidden>{{ t('livres.ajout.plusieurs.pas_de_scan', 'Ce navigateur ne lit pas les codes-barres. Tapez les numéros ISBN ci-dessous (ils sont imprimés sous le code-barres), ou ouvrez cette page avec Chrome.') }}</p>
+        </div>
+        <div class="lv-scan__camera" data-isbn-scanner-target="camera" hidden>
+            <div class="lv-scan__frame"><video data-isbn-scanner-target="video" playsinline muted></video><span class="lv-scan__aim" aria-hidden="true"></span></div>
+            <p class="lv-scan__status" data-isbn-scanner-target="status" role="status" aria-live="polite"></p>
+            <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" data-action="isbn-scanner#stop">{{ t('livres.ajout.plusieurs.arreter', 'Arrêter la caméra') }}</button>
+        </div>
+        <div class="ks-field">
+            <label class="ks-label" for="lv-isbns">{{ t('livres.ajout.plusieurs.liste', 'Numéros ISBN, un par ligne') }}</label>
+            <textarea class="ks-input" id="lv-isbns" name="isbns" rows="4" inputmode="numeric" placeholder="9782070612758" data-isbn-scanner-target="list" data-action="input->isbn-scanner#refresh">{{ pendingIsbns|replace({' ': "\n"}) }}</textarea>
+            <p class="lv-scan__note">{{ t('livres.ajout.plusieurs.limite', '20 livres au plus à la fois. Les livres déjà dans votre bibliothèque ne sont pas ajoutés deux fois.') }}</p>
+        </div>
+        <div class="ks-field">
+            <label class="ks-label" for="lv-bulk-status">{{ t('livres.ajout.plusieurs.statut', 'Ces livres sont') }}</label>
+            <select class="ks-input" id="lv-bulk-status" name="status">
+                {% for key, label in statuses %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+            </select>
+        </div>
+        {{ _self.shelf_copies() }}
+        <div><button type="submit" class="ks-btn ks-btn--secondary" data-isbn-scanner-target="submit">{{ t('livres.ajout.plusieurs.ajouter', 'Ajouter ces livres') }}</button></div>
+    </form>
+    <style>
+        .lv-scan__lead { margin: 0; color: var(--fg-muted); font-size: .92rem; }
+        .lv-scan__note { margin: .3rem 0 0; color: var(--fg-muted); font-size: .8rem; }
+        .lv-scan__camera { display: grid; gap: .6rem; justify-items: start; }
+        .lv-scan__frame { position: relative; width: 100%; max-width: 420px; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--fg); }
+        .lv-scan__frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .lv-scan__aim { position: absolute; left: 12%; right: 12%; top: 38%; bottom: 38%; border: 2px solid var(--card-bg); border-radius: var(--r-md); box-shadow: 0 0 0 999px color-mix(in srgb, var(--fg) 30%, transparent); }
+        .lv-scan__status { margin: 0; font-weight: 600; color: var(--primary); min-height: 1.3em; }
+    </style>
 
     <h2 class="ks-section-title">Écrire le livre à la main</h2>
     <form method="post" action="{{ path('app_livres_create') }}" data-turbo="false" class="ks-card ks-card--flat lv-form">

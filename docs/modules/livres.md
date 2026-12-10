@@ -134,3 +134,10 @@ le téléphone ; seul le texte est envoyé à l'API.
   Notre bibliothèque) ou la personne accompagnée (Partenaire de Redevabilité avec compte, engagement sur ce livre).
   Informations du livre seulement, en « À lire », sans doublon.
 
+## Plusieurs livres d'un coup, scan dans le navigateur (lot A, 10/12/2026)
+
+- Page « Ajouter un livre », section « Plusieurs livres d'un coup » : scan des codes-barres (`BarcodeDetector`,
+  contrôleur `isbn_scanner`) ou numéros tapés, un par ligne ; envoi à `app_livres_bulk` (20 au plus).
+- Caméra permise sur cette seule page (`Permissions-Policy: camera=(self)`). Pas de lecteur intégré dans Safari
+  (iPhone) ni Firefox : saisie des numéros à la main.
+
