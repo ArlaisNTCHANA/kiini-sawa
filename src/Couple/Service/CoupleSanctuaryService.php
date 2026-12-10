@@ -263,7 +263,7 @@ final class CoupleSanctuaryService
      * Le conjoint connecté valide l'étape en cours. L'étape n'avance que quand les deux l'ont vécue,
      * et une seule étape s'ouvre par jour (sauf pendant un temps de retraite confirmé).
      */
-    public function completeMeditationStep(Couple $couple, User $by): CoupleMeditation
+    public function completeMeditationStep(Couple $couple, User $by, ?string $note = null): CoupleMeditation
     {
         $meditation = $this->activeMeditation($couple);
         if (null === $meditation) {
@@ -275,7 +275,10 @@ final class CoupleSanctuaryService
 
         $stepNumber = $meditation->getCurrentStep();
         $alreadyMine = $meditation->isStepValidatedBy($by);
-        $bothDone = $meditation->validateStepFor($by);
+        if (null !== $note) {
+            $meditation->setStepNoteFor($by, $stepNumber, $note);
+        }
+        $bothDone = $alreadyMine ? false : $meditation->validateStepFor($by);
         if ($bothDone) {
             $couple->recordActivity();
         }
@@ -535,6 +538,20 @@ final class CoupleSanctuaryService
         $meta = $this->texts->meditation($meditation->getPlanCode());
         $stepNum = $meditation->getCurrentStep();
         $stepData = $meta['steps'][$stepNum] ?? null;
+        $couple = $meditation->getCouple();
+        $nameA = $couple->getPartnerA()->getDisplayName();
+        $nameB = $couple->getPartnerB()?->getDisplayName() ?? 'Conjoint';
+        $notesHistory = [];
+        foreach ($meditation->getAllStepNotes() as $n => $pair) {
+            $notesHistory[] = [
+                'step' => $n,
+                'title' => $meta['steps'][$n]['title'] ?? ('Étape '.$n),
+                'aName' => $nameA,
+                'aText' => $pair['a'],
+                'bName' => $nameB,
+                'bText' => $pair['b'],
+            ];
+        }
 
         return [
             'id' => $meditation->getId(),
@@ -547,6 +564,11 @@ final class CoupleSanctuaryService
             'totalSteps' => $meditation->getTotalSteps(),
             'step' => $stepData,
             'lastStep' => $stepNum > 1 ? ($meta['steps'][$stepNum - 1] ?? null) : null,
+            'myNote' => null !== $user ? $meditation->getStepNoteFor($user, $stepNum) : null,
+            'partnerNote' => null !== $user ? $meditation->getPartnerStepNoteFor($user, $stepNum) : null,
+            'lastMyNote' => ($stepNum > 1 && null !== $user) ? $meditation->getStepNoteFor($user, $stepNum - 1) : null,
+            'lastPartnerNote' => ($stepNum > 1 && null !== $user) ? $meditation->getPartnerStepNoteFor($user, $stepNum - 1) : null,
+            'notesHistory' => $notesHistory,
             'startedAt' => $meditation->getStartedAt()->format('Y-m-d'),
             'completedAt' => $meditation->getCompletedAt()?->format('Y-m-d'),
             'stepDoneByMe' => null !== $user && $meditation->isStepValidatedBy($user),

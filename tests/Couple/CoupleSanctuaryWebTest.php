@@ -321,4 +321,28 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $this->client->request('GET', '/couple/atelier');
         $this->assertSelectorTextContains('#reves', 'Accompli');
     }
+
+    /** L'Autel : chacun peut écrire sa réponse / son partage sur l'étape de méditation et relire les deux partages. */
+    public function testMeditationStepNotesAreSharedAndReadable(): void
+    {
+        [, $a, $b] = $this->activeCouple();
+        $code = array_key_first(CoupleSanctuaryCatalog::MEDITATIONS);
+        $this->startTogether('/couple/autel', '/couple/autel/commencer', $code, $a, $b);
+
+        // A répond à la question en validant l'étape 1
+        $this->client->loginUser($a);
+        $this->post('/couple/autel', '/couple/autel/etape', ['note' => 'Cette parole m\'invite à écouter sans couper la parole.']);
+        $this->client->request('GET', '/couple/autel');
+        $this->assertSelectorTextContains('#meditation', 'Cette parole m\'invite à écouter sans couper la parole.');
+
+        // B voit le partage de A, écrit le sien et valide l'étape 1 -> les deux partages restent lisibles dans le parcours
+        $this->client->loginUser($b);
+        $this->client->request('GET', '/couple/autel');
+        $this->assertSelectorTextContains('#meditation', 'Cette parole m\'invite à écouter sans couper la parole.');
+        $this->post('/couple/autel', '/couple/autel/etape', ['note' => 'Merci, j\'ai envie de prendre cinq minutes calmes ce soir.']);
+        $this->client->request('GET', '/couple/autel');
+        $this->assertSelectorTextContains('#meditation', 'Relire l\'étape vécue aujourd\'hui');
+        $this->assertSelectorTextContains('#meditation', 'Merci, j\'ai envie de prendre cinq minutes calmes ce soir.');
+        $this->assertSelectorTextContains('#meditation', 'Nos partages de ce parcours (1)');
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Couple\Entity;
 
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -55,6 +56,14 @@ class CoupleMeditation
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $lastStepCompletedAt = null;
 
+    /**
+     * Réponses / partages facultatifs des deux conjoints par étape : [step => ['a' => '...', 'b' => '...']].
+     *
+     * @var array<int|string, array{a?: string, b?: string}>|null
+     */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $stepNotes = null;
+
     public function __construct(Couple $couple, string $planCode, int $totalSteps)
     {
         $this->couple = $couple;
@@ -75,6 +84,64 @@ class CoupleMeditation
     public function getCompletedAt(): ?\DateTimeImmutable { return $this->completedAt; }
 
     public function getLastStepCompletedAt(): ?\DateTimeImmutable { return $this->lastStepCompletedAt; }
+
+    public function setStepNoteFor(\App\Compte\Entity\User $user, int $step, ?string $note): void
+    {
+        $clean = null !== $note ? trim(mb_substr($note, 0, 1000)) : '';
+        $slot = $user === $this->couple->getPartnerA() ? 'a' : ($user === $this->couple->getPartnerB() ? 'b' : null);
+        if (null === $slot) {
+            return;
+        }
+        $all = $this->stepNotes ?? [];
+        if ('' === $clean) {
+            unset($all[$step][$slot]);
+            if (isset($all[$step]) && [] === $all[$step]) {
+                unset($all[$step]);
+            }
+        } else {
+            $all[$step][$slot] = $clean;
+        }
+        $this->stepNotes = [] === $all ? null : $all;
+    }
+
+    public function getStepNoteFor(\App\Compte\Entity\User $user, int $step): ?string
+    {
+        $slot = $user === $this->couple->getPartnerA() ? 'a' : ($user === $this->couple->getPartnerB() ? 'b' : null);
+        if (null === $slot) {
+            return null;
+        }
+
+        return $this->stepNotes[$step][$slot] ?? null;
+    }
+
+    public function getPartnerStepNoteFor(\App\Compte\Entity\User $user, int $step): ?string
+    {
+        $slot = $user === $this->couple->getPartnerA() ? 'b' : ($user === $this->couple->getPartnerB() ? 'a' : null);
+        if (null === $slot) {
+            return null;
+        }
+
+        return $this->stepNotes[$step][$slot] ?? null;
+    }
+
+    /** @return array<int, array{a: ?string, b: ?string}> */
+    public function getAllStepNotes(): array
+    {
+        if (null === $this->stepNotes || [] === $this->stepNotes) {
+            return [];
+        }
+        $out = [];
+        foreach ($this->stepNotes as $step => $pair) {
+            $a = isset($pair['a']) && '' !== $pair['a'] ? $pair['a'] : null;
+            $b = isset($pair['b']) && '' !== $pair['b'] ? $pair['b'] : null;
+            if (null !== $a || null !== $b) {
+                $out[(int) $step] = ['a' => $a, 'b' => $b];
+            }
+        }
+        ksort($out);
+
+        return $out;
+    }
 
     public function isStepValidatedBy(\App\Compte\Entity\User $user): bool
     {

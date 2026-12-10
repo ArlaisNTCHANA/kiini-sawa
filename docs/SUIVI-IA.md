@@ -27,6 +27,19 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple (L'Autel) : répondre et partager sur chaque étape de méditation — en local, pas encore déployé
+
+- `CoupleMeditation` + migration `Version20261210165900` (colonne JSON `step_notes`) : chacun des deux conjoints peut
+  écrire une réponse ou un partage facultatif (jusqu'à 1 000 caractères) en validant l'étape de méditation (et le
+  modifier tant que le conjoint n'a pas encore validé).
+- `CoupleSanctuaryService::completeMeditationStep()` / `serializeMeditation()` et `CoupleSanctuaryController::completeStep()` :
+  enregistrement et lecture des partages (`myNote`, `partnerNote`, `lastMyNote`, `lastPartnerNote`, `notesHistory`).
+- `templates/couple/sanctuary/altar.html.twig` : champ facultatif *« Ma réponse à la question ou ce qui m'a touché »*
+  au-dessus du bouton de validation, affichage immédiat du partage du conjoint, relecture des deux partages dans
+  *« Relire l'étape vécue aujourd'hui »*, et fil pliable *« Nos partages de ce parcours »* (tous les libellés via `t()`).
+- Tests : `CoupleSanctuaryWebTest::testMeditationStepNotesAreSharedAndReadable` + suite Couple, Mobile Couple et gardes
+  (`73 tests, 2 312 assertions` OK).
+
 ## 10/12/2026 — Sanctuaire remis au propre : trois défauts corrigés — déployé (deploy56)
 
 Relecture du travail d'Antigravity (entrée suivante, b3fbf58) : gardé, trois défauts corrigés.

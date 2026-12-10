@@ -65,6 +65,45 @@
         line-height: 1.55;
         color: var(--fg);
     }
+    .al-shares {
+        display: grid;
+        gap: .65rem;
+        margin: .85rem 0;
+    }
+    .al-share {
+        border-left: 3px solid var(--gold);
+        background: color-mix(in srgb, var(--gold-soft) 50%, var(--card-bg));
+        border-radius: 0 var(--r-md) var(--r-md) 0;
+        padding: .65rem .9rem;
+    }
+    .al-share--mine {
+        border-left-color: var(--couple);
+        background: color-mix(in srgb, var(--couple-soft) 45%, var(--card-bg));
+    }
+    .al-share__who {
+        font-size: .74rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        color: var(--accent);
+        margin: 0 0 .2rem;
+    }
+    .al-share--mine .al-share__who { color: var(--couple); }
+    .al-share__text {
+        margin: 0;
+        font-size: .92rem;
+        line-height: 1.55;
+        color: var(--fg);
+    }
+    .al-note-field {
+        display: grid;
+        gap: .45rem;
+        margin: .85rem 0;
+    }
+    .al-note-field label {
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--fg-light);
+    }
 </style>
 {% set token = csrf_token('couple') %}
 
@@ -107,6 +146,22 @@
                             <span class="cs-callout__label">{{ t('couple.autel.a_partager', 'À partager ensemble') }}</span>
                             <p class="al-question-text">{{ meditation.lastStep.question }}</p>
                         </div>
+                        {% if meditation.lastMyNote or meditation.lastPartnerNote %}
+                            <div class="al-shares">
+                                {% if meditation.lastMyNote %}
+                                    <div class="al-share al-share--mine">
+                                        <p class="al-share__who">{{ t('couple.autel.mon_partage', 'Mon partage') }}</p>
+                                        <p class="al-share__text">{{ meditation.lastMyNote|nl2br }}</p>
+                                    </div>
+                                {% endif %}
+                                {% if meditation.lastPartnerNote %}
+                                    <div class="al-share">
+                                        <p class="al-share__who">{{ t('couple.autel.partage_de', 'Partage de {prenom}', 'text', {prenom: partner ? partner.displayName : 'votre conjoint'}) }}</p>
+                                        <p class="al-share__text">{{ meditation.lastPartnerNote|nl2br }}</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
                     </div>
                 </details>
             {% endif %}
@@ -119,25 +174,82 @@
             </div>
             <p class="al-reflection">{{ meditation.step.reflection }}</p>
             <div class="cs-callout">
-                <span class="cs-callout__label">À partager ensemble</span>
+                <span class="cs-callout__label">{{ t('couple.autel.a_partager', 'À partager ensemble') }}</span>
                 <p class="al-question-text">{{ meditation.step.question }}</p>
             </div>
             {% set partnerName = partner ? partner.displayName : 'votre conjoint' %}
+            {% if meditation.partnerNote or meditation.myNote %}
+                <div class="al-shares">
+                    {% if meditation.myNote %}
+                        <div class="al-share al-share--mine">
+                            <p class="al-share__who">{{ t('couple.autel.mon_partage', 'Mon partage') }}</p>
+                            <p class="al-share__text">{{ meditation.myNote|nl2br }}</p>
+                        </div>
+                    {% endif %}
+                    {% if meditation.partnerNote %}
+                        <div class="al-share">
+                            <p class="al-share__who">{{ t('couple.autel.partage_de', 'Partage de {prenom}', 'text', {prenom: partnerName}) }}</p>
+                            <p class="al-share__text">{{ meditation.partnerNote|nl2br }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
             <div class="cs-who">
                 <span class="{{ meditation.stepDoneByMe ? 'is-done' }}"><i data-lucide="{{ meditation.stepDoneByMe ? 'check' : 'circle' }}" class="ks-ico" aria-hidden="true"></i> Vous</span>
                 <span class="{{ meditation.stepDoneByPartner ? 'is-done' }}"><i data-lucide="{{ meditation.stepDoneByPartner ? 'check' : 'circle' }}" class="ks-ico" aria-hidden="true"></i> {{ partnerName }}</span>
             </div>
             {% if meditation.stepDoneByMe %}
-                <p class="cs-mini">Vous avez vécu cette étape. Elle avancera quand {{ partnerName }} l'aura validée à son tour.</p>
+                <p class="cs-mini">{{ t('couple.autel.attente_conjoint', 'Vous avez vécu cette étape. Elle avancera quand {prenom} l\'aura validée à son tour.', 'text', {prenom: partnerName}) }}</p>
+                <details class="cs-fold" style="margin-top: .65rem;">
+                    <summary><i data-lucide="pencil" class="ks-ico" aria-hidden="true"></i> {{ meditation.myNote ? t('couple.autel.modifier_partage', 'Modifier mon partage') : t('couple.autel.ajouter_partage', 'Écrire ma réponse ou mon partage') }}</summary>
+                    <form method="post" action="{{ path('app_couple_altar_step') }}" style="margin-top: .5rem;">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <div class="al-note-field">
+                            <label for="al-step-note-edit">{{ t('couple.autel.champ_partage', 'Ma réponse à la question ou ce qui m\'a touché (facultatif)') }}</label>
+                            <textarea id="al-step-note-edit" name="note" class="cs-input" rows="3" maxlength="1000" placeholder="{{ t('couple.autel.placeholder_partage', 'Écrivez ce que cette parole éveille en vous, ou votre réponse à la question…') }}">{{ meditation.myNote }}</textarea>
+                        </div>
+                        <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ t('couple.autel.enregistrer_partage', 'Enregistrer mon partage') }}</button>
+                    </form>
+                </details>
             {% else %}
                 <form method="post" action="{{ path('app_couple_altar_step') }}">
                     <input type="hidden" name="_csrf_token" value="{{ token }}">
-                    <button class="ks-btn ks-btn--primary" type="submit">J'ai vécu cette étape</button>
+                    <div class="al-note-field">
+                        <label for="al-step-note">{{ t('couple.autel.champ_partage', 'Ma réponse à la question ou ce qui m\'a touché (facultatif)') }}</label>
+                        <textarea id="al-step-note" name="note" class="cs-input" rows="3" maxlength="1000" placeholder="{{ t('couple.autel.placeholder_partage', 'Écrivez ce que cette parole éveille en vous, ou votre réponse à la question…') }}"></textarea>
+                    </div>
+                    <button class="ks-btn ks-btn--primary" type="submit">{{ t('couple.autel.valider_etape', 'J\'ai vécu cette étape') }}</button>
                 </form>
                 <p class="cs-mini" style="margin-top: .7rem;">Prenez environ {{ meditation.durationMinutes }} minutes ensemble. L'étape avance quand vous l'avez validée tous les deux.</p>
             {% endif %}
         {% else %}
-            <p class="cs-sub" style="margin-bottom: 0;">Aucun parcours en cours. Choisissez-en un ci-dessous : quelques étapes, une parole, une question à partager.</p>
+            <p class="cs-sub" style="margin-bottom: 0;">{{ t('couple.autel.aucun_parcours', 'Aucun parcours en cours. Choisissez-en un ci-dessous : quelques étapes, une parole, une question à partager.') }}</p>
+        {% endif %}
+        {% if meditation and meditation.notesHistory is not empty %}
+            <details class="cs-fold" style="margin-top: 1rem;">
+                <summary><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.autel.nos_partages', 'Nos partages de ce parcours ({n})', 'text', {n: meditation.notesHistory|length}) }}</summary>
+                <div class="al-shares" style="margin-top: .65rem;">
+                    {% for item in meditation.notesHistory %}
+                        <div style="margin-bottom: .35rem;">
+                            <p class="cs-mini" style="font-weight: 700; margin: 0 0 .35rem;">Étape {{ item.step }} · {{ item.title }}</p>
+                            <div class="al-shares" style="margin: 0;">
+                                {% if item.aText %}
+                                    <div class="al-share al-share--mine">
+                                        <p class="al-share__who">{{ item.aName }}</p>
+                                        <p class="al-share__text">{{ item.aText|nl2br }}</p>
+                                    </div>
+                                {% endif %}
+                                {% if item.bText %}
+                                    <div class="al-share">
+                                        <p class="al-share__who">{{ item.bName }}</p>
+                                        <p class="al-share__text">{{ item.bText|nl2br }}</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </details>
         {% endif %}
     </section>
 

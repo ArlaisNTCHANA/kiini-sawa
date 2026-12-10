@@ -71,7 +71,8 @@ class CoupleSanctuaryController extends AbstractController
     {
         $couple = $this->postedCouple($request);
         try {
-            $meditation = $this->sanctuary->completeMeditationStep($couple, $this->user());
+            $note = $request->request->has('note') ? $request->request->getString('note') : null;
+            $meditation = $this->sanctuary->completeMeditationStep($couple, $this->user(), $note);
             if (null !== $meditation->getCompletedAt()) {
                 $this->addFlash('success', 'Parcours terminé. Que cette parole continue de porter votre foyer.');
             }
