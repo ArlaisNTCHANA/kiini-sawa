@@ -57,4 +57,16 @@ class SiteHealthTest extends WebTestCase
         $client->request('GET', '/admin/sante');
         $this->assertResponseStatusCodeSame(403);
     }
+
+    /** En mutualisé (sync://) les e-mails partent tout de suite : pas de contrôle de file d'attente, qui serait trompeur. */
+    public function testMailQueueCheckOnlyWhenEmailsUseAQueue(): void
+    {
+        $c = static::getContainer();
+        $labels = fn (string $dsn): array => array_column((new SiteHealth(
+            $c->get('doctrine.dbal.default_connection'), $c->get('cache.app'), $c->getParameter('kernel.project_dir'), 'test', $dsn,
+        ))->checks(), 'label');
+        $this->assertNotContains('E-mails en attente depuis plus de 30 min', $labels('sync://'));
+        $this->assertContains('E-mails en échec (file d\'envoi)', $labels('sync://'));
+        $this->assertContains('E-mails en attente depuis plus de 30 min', $labels('doctrine://default?auto_setup=0'));
+    }
 }

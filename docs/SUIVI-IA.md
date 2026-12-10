@@ -27,6 +27,14 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Santé du site : contrôle de la file d'e-mails seulement s'il y a une file — pas encore déployé
+
+- Relecture des corrections d'Antigravity (3005e22, b3e9a3a) : saines. Un défaut : le contrôle « E-mails en attente
+  depuis plus de 30 min » (Admin › Santé du site) n'a pas de sens en mutualisé (`MESSENGER_TRANSPORT_DSN=sync://`,
+  envoi immédiat) et son conseil (tâche « messenger:consume async » dans hPanel) aurait été trompeur.
+- `SiteHealth` lit `MESSENGER_TRANSPORT_DSN` et n'affiche ce contrôle que si les e-mails passent par une file.
+  « E-mails en échec » reste. Test : `SiteHealthTest::testMailQueueCheckOnlyWhenEmailsUseAQueue`.
+
 ## 10/12/2026 — Mes livres : éviter la saturation MySQL lors de la vérification d'une pile d'ISBN — déployé
 
 - Incident observé dans `prod-2026-12-10.log` (rafales `SQLSTATE[HY000] [2002] Operation not permitted` à 06:09, 07:15,
