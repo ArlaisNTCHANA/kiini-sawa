@@ -27,6 +27,17 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Salon en onglets : la revue et « À aborder » retrouvent leur place — pas encore déployé
+
+Les onglets d'Antigravity (entrée suivante) sont gardés, après avis du fondateur. Deux reculs corrigés dans
+`templates/couple/salon.html.twig` :
+- **Revue du mois** : à partir du 20, si la revue n'est pas faite (`reviewFirst`), le Salon s'ouvre sur l'onglet
+  « Revue du mois » (avant, elle passait en tête de page ; avec les onglets, il ne restait qu'un point doré).
+- **À aborder** : quand un sujet attend (`couple_topics(couple).open`), il passe en tête de « Ce soir ensemble », avant la
+  question du soir ; sans sujet, il reste en bas.
+- L'onglet ouvert d'office n'a pas `x-cloak` (visible sans attendre Alpine). Tests : `CoupleTopicTest` (+2) ; le test de
+  la revue dépend du jour (avant ou après le 20), le cas « après le 20 » a été vérifié à la main en local.
+
 ## 10/12/2026 — Couple : Le Salon réorganisé en 3 onglets — en local, pas encore déployé
 
 - `templates/couple/salon.html.twig` : remplacement de l'empilement de 7 blocs par 3 onglets accessibles (`role="tablist"` /

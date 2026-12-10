@@ -437,15 +437,19 @@
 {% endmacro %}
 
 {% set hasActiveGame = activeGames|default([]) is not empty %}
+{# À partir du 20, revue pas encore faite : le Salon s'ouvre sur la revue (10/12/2026) #}
+{% set defaultTab = reviewFirst ? 'revue' : 'soir' %}
+{# Un sujet « À aborder » en attente passe avant la question du soir (10/12/2026) #}
+{% set hasOpenTopics = couple_topics(couple).open is not empty %}
 <div class="cs-wrap cs-wrap--narrow"
      x-data="{
-         tab: 'soir',
+         tab: '{{ defaultTab }}',
          fromHash() {
              var h = (window.location.hash || '').replace('#', '');
              if (['ritual', 'theme', 'nous-lisons', 'rythme'].includes(h)) return 'rythme';
              if (h === 'revue') return 'revue';
              if (['a-aborder', 'question-du-soir', 'jeux', 'ce-soir', 'soir'].includes(h)) return 'soir';
-             return 'soir';
+             return '{{ defaultTab }}';
          },
          pick(next) {
              this.tab = next;
@@ -483,7 +487,11 @@
     </div>
 
     {# ══ ONGLET 1 : CE SOIR ENSEMBLE ══ #}
-    <div id="sl-panel-soir" role="tabpanel" x-show="tab === 'soir'">
+    <div id="sl-panel-soir" role="tabpanel" x-show="tab === 'soir'" {{ defaultTab != 'soir' ? 'x-cloak' }}>
+        {% if hasOpenTopics %}
+            {% include 'couple/_topics.html.twig' %}
+        {% endif %}
+
         {# ── Une question pour ce soir ──────────── #}
         <section class="sl-spark" id="question-du-soir"
                  x-data="{ idx: {{ questionIndex }}, items: {{ salonQuestions|json_encode|e('html_attr') }} }">
@@ -517,8 +525,10 @@
             </p>
         </section>
 
-        {# ── À aborder ensemble ── #}
-        {% include 'couple/_topics.html.twig' %}
+        {# ── À aborder ensemble (en tête quand un sujet attend) ── #}
+        {% if not hasOpenTopics %}
+            {% include 'couple/_topics.html.twig' %}
+        {% endif %}
     </div>
 
     {# ══ ONGLET 2 : NOTRE RYTHME ══ #}
@@ -653,7 +663,7 @@
     </div>
 
     {# ══ ONGLET 3 : REVUE DU MOIS ══ #}
-    <div id="sl-panel-revue" role="tabpanel" x-show="tab === 'revue'" x-cloak>
+    <div id="sl-panel-revue" role="tabpanel" x-show="tab === 'revue'" {{ defaultTab != 'revue' ? 'x-cloak' }}>
         {{ _self.review_section(month, review, lastReview, pastReviews, questions, token, reviewFirst) }}
     </div>
 </div>

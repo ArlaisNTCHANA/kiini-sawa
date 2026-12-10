@@ -66,6 +66,38 @@ class CoupleTopicTest extends WebTestCase
         $this->assertNull($this->em()->find(CoupleTopic::class, $topic->getId()));
     }
 
+    /** Onglets du Salon (10/12/2026) : un sujet en attente passe avant la question du soir ; sinon « À aborder » vient après. */
+    public function testOpenTopicComesFirstInTonightTab(): void
+    {
+        [, $a] = $this->activeCouple();
+        $this->client->loginUser($a);
+        $order = function (): array {
+            $html = $this->client->request('GET', '/couple/salon')->filter('#sl-panel-soir')->html();
+
+            return [strpos($html, 'id="a-aborder"'), strpos($html, 'id="question-du-soir"')];
+        };
+
+        [$topic, $question] = $order();
+        $this->assertGreaterThan($question, $topic, 'Sans sujet, « À aborder » reste après la question du soir');
+
+        $this->add('Nos vacances de Noël');
+        [$topic, $question] = $order();
+        $this->assertLessThan($question, $topic, 'Un sujet attend : il passe en tête');
+    }
+
+    /** À partir du 20, revue du mois pas encore faite : le Salon s'ouvre sur l'onglet de la revue. */
+    public function testSalonOpensOnTheReviewFromThe20th(): void
+    {
+        [, $a] = $this->activeCouple();
+        $this->client->loginUser($a);
+        $crawler = $this->client->request('GET', '/couple/salon');
+        $open = (int) date('j') >= 20 ? 'revue' : 'soir';
+        $closed = 'revue' === $open ? 'soir' : 'revue';
+        $this->assertNull($crawler->filter('#sl-panel-'.$open)->attr('x-cloak'), 'L\'onglet ouvert d\'office est visible dès le chargement');
+        $this->assertNotNull($crawler->filter('#sl-panel-'.$closed)->attr('x-cloak'));
+        $this->assertStringContainsString("tab: '".$open."'", $crawler->filter('.cs-wrap')->attr('x-data'));
+    }
+
     public function testAnotherCoupleCannotTouchTheList(): void
     {
         [, $a] = $this->activeCouple();
