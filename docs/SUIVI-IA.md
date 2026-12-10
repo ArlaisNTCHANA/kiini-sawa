@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Rendez-vous du jour : le rappel du matin ouvre /rapide, avec le verset du jour — pas encore déployé
+## 10/12/2026 — Rendez-vous du jour : le rappel du matin ouvre /rapide, avec le verset du jour — déployé
 
 Troisième idée d'Antigravity (« trois minutes matin et soir »), en version simple, sans nouvelle tâche planifiée :
 - Rappel du matin (`ReminderService::dailyRituals`, sur le téléphone seulement, comme avant) : le verset du jour en
