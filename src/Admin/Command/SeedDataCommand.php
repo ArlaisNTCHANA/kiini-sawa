@@ -775,8 +775,6 @@ class SeedDataCommand extends Command
         if (!$appConfig) {
             $appConfig = new AppConfig();
             $appConfig->setId('default');
-            $appConfig->setProMonthlyPrice(9.99);
-            $appConfig->setProYearlyPrice(79.99);
             $appConfig->setTrialDurationDays(14);
             $this->entityManager->persist($appConfig);
         }

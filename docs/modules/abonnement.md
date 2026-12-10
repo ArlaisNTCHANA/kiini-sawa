@@ -16,7 +16,11 @@ Offres Gratuit / PRO, essai, paiements manuels (virement, Mobile Money, espèces
 | Rapports PDF des tests, lectures croisées, « Mon profil KIINI SAWA » | — | ✓ |
 | Plans de Croissance, Développement, Transmission, Hygiène ; carte ; PDF ; revue du mois ; historique | — (chaque fonction peut être rendue gratuite) | ✓ |
 
-Prix par défaut : 9,99 € ou 6 500 FCFA par mois, 79,99 € ou 52 500 FCFA par an (alignement strict Euro / FCFA). Essai PRO de 14 jours à l'inscription.
+Prix (depuis le 10/12/2026) : un seul prix saisi dans Admin › Réglages, le mensuel PRO en FCFA (6 500 FCFA par défaut).
+L'annuel, le Duo, la place d'organisation et les packs de places se calculent avec des remises en pour cent réglées au
+même endroit ; l'euro se déduit de la parité fixe 1 € = 655,957 FCFA (`AppConfig::XAF_PER_EUR`). FCFA arrondis à la
+centaine, euros au centime. Par défaut : 6 500 FCFA (9,91 €) par mois, 52 500 FCFA (80,04 €) par an. Essai PRO de
+14 jours à l'inscription.
 
 ## Dans le code
 

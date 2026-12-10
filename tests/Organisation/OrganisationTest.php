@@ -26,7 +26,8 @@ class OrganisationTest extends WebTestCase
     {
         $this->client = static::createClient();
         $config = $this->em()->getRepository(AppConfig::class)->find('default');
-        $config->setBankTransferInstructions('IBAN FR76 0000')->setOrgSeatYearlyPriceEur(30)->setOrgSeatYearlyPriceXaf(20000);
+        $config->setBankTransferInstructions('IBAN FR76 0000')->setProMonthlyPriceXaf(6500)->setYearlyDiscountPct(32.7)->setOrgSeatDiscountPct(61.9)
+            ->setOrgPack25Pct(10)->setOrgPack50Pct(15)->setOrgPack100Pct(25)->setOrgPack250Pct(35); // une place : 20 000 FCFA
         $this->em()->flush();
     }
 
@@ -47,8 +48,8 @@ class OrganisationTest extends WebTestCase
 
     public function testPackPricesWithVolumeDiscount(): void
     {
-        $this->assertSame(300.0, $this->orgs()->packPrice(10, 'EUR'));
-        $this->assertSame(2250.0, $this->orgs()->packPrice(100, 'EUR'), '−25 % à partir de 100 places');
+        $this->assertSame(304.9, $this->orgs()->packPrice(10, 'EUR'), '200 000 FCFA à la parité fixe');
+        $this->assertSame(2286.74, $this->orgs()->packPrice(100, 'EUR'), '−25 % à partir de 100 places');
         $this->assertSame(1500000.0, $this->orgs()->packPrice(100, 'XAF'), '100 places × 20 000 FCFA − 25 %');
     }
 

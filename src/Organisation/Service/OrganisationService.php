@@ -2,6 +2,7 @@
 
 namespace App\Organisation\Service;
 
+use App\Admin\Entity\AppConfig;
 use App\Abonnement\Service\Entitlements;
 use App\Abonnement\Service\ReceiptNumberGenerator;
 use App\Abonnement\Service\SubscriptionManager;
@@ -25,7 +26,8 @@ use Doctrine\ORM\EntityManagerInterface;
 final class OrganisationService
 {
     /** Packs de places proposés => remise de volume. */
-    public const PACKS = [10 => 0.0, 25 => 0.10, 50 => 0.15, 100 => 0.25, 250 => 0.35];
+    /** Nombres de places proposés ; les remises se règlent dans l'administration (AppConfig::orgPackDiscounts). */
+    public const PACK_SIZES = [10, 25, 50, 100, 250];
 
     public function __construct(
         private readonly EntityManagerInterface $em,
@@ -182,27 +184,30 @@ final class OrganisationService
 
     // ── Places ─────────────────────────────────────────────────────────
 
+    /** Prix d'un pack : calculé en FCFA (arrondi à la centaine), l'euro s'en déduit par la parité fixe. */
     public function packPrice(int $seats, string $currency): float
     {
-        if (!isset(self::PACKS[$seats])) {
+        $c = $this->entitlements->config();
+        $discounts = $c->orgPackDiscounts();
+        if (!isset($discounts[$seats])) {
             throw new \InvalidArgumentException('Pack inconnu.');
         }
-        $c = $this->entitlements->config();
-        $unit = 'XAF' === $currency ? (float) $c->getOrgSeatYearlyPriceXaf() : $c->getOrgSeatYearlyPriceEur();
-        $total = $unit * $seats * (1 - self::PACKS[$seats]);
+        $xaf = AppConfig::roundXaf($c->getOrgSeatYearlyPriceXaf() * $seats * (1 - $discounts[$seats]));
 
-        return 'XAF' === $currency ? round($total, -2) : round($total, 2);
+        return 'XAF' === $currency ? (float) $xaf : AppConfig::toEur($xaf);
     }
 
     /** @return array<int, array{seats: int, discount: int, EUR: float, XAF: float}> */
     public function packs(): array
     {
+        $discounts = $this->entitlements->config()->orgPackDiscounts();
+
         return array_map(fn (int $seats) => [
             'seats' => $seats,
-            'discount' => (int) round(self::PACKS[$seats] * 100),
+            'discount' => (int) round($discounts[$seats] * 100),
             'EUR' => $this->packPrice($seats, 'EUR'),
             'XAF' => $this->packPrice($seats, 'XAF'),
-        ], array_keys(self::PACKS));
+        ], self::PACK_SIZES);
     }
 
     public function declareOrder(Organisation $org, User $by, int $seats, string $currency, string $method, string $reference): SeatOrder

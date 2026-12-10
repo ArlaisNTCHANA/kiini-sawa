@@ -42,8 +42,8 @@ class ConfigurationControllerTest extends WebTestCase
 
         $form = $crawler->selectButton('Enregistrer les modifications')->form();
         $form['app_config[defaultPurposeStatement]'] = 'Nouveau But de Dieu par défaut';
-        $form['app_config[proMonthlyPrice]'] = 19.99;
-        $form['app_config[proYearlyPrice]'] = 179.99;
+        $form['app_config[proMonthlyPriceXaf]'] = 10000;
+        $form['app_config[yearlyDiscountPct]'] = 20;
         $form['app_config[trialDurationDays]'] = 30;
 
         $client->submit($form);
@@ -56,8 +56,34 @@ class ConfigurationControllerTest extends WebTestCase
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $config = $em->getRepository(AppConfig::class)->find('default');
         $this->assertEquals('Nouveau But de Dieu par défaut', $config->getDefaultPurposeStatement());
-        $this->assertEquals(19.99, $config->getProMonthlyPrice());
-        $this->assertEquals(179.99, $config->getProYearlyPrice());
+        // Tarifs calculés (10/12/2026) : 12 × 10 000 − 20 % = 96 000 FCFA ; l'euro par la parité fixe
+        $this->assertSame(10000, $config->getProMonthlyPriceXaf());
+        $this->assertSame(96000, $config->getProYearlyPriceXaf());
+        $this->assertSame(15.24, $config->getProMonthlyPrice());
+        $this->assertSame(146.35, $config->getProYearlyPrice());
+        // La base de test n'est pas remise à zéro : on rend les prix d'origine aux autres tests
+        $config->setProMonthlyPriceXaf(6500)->setYearlyDiscountPct(32.7);
+        $em->flush();
         $this->assertEquals(30, $config->getTrialDurationDays());
+    }
+
+    /** Le tableau « Prix obtenus » suit les réglages ; une remise hors limites est refusée. */
+    public function testComputedPricesTableAndDiscountLimits(): void
+    {
+        $client = static::createClient();
+        $client->loginUser(static::getContainer()->get(UserRepository::class)->findOneByEmail('admin@kiinisawa.com'));
+        $crawler = $client->request('GET', '/admin/config');
+        $this->assertSelectorTextContains('#tarifs-calcules [data-ligne="annuel"]', '52 500 FCFA');
+        $this->assertSelectorTextContains('#tarifs-calcules [data-ligne="annuel"]', '80,04 €');
+        $this->assertSelectorTextContains('#tarifs-calcules [data-ligne="pack250"]', '3 250 000 FCFA');
+
+        $form = $crawler->selectButton('Enregistrer les modifications')->form();
+        $form['app_config[duoDiscountPct]'] = 95;
+        $client->submit($form);
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('body', '90');
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->clear();
+        $this->assertNotEquals(95.0, $em->getRepository(AppConfig::class)->find('default')->getDuoDiscountPct());
     }
 }

@@ -39,6 +39,28 @@ class ConfigurationController extends AbstractController
         return $this->render('admin/config/index.html.twig', [
             'config' => $config,
             'form' => $form->createView(),
+            'tarifs' => self::tarifs($config),
         ]);
+    }
+
+    /**
+     * Les prix calculés à partir des réglages (tableau « Prix obtenus »), dans l'ordre d'affichage.
+     *
+     * @return list<array{key: string, label: string, XAF: float, EUR: float}>
+     */
+    public static function tarifs(AppConfig $c): array
+    {
+        $rows = [
+            ['mensuel', 'PRO, au mois', $c->getProMonthlyPriceXaf()],
+            ['annuel', 'PRO, à l\'année', $c->getProYearlyPriceXaf()],
+            ['duo', 'Duo (couple), à l\'année', $c->getDuoYearlyPriceXaf()],
+            ['place', 'Une place d\'organisation, à l\'année', $c->getOrgSeatYearlyPriceXaf()],
+        ];
+        foreach ($c->orgPackDiscounts() as $seats => $discount) {
+            $rows[] = ['pack'.$seats, sprintf('Organisation, %d places', $seats),
+                AppConfig::roundXaf($c->getOrgSeatYearlyPriceXaf() * $seats * (1 - $discount))];
+        }
+
+        return array_map(fn (array $r) => ['key' => $r[0], 'label' => $r[1], 'XAF' => (float) $r[2], 'EUR' => AppConfig::toEur($r[2])], $rows);
     }
 }

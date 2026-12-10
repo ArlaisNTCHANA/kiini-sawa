@@ -210,8 +210,8 @@ class SiteTextsTest extends WebTestCase
         $this->assertNotNull($catalog->find('vitrine.s8.prix_orga'), 'La phrase est dans Admin › Textes du site');
 
         $config = static::getContainer()->get(\App\Abonnement\Service\Entitlements::class)->config();
-        $max = max(\App\Organisation\Service\OrganisationService::PACKS);
-        $eur = round($config->getOrgSeatYearlyPriceEur() * (1 - $max), 2);
+        $max = max($config->orgPackDiscounts());
+        $eur = round(static::getContainer()->get(\App\Organisation\Service\OrganisationService::class)->packPrice(250, 'EUR') / 250, 2);
         $client->request('GET', '/');
         $this->assertResponseIsSuccessful();
         $text = $client->getCrawler()->filter('body')->text();

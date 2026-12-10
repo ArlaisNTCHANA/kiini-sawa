@@ -17,20 +17,62 @@
 {% import _self as m %}
 {{ form_start(form) }}
 <div class="ks-stack" style="max-width: 860px;">
+    {# Tarifs (10/12/2026) : un prix saisi en FCFA, des remises en %, le reste calculé (même calcul qu'AppConfig) #}
     <section class="ks-card">
         <h2 class="ks-card__title"><i data-lucide="tag"></i> Prix et essai</h2>
+        <p class="ks-muted">Saisissez le prix mensuel en FCFA et les remises : tous les autres prix se calculent. Les FCFA sont arrondis à la centaine, les euros au centime. Ce qui a déjà été payé ne change pas.</p>
         <div class="ks-form-grid" style="margin-top: .9rem;">
-            {{ m.field(form.proMonthlyPrice) }}
-            {{ m.field(form.proYearlyPrice) }}
             {{ m.field(form.proMonthlyPriceXaf) }}
-            {{ m.field(form.proYearlyPriceXaf) }}
-            {{ m.field(form.duoYearlyPriceEur) }}
-            {{ m.field(form.duoYearlyPriceXaf) }}
-            {{ m.field(form.orgSeatYearlyPriceEur) }}
-            {{ m.field(form.orgSeatYearlyPriceXaf) }}
             {{ m.field(form.trialDurationDays) }}
+            {{ m.field(form.yearlyDiscountPct) }}
+            {{ m.field(form.duoDiscountPct) }}
+            {{ m.field(form.orgSeatDiscountPct) }}
         </div>
+        <h3 style="font-size: .95rem; margin: 1.1rem 0 .2rem;">Organisation : remise en plus selon le nombre de places</h3>
+        <div class="ks-form-grid">
+            {{ m.field(form.orgPack25Pct) }}
+            {{ m.field(form.orgPack50Pct) }}
+            {{ m.field(form.orgPack100Pct) }}
+            {{ m.field(form.orgPack250Pct) }}
+        </div>
+
+        <h3 style="font-size: .95rem; margin: 1.3rem 0 .5rem;">Prix obtenus</h3>
+        <div style="overflow-x: auto;">
+            <table class="ks-table" id="tarifs-calcules" style="width: 100%; font-size: .92rem;">
+                <thead><tr><th style="text-align: left;">Formule</th><th style="text-align: right;">FCFA</th><th style="text-align: right;">Euros</th></tr></thead>
+                <tbody>
+                    {% for row in tarifs %}
+                        <tr data-ligne="{{ row.key }}"><td>{{ row.label }}</td><td style="text-align: right;" data-xaf>{{ row.XAF|money('XAF') }}</td><td style="text-align: right;" data-eur>{{ row.EUR|money('EUR') }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="ks-help" style="margin-top: .4rem;">Le tableau suit vos saisies ; les prix ne changent sur le site qu'à l'enregistrement.</p>
     </section>
+    <script>
+        (() => {
+            const RATE = {{ constant('App\\Admin\\Entity\\AppConfig::XAF_PER_EUR') }};
+            const val = (k) => parseFloat(String(document.querySelector('[data-tarif="' + k + '"]')?.value || '0').replace(',', '.')) || 0;
+            const r100 = (x) => Math.round(x / 100) * 100;
+            const fx = (n) => n.toLocaleString('fr-FR', {maximumFractionDigits: 0}).replace(/\u202f|\u00a0/g, ' ') + ' FCFA';
+            const fe = (n) => n.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}).replace(/\u202f|\u00a0/g, ' ') + ' €';
+            const update = () => {
+                const mensuel = Math.round(val('mensuel'));
+                const annuel = r100(12 * mensuel * (1 - val('annuel') / 100));
+                const place = r100(annuel * (1 - val('place') / 100));
+                const rows = {mensuel, annuel, duo: r100(2 * annuel * (1 - val('duo') / 100))};
+                [[10, 0], [25, val('p25')], [50, val('p50')], [100, val('p100')], [250, val('p250')]].forEach(([n, p]) => { rows['pack' + n] = r100(place * n * (1 - p / 100)); });
+                rows.place = place;
+                Object.entries(rows).forEach(([k, xaf]) => {
+                    const tr = document.querySelector('#tarifs-calcules [data-ligne="' + k + '"]');
+                    if (!tr) return;
+                    tr.querySelector('[data-xaf]').textContent = fx(xaf);
+                    tr.querySelector('[data-eur]').textContent = fe(Math.round(xaf / RATE * 100) / 100);
+                });
+            };
+            document.querySelectorAll('[data-tarif]').forEach((el) => el.addEventListener('input', update));
+        })();
+    </script>
 
     <section class="ks-card">
         <h2 class="ks-card__title"><i data-lucide="wallet"></i> Paiements manuels</h2>

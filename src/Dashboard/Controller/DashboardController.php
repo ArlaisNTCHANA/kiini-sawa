@@ -2,6 +2,7 @@
 
 namespace App\Dashboard\Controller;
 
+use App\Admin\Entity\AppConfig;
 use App\Rituels\Entity\Habit;
 use App\Compte\Entity\User;
 use App\Dashboard\Service\DashboardData;
@@ -14,7 +15,7 @@ class DashboardController extends AbstractController
 {
     /** Page d'accueil publique (présentation et prix) ; un utilisateur connecté va à son tableau de bord. */
     #[Route('/', name: 'app_home', methods: ['GET'])]
-    public function home(\App\Abonnement\Service\SubscriptionManager $prices, \App\Abonnement\Service\Entitlements $entitlements, \App\Abonnement\Service\CurrencyResolver $currencies, \Symfony\Component\HttpFoundation\Request $request, \App\Media\Service\FunnelReport $funnel): Response
+    public function home(\App\Abonnement\Service\SubscriptionManager $prices, \App\Abonnement\Service\Entitlements $entitlements, \App\Abonnement\Service\CurrencyResolver $currencies, \Symfony\Component\HttpFoundation\Request $request, \App\Media\Service\FunnelReport $funnel, \App\Organisation\Service\OrganisationService $orgs): Response
     {
         // Un administrateur peut voir la vitrine (?vitrine=1) pour relire ses textes sans se déconnecter
         $adminViewing = $this->isGranted('ROLE_ADMIN') && $request->query->has('vitrine');
@@ -34,11 +35,10 @@ class DashboardController extends AbstractController
             ],
             'trialDays' => $entitlements->config()->getTrialDurationDays(),
             'freeHabits' => $entitlements->config()->getMaxHabitsFree(),
-            // Prix d'une place au plus grand pack (remise maximale)
-            'orgSeatEur' => round($entitlements->config()->getOrgSeatYearlyPriceEur() * (1 - max(\App\Organisation\Service\OrganisationService::PACKS)), 2),
-            'orgSeatXaf' => round($entitlements->config()->getOrgSeatYearlyPriceXaf() * (1 - max(\App\Organisation\Service\OrganisationService::PACKS)), -2),
-            // Remise maximale des packs, en pour cent (10/12/2026 : n'est plus écrite en dur dans la vitrine)
-            'orgMaxDiscount' => (int) round(100 * max(\App\Organisation\Service\OrganisationService::PACKS)),
+            // Prix d'une place au plus grand pack (remise maximale), calculé comme dans l'offre Organisation
+            'orgSeatEur' => round($orgs->packPrice(250, 'EUR') / 250, 2),
+            'orgSeatXaf' => AppConfig::roundXaf($orgs->packPrice(250, 'XAF') / 250),
+            'orgMaxDiscount' => (int) round(100 * max($entitlements->config()->orgPackDiscounts())),
         ]);
     }
 

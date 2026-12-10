@@ -12,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints as Assert;
 
 class AppConfigType extends AbstractType
 {
@@ -24,27 +25,20 @@ class AppConfigType extends AbstractType
                 'required' => true,
                 'attr' => ['rows' => 4, 'placeholder' => 'En attendant de discerner...'],
             ])
-            ->add('proMonthlyPrice', NumberType::class, [
-                'label' => 'Prix mensuel PRO (€)',
-                'scale' => 2,
-                'required' => true,
-            ])
-            ->add('proYearlyPrice', NumberType::class, [
-                'label' => 'Prix annuel PRO (€)',
-                'scale' => 2,
-                'required' => true,
-            ])
             ->add('trialDurationDays', IntegerType::class, [
                 'label' => 'Durée de la période d\'essai (jours)',
                 'help' => 'Essai PRO offert à l\'inscription. 0 pour désactiver.',
                 'required' => true,
             ])
-            ->add('proMonthlyPriceXaf', IntegerType::class, ['label' => 'Prix mensuel PRO (FCFA)', 'required' => true])
-            ->add('proYearlyPriceXaf', IntegerType::class, ['label' => 'Prix annuel PRO (FCFA)', 'required' => true])
-            ->add('duoYearlyPriceEur', NumberType::class, ['label' => 'Duo (couple) : prix annuel (€)', 'scale' => 2, 'required' => true])
-            ->add('duoYearlyPriceXaf', IntegerType::class, ['label' => 'Duo (couple) : prix annuel (FCFA)', 'required' => true])
-            ->add('orgSeatYearlyPriceEur', NumberType::class, ['label' => 'Organisation : prix annuel d\'une place (€)', 'scale' => 2, 'required' => true])
-            ->add('orgSeatYearlyPriceXaf', IntegerType::class, ['label' => 'Organisation : prix annuel d\'une place (FCFA)', 'required' => true])
+            // Tarifs (10/12/2026) : un seul prix saisi, en FCFA ; le reste se calcule (remises en %, parité fixe avec l'euro)
+            ->add('proMonthlyPriceXaf', IntegerType::class, ['label' => 'Prix mensuel PRO (FCFA)', 'help' => 'Le seul prix à saisir. L\'euro se déduit de la parité fixe : 1 € = 655,957 FCFA.', 'required' => true, 'constraints' => [new Assert\Range(min: 100, max: 1000000)], 'attr' => ['data-tarif' => 'mensuel']])
+            ->add('yearlyDiscountPct', NumberType::class, ['label' => 'Remise de l\'abonnement annuel (%)', 'help' => 'Par rapport à 12 mois payés au mois.', 'scale' => 1, 'required' => true, 'constraints' => [new Assert\Range(min: 0, max: 90)], 'attr' => ['data-tarif' => 'annuel']])
+            ->add('duoDiscountPct', NumberType::class, ['label' => 'Remise du Duo (%)', 'help' => 'Par rapport à deux abonnements annuels.', 'scale' => 1, 'required' => true, 'constraints' => [new Assert\Range(min: 0, max: 90)], 'attr' => ['data-tarif' => 'duo']])
+            ->add('orgSeatDiscountPct', NumberType::class, ['label' => 'Remise d\'une place d\'organisation (%)', 'help' => 'Par rapport à l\'abonnement annuel. S\'applique à toutes les places.', 'scale' => 1, 'required' => true, 'constraints' => [new Assert\Range(min: 0, max: 90)], 'attr' => ['data-tarif' => 'place']])
+            ->add('orgPack25Pct', NumberType::class, ['label' => 'Organisation, 25 places : remise en plus (%)', 'help' => 'Ajoutée à la remise d\'une place. 10 places : aucune remise en plus.', 'scale' => 1, 'required' => true, 'constraints' => [new Assert\Range(min: 0, max: 90)], 'attr' => ['data-tarif' => 'p25']])
+            ->add('orgPack50Pct', NumberType::class, ['label' => 'Organisation, 50 places : remise en plus (%)', 'help' => '', 'scale' => 1, 'required' => true, 'constraints' => [new Assert\Range(min: 0, max: 90)], 'attr' => ['data-tarif' => 'p50']])
+            ->add('orgPack100Pct', NumberType::class, ['label' => 'Organisation, 100 places : remise en plus (%)', 'help' => '', 'scale' => 1, 'required' => true, 'constraints' => [new Assert\Range(min: 0, max: 90)], 'attr' => ['data-tarif' => 'p100']])
+            ->add('orgPack250Pct', NumberType::class, ['label' => 'Organisation, 250 places : remise en plus (%)', 'help' => '', 'scale' => 1, 'required' => true, 'constraints' => [new Assert\Range(min: 0, max: 90)], 'attr' => ['data-tarif' => 'p250']])
             ->add('maxHabitsFree', IntegerType::class, ['label' => 'Rituels maximum en gratuit', 'required' => true])
             ->add('maxConnectionsFree', IntegerType::class, ['label' => 'Partenaires maximum en gratuit', 'required' => true])
             ->add('bankTransferInstructions', TextareaType::class, [

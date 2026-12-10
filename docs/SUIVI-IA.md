@@ -27,6 +27,26 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Tarifs : un prix mensuel en FCFA, des remises en pour cent — pas encore déployé
+
+Demande du fondateur : un seul prix saisi (le mensuel PRO), tout le reste calculé ; parité fixe, donc pas de prix
+euros saisis à part.
+- **`AppConfig`** : il reste `proMonthlyPriceXaf` (le seul prix saisi) et des remises en % : annuel (par rapport à
+  12 mois), Duo (par rapport à deux annuels), place d'organisation (par rapport à l'annuel), et remise en plus par
+  pack de 25, 50, 100 et 250 places (10 places : aucune). Les anciens prix (euros, annuel, Duo, place) ne sont plus
+  enregistrés : ils se calculent (`getProYearlyPriceXaf()`, `getDuoYearlyPriceXaf()`, `getOrgSeatYearlyPriceXaf()`,
+  et les mêmes en euros par `toEur()`). FCFA arrondis à la centaine, euros au centime, 1 € = 655,957 FCFA
+  (`AppConfig::XAF_PER_EUR`). `OrganisationService::PACKS` devient `PACK_SIZES` + `AppConfig::orgPackDiscounts()`.
+- **Migration `Version20261210052531`** : calcule les remises de départ à partir des prix FCFA déjà réglés (une
+  décimale), pour que les prix FCFA restent les mêmes ; les prix en euros suivent la parité (ex. 52 500 FCFA =
+  80,04 € au lieu de 79,99 €). À regarder une fois en ligne : Admin › Réglages, tableau « Prix obtenus ».
+- **Admin › Réglages** : champs du prix et des remises (0 à 90 %), tableau « Prix obtenus » qui suit la saisie
+  (même calcul en JavaScript) ; `ConfigurationController::tarifs()`.
+- Ce qui a déjà été payé (montants des transactions et reçus) ne change pas.
+- Vitrine : phrase de l'offre Organisation modifiable (`vitrine.s8.prix_orga`), remise maximale calculée.
+- Tests : `ConfigurationControllerTest` (calcul, tableau, remise hors limites), `OrganisationTest`,
+  `SubscriptionTest`, `SiteTextsTest` mis à jour.
+
 ## 10/12/2026 — Partenaires, lot D : « Mes lectures » par Partenaire de Redevabilité — déployé
 
 - **Interrupteur par partenaire, éteint au départ** : `PartnerFollowPage.showReadings` (+ `readingsSharedAt`,

@@ -14,12 +14,6 @@ class AppConfig
     #[ORM\Column(length: 50)]
     private string $id = 'default';
 
-    #[ORM\Column]
-    private float $proMonthlyPrice = 9.99;
-
-    #[ORM\Column]
-    private float $proYearlyPrice = 79.99;
-
     #[ORM\Column(options: ['default' => 14])]
     private int $trialDurationDays = 14;
 
@@ -122,29 +116,43 @@ class AppConfig
     private bool $enableMethodFree = false;
 
     // ── Offres et paiements (phase 5) ──────────────────────────────
-    /** Prix en francs CFA (XAF), pour l'Afrique francophone (parité stricte avec l'euro). */
+    /**
+     * Tarifs (10/12/2026) : un seul prix saisi, le mensuel PRO en francs CFA ; tout le reste se calcule avec des
+     * remises en pour cent, et l'euro se déduit de la parité fixe (1 € = 655,957 FCFA). FCFA arrondis à la centaine,
+     * euros au centime.
+     */
+    public const XAF_PER_EUR = 655.957;
+
     #[ORM\Column(options: ['default' => 6500])]
     private int $proMonthlyPriceXaf = 6500;
 
-    #[ORM\Column(options: ['default' => 52500])]
-    private int $proYearlyPriceXaf = 52500;
+    /** Remise de l'abonnement annuel, par rapport à 12 mois payés au mois (en %). */
+    #[ORM\Column(options: ['default' => 32.7])]
+    private float $yearlyDiscountPct = 32.7;
+
+    /** Remise du Duo, par rapport à deux abonnements annuels (en %). */
+    #[ORM\Column(options: ['default' => 25.2])]
+    private float $duoDiscountPct = 25.2;
+
+    /** Remise de base d'une place d'organisation, par rapport à l'abonnement annuel (en %). */
+    #[ORM\Column(options: ['default' => 61.9])]
+    private float $orgSeatDiscountPct = 61.9;
+
+    /** Remises supplémentaires selon le nombre de places (10 places : aucune). */
+    #[ORM\Column(options: ['default' => 10])]
+    private float $orgPack25Pct = 10;
+
+    #[ORM\Column(options: ['default' => 15])]
+    private float $orgPack50Pct = 15;
+
+    #[ORM\Column(options: ['default' => 25])]
+    private float $orgPack100Pct = 25;
+
+    #[ORM\Column(options: ['default' => 35])]
+    private float $orgPack250Pct = 35;
 
     #[ORM\Column(options: ['default' => false])]
     private bool $enableDevelopmentFree = false;
-
-    /** Abonnement Duo (couple) : un paiement annuel pour les deux conjoints. */
-    #[ORM\Column(options: ['default' => 119.99])]
-    private float $duoYearlyPriceEur = 119.99;
-
-    #[ORM\Column(options: ['default' => 78500])]
-    private int $duoYearlyPriceXaf = 78500;
-
-    /** Prix annuel d'une place dans l'offre Organisation (avant remise de volume). */
-    #[ORM\Column(options: ['default' => 30])]
-    private float $orgSeatYearlyPriceEur = 30;
-
-    #[ORM\Column(options: ['default' => 20000])]
-    private int $orgSeatYearlyPriceXaf = 20000;
 
     /** Coordonnées et consignes affichées au client pour un virement (IBAN, RIB, libellé à indiquer…). */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -198,30 +206,6 @@ class AppConfig
     public function setId(string $id): static
     {
         $this->id = $id;
-
-        return $this;
-    }
-
-    public function getProMonthlyPrice(): float
-    {
-        return $this->proMonthlyPrice;
-    }
-
-    public function setProMonthlyPrice(float $proMonthlyPrice): static
-    {
-        $this->proMonthlyPrice = $proMonthlyPrice;
-
-        return $this;
-    }
-
-    public function getProYearlyPrice(): float
-    {
-        return $this->proYearlyPrice;
-    }
-
-    public function setProYearlyPrice(float $proYearlyPrice): static
-    {
-        $this->proYearlyPrice = $proYearlyPrice;
 
         return $this;
     }
@@ -688,8 +672,6 @@ class AppConfig
 
     public function getProMonthlyPriceXaf(): int { return $this->proMonthlyPriceXaf; }
     public function setProMonthlyPriceXaf(int $v): static { $this->proMonthlyPriceXaf = $v; return $this; }
-    public function getProYearlyPriceXaf(): int { return $this->proYearlyPriceXaf; }
-    public function setProYearlyPriceXaf(int $v): static { $this->proYearlyPriceXaf = $v; return $this; }
     public function isEnableDevelopmentFree(): bool { return $this->enableDevelopmentFree; }
     public function setEnableDevelopmentFree(bool $v): static { $this->enableDevelopmentFree = $v; return $this; }
     public function getBankTransferInstructions(): ?string { return $this->bankTransferInstructions; }
@@ -698,12 +680,59 @@ class AppConfig
     public function setMobileMoneyInstructions(?string $v): static { $this->mobileMoneyInstructions = $v; return $this; }
     public function getPaymentNotificationEmail(): ?string { return $this->paymentNotificationEmail; }
     public function setPaymentNotificationEmail(?string $v): static { $this->paymentNotificationEmail = $v; return $this; }
-    public function getOrgSeatYearlyPriceEur(): float { return $this->orgSeatYearlyPriceEur; }
-    public function setOrgSeatYearlyPriceEur(float $v): static { $this->orgSeatYearlyPriceEur = $v; return $this; }
-    public function getOrgSeatYearlyPriceXaf(): int { return $this->orgSeatYearlyPriceXaf; }
-    public function setOrgSeatYearlyPriceXaf(int $v): static { $this->orgSeatYearlyPriceXaf = $v; return $this; }
-    public function getDuoYearlyPriceEur(): float { return $this->duoYearlyPriceEur; }
-    public function setDuoYearlyPriceEur(float $v): static { $this->duoYearlyPriceEur = $v; return $this; }
-    public function getDuoYearlyPriceXaf(): int { return $this->duoYearlyPriceXaf; }
-    public function setDuoYearlyPriceXaf(int $v): static { $this->duoYearlyPriceXaf = $v; return $this; }
+
+    // ── Tarifs calculés (10/12/2026) ─────────────────────────────────
+    public function getYearlyDiscountPct(): float { return $this->yearlyDiscountPct; }
+    public function setYearlyDiscountPct(float $v): static { $this->yearlyDiscountPct = $v; return $this; }
+    public function getDuoDiscountPct(): float { return $this->duoDiscountPct; }
+    public function setDuoDiscountPct(float $v): static { $this->duoDiscountPct = $v; return $this; }
+    public function getOrgSeatDiscountPct(): float { return $this->orgSeatDiscountPct; }
+    public function setOrgSeatDiscountPct(float $v): static { $this->orgSeatDiscountPct = $v; return $this; }
+    public function getOrgPack25Pct(): float { return $this->orgPack25Pct; }
+    public function setOrgPack25Pct(float $v): static { $this->orgPack25Pct = $v; return $this; }
+    public function getOrgPack50Pct(): float { return $this->orgPack50Pct; }
+    public function setOrgPack50Pct(float $v): static { $this->orgPack50Pct = $v; return $this; }
+    public function getOrgPack100Pct(): float { return $this->orgPack100Pct; }
+    public function setOrgPack100Pct(float $v): static { $this->orgPack100Pct = $v; return $this; }
+    public function getOrgPack250Pct(): float { return $this->orgPack250Pct; }
+    public function setOrgPack250Pct(float $v): static { $this->orgPack250Pct = $v; return $this; }
+
+    /** Remise selon le nombre de places (fraction, 0.35 pour 35 %), par pack proposé. @return array<int, float> */
+    public function orgPackDiscounts(): array
+    {
+        return [10 => 0.0, 25 => $this->orgPack25Pct / 100, 50 => $this->orgPack50Pct / 100, 100 => $this->orgPack100Pct / 100, 250 => $this->orgPack250Pct / 100];
+    }
+
+    /** Arrondi des francs CFA, à la centaine. */
+    public static function roundXaf(float $xaf): int
+    {
+        return (int) round($xaf, -2);
+    }
+
+    /** Conversion d'un montant en FCFA en euros (parité fixe), au centime. */
+    public static function toEur(float $xaf): float
+    {
+        return round($xaf / self::XAF_PER_EUR, 2);
+    }
+
+    public function getProYearlyPriceXaf(): int
+    {
+        return self::roundXaf(12 * $this->proMonthlyPriceXaf * (1 - $this->yearlyDiscountPct / 100));
+    }
+
+    public function getDuoYearlyPriceXaf(): int
+    {
+        return self::roundXaf(2 * $this->getProYearlyPriceXaf() * (1 - $this->duoDiscountPct / 100));
+    }
+
+    /** Prix annuel d'une place d'organisation, avant la remise selon le nombre de places. */
+    public function getOrgSeatYearlyPriceXaf(): int
+    {
+        return self::roundXaf($this->getProYearlyPriceXaf() * (1 - $this->orgSeatDiscountPct / 100));
+    }
+
+    public function getProMonthlyPrice(): float { return self::toEur($this->proMonthlyPriceXaf); }
+    public function getProYearlyPrice(): float { return self::toEur($this->getProYearlyPriceXaf()); }
+    public function getDuoYearlyPriceEur(): float { return self::toEur($this->getDuoYearlyPriceXaf()); }
+    public function getOrgSeatYearlyPriceEur(): float { return self::toEur($this->getOrgSeatYearlyPriceXaf()); }
 }

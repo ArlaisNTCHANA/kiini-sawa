@@ -331,7 +331,7 @@ class SubscriptionTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Bâtissez la vie pour laquelle Dieu vous a créé');
         $this->assertStringContainsString('52 500 FCFA', $this->client->getResponse()->getContent());
-        $this->assertStringContainsString('79,99 €', $this->client->getResponse()->getContent());
+        $this->assertStringContainsString('80,04 €', $this->client->getResponse()->getContent(), '52 500 FCFA à la parité fixe');
         // Vitrine : couverture du livre sans le nom de l'auteur, schémas, plus d'émojis, promesse exacte sur le livre
         $html = $this->client->getResponse()->getContent();
         $this->assertStringContainsString('images/livre/couverture', $html);
