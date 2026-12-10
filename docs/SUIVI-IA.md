@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Audit d'Antigravity : tri, tâches en retard au retour, garde-fou |raw — pas encore déployé
+## 10/12/2026 — Audit d'Antigravity : tri, tâches en retard au retour, garde-fou |raw — déployé
 
 Audit d'Antigravity relu (10/12, 11 h 55) ; le fondateur m'a laissé juger. Constats vérifiés :
 - « Pas de protection CSRF/Origin sur les /api/* en session » : **faux**. `Shared/Security/SameOriginRequestSubscriber`
