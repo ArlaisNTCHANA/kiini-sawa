@@ -27,6 +27,22 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Mes livres : corrections de la refonte de l'ajout (Antigravity) — pas encore déployé
+
+Relecture de 293a879 et d078dec (3 onglets, BnF, aperçu en direct du scan, « Vérifier ces livres »), déjà en ligne :
+- **Plus de livre perdu en silence** (`isbn_scanner_controller.js`, `kept()` / `prepareSubmit()`) : l'envoi garde tout
+  sauf ce qui est décoché et ce qui est déjà dans la bibliothèque. Les numéros non trouvés ou pas encore vérifiés
+  partent aussi : le serveur les signale (« à ajouter à la main ») ou les garde pour plus tard. Avant, ils étaient
+  retirés, et tout décocher envoyait toute la liste ; maintenant rien n'est envoyé.
+- **Limite de recherches** : un numéro déjà connu ici (`BookLookup::isKnown`, fiche gardée ou absence récente) ne compte
+  plus, à l'aperçu comme à l'ajout. Avant, une pile de 20 livres comptait 40 recherches sur 60 par heure.
+- **BnF** de nouveau appelée seulement si Open Library trouve moins de 4 livres (jusqu'à 8 s d'attente, anciennes
+  éditions sans ISBN).
+- **Textes** de la page et du script passés par `t()` (codes `livres.ajout.*`, `livres.scan.*` ; ceux du script via
+  `data-isbn-scanner-labels-value`). Un seul bouton principal par onglet (« Scanner avec la caméra » en secondaire).
+- Tests : `BulkAddTest` (limite non recomptée, BnF en complément) ; `BookApiMock::$bnfRequests`. Vérifié à l'écran :
+  tout décocher bloque l'envoi, un seul coché n'envoie que lui.
+
 ## 10/12/2026 — Couple et organisation : pas de compte gratuit rattaché, 15 jours de grâce ; trois corrections du Sanctuaire — déployé
 
 Décision du fondateur : un abonné gratuit ne peut être rattaché ni à un couple, ni à une organisation ; quand

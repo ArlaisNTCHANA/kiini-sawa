@@ -14,7 +14,40 @@ export default class extends Controller {
     static values = {
         mode: { type: String, default: 'bulk' },
         previewUrl: { type: String, default: '' },
+        // Textes modifiables dans Admin › Textes du site, passés par la page (t()) ; {n}, {isbn}… remplacés ici
+        labels: { type: Object, default: {} },
     };
+
+    static defaults = {
+        refusee: 'La caméra est refusée. Autorisez-la dans les réglages du navigateur, ou tapez le numéro ISBN.',
+        panne: 'La caméra ne démarre pas. Tapez le numéro ISBN à la main.',
+        viser: 'Placez le code-barres au dos du livre dans le cadre.',
+        torche_on: 'Allumer la torche',
+        torche_off: 'Éteindre la torche',
+        lu_seul: 'Code lu : {isbn}. Recherche en cours…',
+        deja_pile: '{isbn} est déjà dans la pile.',
+        lu_pile: 'Code lu ({isbn}). Recherche du titre… Livre suivant !',
+        rien: 'Tapez, collez ou scannez au moins un numéro ISBN.',
+        verif: 'Vérification de {n} numéro(s) en cours…',
+        verif_fin: 'Vérification terminée : {ok} prêt(s) à ajouter, {absent} non trouvé(s).',
+        cocher: 'Ajouter {titre}',
+        recherche: 'Recherche en cours…',
+        deja: 'Déjà dans votre bibliothèque',
+        ouvrir: 'Ouvrir',
+        trouve: 'Trouvé',
+        limite: 'Pas encore vérifié (limite de recherches de l\'heure) : il sera ajouté plus tard',
+        absent: 'Non trouvé dans Open Library, la BnF ni Google Books : à saisir à la main',
+        a_la_main: 'Saisir à la main',
+        retirer: 'Retirer {isbn}',
+        bouton: 'Confirmer et ajouter',
+        bouton_un: 'Confirmer et ajouter ce livre',
+        bouton_n: 'Confirmer et ajouter ces {n} livres',
+    };
+
+    l(key, vars = {}) {
+        const text = this.labelsValue[key] || this.constructor.defaults[key] || key;
+        return text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+    }
 
     connect() {
         this.supported = !!navigator.mediaDevices?.getUserMedia;
@@ -48,9 +81,7 @@ export default class extends Controller {
                 audio: false,
             });
         } catch (e) {
-            this.say(e && e.name === 'NotAllowedError'
-                ? 'La caméra est refusée. Autorisez-la dans les réglages du navigateur, ou tapez le numéro ISBN.'
-                : 'La caméra ne démarre pas. Tapez le numéro ISBN à la main.');
+            this.say(this.l(e && e.name === 'NotAllowedError' ? 'refusee' : 'panne'));
             if (this.hasCameraTarget) this.cameraTarget.hidden = false;
             return;
         }
@@ -59,7 +90,7 @@ export default class extends Controller {
         if (this.hasStartTarget) this.startTarget.hidden = true;
         this.updateTorchButton();
         await this.videoTarget.play().catch(() => {});
-        this.say('Placez le code-barres au dos du livre dans le cadre.');
+        this.say(this.l('viser'));
         this.timer = setInterval(() => this.scan(), 260);
     }
 
@@ -92,7 +123,7 @@ export default class extends Controller {
             await track.applyConstraints({ advanced: [{ torch: this.torchOn }] });
             if (this.hasTorchTarget) {
                 this.torchTarget.setAttribute('aria-pressed', this.torchOn ? 'true' : 'false');
-                this.torchTarget.textContent = this.torchOn ? 'Éteindre la torche' : 'Allumer la torche';
+                this.torchTarget.textContent = this.l(this.torchOn ? 'torche_off' : 'torche_on');
             }
         } catch (e) {
             this.torchOn = false;
@@ -158,7 +189,7 @@ export default class extends Controller {
         this.feedback();
 
         if (this.modeValue === 'single') {
-            this.say(`Code lu : ${isbn}. Recherche en cours…`);
+            this.say(this.l('lu_seul', { isbn }));
             this.stop();
             if (this.hasQueryTarget) {
                 this.queryTarget.value = isbn;
@@ -172,12 +203,12 @@ export default class extends Controller {
         }
 
         if (this.numbers().includes(isbn)) {
-            this.say(`${isbn} est déjà dans la pile.`);
+            this.say(this.l('deja_pile', { isbn }));
             return;
         }
         const text = this.listTarget.value.trim();
         this.listTarget.value = (text ? text + '\n' : '') + isbn;
-        this.say(`Code lu (${isbn}). Recherche du titre… Livre suivant !`);
+        this.say(this.l('lu_pile', { isbn }));
         this.refresh();
         this.fetchPreview(isbn);
     }
@@ -186,28 +217,37 @@ export default class extends Controller {
     async verify() {
         const list = this.numbers();
         if (list.length === 0) {
-            this.say('Tapez, collez ou scannez au moins un numéro ISBN.');
+            this.say(this.l('rien'));
             return;
         }
-        this.say(`Vérification de ${list.length} numéro${list.length > 1 ? 's' : ''} en cours…`);
+        this.say(this.l('verif', { n: list.length }));
         await Promise.all(list.map((isbn) => this.fetchPreview(isbn)));
         const found = list.filter((i) => this.previews.get(i)?.found && !this.previews.get(i)?.duplicate).length;
         const missing = list.filter((i) => this.previews.get(i) && !this.previews.get(i).found).length;
-        this.say(`Vérification terminée : ${found} prêt${found > 1 ? 's' : ''} à ajouter${missing ? `, ${missing} non trouvé${missing > 1 ? 's' : ''}` : ''}.`);
+        this.say(this.l('verif_fin', { ok: found, absent: missing }));
         this.refresh();
     }
 
-    /** Filtre la zone de texte au moment de la soumission pour n'envoyer que les livres cochés. */
-    prepareSubmit() {
-        if (!this.hasListTarget || this.previews.size === 0) return;
-        const kept = this.numbers().filter((isbn) => {
-            if (this.unchecked.has(isbn)) return false;
-            const p = this.previews.get(isbn);
-            return !p || (p.found && !p.duplicate);
-        });
-        if (kept.length > 0) {
-            this.listTarget.value = kept.join('\n');
+    /**
+     * Livre envoyé à l'ajout : tout sauf ce que la personne a décoché et ce qui est déjà dans sa bibliothèque.
+     * Les numéros non trouvés ou pas encore vérifiés partent aussi : le serveur les signale (« à ajouter à la main »)
+     * ou les garde pour plus tard ; rien ne disparaît en silence (correction du 10/12/2026).
+     */
+    kept(isbn) {
+        if (this.unchecked.has(isbn)) return false;
+        return !this.previews.get(isbn)?.duplicate;
+    }
+
+    /** Au moment de l'envoi, la zone de texte ne garde que les livres retenus ; si aucun, rien n'est envoyé. */
+    prepareSubmit(event) {
+        if (!this.hasListTarget) return;
+        const kept = this.numbers().filter((isbn) => this.kept(isbn));
+        if (kept.length === 0) {
+            event?.preventDefault();
+            this.refresh();
+            return;
         }
+        this.listTarget.value = kept.join('\n');
     }
 
     async fetchPreview(isbn) {
@@ -260,12 +300,12 @@ export default class extends Controller {
             const card = document.createElement('div');
             card.className = 'lv-scan-card';
 
-            // Case à cocher pour les livres trouvés et prêts à ajouter
-            if (p && !p.loading && p.found && !p.duplicate) {
+            // Case à cocher pour tout livre qui partira à l'ajout (trouvé, non trouvé ou pas encore vérifié)
+            if (p && !p.loading && !p.duplicate) {
                 const cb = document.createElement('input');
                 cb.type = 'checkbox';
                 cb.checked = !this.unchecked.has(isbn);
-                cb.setAttribute('aria-label', `Ajouter ${p.title}`);
+                cb.setAttribute('aria-label', this.l('cocher', { titre: p.title || isbn }));
                 cb.style.accentColor = 'var(--primary)';
                 cb.addEventListener('change', () => {
                     cb.checked ? this.unchecked.delete(isbn) : this.unchecked.add(isbn);
@@ -296,35 +336,35 @@ export default class extends Controller {
 
             if (!p || p.loading) {
                 title.textContent = isbn;
-                meta.textContent = 'Recherche en cours…';
+                meta.textContent = this.l('recherche');
             } else if (p.duplicate) {
                 title.textContent = p.title || isbn;
-                meta.textContent = 'Déjà dans votre bibliothèque';
+                meta.textContent = this.l('deja');
                 meta.classList.add('is-muted');
                 if (p.bookUrl) {
                     const a = document.createElement('a');
                     a.href = p.bookUrl;
-                    a.textContent = ' · Ouvrir';
+                    a.textContent = ' · ' + this.l('ouvrir');
                     a.style.marginLeft = '.25rem';
                     meta.appendChild(a);
                 }
             } else if (p.found) {
                 title.textContent = p.title;
                 const info = [p.author, p.publisher, p.year, p.pages ? `${p.pages} p.` : null].filter(Boolean).join(' · ');
-                meta.textContent = info ? `Trouvé · ${info}` : `Trouvé · ${isbn}`;
+                meta.textContent = `${this.l('trouve')} · ${info || isbn}`;
                 meta.classList.add('is-muted');
             } else if (p.limited) {
                 title.textContent = isbn;
-                meta.textContent = 'Limite de recherches atteinte pour cette heure';
+                meta.textContent = this.l('limite');
                 meta.classList.add('is-warn');
             } else {
                 title.textContent = isbn;
-                meta.textContent = 'Non trouvé dans Open Library, la BnF ni Google Books · ';
+                meta.textContent = this.l('absent') + ' · ';
                 meta.classList.add('is-warn');
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'lv-linkbtn';
-                btn.textContent = 'Saisir à la main';
+                btn.textContent = this.l('a_la_main');
                 btn.addEventListener('click', () => this.openManual(isbn));
                 meta.appendChild(btn);
             }
@@ -337,7 +377,7 @@ export default class extends Controller {
             del.type = 'button';
             del.className = 'lv-scan-card__del';
             del.dataset.isbn = isbn;
-            del.setAttribute('aria-label', `Retirer ${isbn}`);
+            del.setAttribute('aria-label', this.l('retirer', { isbn }));
             del.textContent = '×';
             del.addEventListener('click', (e) => this.removeIsbn(e));
             card.appendChild(del);
@@ -377,14 +417,9 @@ export default class extends Controller {
         if (this.hasVerifyBtnTarget) {
             this.verifyBtnTarget.disabled = all.length === 0;
         }
-        const checked = all.filter((isbn) => {
-            if (this.unchecked.has(isbn)) return false;
-            const p = this.previews.get(isbn);
-            return !p || (p.found && !p.duplicate);
-        });
-        const n = checked.length;
+        const n = all.filter((isbn) => this.kept(isbn)).length;
         this.submitTarget.disabled = n === 0;
-        this.submitTarget.textContent = n > 1 ? `Confirmer et ajouter ces ${n} livres` : (n === 1 ? 'Confirmer et ajouter ce livre' : 'Confirmer et ajouter');
+        this.submitTarget.textContent = n > 1 ? this.l('bouton_n', { n }) : this.l(n === 1 ? 'bouton_un' : 'bouton');
     }
 
     numbers() {

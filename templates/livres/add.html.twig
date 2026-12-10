@@ -4,11 +4,11 @@
     3 modes en onglets : Chercher ou scanner un livre · Scanner une pile (avec aperçu visuel en direct) · Écrire à la main.
     Les bases ouvertes (Open Library, BnF, Google Books) ne reçoivent que les mots tapés ou le numéro ISBN.
 #}
-{% block title %}Ajouter un livre{% endblock %}
+{% block title %}{{ t('livres.ajout.titre', 'Ajouter un livre') }}{% endblock %}
 
 {% macro add_form(r, label) %}
     {% if r.existingId|default(null) %}
-        <a href="{{ path('app_livres_show', {id: r.existingId}) }}" class="ks-btn ks-btn--ghost ks-btn--sm" style="color: var(--primary);">Déjà là · Ouvrir</a>
+        <a href="{{ path('app_livres_show', {id: r.existingId}) }}" class="ks-btn ks-btn--ghost ks-btn--sm" style="color: var(--primary);">{{ t('livres.ajout.deja_la', 'Déjà là · Ouvrir') }}</a>
     {% else %}
         <form method="post" action="{{ path('app_livres_create') }}" data-turbo="false" class="lv-inline">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
@@ -131,33 +131,58 @@
     {% include 'shared/_page_header.html.twig' with {
         back: {url: path('app_livres'), label: 'Mes livres'},
         eyebrow: 'Mes livres', icon: 'library-big',
-        title: 'Ajouter un livre',
-        lead: 'Cherchez par titre, auteur ou ISBN, scannez le code-barres avec la caméra, ou écrivez la fiche à la main.'
+        title: t('livres.ajout.titre', 'Ajouter un livre'),
+        lead: t('livres.ajout.lead', 'Cherchez par titre, auteur ou ISBN, scannez le code-barres avec la caméra, ou écrivez la fiche à la main.')
     } %}
 
-    <div class="lv-add-tabs" role="tablist" aria-label="Comment ajouter un livre">
+    <div class="lv-add-tabs" role="tablist" aria-label="{{ t('livres.ajout.onglets', 'Comment ajouter un livre') }}">
         <button type="button" role="tab" class="lv-add-tab" :class="mode === 'search' && 'is-active'" :aria-selected="mode === 'search'" @click="mode = 'search'">
-            <i data-lucide="search" class="ks-ico" aria-hidden="true"></i> <span>Chercher / Scanner</span>
+            <i data-lucide="search" class="ks-ico" aria-hidden="true"></i> <span>{{ t('livres.ajout.onglet_chercher', 'Chercher / Scanner') }}</span>
         </button>
         <button type="button" role="tab" class="lv-add-tab" :class="mode === 'pile' && 'is-active'" :aria-selected="mode === 'pile'" @click="mode = 'pile'">
-            <i data-lucide="scan-barcode" class="ks-ico" aria-hidden="true"></i> <span>Scanner une pile</span>
+            <i data-lucide="scan-barcode" class="ks-ico" aria-hidden="true"></i> <span>{{ t('livres.ajout.onglet_pile', 'Scanner une pile') }}</span>
         </button>
         <button type="button" role="tab" class="lv-add-tab" :class="mode === 'manual' && 'is-active'" :aria-selected="mode === 'manual'" @click="mode = 'manual'">
-            <i data-lucide="pen-line" class="ks-ico" aria-hidden="true"></i> <span>Écrire à la main</span>
+            <i data-lucide="pen-line" class="ks-ico" aria-hidden="true"></i> <span>{{ t('livres.ajout.onglet_main', 'Écrire à la main') }}</span>
         </button>
     </div>
 
     {# ── Onglet 1 : Chercher ou scanner un livre ─────────────────────── #}
     <div x-show="mode === 'search'">
-        <div class="ks-card ks-card--flat lv-form" data-controller="isbn-scanner" data-isbn-scanner-mode-value="single">
+        <div class="ks-card ks-card--flat lv-form" data-controller="isbn-scanner" data-isbn-scanner-mode-value="single"
+            data-isbn-scanner-labels-value="{{ {
+                refusee: t('livres.scan.refusee', 'La caméra est refusée. Autorisez-la dans les réglages du navigateur, ou tapez le numéro ISBN.'),
+                panne: t('livres.scan.panne', 'La caméra ne démarre pas. Tapez le numéro ISBN à la main.'),
+                viser: t('livres.scan.viser', 'Placez le code-barres au dos du livre dans le cadre.'),
+                torche_on: t('livres.ajout.torche', 'Allumer la torche'),
+                torche_off: t('livres.scan.torche_off', 'Éteindre la torche'),
+                lu_seul: t('livres.scan.lu_seul', 'Code lu : {isbn}. Recherche en cours…', 'text', {isbn: '{isbn}'}),
+                deja_pile: t('livres.scan.deja_pile', '{isbn} est déjà dans la pile.', 'text', {isbn: '{isbn}'}),
+                lu_pile: t('livres.scan.lu_pile', 'Code lu ({isbn}). Recherche du titre… Livre suivant !', 'text', {isbn: '{isbn}'}),
+                rien: t('livres.scan.rien', 'Tapez, collez ou scannez au moins un numéro ISBN.'),
+                verif: t('livres.scan.verif', 'Vérification de {n} numéro(s) en cours…', 'text', {n: '{n}'}),
+                verif_fin: t('livres.scan.verif_fin', 'Vérification terminée : {ok} prêt(s) à ajouter, {absent} non trouvé(s).', 'text', {ok: '{ok}', absent: '{absent}'}),
+                cocher: t('livres.scan.cocher', 'Ajouter {titre}', 'text', {titre: '{titre}'}),
+                recherche: t('livres.scan.recherche', 'Recherche en cours…'),
+                deja: t('livres.scan.deja', 'Déjà dans votre bibliothèque'),
+                ouvrir: t('livres.scan.ouvrir', 'Ouvrir'),
+                trouve: t('livres.scan.trouve', 'Trouvé'),
+                limite: t('livres.scan.limite', 'Pas encore vérifié (limite de recherches de l\'heure) : il sera ajouté plus tard'),
+                absent: t('livres.scan.absent', 'Non trouvé dans Open Library, la BnF ni Google Books : à saisir à la main'),
+                a_la_main: t('livres.scan.a_la_main', 'Saisir à la main'),
+                retirer: t('livres.scan.retirer', 'Retirer {isbn}', 'text', {isbn: '{isbn}'}),
+                bouton: t('livres.ajout.plusieurs.ajouter', 'Confirmer et ajouter'),
+                bouton_un: t('livres.scan.bouton_un', 'Confirmer et ajouter ce livre'),
+                bouton_n: t('livres.scan.bouton_n', 'Confirmer et ajouter ces {n} livres', 'text', {n: '{n}'}),
+            }|json_encode|e('html_attr') }}">
             <form method="get" action="{{ path('app_livres_add') }}" role="search" data-isbn-scanner-target="searchForm">
                 <div class="ks-field" style="margin: 0;">
-                    <label class="ks-label" for="lv-q">Titre, auteur ou numéro ISBN</label>
+                    <label class="ks-label" for="lv-q">{{ t('livres.ajout.recherche.label', 'Titre, auteur ou numéro ISBN') }}</label>
                     <div class="lv-search-row">
-                        <input class="ks-input" id="lv-q" name="q" value="{{ q }}" maxlength="120" placeholder="Ex. : Le leader qui sommeille en vous, ou 978…" autofocus data-isbn-scanner-target="query">
-                        <button type="submit" class="ks-btn ks-btn--primary"><i data-lucide="search" style="width: 16px; height: 16px;"></i> Chercher</button>
-                        <button type="button" class="ks-btn ks-btn--secondary" data-isbn-scanner-target="start" data-action="isbn-scanner#start" hidden title="Scanner le code-barres d'un livre">
-                            <i data-lucide="scan-barcode" style="width: 16px; height: 16px;"></i> Scanner
+                        <input class="ks-input" id="lv-q" name="q" value="{{ q }}" maxlength="120" placeholder="{{ t('livres.ajout.recherche.exemple', 'Ex. : Le leader qui sommeille en vous, ou 978…') }}" autofocus data-isbn-scanner-target="query">
+                        <button type="submit" class="ks-btn ks-btn--primary"><i data-lucide="search" style="width: 16px; height: 16px;"></i> {{ t('livres.ajout.recherche.bouton', 'Chercher') }}</button>
+                        <button type="button" class="ks-btn ks-btn--secondary" data-isbn-scanner-target="start" data-action="isbn-scanner#start" hidden title="{{ t('livres.ajout.scanner_un.titre', 'Scanner le code-barres d\'un livre') }}">
+                            <i data-lucide="scan-barcode" style="width: 16px; height: 16px;"></i> {{ t('livres.ajout.scanner_un.bouton', 'Scanner') }}
                         </button>
                     </div>
                 </div>
@@ -170,13 +195,13 @@
                 </div>
                 <p class="lv-scan__status" data-isbn-scanner-target="status" role="status" aria-live="polite"></p>
                 <div class="lv-scan__controls">
-                    <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-isbn-scanner-target="torch" data-action="isbn-scanner#toggleTorch" hidden>Allumer la torche</button>
-                    <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" data-action="isbn-scanner#stop">Fermer la caméra</button>
+                    <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-isbn-scanner-target="torch" data-action="isbn-scanner#toggleTorch" hidden>{{ t('livres.ajout.torche', 'Allumer la torche') }}</button>
+                    <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" data-action="isbn-scanner#stop">{{ t('livres.ajout.scanner_un.fermer', 'Fermer la caméra') }}</button>
                 </div>
             </div>
 
             <div class="lv-defaults">
-                <label for="lv-add-status">Ajouter comme</label>
+                <label for="lv-add-status">{{ t('livres.ajout.ajouter_comme', 'Ajouter comme') }}</label>
                 <select class="ks-input ks-input--sm" id="lv-add-status" x-model="addStatus" style="width: auto;">
                     {% for key, label in statuses %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
                 </select>
@@ -189,32 +214,32 @@
         </details>
 
         {% if limited %}
-            <p class="ks-alert ks-alert--warning" style="margin-top: 1rem;">Vous avez fait beaucoup de recherches dans l'heure. Réessayez un peu plus tard, ou <button type="button" class="lv-linkbtn" @click="mode = 'manual'">écrivez le livre à la main</button>.</p>
+            <p class="ks-alert ks-alert--warning" style="margin-top: 1rem;">{{ t('livres.ajout.limite', 'Vous avez fait beaucoup de recherches dans l\'heure. Réessayez un peu plus tard, ou') }} <button type="button" class="lv-linkbtn" @click="mode = 'manual'">{{ t('livres.ajout.ecrire_main', 'écrivez le livre à la main') }}</button>.</p>
         {% elseif isbnSearched %}
             {% if isbnFound %}
-                <h2 class="ks-section-title">Livre trouvé</h2>
+                <h2 class="ks-section-title">{{ t('livres.ajout.trouve', 'Livre trouvé') }}</h2>
                 <div class="ks-card lv-result">
                     <div class="lv-book" style="padding: 0;">
                         {% include 'livres/_cover.html.twig' with {book: isbnFound} only %}
                         <div>
                             <p class="lv-book__title">{{ isbnFound.title }}</p>
-                            <p class="lv-book__author">{{ isbnFound.author }}{{ isbnFound.publisher ? ' · ' ~ isbnFound.publisher }}{{ isbnFound.year ? ' · ' ~ isbnFound.year }}{{ isbnFound.pages|default(null) ? ' · ' ~ isbnFound.pages ~ ' pages' }}</p>
+                            <p class="lv-book__author">{{ isbnFound.author }}{{ isbnFound.publisher ? ' · ' ~ isbnFound.publisher }}{{ isbnFound.year ? ' · ' ~ isbnFound.year }}{{ isbnFound.pages|default(null) ? ' · ' ~ isbnFound.pages ~ ' ' ~ t('livres.ajout.pages', 'pages') }}</p>
                         </div>
                     </div>
-                    {{ _self.add_form(isbnFound, 'Ajouter à ma bibliothèque') }}
+                    {{ _self.add_form(isbnFound, t('livres.ajout.ajouter_bibliotheque', 'Ajouter à ma bibliothèque')) }}
                 </div>
             {% else %}
                 <p class="ks-alert ks-alert--info" style="margin-top: 1rem;">
-                    Ce numéro ISBN n'est connu d'aucune base ouverte.
-                    <button type="button" class="lv-linkbtn" @click="mode = 'manual'" style="margin-left: .25rem; font-weight: 600;">Écrire le titre à la main (l'ISBN est déjà rempli)</button>
+                    {{ t('livres.ajout.isbn_inconnu', 'Ce numéro ISBN n\'est connu d\'aucune base ouverte.') }}
+                    <button type="button" class="lv-linkbtn" @click="mode = 'manual'" style="margin-left: .25rem; font-weight: 600;">{{ t('livres.ajout.isbn_inconnu_main', 'Écrire le titre à la main (l\'ISBN est déjà rempli)') }}</button>
                 </p>
             {% endif %}
         {% elseif q is not empty %}
-            <h2 class="ks-section-title">Résultats ({{ results|length }})</h2>
+            <h2 class="ks-section-title">{{ t('livres.ajout.resultats', 'Résultats ({n})', 'text', {n: results|length}) }}</h2>
             {% if results is empty %}
                 <p class="ks-alert ks-alert--info">
-                    Aucun livre trouvé pour « {{ q }} ». Vérifiez l'orthographe, ou
-                    <button type="button" class="lv-linkbtn" @click="mode = 'manual'" style="font-weight: 600;">écrivez le livre à la main</button>.
+                    {{ t('livres.ajout.aucun', 'Aucun livre trouvé pour « {q} ». Vérifiez l\'orthographe, ou', 'text', {q: q}) }}
+                    <button type="button" class="lv-linkbtn" @click="mode = 'manual'" style="font-weight: 600;">{{ t('livres.ajout.ecrire_main', 'écrivez le livre à la main') }}</button>.
                 </p>
             {% else %}
                 <div class="lv-results">
@@ -227,13 +252,13 @@
                             {% endif %}
                             <div style="flex: 1; min-width: 0;">
                                 <p class="lv-book__title">{{ r.title }}</p>
-                                <p class="lv-book__author" style="margin: 0;">{{ r.author ?: 'Auteur inconnu' }}{{ r.year ? ' · ' ~ r.year }}{{ r.publisher ? ' · ' ~ r.publisher }}{{ r.pages|default(null) ? ' · ' ~ r.pages ~ ' pages' }}</p>
+                                <p class="lv-book__author" style="margin: 0;">{{ r.author ?: t('livres.ajout.auteur_inconnu', 'Auteur inconnu') }}{{ r.year ? ' · ' ~ r.year }}{{ r.publisher ? ' · ' ~ r.publisher }}{{ r.pages|default(null) ? ' · ' ~ r.pages ~ ' ' ~ t('livres.ajout.pages', 'pages') }}</p>
                             </div>
-                            {{ _self.add_form(r, 'Choisir') }}
+                            {{ _self.add_form(r, t('livres.ajout.choisir', 'Choisir')) }}
                         </div>
                     {% endfor %}
                 </div>
-                <p style="font-size: .78rem; color: var(--fg-muted); margin-top: .6rem;">Résultats proposés par Open Library, la BnF ou Google Books. Vous pourrez tout corriger ensuite.</p>
+                <p style="font-size: .78rem; color: var(--fg-muted); margin-top: .6rem;">{{ t('livres.ajout.sources', 'Résultats proposés par Open Library, la BnF ou Google Books. Vous pourrez tout corriger ensuite.') }}</p>
             {% endif %}
         {% endif %}
     </div>
@@ -244,11 +269,36 @@
               data-controller="isbn-scanner"
               data-action="submit->isbn-scanner#prepareSubmit"
               data-isbn-scanner-mode-value="bulk"
+              data-isbn-scanner-labels-value="{{ {
+                refusee: t('livres.scan.refusee', 'La caméra est refusée. Autorisez-la dans les réglages du navigateur, ou tapez le numéro ISBN.'),
+                panne: t('livres.scan.panne', 'La caméra ne démarre pas. Tapez le numéro ISBN à la main.'),
+                viser: t('livres.scan.viser', 'Placez le code-barres au dos du livre dans le cadre.'),
+                torche_on: t('livres.ajout.torche', 'Allumer la torche'),
+                torche_off: t('livres.scan.torche_off', 'Éteindre la torche'),
+                lu_seul: t('livres.scan.lu_seul', 'Code lu : {isbn}. Recherche en cours…', 'text', {isbn: '{isbn}'}),
+                deja_pile: t('livres.scan.deja_pile', '{isbn} est déjà dans la pile.', 'text', {isbn: '{isbn}'}),
+                lu_pile: t('livres.scan.lu_pile', 'Code lu ({isbn}). Recherche du titre… Livre suivant !', 'text', {isbn: '{isbn}'}),
+                rien: t('livres.scan.rien', 'Tapez, collez ou scannez au moins un numéro ISBN.'),
+                verif: t('livres.scan.verif', 'Vérification de {n} numéro(s) en cours…', 'text', {n: '{n}'}),
+                verif_fin: t('livres.scan.verif_fin', 'Vérification terminée : {ok} prêt(s) à ajouter, {absent} non trouvé(s).', 'text', {ok: '{ok}', absent: '{absent}'}),
+                cocher: t('livres.scan.cocher', 'Ajouter {titre}', 'text', {titre: '{titre}'}),
+                recherche: t('livres.scan.recherche', 'Recherche en cours…'),
+                deja: t('livres.scan.deja', 'Déjà dans votre bibliothèque'),
+                ouvrir: t('livres.scan.ouvrir', 'Ouvrir'),
+                trouve: t('livres.scan.trouve', 'Trouvé'),
+                limite: t('livres.scan.limite', 'Pas encore vérifié (limite de recherches de l\'heure) : il sera ajouté plus tard'),
+                absent: t('livres.scan.absent', 'Non trouvé dans Open Library, la BnF ni Google Books : à saisir à la main'),
+                a_la_main: t('livres.scan.a_la_main', 'Saisir à la main'),
+                retirer: t('livres.scan.retirer', 'Retirer {isbn}', 'text', {isbn: '{isbn}'}),
+                bouton: t('livres.ajout.plusieurs.ajouter', 'Confirmer et ajouter'),
+                bouton_un: t('livres.scan.bouton_un', 'Confirmer et ajouter ce livre'),
+                bouton_n: t('livres.scan.bouton_n', 'Confirmer et ajouter ces {n} livres', 'text', {n: '{n}'}),
+            }|json_encode|e('html_attr') }}"
               data-isbn-scanner-preview-url-value="{{ path('app_livres_isbn_preview', {isbn: '0000000000000'}) }}">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
             <p class="lv-scan__lead">{{ t('livres.ajout.plusieurs.intro', 'Scannez le code-barres au dos de chaque livre, l\'un après l\'autre, ou tapez leurs numéros ISBN. Chaque livre reconnu s\'affiche ci-dessous avant l\'ajout.') }}</p>
             <div>
-                <button type="button" class="ks-btn ks-btn--primary" data-isbn-scanner-target="start" data-action="isbn-scanner#start" hidden><i data-lucide="scan-barcode" style="width: 16px; height: 16px;"></i> {{ t('livres.ajout.plusieurs.scanner', 'Scanner avec la caméra') }}</button>
+                <button type="button" class="ks-btn ks-btn--secondary" data-isbn-scanner-target="start" data-action="isbn-scanner#start" hidden><i data-lucide="scan-barcode" style="width: 16px; height: 16px;"></i> {{ t('livres.ajout.plusieurs.scanner', 'Scanner avec la caméra') }}</button>
                 <p class="lv-scan__note" data-isbn-scanner-target="unsupported" hidden>{{ t('livres.ajout.plusieurs.pas_de_camera', 'Ce navigateur n\'accède pas à la caméra. Tapez les numéros ISBN ci-dessous : ils sont imprimés sous le code-barres.') }}</p>
             </div>
             <div class="lv-scan__camera" data-isbn-scanner-target="camera" hidden>
@@ -258,7 +308,7 @@
                 </div>
                 <p class="lv-scan__status" data-isbn-scanner-target="status" role="status" aria-live="polite"></p>
                 <div class="lv-scan__controls">
-                    <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-isbn-scanner-target="torch" data-action="isbn-scanner#toggleTorch" hidden>Allumer la torche</button>
+                    <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" data-isbn-scanner-target="torch" data-action="isbn-scanner#toggleTorch" hidden>{{ t('livres.ajout.torche', 'Allumer la torche') }}</button>
                     <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" data-action="isbn-scanner#stop">{{ t('livres.ajout.plusieurs.arreter', 'Arrêter la caméra') }}</button>
                 </div>
             </div>
@@ -280,7 +330,7 @@
             {{ _self.shelf_copies() }}
             <div class="lv-scan__controls">
                 <button type="button" class="ks-btn ks-btn--secondary" data-isbn-scanner-target="verifyBtn" data-action="isbn-scanner#verify">
-                    <i data-lucide="search" style="width: 16px; height: 16px;"></i> Vérifier ces livres
+                    <i data-lucide="search" style="width: 16px; height: 16px;"></i> {{ t('livres.ajout.plusieurs.verifier', 'Vérifier ces livres') }}
                 </button>
                 <button type="submit" class="ks-btn ks-btn--primary" data-isbn-scanner-target="submit">{{ t('livres.ajout.plusieurs.ajouter', 'Confirmer et ajouter') }}</button>
             </div>
@@ -292,31 +342,31 @@
         <form method="post" action="{{ path('app_livres_create') }}" data-turbo="false" class="ks-card ks-card--flat lv-form">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
             <div class="ks-field">
-                <label class="ks-label" for="lv-title">Titre</label>
+                <label class="ks-label" for="lv-title">{{ t('livres.ajout.main.titre', 'Titre') }}</label>
                 <input class="ks-input" id="lv-title" name="title" maxlength="255" required value="{{ isbnSearched and not isbnFound ? '' : (results is empty and not isbnSearched ? q : '') }}">
             </div>
             <div class="lv-form__row">
                 <div class="ks-field">
-                    <label class="ks-label" for="lv-author">Auteur (facultatif)</label>
+                    <label class="ks-label" for="lv-author">{{ t('livres.ajout.main.auteur', 'Auteur (facultatif)') }}</label>
                     <input class="ks-input" id="lv-author" name="author" maxlength="255">
                 </div>
                 <div class="ks-field">
-                    <label class="ks-label" for="lv-isbn">ISBN (facultatif)</label>
+                    <label class="ks-label" for="lv-isbn">{{ t('livres.ajout.main.isbn', 'ISBN (facultatif)') }}</label>
                     <input class="ks-input" id="lv-isbn" name="isbn" maxlength="20" inputmode="numeric" value="{{ isbnSearched ? q }}">
                 </div>
             </div>
             <div class="ks-field">
-                <label class="ks-label" for="lv-status">Où en êtes-vous ?</label>
+                <label class="ks-label" for="lv-status">{{ t('livres.ajout.main.statut', 'Où en êtes-vous ?') }}</label>
                 <select class="ks-input" id="lv-status" name="status">
                     {% for key, label in statuses %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
                 </select>
             </div>
             <div class="ks-field">
-                <label class="ks-label" for="lv-summary">Résumé (facultatif)</label>
-                <textarea class="ks-input" id="lv-summary" name="summary" rows="3" maxlength="4000" placeholder="Le texte de la quatrième de couverture, ou quelques mots à vous. Il reste privé."></textarea>
+                <label class="ks-label" for="lv-summary">{{ t('livres.ajout.main.resume', 'Résumé (facultatif)') }}</label>
+                <textarea class="ks-input" id="lv-summary" name="summary" rows="3" maxlength="4000" placeholder="{{ t('livres.ajout.main.resume_exemple', 'Le texte de la quatrième de couverture, ou quelques mots à vous. Il reste privé.') }}"></textarea>
             </div>
             {{ _self.shelf_copies() }}
-            <div><button type="submit" class="ks-btn ks-btn--primary">Ajouter ce livre</button></div>
+            <div><button type="submit" class="ks-btn ks-btn--primary">{{ t('livres.ajout.main.ajouter', 'Ajouter ce livre') }}</button></div>
         </form>
     </div>
 </div>

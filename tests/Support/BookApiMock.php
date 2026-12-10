@@ -17,6 +17,8 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 final class BookApiMock extends MockHttpClient
 {
     public static int $requests = 0;
+    /** Appels à la BnF (elle ne sert qu'en complément d'Open Library). */
+    public static int $bnfRequests = 0;
 
     public function __construct()
     {
@@ -31,6 +33,10 @@ final class BookApiMock extends MockHttpClient
             }
             if (str_starts_with($url, 'https://openlibrary.org/search.json')) {
                 $query = mb_strtolower(urldecode((string) parse_url($url, \PHP_URL_QUERY)));
+
+                if (str_contains($query, 'quatre livres')) {
+                    return $json(['docs' => array_map(static fn (int $i) => ['title' => 'Livre '.$i, 'author_name' => ['Auteur '.$i]], range(1, 4))]);
+                }
 
                 return str_contains($query, 'let them theory')
                     ? $json(['docs' => [['key' => '/works/OL39181496W', 'title' => 'The Let Them Theory', 'author_name' => ['Mel Robbins'], 'isbn' => ['9781401971373'], 'first_publish_year' => 2024, 'publisher' => ['ΔΙΟΠΤΡΑ', 'Hay House LLC'], 'number_of_pages_median' => 320, 'cover_i' => 14820271]]])
@@ -70,6 +76,7 @@ final class BookApiMock extends MockHttpClient
                 return $json(['totalItems' => 0]);
             }
             if (str_starts_with($url, 'https://catalogue.bnf.fr/api/SRU')) {
+                ++self::$bnfRequests;
                 $query = urldecode((string) parse_url($url, \PHP_URL_QUERY));
                 if (str_contains($query, '9782863145005')) {
                     $xml = '<?xml version="1.0" encoding="UTF-8"?>'

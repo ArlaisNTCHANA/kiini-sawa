@@ -98,4 +98,39 @@ class BulkAddTest extends WebTestCase
         $this->client->followRedirect();
         $this->assertStringContainsString('Scannez ou tapez au moins un numéro ISBN', $this->client->getResponse()->getContent());
     }
+
+    /**
+     * Correction du 10/12/2026 : un numéro déjà cherché (aperçu du scan) ne recompte pas dans la limite de l'heure,
+     * ni à l'aperçu ni à l'ajout ; un numéro nouveau reste limité.
+     */
+    public function testAKnownIsbnDoesNotCountTwiceTowardTheLimit(): void
+    {
+        $user = $this->createUser(pro: true);
+        $this->client->loginUser($user);
+        $this->client->request('GET', '/mes-livres/apercu-isbn/9782070612758');
+        $this->assertTrue(json_decode((string) $this->client->getResponse()->getContent(), true)['found']);
+
+        $lookup = static::getContainer()->get(\App\Livres\Service\BookLookup::class);
+        while ($lookup->allow((int) $user->getId())) {
+        }
+
+        $this->client->request('GET', '/mes-livres/apercu-isbn/9782070612758');
+        $this->assertResponseIsSuccessful();
+        $this->client->request('GET', '/mes-livres/apercu-isbn/'.self::isbn('978030640616'));
+        $this->assertResponseStatusCodeSame(429);
+
+        $this->post('9782070612758');
+        $this->assertCount(1, $this->em()->getRepository(Book::class)->findBy(['user' => $user]), 'Ajouté malgré la limite : la fiche était déjà connue');
+    }
+
+    /** La BnF ne complète la recherche que si Open Library trouve moins de 4 livres. */
+    public function testBnfOnlyCompletesAShortSearch(): void
+    {
+        $lookup = static::getContainer()->get(\App\Livres\Service\BookLookup::class);
+        \App\Tests\Support\BookApiMock::$bnfRequests = 0;
+        $this->assertCount(4, $lookup->search('quatre livres'));
+        $this->assertSame(0, \App\Tests\Support\BookApiMock::$bnfRequests);
+        $lookup->search('let them theory');
+        $this->assertSame(1, \App\Tests\Support\BookApiMock::$bnfRequests);
+    }
 }

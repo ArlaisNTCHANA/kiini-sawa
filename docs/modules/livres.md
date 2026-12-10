@@ -140,4 +140,9 @@ le téléphone ; seul le texte est envoyé à l'API.
   contrôleur `isbn_scanner`) ou numéros tapés, un par ligne ; envoi à `app_livres_bulk` (20 au plus).
 - Caméra permise sur cette seule page (`Permissions-Policy: camera=(self)`). Sans lecteur intégré (Safari sur
   iPhone, Firefox) : ZXing (`@zxing/library`, importmap), chargé seulement au moment du scan.
+- Sources : Open Library, puis Google Books, puis la BnF (catalogue SRU) pour un ISBN ; pour une recherche par titre,
+  la BnF ne complète que si Open Library trouve moins de 4 livres. Un numéro déjà connu (`BookLookup::isKnown`) ne
+  compte pas dans la limite de 60 recherches par heure.
+- Pile scannée : aperçu en direct (`/mes-livres/apercu-isbn/{isbn}`), cases à cocher ; l'envoi garde tout sauf ce qui
+  est décoché ou déjà là (les numéros introuvables sont signalés par le serveur). Textes du script : `livres.scan.*`.
 

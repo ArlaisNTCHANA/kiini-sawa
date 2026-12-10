@@ -48,6 +48,18 @@ final class BookLookup
      *
      * @return array{isbn: string, title: string, author: ?string, publisher: ?string, year: ?int, cover: ?string, source: ?string}|null
      */
+    /**
+     * Réponse déjà connue ici (fiche trouvée, ou absence récente) : byIsbn() n'interrogera aucune base, donc la
+     * limite de recherches n'a pas à être comptée (10/12/2026 : un même livre vérifié puis ajouté comptait deux fois).
+     */
+    public function isKnown(string $raw): bool
+    {
+        $isbn = Isbn::normalize($raw);
+        $ref = null === $isbn ? null : $this->em->find(BookReference::class, $isbn);
+
+        return null !== $ref && ($ref->isFound() || $ref->getFetchedAt() > new \DateTimeImmutable(self::MISS_TTL));
+    }
+
     public function byIsbn(string $raw): ?array
     {
         $isbn = Isbn::normalize($raw);
@@ -118,8 +130,12 @@ final class BookLookup
                 'coverId' => isset($doc['cover_i']) && is_numeric($doc['cover_i']) ? (int) $doc['cover_i'] : null,
             ]);
         }
-        foreach ($this->bnfSearch($query, $max) as $r) {
-            $push($r);
+        // BnF seulement si Open Library trouve peu : elle peut prendre jusqu'à 8 secondes et renvoie aussi
+        // d'anciennes éditions sans ISBN (retour au réglage du 10/12/2026 au matin)
+        if (\count($results) < 4) {
+            foreach ($this->bnfSearch($query, $max) as $r) {
+                $push($r);
+            }
         }
         if ([] === $results) {
             $json = $this->getJson('https://www.googleapis.com/books/v1/volumes', ['q' => $query, 'maxResults' => $max, 'printType' => 'books']);

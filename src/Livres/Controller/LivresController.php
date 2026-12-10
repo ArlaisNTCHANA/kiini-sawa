@@ -138,7 +138,7 @@ class LivresController extends AbstractController
                 'coverUrl' => $existing->getCover() ? $this->generateUrl('app_livres_cover', ['name' => $existing->getCover()]) : null,
             ]);
         }
-        if (!$this->lookup->allow((int) $user->getId())) {
+        if (!$this->lookup->isKnown($norm) && !$this->lookup->allow((int) $user->getId())) {
             return $this->json(['found' => false, 'limited' => true, 'isbn' => $norm], 429);
         }
         $card = $this->lookup->byIsbn($norm);
@@ -252,7 +252,7 @@ class LivresController extends AbstractController
                 $already[] = '« '.$existing->getTitle().' »';
                 continue;
             }
-            if (!$this->lookup->allow((int) $user->getId())) {
+            if (!$this->lookup->isKnown($isbn) && !$this->lookup->allow((int) $user->getId())) {
                 $later[] = $isbn;
                 continue;
             }
