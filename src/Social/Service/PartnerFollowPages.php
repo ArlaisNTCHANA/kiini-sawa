@@ -5,6 +5,7 @@ namespace App\Social\Service;
 use App\Abonnement\Service\Entitlements;
 use App\Compte\Entity\User;
 use App\Livres\Entity\Book;
+use App\Livres\Service\SharedReadings;
 use App\Notification\Enum\NotificationType;
 use App\Notification\Service\Notifier;
 use App\Social\Entity\AccountabilityCommitment;
@@ -34,6 +35,7 @@ final class PartnerFollowPages
         private readonly Notifier $notifier,
         private readonly MailerInterface $mailer,
         private readonly Entitlements $entitlements,
+        private readonly SharedReadings $sharedReadings,
         #[Autowire('%app.mailer_from%')] private readonly string $from,
     ) {
     }
@@ -136,15 +138,7 @@ final class PartnerFollowPages
      */
     public function readings(?PartnerFollowPage $page): ?array
     {
-        if (null === $page || !$page->showsReadings() || !$this->entitlements->can($page->getOwner(), 'livres')) {
-            return null;
-        }
-        $repo = $this->em->getRepository(Book::class);
-
-        return [
-            'reading' => $repo->findBy(['user' => $page->getOwner(), 'status' => 'READING'], ['progressAt' => 'DESC', 'startedAt' => 'DESC'], 8),
-            'read' => $repo->findBy(['user' => $page->getOwner(), 'status' => 'READ'], ['finishedAt' => 'DESC'], 5),
-        ];
+        return null !== $page && $page->showsReadings() ? $this->sharedReadings->of($page->getOwner()) : null;
     }
 
     /** La personne renouvelle le lien (s'il a été transféré par erreur) : l'ancien ne marche plus, le partenaire reçoit le nouveau. */

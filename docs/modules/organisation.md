@@ -53,3 +53,11 @@ renouveler avant le… », « Places non actives »…) : `OrganisationNavigatio
 | Code | `src/Organisation/` |
 | Templates | `templates/organisation/` |
 | Tests | `tests/Organisation/` |
+
+## « Mes lectures » pour l'accompagnateur (lot E1, 10/12/2026)
+
+- Le membre coche « Je montre mes lectures à mon accompagnateur » dans « Ma place » (éteint au départ, seulement
+  s'il a un accompagnateur) : `Membership.shareReadings`.
+- Seul son accompagnateur voit ses livres en cours et les 5 derniers lus (`app_organisation_member_readings`) ;
+  jamais les notes. Les responsables ne les voient pas.
+

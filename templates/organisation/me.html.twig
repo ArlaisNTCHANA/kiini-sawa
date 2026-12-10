@@ -21,6 +21,14 @@
                 <span>{{ me.mentor ? t('organisation.moi.partager_avec_accompagnateur', 'Je partage mes plans (lecture seule) avec les responsables et mon accompagnateur.') : t('organisation.moi.partager', 'Je partage mes plans (lecture seule) avec les responsables.') }}<br>
                     <span class="og-mini">{{ t('organisation.moi.journal', 'Votre journal reste toujours privé. Vous pouvez changer d\'avis à tout moment.') }}</span></span>
             </label>
+            {# « Mes lectures » (lot E1, 10/12/2026) : seulement avec un accompagnateur, éteint au départ #}
+            {% if me.mentor %}
+                <label style="display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; margin-top: .9rem;">
+                    <input type="checkbox" name="shareReadings" value="1" {{ me.shareReadings ? 'checked' }} style="margin-top: .3rem; accent-color: var(--primary);">
+                    <span>{{ t('organisation.moi.partager_lectures', 'Je montre mes lectures à mon accompagnateur : livres en cours et lus, avec leur avancement.') }}<br>
+                        <span class="og-mini">{{ t('organisation.moi.lectures_notes', 'Vos notes, citations et fiches de fin de lecture restent privées.') }}</span></span>
+                </label>
+            {% endif %}
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('org_self') }}">
             <div class="og-row" style="margin-top: 1rem;">
                 <button class="ks-btn ks-btn--primary" type="submit">{{ t('organisation.moi.enregistrer', 'Enregistrer') }}</button>

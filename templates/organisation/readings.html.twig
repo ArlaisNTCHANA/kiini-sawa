@@ -1,0 +1,25 @@
+{% extends 'organisation/_layout.html.twig' %}
+
+{# « Mes lectures » d'un membre pour son accompagnateur (lot E1, 10/12/2026) : titres et avancement, jamais les notes. #}
+{% block title %}{{ t('organisation.lectures.titre_page', 'Lectures') }} · {{ org.name }}{% endblock %}
+
+{% block body %}
+{% include 'organisation/_styles.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        eyebrow: org.name,
+        icon: 'book-open',
+        title: t('partenaire.lectures.titre', 'Les lectures de {nom}', 'text', {nom: member.user.displayName}),
+        lead: t('organisation.lectures.lead', '{nom} vous les montre parce que vous l\'accompagnez. Ses notes restent privées.', 'text', {nom: member.user.displayName}),
+    } only %}
+
+    <section class="ks-card og-card" id="lectures">
+        {% if readings %}
+            {% include 'social/_readings.html.twig' with {r: readings, owner: member.user.displayName} only %}
+        {% else %}
+            <p style="margin: 0;">{{ t('organisation.lectures.indisponible', 'Ses lectures ne sont pas disponibles pour l\'instant.') }}</p>
+        {% endif %}
+    </section>
+    <p style="margin-top: 1rem;"><a href="{{ path('app_organisation_members', {id: org.id}) }}">{{ t('organisation.lectures.retour', '← Retour aux membres') }}</a></p>
+</div>
+{% endblock %}

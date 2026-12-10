@@ -49,6 +49,10 @@ class Membership
     #[ORM\Column]
     private bool $sharePlans = false;
 
+    /** « Mes lectures » (lot E1, 10/12/2026) : le membre montre ses livres en cours et lus à son accompagnateur. Éteint au départ. */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $shareReadings = false;
+
     #[ORM\Column]
     private bool $active = true;
 
@@ -74,6 +78,8 @@ class Membership
     public function setMentor(?Membership $mentor): static { $this->mentor = $mentor; return $this; }
     public function isSharePlans(): bool { return $this->sharePlans; }
     public function setSharePlans(bool $sharePlans): static { $this->sharePlans = $sharePlans; return $this; }
+    public function isShareReadings(): bool { return $this->shareReadings; }
+    public function setShareReadings(bool $v): static { $this->shareReadings = $v; return $this; }
     public function isActive(): bool { return $this->active; }
     public function setActive(bool $active): static { $this->active = $active; return $this; }
     public function getJoinedAt(): \DateTimeImmutable { return $this->joinedAt; }

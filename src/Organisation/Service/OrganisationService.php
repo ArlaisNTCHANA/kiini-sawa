@@ -124,6 +124,12 @@ final class OrganisationService
         return $viewer !== $member && $member->isActive() && $member->isSharePlans() && $this->canSee($viewer, $member);
     }
 
+    /** …et voir ses lectures (lot E1) ? Seulement son accompagnateur, et avec son accord. */
+    public function canSeeReadings(Membership $viewer, Membership $member): bool
+    {
+        return $viewer !== $member && $viewer->isActive() && $member->isActive() && $member->isShareReadings() && $member->getMentor() === $viewer;
+    }
+
     /** @return Membership[] membres visibles par ce viewer */
     public function visibleMembers(Membership $viewer): array
     {

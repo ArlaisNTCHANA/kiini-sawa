@@ -32,6 +32,7 @@
                         <span class="og-mini">{{ m.roleLabel }}{{ m.mentor ? ' · ' ~ t('organisation.membres.suivi_par', 'suivi par {prenom}', 'text', {prenom: m.mentor.user.displayName}) }}</span>
                         {% if m != me and m.sharePlans %}<br><a href="{{ path('app_organisation_member_plan', {id: org.id, memberId: m.id}) }}" style="font-size: .8rem; font-weight: 600;">{{ t('organisation.membres.lire_plans', 'Lire ses plans →') }}</a>
                         {% elseif m != me %}<br><span class="og-mini"><i data-lucide="lock" class="ks-ico" aria-hidden="true"></i> {{ t('organisation.membres.non_partages', 'plans non partagés') }}</span>{% endif %}
+                        {% if m != me and m.shareReadings and m.mentor == me %}<br><a href="{{ path('app_organisation_member_readings', {id: org.id, memberId: m.id}) }}" style="font-size: .8rem; font-weight: 600;">{{ t('organisation.membres.lectures', 'Ses lectures →') }}</a>{% endif %}
                     </td>
                     <td data-label="{{ t('organisation.membres.col_engagement', 'Engagement') }}">
                         {% if not s.onboarded %}<span class="ks-badge ks-badge--gold">{{ t('organisation.membres.pas_demarre', 'Pas démarré') }}</span>

@@ -230,8 +230,13 @@ class OrganisationController extends AbstractController
             }
         } else {
             $me->setSharePlans($request->request->getBoolean('sharePlans'));
+            // « Mes lectures » (lot E1) : seulement s'il y a un accompagnateur ; sinon l'interrupteur n'est pas montré
+            if (null !== $me->getMentor()) {
+                $me->setShareReadings($request->request->getBoolean('shareReadings'));
+            }
             $this->em->flush();
-            $this->addFlash('success', $me->isSharePlans() ? 'Vos responsables et votre accompagnateur peuvent lire vos plans (jamais votre journal).' : 'Vos plans ne sont plus partagés.');
+            $this->addFlash('success', ($me->isSharePlans() ? 'Vos responsables et votre accompagnateur peuvent lire vos plans (jamais votre journal).' : 'Vos plans ne sont plus partagés.')
+                .(null !== $me->getMentor() ? ($me->isShareReadings() ? ' Votre accompagnateur voit vos lectures (jamais vos notes).' : ' Vos lectures restent privées.') : ''));
         }
 
         return $this->redirectToRoute('app_organisation_me', ['id' => $org->getId()]);
@@ -252,6 +257,22 @@ class OrganisationController extends AbstractController
             'variant' => 'SHARED',
             'ownerName' => $member->getUser()->getDisplayName(),
             'backUrl' => $this->generateUrl('app_organisation_members', ['id' => $org->getId()]),
+        ]);
+    }
+
+    /** « Mes lectures » d'un membre (lot E1, 10/12/2026), pour son accompagnateur et avec son accord. */
+    #[Route('/organisation/{id}/membre/{memberId}/lectures', name: 'app_organisation_member_readings', requirements: ['id' => '\d+', 'memberId' => '\d+'], methods: ['GET'])]
+    public function memberReadings(Organisation $org, int $memberId, \App\Livres\Service\SharedReadings $readings): Response
+    {
+        $me = $this->orgs->membershipOf($this->user(), $org);
+        $member = $this->memberOf($org, $memberId);
+        if (!$me || !$this->orgs->canSeeReadings($me, $member)) {
+            throw $this->createAccessDeniedException('Ce membre ne vous montre pas ses lectures.');
+        }
+
+        return $this->render('organisation/readings.html.twig', $this->frame($me) + [
+            'member' => $member,
+            'readings' => $readings->of($member->getUser()),
         ]);
     }
 
