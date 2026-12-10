@@ -481,12 +481,10 @@
     }
     /* ── C. Pied de page : Réglages repliés ── */
     @media (min-width: 1024px) {
-        /* Sur ordinateur, la colonne de gauche affiche déjà photo, date et flamme : évite le doublon */
-        .ch-hero .ch-photo-frame,
+        /* Sur ordinateur, la colonne de gauche affiche déjà prénoms, date et flamme : évite le doublon (la grande photo reste) */
         .ch-hero .cs-duo,
         .ch-hero .ch-since,
         .ch-hero .ch-meta-row { display: none; }
-        .ch-hero__grid--photo { grid-template-columns: 1fr; }
         .ch-hero { padding: 1.75rem 2.1rem 1.65rem; }
     }
     .ch-know {

@@ -88,15 +88,15 @@ final class CoupleNavigation
             $hints['app_couple_workshop'] = $hint('vision', 'Vision à écrire', 'calm');
         }
 
-        // Le Salon : partie de jeu en cours, puis revue du mois à partir du 20, sinon sujets « À aborder ».
+        // Le Salon : revue du mois à partir du 20 (elle a une échéance), puis partie de jeu en cours, sinon sujets « À aborder ».
         $activeGames = $this->games ? $this->games->activeGames($couple) : [];
-        if ([] !== $activeGames) {
+        if (!$data['reviewDoneThisMonth'] && (int) $now->format('j') >= 20) {
+            $hints['app_couple_salon'] = $hint('revue', 'Revue du mois à faire', 'action');
+        } elseif ([] !== $activeGames) {
             $g = $activeGames[0];
             $hints['app_couple_salon'] = \App\Couple\Entity\CoupleGame::STATUS_REVEALING === $g->getStatus()
                 ? $hint('jeu_reveler', 'Jeu prêt à révéler', 'action')
                 : $hint('jeu_en_cours', 'Partie de cartes en cours', 'action');
-        } elseif (!$data['reviewDoneThisMonth'] && (int) $now->format('j') >= 20) {
-            $hints['app_couple_salon'] = $hint('revue', 'Revue du mois à faire', 'action');
         } elseif (null !== $this->topics) {
             $openTopics = \count($this->topics->list($couple)['open']);
             if ($openTopics > 0) {
@@ -111,7 +111,9 @@ final class CoupleNavigation
             $regard = $this->partnerViews->state($couple, $user);
             if ($regard['theirsDone'] && !$regard['mineDone']) {
                 $hints['app_couple_report'] = $hint('regard_a_vous', '{prenom} attend votre regard', 'action', $p);
-            } elseif ($regard['ofMe']) {
+            } elseif ($regard['ofMe'] && $regard['mineDone']
+                && max($regard['ofMe']->getCompletedAt(), $regard['mineDone']->getCompletedAt()) > $now->modify('-7 days')) {
+                // Signalé 7 jours après que le second regard est rempli, puis le menu se tait (rien n'attend plus)
                 $hints['app_couple_report'] = $hint('regard_pret', 'Vos regards sont prêts', 'calm');
             }
         }
