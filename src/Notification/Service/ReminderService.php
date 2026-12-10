@@ -282,7 +282,7 @@ final class ReminderService
             $message = '« '.mb_strimwidth($verse['text'], 0, 160, '…').' » ('.$verse['ref']->label().') '.$message;
         }
 
-        return $this->notifier->notify($user, NotificationType::DAILY_RITUALS, $title, $message, '/rapide', 'rituels '.$today->format('Y-m-d'));
+        return $this->notifier->notify($user, NotificationType::DAILY_RITUALS, $title, $message, '/rapide?depuis=rappel', 'rituels '.$today->format('Y-m-d'));
     }
 
     /** Action du jour des défis en cours, chaque matin (une fois par jour et par défi). */

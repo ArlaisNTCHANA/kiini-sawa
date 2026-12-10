@@ -21,7 +21,7 @@ final class WelcomeBackSubscriber implements EventSubscriberInterface
     public const ABSENCE_DAYS = 7;
     public const SESSION_KEY = 'ks_retour';
 
-    public function __construct(private readonly Security $security)
+    public function __construct(private readonly Security $security, private readonly ?\App\Media\Service\UsageReport $usage = null)
     {
     }
 
@@ -63,5 +63,6 @@ final class WelcomeBackSubscriber implements EventSubscriberInterface
         }
         $session->set(self::SESSION_KEY.'_depuis', $since);
         $session->set(self::SESSION_KEY, (int) $last->diff(new \DateTimeImmutable())->days);
+        $this->usage?->countSignal('retour'); // chiffres du lundi : un total, sans savoir qui
     }
 }

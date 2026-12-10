@@ -27,6 +27,23 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Les chiffres du lundi (e-mail aux administrateurs) — pas encore déployé
+
+Dernière idée d'Antigravity retenue (le fondateur a suivi la recommandation : chiffres du lundi oui, partage seulement
+impersonnel plus tard, pas de rappel du soir pour l'instant).
+- `Media\Service\WeeklyFigures` : chaque lundi (tâche du matin `app:reminders:send`), un e-mail à chaque
+  administrateur vérifié. Semaine = les 7 jours jusqu'à la veille, comparée à la semaine d'avant :
+  nouveaux inscrits (+ 3 premières sources), membres venus dans la semaine, paiements PRO validés (hors cadeaux) et
+  essais terminés, retours après 7 jours d'absence et ouvertures de `/rapide` depuis le rappel du matin. En plus :
+  paiements en attente (et depuis combien de jours le plus ancien), paiements refusés.
+  Une seule fois par lundi (marque `envoi:chiffres-lundi` dans `usage_count`). Gabarit
+  `admin/email/chiffres_lundi.html.twig`, textes `admin.chiffres.*`.
+- Compteurs anonymes (`UsageReport::countSignal`, lignes `signal:retour` et `signal:rappel` de `usage_count`, sans
+  migration) : posés par `WelcomeBackSubscriber` et par `/rapide?depuis=rappel` (lien du rappel du matin).
+  Un retour peut compter deux fois si le membre revient sur deux appareils : ordre de grandeur, pas comptabilité.
+- Tests : `tests/Media/WeeklyFiguresTest.php`, `tests/Notification/PushTest.php`.
+- Reste : le partage impersonnel (verset du jour, défi) vers WhatsApp, quand le fondateur le voudra.
+
 ## 10/12/2026 — Rendez-vous du jour : le rappel du matin ouvre /rapide, avec le verset du jour — déployé
 
 Troisième idée d'Antigravity (« trois minutes matin et soir »), en version simple, sans nouvelle tâche planifiée :

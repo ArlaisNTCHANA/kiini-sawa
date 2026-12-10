@@ -19,8 +19,12 @@ use Symfony\Component\Routing\Attribute\Route;
 final class QuickDayController extends AbstractController
 {
     #[Route('/rapide', name: 'app_quick', methods: ['GET'])]
-    public function page(): Response
+    public function page(Request $request, \App\Media\Service\UsageReport $usage): Response
     {
+        // Ouvert depuis le rappel du matin (chiffres du lundi, 10/12/2026) : un total anonyme
+        if ('rappel' === $request->query->getString('depuis')) {
+            $usage->countSignal('rappel');
+        }
         $response = $this->render('rapide/index.html.twig', ['journalTypes' => QuickDay::JOURNAL_TYPES]);
         $response->setPublic();
         $response->setMaxAge(0);

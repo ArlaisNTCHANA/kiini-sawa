@@ -86,6 +86,19 @@ final class UsageReport
         }
     }
 
+    /**
+     * Un signal anonyme du jour pour les chiffres du lundi (10/12/2026) : « retour » (un membre revient après 7 jours
+     * d'absence), « rappel » (« Aujourd'hui en un geste » ouvert depuis le rappel du matin). Jamais bloquant.
+     */
+    public function countSignal(string $key): void
+    {
+        try {
+            $this->db->executeStatement('INSERT INTO usage_count (day, section, hits) VALUES (CURRENT_DATE, ?, 1) ON DUPLICATE KEY UPDATE hits = hits + 1', ['signal:'.$key]);
+        } catch (\Throwable) {
+            // un compteur ne doit jamais empêcher une page de s'afficher
+        }
+    }
+
     /** Première visite du jour d'un membre : +1 au total du jour. */
     public function countActiveMember(): void
     {

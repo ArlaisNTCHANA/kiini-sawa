@@ -31,6 +31,7 @@ class SendRemindersCommand extends Command
         private readonly \App\Notification\Service\Notifier $notifier,
         private readonly ?\App\Notification\Service\AutomationSender $automations = null,
         private readonly ?\Doctrine\DBAL\Connection $db = null,
+        private readonly ?\App\Media\Service\WeeklyFigures $weeklyFigures = null,
     )
     {
         parent::__construct();
@@ -71,6 +72,8 @@ class SendRemindersCommand extends Command
         $sent['anniversaires'] = $this->birthdays->sendAll($date);
         // E-mails automatiques créés dans Admin › Réglages › Les e-mails (28/11/2026)
         $sent['e-mails automatiques'] = array_sum($this->automations?->sendAll($date) ?? []);
+        // Les chiffres du lundi, pour les administrateurs (10/12/2026)
+        $sent['chiffres du lundi (administrateurs)'] = $this->weeklyFigures?->sendIfMonday($date) ?? 0;
         // « Saviez-vous que… » : en dernier, pour laisser passer les e-mails importants du jour
         $sent['saviez-vous'] = $this->tips->sendAll($date);
         // Ménage quotidien : les identifiants de synchronisation du mode rapide de plus de 60 jours ne servent plus
