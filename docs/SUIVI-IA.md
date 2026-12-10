@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Mes livres : une base de livres en panne ne bloque plus l'ajout — pas encore déployé
+## 10/12/2026 — Mes livres : une base de livres en panne ne bloque plus l'ajout — déployé
 
 Suite de l'incident de 07:15 UTC (Open Library muette depuis le serveur, ajout groupé arrêté par « MySQL server has
 gone away ») :
