@@ -26,7 +26,7 @@ class AbonnementController extends AbstractController
     }
 
     #[Route('', name: '', methods: ['GET'])]
-    public function index(Request $request, \App\Abonnement\Service\CurrencyResolver $currencies): Response
+    public function index(Request $request, \App\Abonnement\Service\CurrencyResolver $currencies, \App\Abonnement\Service\TrialFootprint $footprint): Response
     {
         $user = $this->user();
         $config = $this->entitlements->config();
@@ -37,6 +37,9 @@ class AbonnementController extends AbstractController
         return $this->render('abonnement/index.html.twig', [
             'isPro' => $this->entitlements->isPro($user),
             'isTrialing' => $this->entitlements->isTrialing($user),
+            // « Ce que vous avez déjà bâti » : pendant l'essai, ou après s'il n'a pas pris d'abonnement (10/12/2026)
+            'built' => $this->entitlements->isTrialing($user) || (null !== $user->getSubscription()?->getTrialEndAt() && !$this->entitlements->isPro($user))
+                ? $footprint->items($user) : [],
             'proUntil' => $this->entitlements->proUntil($user),
             'feature' => isset(Entitlements::FEATURES[$feature]) ? Entitlements::featureLabel($feature) : null,
             'limitReached' => match ($request->query->getString('limite')) {

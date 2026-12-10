@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Abonnement : « Ce que vous avez déjà bâti » avant et après la fin de l'essai — pas encore déployé
+
+Deuxième idée d'Antigravity retenue (après « Repartir en paix ») : rappeler ce que le membre a déjà construit, pour
+qu'il choisisse de continuer un élan plutôt que de payer une promesse.
+- `Abonnement\Service\TrialFootprint` : compteurs seulement (plans commencés sur 6, rituels tenus, notes du journal,
+  revues de la semaine, tests passés, livres, Partenaires de Redevabilité) ; jamais le contenu. `items()` et
+  `sentence()` (« Vous avez déjà bâti : 3 rituels tenus et 1 note dans votre journal. »).
+- Page `/abonnement` : carte `#deja-bati` pendant l'essai, et après l'essai tant qu'il n'y a pas d'abonnement.
+  Textes `abonnement.bati.*`.
+- E-mails « Votre essai PRO se termine dans 3 jours » et « Votre essai PRO est terminé » : la phrase en tête du
+  message (`ReminderService::builtSoFar`). Un modèle d'e-mail modifié dans l'administration la garde s'il contient
+  `{message}`. Rien n'est ajouté si le membre n'a encore rien bâti.
+- Tests : `tests/Abonnement/TrialFootprintTest.php`.
+
 ## 10/12/2026 — Accueil : « Repartir en paix » après une absence — déployé
 
 Première des idées d'Antigravity retenues par le fondateur (ordre décidé : retour après absence, puis bilan avant
