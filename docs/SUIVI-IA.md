@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Rapport croisé : relecture du travail d'Antigravity (f5c13cc, dfed046) — pas encore déployé
+## 10/12/2026 — Rapport croisé : relecture du travail d'Antigravity (f5c13cc, dfed046) — déployé (deploy62)
 
 Idée gardée (pourcentage + phrase avec les prénoms, repère sous chaque barre). Trois corrections :
 - Repères : Antigravity utilisait 65 / 38 et des textes en dur, alors que « Le regard » dit « plutôt marqué » dès 60
@@ -41,7 +41,7 @@ Idée gardée (pourcentage + phrase avec les prénoms, repère sous chaque barre
 Tests : `CoupleDynamicsAnalyzerTest` (formulation, seuils 59 / 40), `CoupleTest::testCrossReportRespectsConsent`
 (repère affiché). Suite complète verte. Page non regardée dans le navigateur (il faut deux profils complets).
 
-## 10/12/2026 — Couple (Rapport croisé) : pourcentages accompagnés d'explications humaines — en local, pas encore déployé
+## 10/12/2026 — Couple (Rapport croisé) : pourcentages accompagnés d'explications humaines — déployé (deploy62)
 
 - `CoupleDynamicsAnalyzer.php` & `templates/couple/report.html.twig` :
   - Dans **« Votre dynamique en un coup d'œil »**, conservation des pourcentages (`74 % / 34 %`) immédiatement suivis
