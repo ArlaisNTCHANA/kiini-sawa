@@ -109,11 +109,15 @@ final class CoupleDynamicsAnalyzer
             $top = $facets[0];
             if ($gap < 20 && $top['gap'] >= 22) {
                 $hiddenNote = sprintf(
-                    'Nuance cachée : vos tendances globales sur %s semblent proches, mais sur « %s », %s y accorde nettement plus de place que %s.',
+                    'Nuance cachée : vos tendances globales sur %s semblent proches (%d %% et %d %%), mais sur « %s », %s (%d %%) y accorde nettement plus de place que %s (%d %%).',
                     mb_strtolower($label),
+                    $sa,
+                    $sb,
                     $top['label'],
                     $top['highName'],
+                    $top['highScore'],
                     $top['lowName'],
+                    $top['lowScore'],
                 );
             } elseif ($gap >= 20 && $top['gap'] >= 20) {
                 $drivers = array_map(fn (array $f) => '« '.$f['label'].' »', \array_slice($facets, 0, 2));

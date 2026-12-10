@@ -95,7 +95,7 @@
     .rp-score {
         font-size: .74rem;
         font-weight: 600;
-        min-width: 6.2rem;
+        min-width: 8.6rem;
         text-align: right;
         white-space: nowrap;
     }
@@ -307,7 +307,7 @@
                     {% if report.summary.complementarities is not empty %}
                         <ul>
                             {% for d in report.summary.complementarities %}
-                                <li><a href="#dim-{{ d.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ d.label }}</strong></a> — {{ d.headline }}</li>
+                                <li><a href="#dim-{{ d.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ d.label }}</strong></a> <span class="cs-mini">({{ d.a }} % / {{ d.b }} %)</span> — {{ d.headline }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
@@ -319,7 +319,7 @@
                     {% if report.summary.commonGround is not empty %}
                         <ul>
                             {% for d in report.summary.commonGround %}
-                                <li><a href="#dim-{{ d.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ d.label }}</strong></a> — {{ d.headline }}</li>
+                                <li><a href="#dim-{{ d.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ d.label }}</strong></a> <span class="cs-mini">({{ d.a }} % / {{ d.b }} %)</span> — {{ d.headline }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
@@ -331,13 +331,13 @@
                     {% if report.summary.hiddenFacets is not empty %}
                         <ul>
                             {% for hf in report.summary.hiddenFacets %}
-                                <li>Sous <strong>{{ hf.domain }}</strong>, vous semblez proches mais vous ne le vivez pas au même endroit : sur <strong>« {{ hf.facet }} »</strong>, {{ hf.highName }} y accorde nettement plus de place que {{ hf.lowName }}.</li>
+                                <li>Sous <strong>{{ hf.domain }}</strong>, vous semblez proches mais vous ne le vivez pas au même endroit : sur <strong>« {{ hf.facet }} »</strong> <span class="cs-mini">({{ hf.highName }} {{ hf.highScore }} % / {{ hf.lowName }} {{ hf.lowScore }} %)</span>, {{ hf.highName }} y accorde nettement plus de place que {{ hf.lowName }}.</li>
                             {% endfor %}
                         </ul>
                     {% elseif report.summary.amplifications is not empty %}
                         <ul>
                             {% for am in report.summary.amplifications %}
-                                <li><a href="#dim-{{ am.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ am.label }}</strong></a> — {{ am.friction }}</li>
+                                <li><a href="#dim-{{ am.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ am.label }}</strong></a> <span class="cs-mini">({{ am.a }} % / {{ am.b }} %)</span> — {{ am.friction }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
@@ -386,8 +386,8 @@
                     {% if d.poles is defined %}
                         <div class="rp-poles"><span>{{ d.poles[0] }}</span><span>{{ d.poles[1] }}</span></div>
                     {% endif %}
-                    <div class="rp-bar-row">{{ macros.bar(d.a, 'var(--primary)') }}<span class="rp-score" style="color: var(--primary);">{{ d.aLevel ?? (d.a ~ ' %') }}</span></div>
-                    <div class="rp-bar-row">{{ macros.bar(d.b, 'var(--couple)') }}<span class="rp-score" style="color: var(--couple);">{{ d.bLevel ?? (d.b ~ ' %') }}</span></div>
+                    <div class="rp-bar-row">{{ macros.bar(d.a, 'var(--primary)') }}<span class="rp-score" style="color: var(--primary);">{{ d.a }} %{% if d.aLevel is defined %} · {{ d.aLevel }}{% endif %}</span></div>
+                    <div class="rp-bar-row">{{ macros.bar(d.b, 'var(--couple)') }}<span class="rp-score" style="color: var(--couple);">{{ d.b }} %{% if d.bLevel is defined %} · {{ d.bLevel }}{% endif %}</span></div>
                     {% if d.headline is defined %}
                         <p class="rp-headline">{{ d.headline }}</p>
                         <div class="rp-grid3">

@@ -27,14 +27,13 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Couple (Rapport croisé) : remplacer les pourcentages bruts par des explications humaines — en local, pas encore déployé
+## 10/12/2026 — Couple (Rapport croisé) : pourcentages accompagnés d'explications humaines — en local, pas encore déployé
 
 - `CoupleDynamicsAnalyzer.php` & `templates/couple/report.html.twig` :
-  - Dans **« Votre dynamique en un coup d'œil »**, suppression des pourcentages secs (`74 % / 34 %`) au profit
+  - Dans **« Votre dynamique en un coup d'œil »**, conservation des pourcentages (`74 % / 34 %`) immédiatement suivis
     d'explications concrètes nommées par les prénoms (complémentarités, terrains d'entente, nuances cachées dans les
     facettes, vigilances d'amplification) avec liens directs vers chaque dimension (`#dim-N`, `#dim-E`, …).
-  - Sur les **5 barres de dimensions**, remplacement des pourcentages chiffrés par les mêmes repères humains que
-    *Le regard du conjoint* (*Plutôt marqué* · *Entre les deux* · *Plutôt discret*).
+  - Sur les **5 barres de dimensions**, affichage combiné pourcentage + repère humain (*74 % · Plutôt marqué* / *Entre les deux* / *Plutôt discret*).
 - Tests : `CoupleDynamicsAnalyzerTest` (y compris garde-fou *Awa / Paul*), `CoupleTest`, `PartnerViewTest`
   (`24 tests, 1 757 assertions` OK).
 
