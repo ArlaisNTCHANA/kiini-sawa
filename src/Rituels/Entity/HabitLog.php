@@ -7,6 +7,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: HabitLogRepository::class)]
+#[ORM\Index(name: 'idx_habit_log_habit_date', columns: ['habit_id', 'date'])]
 #[ORM\HasLifecycleCallbacks]
 class HabitLog
 {

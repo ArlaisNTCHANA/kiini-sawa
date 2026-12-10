@@ -11,6 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
  * Les deux conjoints peuvent le créer, le modifier et le supprimer.
  */
 #[ORM\Entity]
+#[ORM\Index(name: 'idx_couple_item_couple_kind', columns: ['couple_id', 'kind'])]
 class CoupleItem
 {
     public const KINDS = [

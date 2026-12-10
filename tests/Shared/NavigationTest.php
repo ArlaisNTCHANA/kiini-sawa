@@ -130,10 +130,12 @@ class NavigationTest extends WebTestCase
         $client->loginUser($this->createUser());
         $client->request('GET', '/mes-tests/');
         $html = (string) $client->getResponse()->getContent();
+        $css = (string) file_get_contents(\dirname(__DIR__, 2).'/assets/styles/layout.css');
 
-        $this->assertMatchesRegularExpression('/@media \(max-width: 1440px\) \{\s*\.topnav-item \{ padding/', $html, 'Espacements réduits');
-        $this->assertStringContainsString('@media (max-width: 1240px) { .topnav-item .ti-icon { display: none; } }', $html, 'Icônes des rubriques retirées');
-        $this->assertStringContainsString('@media (max-width: 1100px) { .topnav-logo .ks-logo__text { display: none; }', $html, 'Nom à côté du logo retiré');
+        $this->assertMatchesRegularExpression('/styles\/layout(?:-[a-zA-Z0-9_-]+)?\.css/', $html, 'Feuille de style layout.css chargée');
+        $this->assertMatchesRegularExpression('/@media \(max-width: 1440px\) \{\s*\.topnav-item \{ padding/', $css, 'Espacements réduits');
+        $this->assertStringContainsString('@media (max-width: 1240px) { .topnav-item .ti-icon { display: none; } }', $css, 'Icônes des rubriques retirées');
+        $this->assertStringContainsString('@media (max-width: 1100px) { .topnav-logo .ks-logo__text { display: none; }', $css, 'Nom à côté du logo retiré');
         $this->assertSelectorTextContains('#ks-top-nav .topnav-links', 'Mon quotidien', 'Les mots des rubriques restent');
     }
 }

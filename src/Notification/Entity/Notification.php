@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use App\Compte\Entity\User;
 
 #[ORM\Entity(repositoryClass: NotificationRepository::class)]
+#[ORM\Index(name: 'idx_notification_user_read', columns: ['user_id', '`read`', 'created_at'])]
 #[ORM\HasLifecycleCallbacks]
 class Notification
 {

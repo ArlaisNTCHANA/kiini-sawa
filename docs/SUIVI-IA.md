@@ -27,6 +27,17 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Optimisations techniques transversales (mobile, cache CSS, SQL, Messenger) — en local, pas encore déployé
+
+- **Confort mobile & chargement (`templates/base.html.twig`, `assets/styles/layout.css`)** :
+  - Balise `viewport` assouplie (`width=device-width, initial-scale=1`, fin du blocage du zoom au doigt) + `font-size: max(16px, 1em)` sur les champs de saisie mobile pour éviter le zoom involontaire sur iOS.
+  - Bloc `<style>` socle (345 lignes) extrait de `base.html.twig` vers `assets/styles/layout.css` (mis en cache navigateur via AssetMapper).
+  - `lucide-1.73.0.min.js` passé en `defer` et appels `lucide.createIcons()` regroupés via `requestAnimationFrame` (évite les 4–5 rescans du DOM par navigation).
+- **Mémoïsation par requête du menu** (`NotificationExtension`, `AbonnementExtension`, `StartHereExtension`, toutes munies de `ResetInterface`) : évite les requêtes SQL répétées entre le menu ordinateur et le menu mobile.
+- **4 index SQL composites** (`migrations/Version20261210090758.php`) sur `notification (user_id, read, created_at)`, `habit_log (habit_id, date)`, `planner_task (user_id, date)` et `couple_item (couple_id, kind)`.
+- **Surveillance de la file d'e-mails asynchrones** dans *Santé du site* (`SiteHealth::checks`) : alerte en cas de messages en échec (`failed`) ou en attente depuis plus de 30 min (`default`).
+- Tests : `104 tests, 1407 assertions` OK (`Shared`, `SiteHealthTest`, `Notification`, `Abonnement`, `CoupleGameTest`).
+
 ## 10/12/2026 — Couple : « Nos jeux à deux » repris après relecture — pas encore déployé
 
 Relecture du travail d'Antigravity (976a0e4), corrections demandées par le fondateur :

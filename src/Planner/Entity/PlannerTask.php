@@ -9,6 +9,7 @@ use App\Compte\Entity\User;
 use App\PlanDeCroissance\Entity\GrowthGoal;
 
 #[ORM\Entity(repositoryClass: PlannerTaskRepository::class)]
+#[ORM\Index(name: 'idx_planner_task_user_date', columns: ['user_id', 'date'])]
 #[ORM\HasLifecycleCallbacks]
 class PlannerTask
 {

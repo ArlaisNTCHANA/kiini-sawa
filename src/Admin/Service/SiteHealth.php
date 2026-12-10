@@ -98,6 +98,17 @@ final class SiteHealth
         $add('Paiements en attente depuis plus de 48 h', 0 === $late ? 'ok' : 'warning', 0 === $late ? 'aucun' : (string) $late,
             'Des membres attendent leur accès PRO : Admin › Paiements.');
 
+        // File d'e-mails asynchrones (Symfony Messenger) : messages en échec ou bloqués depuis plus de 30 min
+        $failedMails = $one("SELECT COUNT(*) FROM messenger_messages WHERE queue_name = 'failed'");
+        $add('E-mails en échec (file d\'envoi)', 0 === $failedMails ? 'ok' : 'problem',
+            0 === $failedMails ? 'aucun' : $failedMails.' message'.($failedMails > 1 ? 's' : ''),
+            0 === $failedMails ? '' : 'Des e-mails n\'ont pas pu partir : vérifier la configuration SMTP et relancer « messenger:failed:retry ».');
+        $staleBefore = $now->modify('-30 minutes')->format('Y-m-d H:i:s');
+        $stuckMails = $one("SELECT COUNT(*) FROM messenger_messages WHERE queue_name = 'default' AND delivered_at IS NULL AND available_at < '".$staleBefore."'");
+        $add('E-mails en attente depuis plus de 30 min', 0 === $stuckMails ? 'ok' : 'warning',
+            0 === $stuckMails ? 'aucun' : $stuckMails.' message'.($stuckMails > 1 ? 's' : ''),
+            0 === $stuckMails ? '' : 'La file d\'envoi ne se vide pas : vérifier que la tâche planifiée « messenger:consume async » tourne bien dans hPanel.');
+
         return $out;
     }
 
