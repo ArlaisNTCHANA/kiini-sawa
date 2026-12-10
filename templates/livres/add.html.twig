@@ -127,7 +127,7 @@
 </style>
 
 {% set initialMode = pendingIsbns is not empty ? 'pile' : 'search' %}
-<div class="ks-page ks-page--narrow" x-data="{ mode: '{{ initialMode }}', shelves: [], newShelves: '', addStatus: 'TO_READ' }">
+<div class="ks-page ks-page--narrow" x-data="{ mode: '{{ initialMode }}', shelves: [], newShelves: '', addStatus: 'TO_READ' }" @isbn-scanner:manual.window="mode = 'manual'">
     {% include 'shared/_page_header.html.twig' with {
         back: {url: path('app_livres'), label: 'Mes livres'},
         eyebrow: 'Mes livres', icon: 'library-big',
@@ -242,6 +242,7 @@
     <div x-show="mode === 'pile'" {{ initialMode != 'pile' ? 'x-cloak' }} id="plusieurs">
         <form method="post" action="{{ path('app_livres_bulk') }}" data-turbo="false" class="ks-card ks-card--flat lv-form lv-scan"
               data-controller="isbn-scanner"
+              data-action="submit->isbn-scanner#prepareSubmit"
               data-isbn-scanner-mode-value="bulk"
               data-isbn-scanner-preview-url-value="{{ path('app_livres_isbn_preview', {isbn: '0000000000000'}) }}">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('livres') }}">
@@ -277,7 +278,12 @@
                 </select>
             </div>
             {{ _self.shelf_copies() }}
-            <div><button type="submit" class="ks-btn ks-btn--primary" data-isbn-scanner-target="submit">{{ t('livres.ajout.plusieurs.ajouter', 'Ajouter ces livres') }}</button></div>
+            <div class="lv-scan__controls">
+                <button type="button" class="ks-btn ks-btn--secondary" data-isbn-scanner-target="verifyBtn" data-action="isbn-scanner#verify">
+                    <i data-lucide="search" style="width: 16px; height: 16px;"></i> Vérifier ces livres
+                </button>
+                <button type="submit" class="ks-btn ks-btn--primary" data-isbn-scanner-target="submit">{{ t('livres.ajout.plusieurs.ajouter', 'Confirmer et ajouter') }}</button>
+            </div>
         </form>
     </div>
 

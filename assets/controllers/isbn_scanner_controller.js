@@ -10,7 +10,7 @@ import { Controller } from '@hotwired/stimulus';
  * - BarcodeDetector natif quand disponible, sinon ZXing hébergé localement. L'image reste sur l'appareil.
  */
 export default class extends Controller {
-    static targets = ['start', 'camera', 'video', 'aim', 'torch', 'status', 'list', 'cards', 'submit', 'unsupported', 'query', 'searchForm'];
+    static targets = ['start', 'camera', 'video', 'aim', 'torch', 'status', 'list', 'cards', 'verifyBtn', 'submit', 'unsupported', 'query', 'searchForm'];
     static values = {
         mode: { type: String, default: 'bulk' },
         previewUrl: { type: String, default: '' },
@@ -22,6 +22,7 @@ export default class extends Controller {
         if (this.hasUnsupportedTarget) this.unsupportedTarget.hidden = this.supported;
         this.torchOn = false;
         this.previews = new Map();
+        this.unchecked = new Set();
         this.tick = 0;
         this.refresh();
         if (this.modeValue === 'bulk' && this.hasListTarget) {
@@ -181,6 +182,34 @@ export default class extends Controller {
         this.fetchPreview(isbn);
     }
 
+    /** Lance la vérification de tous les ISBN saisis ou collés avant de confirmer l'ajout. */
+    async verify() {
+        const list = this.numbers();
+        if (list.length === 0) {
+            this.say('Tapez, collez ou scannez au moins un numéro ISBN.');
+            return;
+        }
+        this.say(`Vérification de ${list.length} numéro${list.length > 1 ? 's' : ''} en cours…`);
+        await Promise.all(list.map((isbn) => this.fetchPreview(isbn)));
+        const found = list.filter((i) => this.previews.get(i)?.found && !this.previews.get(i)?.duplicate).length;
+        const missing = list.filter((i) => this.previews.get(i) && !this.previews.get(i).found).length;
+        this.say(`Vérification terminée : ${found} prêt${found > 1 ? 's' : ''} à ajouter${missing ? `, ${missing} non trouvé${missing > 1 ? 's' : ''}` : ''}.`);
+        this.refresh();
+    }
+
+    /** Filtre la zone de texte au moment de la soumission pour n'envoyer que les livres cochés. */
+    prepareSubmit() {
+        if (!this.hasListTarget || this.previews.size === 0) return;
+        const kept = this.numbers().filter((isbn) => {
+            if (this.unchecked.has(isbn)) return false;
+            const p = this.previews.get(isbn);
+            return !p || (p.found && !p.duplicate);
+        });
+        if (kept.length > 0) {
+            this.listTarget.value = kept.join('\n');
+        }
+    }
+
     async fetchPreview(isbn) {
         if (!this.previewUrlValue || !this.hasCardsTarget || this.previews.has(isbn)) return;
         this.previews.set(isbn, { loading: true, isbn });
@@ -194,6 +223,7 @@ export default class extends Controller {
             this.previews.set(isbn, { loading: false, found: false, isbn });
         }
         this.renderCards();
+        this.refresh();
     }
 
     removeIsbn(event) {
@@ -202,9 +232,17 @@ export default class extends Controller {
         const kept = this.numbers().filter((n) => n !== isbn);
         this.listTarget.value = kept.join('\n');
         this.previews.delete(isbn);
+        this.unchecked.delete(isbn);
         if (this.last === isbn) this.last = null;
         this.refresh();
         this.renderCards();
+    }
+
+    openManual(isbn) {
+        const input = document.getElementById('lv-isbn');
+        if (input) input.value = isbn;
+        window.dispatchEvent(new CustomEvent('isbn-scanner:manual', { detail: { isbn } }));
+        setTimeout(() => document.getElementById('lv-title')?.focus(), 80);
     }
 
     renderCards() {
@@ -221,6 +259,20 @@ export default class extends Controller {
             const p = this.previews.get(isbn);
             const card = document.createElement('div');
             card.className = 'lv-scan-card';
+
+            // Case à cocher pour les livres trouvés et prêts à ajouter
+            if (p && !p.loading && p.found && !p.duplicate) {
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = !this.unchecked.has(isbn);
+                cb.setAttribute('aria-label', `Ajouter ${p.title}`);
+                cb.style.accentColor = 'var(--primary)';
+                cb.addEventListener('change', () => {
+                    cb.checked ? this.unchecked.delete(isbn) : this.unchecked.add(isbn);
+                    this.refresh();
+                });
+                card.appendChild(cb);
+            }
 
             if (p?.coverUrl) {
                 const img = document.createElement('img');
@@ -247,18 +299,34 @@ export default class extends Controller {
                 meta.textContent = 'Recherche en cours…';
             } else if (p.duplicate) {
                 title.textContent = p.title || isbn;
-                meta.textContent = 'Déjà dans votre bibliothèque (sera ignoré)';
+                meta.textContent = 'Déjà dans votre bibliothèque';
                 meta.classList.add('is-muted');
+                if (p.bookUrl) {
+                    const a = document.createElement('a');
+                    a.href = p.bookUrl;
+                    a.textContent = ' · Ouvrir';
+                    a.style.marginLeft = '.25rem';
+                    meta.appendChild(a);
+                }
             } else if (p.found) {
                 title.textContent = p.title;
-                meta.textContent = [p.author, p.year].filter(Boolean).join(' · ') || isbn;
+                const info = [p.author, p.publisher, p.year, p.pages ? `${p.pages} p.` : null].filter(Boolean).join(' · ');
+                meta.textContent = info ? `Trouvé · ${info}` : `Trouvé · ${isbn}`;
+                meta.classList.add('is-muted');
             } else if (p.limited) {
                 title.textContent = isbn;
                 meta.textContent = 'Limite de recherches atteinte pour cette heure';
+                meta.classList.add('is-warn');
             } else {
                 title.textContent = isbn;
-                meta.textContent = 'Non trouvé dans les bases ouvertes (à saisir à la main)';
+                meta.textContent = 'Non trouvé dans Open Library, la BnF ni Google Books · ';
                 meta.classList.add('is-warn');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'lv-linkbtn';
+                btn.textContent = 'Saisir à la main';
+                btn.addEventListener('click', () => this.openManual(isbn));
+                meta.appendChild(btn);
             }
 
             body.appendChild(title);
@@ -305,9 +373,18 @@ export default class extends Controller {
 
     refresh() {
         if (!this.hasListTarget || !this.hasSubmitTarget) return;
-        const n = this.numbers().length;
+        const all = this.numbers();
+        if (this.hasVerifyBtnTarget) {
+            this.verifyBtnTarget.disabled = all.length === 0;
+        }
+        const checked = all.filter((isbn) => {
+            if (this.unchecked.has(isbn)) return false;
+            const p = this.previews.get(isbn);
+            return !p || (p.found && !p.duplicate);
+        });
+        const n = checked.length;
         this.submitTarget.disabled = n === 0;
-        this.submitTarget.textContent = n > 1 ? `Ajouter ces ${n} livres` : (n === 1 ? 'Ajouter ce livre' : 'Ajouter ces livres');
+        this.submitTarget.textContent = n > 1 ? `Confirmer et ajouter ces ${n} livres` : (n === 1 ? 'Confirmer et ajouter ce livre' : 'Confirmer et ajouter');
     }
 
     numbers() {

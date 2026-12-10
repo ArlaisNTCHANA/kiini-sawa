@@ -118,10 +118,8 @@ final class BookLookup
                 'coverId' => isset($doc['cover_i']) && is_numeric($doc['cover_i']) ? (int) $doc['cover_i'] : null,
             ]);
         }
-        if (\count($results) < 4) {
-            foreach ($this->bnfSearch($query, $max) as $r) {
-                $push($r);
-            }
+        foreach ($this->bnfSearch($query, $max) as $r) {
+            $push($r);
         }
         if ([] === $results) {
             $json = $this->getJson('https://www.googleapis.com/books/v1/volumes', ['q' => $query, 'maxResults' => $max, 'printType' => 'books']);
