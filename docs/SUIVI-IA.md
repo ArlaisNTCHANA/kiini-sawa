@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Tarifs : un prix mensuel en FCFA, des remises en pour cent — pas encore déployé
+## 10/12/2026 — Tarifs : un prix mensuel en FCFA, des remises en pour cent — déployé
 
 Demande du fondateur : un seul prix saisi (le mensuel PRO), tout le reste calculé ; parité fixe, donc pas de prix
 euros saisis à part.
