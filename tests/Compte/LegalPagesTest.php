@@ -48,9 +48,20 @@ class LegalPagesTest extends WebTestCase
         $this->assertStringContainsString('La photo du couple', $page);
         // v7 (09/12/2026) : femme ou homme
         $this->assertStringContainsString('Femme ou homme', $page);
-        $this->assertStringContainsString('9 décembre 2026', $page);
         // v8 (09/12/2026) : pays de résidence
         $this->assertStringContainsString('Pays de résidence', $page);
+        // v9 (10/12/2026) : paiement en ligne SasPay
+        $this->assertStringContainsString('SasPay (saspay.me), prestataire de paiement par Mobile Money', $page);
+        $this->assertStringNotContainsString('Si un prestataire de paiement en ligne est ajouté plus tard', $page);
+        $this->assertStringContainsString('10 décembre 2026', $page);
+
+        // CGV v3 (10/12/2026) : paiement en ligne SasPay à côté du paiement déclaré
+        $client->request('GET', '/cgv');
+        $page = $client->getResponse()->getContent();
+        $this->assertStringContainsString('Paiement en ligne par Mobile Money', $page);
+        $this->assertStringContainsString('notre prestataire SasPay', $page);
+        $this->assertStringContainsString('Paiement déclaré', $page);
+        $this->assertStringContainsString('10 décembre 2026', $page);
     }
 
     public function testNoCompanyPlaceholderIsLeft(): void

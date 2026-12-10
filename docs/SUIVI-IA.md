@@ -27,6 +27,19 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — CGV v3 et confidentialité v9 : paiement en ligne SasPay — pas encore déployé
+
+Demande du fondateur (« Ajoute alors ») après l'ouverture du paiement SasPay en mode réel. Avant : vérifié que les
+textes en ligne étaient les textes d'origine (aucune version modifiée dans Admin › Textes du site, rien d'écrasé).
+- `content/textes/legal/cgv_v3.md` : article 3, deux façons de payer (en ligne avec SasPay, frais à la charge de
+  KIINI SAWA ; paiement déclaré, texte inchangé). Le reste est identique à la v2.
+- `content/textes/legal/confidentialite_v9.md` : destinataires, SasPay (données transmises : nom affiché, e-mail,
+  montant ; téléphone et compte Mobile Money saisis chez SasPay, jamais reçus). Phrase « Si un prestataire… sera
+  indiqué ici » retirée. Le reste est identique à la v8.
+- Nouveaux codes (`LegalController::DOCS`), dates « 10 décembre 2026 » (`legal.mise_a_jour_cgv_v3`,
+  `legal.mise_a_jour_confidentialite_v9`). Test : `LegalPagesTest`.
+- Non trouvé : raison sociale et pays de SasPay (rien de public) ; non inventés. À ajouter si le fondateur les obtient.
+
 ## 10/12/2026 — SasPay : l'adresse du webhook répond « ok » à l'essai de SasPay — déployé (deploy60)
 
 À la création du webhook, SasPay a refusé l'adresse (« Cet endpoint webhook ne répond pas correctement ») : elle

@@ -39,7 +39,7 @@
             {% endfor %}
         </nav>
         <h1>{{ title }}</h1>
-        <p class="updated">{{ t('legal.mise_a_jour_label', 'Dernière mise à jour') }} : {{ page == 'confidentialite' ? t('legal.mise_a_jour_confidentialite_v8', '9 décembre 2026') : t('legal.mise_a_jour_v2', '1er décembre 2026') }}</p>
+        <p class="updated">{{ t('legal.mise_a_jour_label', 'Dernière mise à jour') }} : {{ page == 'confidentialite' ? t('legal.mise_a_jour_confidentialite_v9', '10 décembre 2026') : (page == 'cgv' ? t('legal.mise_a_jour_cgv_v3', '10 décembre 2026') : t('legal.mise_a_jour_v2', '1er décembre 2026')) }}</p>
         {% if todo > 0 %}<div class="draft">{{ t('legal.en_cours', 'KIINI SAWA est en cours d\'immatriculation : les informations indiquées « à compléter » seront ajoutées dès que la structure juridique sera créée.') }}</div>{% endif %}
         {% block content %}{% endblock %}
     </main>
