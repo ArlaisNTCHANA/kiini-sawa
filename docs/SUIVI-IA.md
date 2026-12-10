@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Partager le verset du jour sur WhatsApp — pas encore déployé
+## 10/12/2026 — Partager le verset du jour sur WhatsApp — déployé
 
 Le partage « collectif » d'Antigravity, en version impersonnelle (décision du fondateur) : seulement le verset du jour.
 - Lien « Partager sur WhatsApp » sous le verset de l'accueil (`bible/_today.html.twig`) et dans la carte « Verset du
