@@ -27,6 +27,19 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — « Nos différences » : français corrigé (accords) — pas encore déployé
+
+Relecture de l'entrée « Nos différences » d'Antigravity (plus bas, ef37161) : le fond est gardé tel quel, deux fautes
+corrigées dans `src/Couple/Service/CoupleDynamicsAnalyzer.php` :
+- **Accord avec les prénoms** : « {a} et {b} vivez… » (20 phrases) devient « {a} et {b}, vous vivez… ».
+- **Masculin imposé** : le site ne connaît pas le sexe des membres ; 9 phrases accordaient au masculin (« Linda peut se
+  sentir seul », « peut sembler excessif alors qu'il… »). Réécrites en tournures neutres ; « excessif » (jugeant) retiré.
+- Garde-fou : `CoupleDynamicsAnalyzerTest::testEveryTextIsCorrectForAWifeAndAHusband` produit tous les textes (toutes
+  configurations, paires DISC, axes) avec « Awa » et « Paul » et refuse ces deux fautes. Pour un nouveau texte nommant un
+  conjoint : jamais d'adjectif ou de participe accordé sur le prénom.
+- Reste : ces ~120 phrases sont écrites en dur dans le code (comme les anciens conseils `DOMAIN_TIPS`), donc non
+  modifiables dans Admin › Textes du site.
+
 ## 10/12/2026 — Salon en onglets : la revue et « À aborder » retrouvent leur place — déployé (deploy54)
 
 Les onglets d'Antigravity (entrée suivante) sont gardés, après avis du fondateur. Deux reculs corrigés dans
