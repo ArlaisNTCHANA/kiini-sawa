@@ -27,7 +27,11 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Admin › Réglages : tableaux des prix plus lisibles — pas encore déployé
+## 10/12/2026 — Admin › Réglages : tableaux des prix plus lisibles — déployé
+
+- Déploiement : le premier `cache:clear` de `mise-a-jour.sh` a échoué (« Failed opening required
+  var/cache/pro_/…/getUx_TwigComponent_ComponentPropertiesService.php », 06:09 UTC) ; relancer
+  `bin/ops/mise-a-jour.sh` sur le serveur a suffi. Probablement une demande arrivée pendant la reconstruction du cache.
 
 - Deux cartes : « Abonnement personnel » (prix mensuel FCFA, remises annuel et Duo, essai) et « Offre Organisation »
   (remise d'une place, remises des packs). Chacune : 1. les réglages, 2. les prix obtenus.
@@ -266,7 +270,7 @@ Le fondateur trouvait le bandeau doré sous le menu (ordinateur) trop intrusif ;
   actif et si la personne l'a choisi (dit dans le message de confirmation).
 - Tests : `tests/Livres/ReadingTrackTest.php` (2 nouveaux).
 
-## 10/12/2026 — Sanctuaire du Couple › Le Salon : enrichissement UX et continuité — en local, pas encore déployé
+## 10/12/2026 — Sanctuaire du Couple › Le Salon : enrichissement UX et continuité — déployé
 
 - `src/Couple/Service/CoupleService.php`, `src/Couple/Controller/CoupleController.php`, `templates/couple/salon.html.twig` (zéro migration SQL) :
   - **Une question pour ce soir** : 18 questions de couple en écriture neutre (`CoupleService::SALON_QUESTIONS`), tirées selon la date et changeables en un clic sans rechargement (Alpine.js).
