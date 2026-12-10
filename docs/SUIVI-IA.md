@@ -40,7 +40,7 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   - Intégré dans `CoupleController::salon` et `templates/couple/salon.html.twig` (accès rapide + carte dédiée).
   - Tests : `tests/Couple/CoupleGameTest.php` + suite Couple + gardes Design/Lexicon (`49 tests, 793 assertions` OK).
 
-## 10/12/2026 — Couple : rapport croisé du regard, « À aborder », supposition (RFC-003, lots R2 et R3) — pas encore déployé
+## 10/12/2026 — Couple : rapport croisé du regard, « À aborder », supposition (RFC-003, lots R2 et R3) — déployé (avec les jeux à deux d'Antigravity, 976a0e4)
 
 - R3 : « Comment je pense que tu me vois » (`/couple/regard/supposition`), 29 phrases au « vous », privée, sans
   notification. R2 : rapport croisé refait (forces, ma carte / sa carte, supposition, questions) et liste « À aborder »
