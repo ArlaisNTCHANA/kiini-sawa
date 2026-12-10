@@ -75,7 +75,12 @@ class ConfigurationControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/admin/config');
         $this->assertSelectorTextContains('#tarifs-calcules [data-ligne="annuel"]', '52 500 FCFA');
         $this->assertSelectorTextContains('#tarifs-calcules [data-ligne="annuel"]', '80,04 €');
-        $this->assertSelectorTextContains('#tarifs-calcules [data-ligne="pack250"]', '3 250 000 FCFA');
+        $this->assertSelectorTextContains('#tarifs-calcules [data-ligne="annuel"]', '78 000 FCFA', 'Prix avant remise : 12 × 6 500');
+        $this->assertSelectorTextContains('#tarifs-calcules [data-ligne="annuel"]', '−32,7 %');
+        $this->assertSelectorTextContains('#tarifs-orga-calcules [data-ligne="pack250"]', '5 000 000 FCFA', 'Avant remise : 250 × 20 000');
+        $this->assertSelectorTextContains('#tarifs-orga-calcules [data-ligne="pack250"]', '−35 %');
+        $this->assertSelectorTextContains('#tarifs-orga-calcules [data-ligne="pack250"]', '3 250 000 FCFA');
+        $this->assertSelectorTextContains('#tarifs-orga-calcules [data-ligne="pack10"]', 'aucune');
 
         $form = $crawler->selectButton('Enregistrer les modifications')->form();
         $form['app_config[duoDiscountPct]'] = 95;

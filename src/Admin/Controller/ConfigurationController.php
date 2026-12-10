@@ -2,6 +2,7 @@
 
 namespace App\Admin\Controller;
 
+use App\Abonnement\Service\SubscriptionManager;
 use App\Admin\Entity\AppConfig;
 use App\Admin\Form\AppConfigType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -44,23 +45,38 @@ class ConfigurationController extends AbstractController
     }
 
     /**
-     * Les prix calculés à partir des réglages (tableau « Prix obtenus »), dans l'ordre d'affichage.
+     * Les prix calculés à partir des réglages, pour les tableaux de la page (10/12/2026) : pour chaque formule, le prix
+     * avant remise, la remise, le prix final (FCFA et euros) et un repère (par mois, par personne, par place).
+     * Même calcul qu'AppConfig ; le JavaScript de la page refait ce calcul pendant la saisie.
      *
-     * @return list<array{key: string, label: string, XAF: float, EUR: float}>
+     * @return array{perso: list<array<string, mixed>>, orga: list<array<string, mixed>>}
      */
     public static function tarifs(AppConfig $c): array
     {
-        $rows = [
-            ['mensuel', 'PRO, au mois', $c->getProMonthlyPriceXaf()],
-            ['annuel', 'PRO, à l\'année', $c->getProYearlyPriceXaf()],
-            ['duo', 'Duo (couple), à l\'année', $c->getDuoYearlyPriceXaf()],
-            ['place', 'Une place d\'organisation, à l\'année', $c->getOrgSeatYearlyPriceXaf()],
+        $row = fn (string $key, string $label, ?string $calc, ?int $base, ?float $pct, int $final, ?string $unit) => [
+            'key' => $key, 'label' => $label, 'calc' => $calc, 'base' => $base, 'pct' => $pct,
+            'XAF' => (float) $final, 'EUR' => AppConfig::toEur($final), 'unit' => $unit,
         ];
+        $fcfa = fn (float $v) => SubscriptionManager::formatAmount($v, 'XAF');
+        $m = $c->getProMonthlyPriceXaf();
+        $y = $c->getProYearlyPriceXaf();
+        $duo = $c->getDuoYearlyPriceXaf();
+        $place = $c->getOrgSeatYearlyPriceXaf();
+
+        $orga = [$row('place', 'Une place', 'le prix annuel PRO', $y, $c->getOrgSeatDiscountPct(), $place, 'par membre et par an')];
         foreach ($c->orgPackDiscounts() as $seats => $discount) {
-            $rows[] = ['pack'.$seats, sprintf('Organisation, %d places', $seats),
-                AppConfig::roundXaf($c->getOrgSeatYearlyPriceXaf() * $seats * (1 - $discount))];
+            $final = AppConfig::roundXaf($place * $seats * (1 - $discount));
+            $orga[] = $row('pack'.$seats, sprintf('Pack de %d places', $seats), sprintf('%d × %s', $seats, $fcfa($place)), $place * $seats,
+                round($discount * 100, 1), $final, 'soit '.$fcfa(AppConfig::roundXaf($final / $seats)).' par place');
         }
 
-        return array_map(fn (array $r) => ['key' => $r[0], 'label' => $r[1], 'XAF' => (float) $r[2], 'EUR' => AppConfig::toEur($r[2])], $rows);
+        return [
+            'perso' => [
+                $row('mensuel', 'PRO, au mois', null, null, null, $m, 'le prix de référence'),
+                $row('annuel', 'PRO, à l\'année', '12 × '.$fcfa($m), 12 * $m, $c->getYearlyDiscountPct(), $y, 'soit '.$fcfa(AppConfig::roundXaf($y / 12)).' par mois'),
+                $row('duo', 'Duo (couple), à l\'année', '2 × '.$fcfa($y), 2 * $y, $c->getDuoDiscountPct(), $duo, 'soit '.$fcfa(AppConfig::roundXaf($duo / 2)).' par personne'),
+            ],
+            'orga' => $orga,
+        ];
     }
 }

@@ -13,61 +13,117 @@
     </div>
 {% endmacro %}
 
+{% macro tarifTable(rows, id, firstCol) %}
+    <div style="overflow-x: auto;">
+        <table class="tf-table" id="{{ id }}">
+            <thead><tr><th>{{ firstCol }}</th><th>Avant remise</th><th>Remise</th><th>Prix final</th></tr></thead>
+            <tbody>
+            {% for r in rows %}
+                <tr data-ligne="{{ r.key }}">
+                    <td><span class="tf-name">{{ r.label }}</span><span class="tf-sub" data-c="unit">{{ r.unit }}</span></td>
+                    <td data-c="base">{% if r.base is not null %}<span class="tf-before">{{ r.base|money('XAF') }}</span><span class="tf-sub">{{ r.calc }}</span>{% else %}<span class="tf-none">—</span>{% endif %}</td>
+                    <td data-c="pct">{% if r.pct %}<span class="tf-pct">−{{ r.pct|number_format(1, ',', ' ')|replace({',0': ''}) }} %</span>{% else %}<span class="tf-none">aucune</span>{% endif %}</td>
+                    <td data-c="final"><span class="tf-final">{{ r.XAF|money('XAF') }}</span><span class="tf-eur">{{ r.EUR|money('EUR') }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endmacro %}
+
 {% block content %}
 {% import _self as m %}
 {{ form_start(form) }}
 <div class="ks-stack" style="max-width: 860px;">
-    {# Tarifs (10/12/2026) : un prix saisi en FCFA, des remises en %, le reste calculé (même calcul qu'AppConfig) #}
-    <section class="ks-card">
-        <h2 class="ks-card__title"><i data-lucide="tag"></i> Prix et essai</h2>
-        <p class="ks-muted">Saisissez le prix mensuel en FCFA et les remises : tous les autres prix se calculent. Les FCFA sont arrondis à la centaine, les euros au centime. Ce qui a déjà été payé ne change pas.</p>
-        <div class="ks-form-grid" style="margin-top: .9rem;">
+    {# Tarifs (10/12/2026) : un prix saisi en FCFA, des remises en %, le reste calculé (même calcul qu'AppConfig).
+       Deux cartes : abonnement personnel, offre Organisation ; chacune avec ses réglages puis le détail des prix. #}
+    <style>
+        .tf-intro { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem 1rem; border-radius: 12px; background: var(--bg-alt); font-size: .9rem; margin-top: .6rem; }
+        .tf-intro i { flex: none; width: 18px; height: 18px; margin-top: .1rem; color: var(--primary); }
+        .tf-step { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); margin: 1.2rem 0 .3rem; }
+        .tf-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+        .tf-table th { font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-muted); text-align: right; padding: .45rem .6rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        .tf-table th:first-child, .tf-table td:first-child { text-align: left; }
+        .tf-table td { padding: .7rem .6rem; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+        .tf-table tr:last-child td { border-bottom: 0; }
+        .tf-name { font-weight: 600; color: var(--fg); }
+        .tf-sub { display: block; font-size: .78rem; color: var(--fg-muted); font-weight: 400; margin-top: .15rem; }
+        .tf-before { color: var(--fg-muted); text-decoration: line-through; text-decoration-color: var(--fg-subtle); white-space: nowrap; }
+        .tf-pct { display: inline-block; padding: .12rem .5rem; border-radius: 999px; background: var(--primary-glow); color: var(--primary); font-weight: 700; font-size: .82rem; white-space: nowrap; }
+        .tf-none { color: var(--fg-muted); }
+        .tf-final { font-weight: 700; font-size: 1rem; white-space: nowrap; }
+        .tf-eur { display: block; font-size: .8rem; color: var(--fg-muted); font-weight: 400; }
+        .tf-live { font-size: .78rem; color: var(--fg-muted); margin-top: .5rem; }
+        @media (max-width: 640px) {
+            .tf-table thead { display: none; }
+            .tf-table tr { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; padding: .7rem 0; border-bottom: 1px solid var(--border); }
+            .tf-table td { border: 0; padding: 0; }
+            .tf-table td[data-c="base"], .tf-table td[data-c="pct"] { text-align: left; font-size: .85rem; }
+        }
+    </style>
+
+
+    <section class="ks-card" id="tarifs-perso">
+        <h2 class="ks-card__title"><i data-lucide="tag"></i> Abonnement personnel</h2>
+        <div class="tf-intro"><i data-lucide="info"></i><span>Vous ne saisissez qu'<strong>un prix</strong> : le mensuel, en FCFA. Les autres prix se calculent avec les remises ci-dessous. L'euro se déduit de la parité fixe (1 € = 655,957 FCFA). Les FCFA sont arrondis à la centaine. Ce qui a déjà été payé ne change pas.</span></div>
+        <p class="tf-step">1. Le prix et les remises</p>
+        <div class="ks-form-grid">
             {{ m.field(form.proMonthlyPriceXaf) }}
-            {{ m.field(form.trialDurationDays) }}
             {{ m.field(form.yearlyDiscountPct) }}
             {{ m.field(form.duoDiscountPct) }}
+            {{ m.field(form.trialDurationDays) }}
+        </div>
+        <p class="tf-step">2. Les prix obtenus</p>
+        {{ m.tarifTable(tarifs.perso, 'tarifs-calcules', 'Formule') }}
+        <p class="tf-live">Les tableaux suivent votre saisie. Les prix ne changent sur le site qu'après « Enregistrer les modifications ».</p>
+    </section>
+
+    <section class="ks-card" id="tarifs-orga">
+        <h2 class="ks-card__title"><i data-lucide="building-2"></i> Offre Organisation</h2>
+        <div class="tf-intro"><i data-lucide="info"></i><span>Une organisation achète un <strong>pack entier</strong>, pour un an : 10, 25, 50, 100 ou 250 places. Il n'y a pas de pack de 12 : pour 12 membres, elle prend le pack de 25. Le pack de 10 n'a pas de remise en plus.</span></div>
+        <p class="tf-step">1. Les remises</p>
+        <div class="ks-form-grid">
             {{ m.field(form.orgSeatDiscountPct) }}
         </div>
-        <h3 style="font-size: .95rem; margin: 1.1rem 0 .2rem;">Organisation : remise en plus selon le nombre de places</h3>
-        <div class="ks-form-grid">
+        <div class="ks-form-grid" style="margin-top: .6rem;">
             {{ m.field(form.orgPack25Pct) }}
             {{ m.field(form.orgPack50Pct) }}
             {{ m.field(form.orgPack100Pct) }}
             {{ m.field(form.orgPack250Pct) }}
         </div>
-
-        <h3 style="font-size: .95rem; margin: 1.3rem 0 .5rem;">Prix obtenus</h3>
-        <div style="overflow-x: auto;">
-            <table class="ks-table" id="tarifs-calcules" style="width: 100%; font-size: .92rem;">
-                <thead><tr><th style="text-align: left;">Formule</th><th style="text-align: right;">FCFA</th><th style="text-align: right;">Euros</th></tr></thead>
-                <tbody>
-                    {% for row in tarifs %}
-                        <tr data-ligne="{{ row.key }}"><td>{{ row.label }}</td><td style="text-align: right;" data-xaf>{{ row.XAF|money('XAF') }}</td><td style="text-align: right;" data-eur>{{ row.EUR|money('EUR') }}</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        <p class="ks-help" style="margin-top: .4rem;">Le tableau suit vos saisies ; les prix ne changent sur le site qu'à l'enregistrement.</p>
+        <p class="tf-step">2. Les prix obtenus</p>
+        {{ m.tarifTable(tarifs.orga, 'tarifs-orga-calcules', 'Formule') }}
     </section>
     <script>
         (() => {
             const RATE = {{ constant('App\\Admin\\Entity\\AppConfig::XAF_PER_EUR') }};
             const val = (k) => parseFloat(String(document.querySelector('[data-tarif="' + k + '"]')?.value || '0').replace(',', '.')) || 0;
             const r100 = (x) => Math.round(x / 100) * 100;
-            const fx = (n) => n.toLocaleString('fr-FR', {maximumFractionDigits: 0}).replace(/\u202f|\u00a0/g, ' ') + ' FCFA';
-            const fe = (n) => n.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}).replace(/\u202f|\u00a0/g, ' ') + ' €';
+            const sp = (s) => s.replace(/ | /g, ' ');
+            const fx = (n) => sp(n.toLocaleString('fr-FR', {maximumFractionDigits: 0})) + ' FCFA';
+            const fe = (n) => sp((Math.round(n / RATE * 100) / 100).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})) + ' €';
+            const fp = (p) => sp(p.toLocaleString('fr-FR', {maximumFractionDigits: 1}));
+            const set = (key, base, calc, pct, final, unit) => {
+                const tr = document.querySelector('[data-ligne="' + key + '"]');
+                if (!tr) return;
+                tr.querySelector('[data-c="unit"]').textContent = unit;
+                tr.querySelector('[data-c="base"]').innerHTML = base === null ? '<span class="tf-none">—</span>'
+                    : '<span class="tf-before">' + fx(base) + '</span><span class="tf-sub">' + calc + '</span>';
+                tr.querySelector('[data-c="pct"]').innerHTML = pct ? '<span class="tf-pct">−' + fp(pct) + ' %</span>' : '<span class="tf-none">aucune</span>';
+                tr.querySelector('[data-c="final"]').innerHTML = '<span class="tf-final">' + fx(final) + '</span><span class="tf-eur">' + fe(final) + '</span>';
+            };
             const update = () => {
-                const mensuel = Math.round(val('mensuel'));
-                const annuel = r100(12 * mensuel * (1 - val('annuel') / 100));
-                const place = r100(annuel * (1 - val('place') / 100));
-                const rows = {mensuel, annuel, duo: r100(2 * annuel * (1 - val('duo') / 100))};
-                [[10, 0], [25, val('p25')], [50, val('p50')], [100, val('p100')], [250, val('p250')]].forEach(([n, p]) => { rows['pack' + n] = r100(place * n * (1 - p / 100)); });
-                rows.place = place;
-                Object.entries(rows).forEach(([k, xaf]) => {
-                    const tr = document.querySelector('#tarifs-calcules [data-ligne="' + k + '"]');
-                    if (!tr) return;
-                    tr.querySelector('[data-xaf]').textContent = fx(xaf);
-                    tr.querySelector('[data-eur]').textContent = fe(Math.round(xaf / RATE * 100) / 100);
+                const m = Math.round(val('mensuel'));
+                const y = r100(12 * m * (1 - val('annuel') / 100));
+                const duo = r100(2 * y * (1 - val('duo') / 100));
+                const place = r100(y * (1 - val('place') / 100));
+                set('mensuel', null, '', 0, m, 'le prix de référence');
+                set('annuel', 12 * m, '12 × ' + fx(m), val('annuel'), y, 'soit ' + fx(r100(y / 12)) + ' par mois');
+                set('duo', 2 * y, '2 × ' + fx(y), val('duo'), duo, 'soit ' + fx(r100(duo / 2)) + ' par personne');
+                set('place', y, 'le prix annuel PRO', val('place'), place, 'par membre et par an');
+                [[10, 0], [25, val('p25')], [50, val('p50')], [100, val('p100')], [250, val('p250')]].forEach(([n, p]) => {
+                    const final = r100(place * n * (1 - p / 100));
+                    set('pack' + n, place * n, n + ' × ' + fx(place), p, final, 'soit ' + fx(r100(final / n)) + ' par place');
                 });
             };
             document.querySelectorAll('[data-tarif]').forEach((el) => el.addEventListener('input', update));

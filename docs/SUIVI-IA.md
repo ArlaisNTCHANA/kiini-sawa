@@ -27,6 +27,16 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Admin › Réglages : tableaux des prix plus lisibles — pas encore déployé
+
+- Deux cartes : « Abonnement personnel » (prix mensuel FCFA, remises annuel et Duo, essai) et « Offre Organisation »
+  (remise d'une place, remises des packs). Chacune : 1. les réglages, 2. les prix obtenus.
+- Tableaux : formule et repère (par mois, par personne, par place), prix avant remise (barré, avec le calcul, ex.
+  « 12 × 6 500 FCFA »), remise, prix final en FCFA et en euros. Le JavaScript refait tout pendant la saisie.
+  `ConfigurationController::tarifs()` renvoie `perso` et `orga`.
+- Rappel affiché : une organisation achète un pack entier (10, 25, 50, 100 ou 250 places) ; pas de pack de 12.
+- Au format téléphone, chaque ligne devient une petite fiche. Couleurs : variables du thème seulement.
+
 ## 10/12/2026 — Organisation, lot E1 : « Mes lectures » pour l'accompagnateur — déployé
 
 - **Interrupteur côté membre, éteint au départ** : `Membership.shareReadings` (migration `Version20261210054946`),
