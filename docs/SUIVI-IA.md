@@ -27,7 +27,19 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Optimisations techniques transversales (mobile, cache CSS, SQL, Messenger) — en local, pas encore déployé
+## 10/12/2026 — Mes livres : éviter la saturation MySQL lors de la vérification d'une pile d'ISBN — déployé
+
+- Incident observé dans `prod-2026-12-10.log` (rafales `SQLSTATE[HY000] [2002] Operation not permitted` à 06:09, 07:15,
+  07:39 et 09:46) : cliquer « Vérifier ces livres » lançait jusqu'à 20 appels simultanés à `/mes-livres/apercu-isbn/{isbn}`,
+  ouvrant chacun une connexion session + une connexion Doctrine et saturant la limite Hostinger.
+- Correctif :
+  - `assets/controllers/isbn_scanner_controller.js` : vérification bornée à **2 requêtes simultanées maximum** + gestion
+    propre des réponses 5xx (`slow: true`, relançable).
+  - `src/Livres/Controller/LivresController.php` (`isbnPreview`) : libération du verrou de session (`$session->save()`)
+    avant l'appel réseau externe (Open Library / BnF).
+- Tests : `tests/Livres` (`60 tests, 492 assertions` OK).
+
+## 10/12/2026 — Optimisations techniques transversales (mobile, cache CSS, SQL, Messenger) — déployé
 
 - **Confort mobile & chargement (`templates/base.html.twig`, `assets/styles/layout.css`)** :
   - Balise `viewport` assouplie (`width=device-width, initial-scale=1`, fin du blocage du zoom au doigt) + `font-size: max(16px, 1em)` sur les champs de saisie mobile pour éviter le zoom involontaire sur iOS.

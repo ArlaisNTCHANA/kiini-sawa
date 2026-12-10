@@ -213,7 +213,7 @@ export default class extends Controller {
         this.fetchPreview(isbn);
     }
 
-    /** Lance la vérification de tous les ISBN saisis ou collés avant de confirmer l'ajout. */
+    /** Lance la vérification de tous les ISBN saisis ou collés avant de confirmer l'ajout (2 requêtes à la fois au plus). */
     async verify() {
         const list = this.numbers();
         if (list.length === 0) {
@@ -221,9 +221,17 @@ export default class extends Controller {
             return;
         }
         this.say(this.l('verif', { n: list.length }));
-        await Promise.all(list.map((isbn) => this.fetchPreview(isbn)));
+        // File bornée à 2 appels simultanés pour ménager la base de données sur hébergement mutualisé
+        const queue = list.filter((isbn) => !this.previews.has(isbn) || this.previews.get(isbn)?.slow);
+        const workers = Array.from({ length: Math.min(2, queue.length) }, async () => {
+            while (queue.length > 0) {
+                const isbn = queue.shift();
+                if (isbn) await this.fetchPreview(isbn, true);
+            }
+        });
+        await Promise.all(workers);
         const found = list.filter((i) => this.previews.get(i)?.found && !this.previews.get(i)?.duplicate).length;
-        const missing = list.filter((i) => this.previews.get(i) && !this.previews.get(i).found).length;
+        const missing = list.filter((i) => this.previews.get(i) && !this.previews.get(i).found && !this.previews.get(i).slow).length;
         this.say(this.l('verif_fin', { ok: found, absent: missing }));
         this.refresh();
     }
@@ -250,17 +258,22 @@ export default class extends Controller {
         this.listTarget.value = kept.join('\n');
     }
 
-    async fetchPreview(isbn) {
-        if (!this.previewUrlValue || !this.hasCardsTarget || this.previews.has(isbn)) return;
+    async fetchPreview(isbn, retrySlow = false) {
+        if (!this.previewUrlValue || !this.hasCardsTarget) return;
+        if (this.previews.has(isbn) && !(retrySlow && this.previews.get(isbn)?.slow)) return;
         this.previews.set(isbn, { loading: true, isbn });
         this.renderCards();
         try {
             const url = this.previewUrlValue.replace('0000000000000', encodeURIComponent(isbn));
             const res = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
-            const data = await res.json().catch(() => ({ found: false, isbn }));
-            this.previews.set(isbn, { loading: false, isbn, ...data });
+            if (res.status >= 500) {
+                this.previews.set(isbn, { loading: false, found: false, limited: true, slow: true, isbn });
+            } else {
+                const data = await res.json().catch(() => ({ found: false, limited: true, slow: true, isbn }));
+                this.previews.set(isbn, { loading: false, isbn, ...data });
+            }
         } catch (e) {
-            this.previews.set(isbn, { loading: false, found: false, isbn });
+            this.previews.set(isbn, { loading: false, found: false, limited: true, slow: true, isbn });
         }
         this.renderCards();
         this.refresh();

@@ -120,9 +120,13 @@ class LivresController extends AbstractController
 
     /** Aperçu JSON en direct d'un code-barres scanné (10/12/2026) : affiche couverture, titre, auteur ou doublon sous la caméra. */
     #[Route('/apercu-isbn/{isbn}', name: '_isbn_preview', requirements: ['isbn' => '[0-9Xx\-]{10,17}'], methods: ['GET'])]
-    public function isbnPreview(string $isbn): Response
+    public function isbnPreview(string $isbn, Request $request): Response
     {
         $user = $this->pro();
+        // Libère le verrou de session avant l'appel réseau externe (Open Library / BnF) pour éviter de bloquer les autres requêtes.
+        if ($request->hasSession() && $request->getSession()->isStarted()) {
+            $request->getSession()->save();
+        }
         $norm = Isbn::normalize($isbn);
         if (null === $norm) {
             return $this->json(['found' => false, 'invalid' => true], 400);
