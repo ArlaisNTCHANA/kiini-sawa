@@ -550,6 +550,35 @@
         </div>
     </header>
 
+    {# ── Propositions en attente (10/12/2026) : ce que l'un propose, l'autre accepte ou décline ── #}
+    {% if proposals|default([]) is not empty or pendingRetreat|default(null) %}
+        <section class="cs-card" id="propositions" style="margin-bottom: 1rem;">
+            <h2 class="cs-h2"><i data-lucide="mail-question" class="ks-ico" aria-hidden="true"></i> {{ t('couple.propositions.titre', 'Propositions en attente') }}</h2>
+            {% for p in proposals %}
+                <div class="cp-item">
+                    <span class="cp-item__kind">{{ p.kind == 'MEDITATION' ? t('couple.propositions.genre_parcours', 'Parcours de l\'Autel') : (p.kind == 'CHALLENGE' ? t('couple.propositions.genre_defi', 'Défi du Jardin') : t('couple.propositions.genre_livre', 'À lire ensemble')) }}</span>
+                    <strong>{{ p.title }}</strong>
+                    {% include 'couple/_proposal_actions.html.twig' with {p: p, retour: '', replaces: (p.kind == 'MEDITATION' and sanctuary.activeMeditation) or (p.kind == 'CHALLENGE' and sanctuary.activeChallenge)} %}
+                </div>
+            {% endfor %}
+            {% if pendingRetreat|default(null) %}
+                <div class="cp-item">
+                    <span class="cp-item__kind">{{ t('couple.propositions.genre_retraite', 'Temps de retraite') }}</span>
+                    <strong>{{ t('couple.propositions.retraite_dates', 'Du {debut} au {fin}', 'text', {debut: pendingRetreat.startsOn|date('d/m/Y'), fin: pendingRetreat.endsOn|date('d/m/Y')}) }}</strong>
+                    <div class="cp-actions">
+                        {% if pendingRetreat.proposedByMe %}
+                            <span class="cs-pill cs-pill--gold">{{ t('couple.propositions.en_attente_de', 'Proposé, en attente de {prenom}', 'text', {prenom: partnerName}) }}</span>
+                        {% else %}
+                            <span class="cs-pill">{{ t('couple.propositions.vous_propose', '{prenom} vous le propose', 'text', {prenom: pendingRetreat.proposedBy ?? partnerName}) }}</span>
+                        {% endif %}
+                        <a class="ks-btn ks-btn--ghost ks-btn--sm" href="{{ path('app_couple_challenges', {_fragment: 'retraite'}) }}">{{ t('couple.propositions.voir_retraite', 'Voir la retraite') }}</a>
+                    </div>
+                    {% if pendingRetreat.note %}<p class="cs-mini cp-note">« {{ pendingRetreat.note }} »</p>{% endif %}
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+
     <div class="ch-cols">
         {# ── B. Aujourd'hui, à deux ───────────────────── #}
         <section class="cs-card cs-card--featured" id="aujourdhui">

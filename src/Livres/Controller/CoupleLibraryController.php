@@ -31,6 +31,8 @@ final class CoupleLibraryController extends AbstractController
         private readonly CoupleLibrary $library,
         private readonly EntityManagerInterface $em,
         private readonly Notifier $notifier,
+        private readonly \App\Couple\Service\CoupleProposals $proposals,
+        private readonly \App\Contenu\Service\SiteTexts $siteTexts,
     ) {
     }
 
@@ -57,6 +59,7 @@ final class CoupleLibraryController extends AbstractController
             'partner' => $spouse,
             'shelves' => $shown,
             'together' => array_values(array_filter($shelves, static fn (array $g) => $g['together'])),
+            'proposals' => $this->proposals->pendingByCode($couple, \App\Couple\Entity\CoupleProposal::BOOK),
             'counts' => [
                 'tous' => \count($shelves),
                 'deux' => \count(array_filter($shelves, static fn (array $g) => $g['mine'] && $g['theirs'])),
@@ -93,7 +96,7 @@ final class CoupleLibraryController extends AbstractController
         return $this->redirectToRoute('app_couple_library');
     }
 
-    /** « À lire ensemble » : l'un ou l'autre conjoint marque un livre qu'il voit, ou retire la marque. */
+    /** « À lire ensemble » : l'un propose un livre qu'il voit, l'autre accepte (CoupleProposals) ; retirer la marque est immédiat. */
     #[Route('/ensemble/{id}', name: '_together', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function together(int $id, Request $request): RedirectResponse
     {
@@ -105,15 +108,30 @@ final class CoupleLibraryController extends AbstractController
         if (null === $book || !$this->library->canSee($couple, $this->me(), $book)) {
             throw $this->createNotFoundException();
         }
+        $back = array_filter(['voir' => $request->request->getString('voir') ?: null]);
+        if (!$request->request->has('retirer')) {
+            // Ajouter se propose au conjoint, qui accepte ou décline (10/12/2026)
+            try {
+                $proposal = $this->proposals->propose($couple, $this->me(), \App\Couple\Entity\CoupleProposal::BOOK, (string) $book->getId());
+                $this->addFlash('success', strtr(\App\Couple\Entity\CoupleProposal::ACCEPTED === $proposal->getStatus()
+                    ? $this->siteTexts->get('couple.bibliotheque.ensemble_accord', '« {titre} » est à lire ensemble : vous l\'aviez proposé tous les deux.')
+                    : $this->siteTexts->get('couple.bibliotheque.ensemble_propose', 'Proposition envoyée : « {titre} » sera à lire ensemble quand {prenom} l\'aura acceptée.'),
+                    ['{titre}' => $book->getTitle(), '{prenom}' => $couple->partnerOf($this->me())?->getDisplayName() ?? '']));
+            } catch (\InvalidArgumentException|\DomainException $e) {
+                $this->addFlash('error', $e->getMessage());
+            }
+
+            return $this->redirectToRoute('app_couple_library', $back);
+        }
+        // Retirer reste un seul clic : ne plus lire ensemble ne demande pas d'accord.
         // Le même livre peut être chez les deux : la marque suit le livre, pas l'exemplaire
-        $together = !$request->request->has('retirer');
         foreach ($this->library->copiesOf($couple, $this->me(), $book) as $copy) {
-            $copy->setTogether($together);
+            $copy->setTogether(false);
         }
         $this->em->flush();
-        $this->addFlash('success', $together ? '« '.$book->getTitle().' » est à lire ensemble.' : '« '.$book->getTitle().' » n\'est plus à lire ensemble.');
+        $this->addFlash('success', strtr($this->siteTexts->get('couple.bibliotheque.ensemble_retire', '« {titre} » n\'est plus à lire ensemble.'), ['{titre}' => $book->getTitle()]));
 
-        return $this->redirectToRoute('app_couple_library', array_filter(['voir' => $request->request->getString('voir') ?: null]));
+        return $this->redirectToRoute('app_couple_library', $back);
     }
 
     private function couple(): ?Couple

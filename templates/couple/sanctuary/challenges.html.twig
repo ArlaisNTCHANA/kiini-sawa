@@ -157,8 +157,9 @@
 
     {% include 'couple/sanctuary/_retreat.html.twig' with {retour: 'defis'} %}
 
-    <section class="cs-card">
+    <section class="cs-card" id="liste">
         <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="list" class="ks-ico" aria-hidden="true"></i> Les défis</h2></div>
+        <p class="cs-mini" style="margin-top: .6rem;">{{ t('couple.propositions.regle_defi', 'Un défi se vit à deux : vous le proposez, il commence quand {prenom} l\'accepte.', 'text', {prenom: partner ? partner.displayName : t('couple.propositions.votre_conjoint', 'votre conjoint')}) }}</p>
         <div class="jd-grid">
             {% for code, c in catalog %}
                 {% set isCurrent = active and challenge.code == code %}
@@ -173,10 +174,14 @@
                     {% if isCurrent %}
                         <div><span class="cs-pill">En cours</span></div>
                     {% else %}
-                        <form method="post" action="{{ path('app_couple_challenge_start') }}"{% if active %} onsubmit="return confirm('Ce défi remplacera celui en cours. Continuer ?')"{% endif %}>
-                            <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                            <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ wasDone ? 'Revivre ce défi' : 'Commencer ce défi' }}</button>
-                        </form>
+                        {% if proposals[code] is defined %}
+                            {% include 'couple/_proposal_actions.html.twig' with {p: proposals[code], retour: 'defis', replaces: active} %}
+                        {% else %}
+                            <form method="post" action="{{ path('app_couple_challenge_start') }}">
+                                <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                                <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ t('couple.propositions.proposer', 'Proposer à {prenom}', 'text', {prenom: partner ? partner.displayName : t('couple.propositions.votre_conjoint', 'votre conjoint')}) }}</button>
+                            </form>
+                        {% endif %}
                     {% endif %}
                 </article>
             {% endfor %}

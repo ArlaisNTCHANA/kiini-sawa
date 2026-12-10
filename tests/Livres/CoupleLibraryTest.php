@@ -119,9 +119,16 @@ class CoupleLibraryTest extends WebTestCase
         $crawler = $this->client->request('GET', '/couple/bibliotheque?voir=deux');
         $this->assertCount(1, $crawler->filter('#livres .nb-book'));
 
-        // À lire ensemble : marqué sur les deux exemplaires, retiré de même
+        // À lire ensemble : proposé d'abord (10/12/2026), puis accepté ; marqué sur les deux exemplaires, retiré de même
         $this->client->request('POST', '/couple/bibliotheque/ensemble/'.$theirs->getId(), ['_csrf_token' => self::TOKEN]);
         $this->assertResponseRedirects('/couple/bibliotheque');
+        $this->em()->clear();
+        $this->assertFalse($this->em()->find(Book::class, $mine->getId())->isTogether(), 'Rien n\'est marqué avant l\'accord du conjoint');
+        $proposal = $this->em()->getRepository(\App\Couple\Entity\CoupleProposal::class)->findOneBy(['code' => (string) $theirs->getId()]);
+        $this->client->loginUser($spouse);
+        $this->client->request('POST', '/couple/propositions/'.$proposal->getId().'/accepter', ['_csrf_token' => self::TOKEN]);
+        $this->assertResponseRedirects('/couple/bibliotheque#ensemble');
+        $this->client->loginUser($me);
         $this->em()->clear();
         $this->assertTrue($this->em()->find(Book::class, $mine->getId())->isTogether());
         $this->assertTrue($this->em()->find(Book::class, $theirs->getId())->isTogether());

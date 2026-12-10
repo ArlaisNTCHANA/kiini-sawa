@@ -314,6 +314,17 @@
     .cs-pill--muted { background: var(--bg-alt); color: var(--fg-muted); }
     .cs-pill--green { background: var(--primary-soft); color: var(--primary-dark); }
     .cs-pill--gold { background: var(--gold-soft); color: var(--accent); }
+    /* Propositions entre conjoints (10/12/2026) */
+    .cp-actions { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+    .cp-actions form { margin: 0; }
+    .cp-decline summary { list-style: none; cursor: pointer; }
+    .cp-decline summary::-webkit-details-marker { display: none; }
+    .cp-decline[open] { flex-basis: 100%; }
+    .cp-decline form { display: grid; gap: .45rem; margin-top: .5rem; }
+    .cp-note { margin-top: .4rem; color: var(--fg-light); }
+    .cp-item { display: grid; gap: .35rem; padding: .85rem 0; border-top: 1px solid var(--border); }
+    .cp-item:first-of-type { border-top: none; }
+    .cp-item__kind { font-size: .78rem; font-weight: 600; color: var(--fg-muted); text-transform: uppercase; letter-spacing: .04em; }
 
     /* ── Présence à deux (Vous / Conjoint) ───────────────────── */
     .cs-who {

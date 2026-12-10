@@ -153,7 +153,7 @@ final class CoupleSanctuaryService
         ];
     }
 
-    public function startChallenge(Couple $couple, User $by, string $challengeCode): CoupleChallenge
+    public function startChallenge(Couple $couple, User $by, string $challengeCode, bool $notify = true): CoupleChallenge
     {
         $meta = $this->texts->challenge($challengeCode);
         if (null === $meta) {
@@ -169,13 +169,15 @@ final class CoupleSanctuaryService
         $this->em->persist($challenge);
         $this->em->flush();
 
-        $this->notifyPartner(
-            $couple,
-            $by,
-            'Nouveau défi de couple',
-            sprintf('%s a lancé le défi « %s » dans votre Sanctuaire du Couple.', $by->getDisplayName(), $meta['title']),
-            'couple-challenge-start-'.$challenge->getId()
-        );
+        if ($notify) {
+            $this->notifyPartner(
+                $couple,
+                $by,
+                'Nouveau défi de couple',
+                sprintf('%s a lancé le défi « %s » dans votre Sanctuaire du Couple.', $by->getDisplayName(), $meta['title']),
+                'couple-challenge-start-'.$challenge->getId()
+            );
+        }
 
         return $challenge;
     }
@@ -228,7 +230,7 @@ final class CoupleSanctuaryService
         return $challenge;
     }
 
-    public function startMeditation(Couple $couple, User $by, string $planCode): CoupleMeditation
+    public function startMeditation(Couple $couple, User $by, string $planCode, bool $notify = true): CoupleMeditation
     {
         $meta = $this->texts->meditation($planCode);
         if (null === $meta) {
@@ -244,13 +246,15 @@ final class CoupleSanctuaryService
         $this->em->persist($meditation);
         $this->em->flush();
 
-        $this->notifyPartner(
-            $couple,
-            $by,
-            'Nouvelle méditation à deux',
-            sprintf('%s a ouvert le parcours « %s » dans votre Sanctuaire du Couple.', $by->getDisplayName(), $meta['title']),
-            'couple-meditation-start-'.$meditation->getId()
-        );
+        if ($notify) {
+            $this->notifyPartner(
+                $couple,
+                $by,
+                'Nouvelle méditation à deux',
+                sprintf('%s a ouvert le parcours « %s » dans votre Sanctuaire du Couple.', $by->getDisplayName(), $meta['title']),
+                'couple-meditation-start-'.$meditation->getId()
+            );
+        }
 
         return $meditation;
     }

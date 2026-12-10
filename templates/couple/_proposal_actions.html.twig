@@ -1,0 +1,26 @@
+{# Une proposition en attente (CoupleProposal) et ses boutons. Variables : p, token, retour ('autel', 'defis', 'bibliotheque' ou ''), replaces (bool : l'accepter remplacera ce qui est en cours). #}
+{% set from = p.proposedBy ? p.proposedBy.displayName : t('couple.propositions.votre_conjoint', 'votre conjoint') %}
+<div class="cp-actions">
+    {% if p.proposedBy == app.user %}
+        <span class="cs-pill cs-pill--gold">{{ t('couple.propositions.en_attente_de', 'Proposé, en attente de {prenom}', 'text', {prenom: p.couple.partnerOf(app.user) ? p.couple.partnerOf(app.user).displayName : t('couple.propositions.votre_conjoint', 'votre conjoint')}) }}</span>
+        <form method="post" action="{{ path('app_couple_proposal_withdraw', {id: p.id}) }}">
+            <input type="hidden" name="_csrf_token" value="{{ token }}"><input type="hidden" name="retour" value="{{ retour|default('') }}">
+            <button class="ks-btn ks-btn--ghost ks-btn--sm" type="submit">{{ t('couple.propositions.retirer', 'Retirer ma proposition') }}</button>
+        </form>
+    {% else %}
+        <span class="cs-pill">{{ t('couple.propositions.vous_propose', '{prenom} vous le propose', 'text', {prenom: from}) }}</span>
+        <form method="post" action="{{ path('app_couple_proposal_accept', {id: p.id}) }}"{% if replaces|default(false) %} onsubmit="return confirm('{{ t('couple.propositions.remplace', 'Accepter remplacera ce qui est en cours. Continuer ?')|e('js') }}')"{% endif %}>
+            <input type="hidden" name="_csrf_token" value="{{ token }}"><input type="hidden" name="retour" value="{{ retour|default('') }}">
+            <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ t('couple.propositions.accepter', 'Accepter') }}</button>
+        </form>
+        <details class="cp-decline">
+            <summary class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('couple.propositions.decliner', 'Décliner') }}</summary>
+            <form method="post" action="{{ path('app_couple_proposal_decline', {id: p.id}) }}">
+                <input type="hidden" name="_csrf_token" value="{{ token }}"><input type="hidden" name="retour" value="{{ retour|default('') }}">
+                <input name="note" class="cs-input" maxlength="255" placeholder="{{ t('couple.propositions.mot', 'Un mot pour expliquer (facultatif)') }}" aria-label="{{ t('couple.propositions.mot', 'Un mot pour expliquer (facultatif)') }}">
+                <button class="ks-btn ks-btn--ghost ks-btn--sm" type="submit">{{ t('couple.propositions.envoyer_reponse', 'Envoyer ma réponse') }}</button>
+            </form>
+        </details>
+    {% endif %}
+</div>
+{% if p.note %}<p class="cs-mini cp-note">« {{ p.note }} »</p>{% endif %}

@@ -27,6 +27,31 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple : proposer puis accepter (parcours, défi, livre à lire ensemble) — pas encore déployé
+
+Remarque du fondateur : un conjoint pouvait lancer seul un parcours de L'Autel, un défi ou un livre « à lire
+ensemble » ; lancer un parcours ou un défi **abandonnait** même celui en cours. Désormais l'un propose, l'autre accepte.
+- Entité `CoupleProposal` (table `couple_proposal`, migration `Version20261210131043`) : genre MEDITATION, CHALLENGE ou
+  BOOK, code (identifiant du livre pour BOOK), titre figé, mot facultatif, statut PENDING / ACCEPTED / DECLINED /
+  WITHDRAWN / REPLACED.
+- Service `Couple/Service/CoupleProposals` : `propose`, `accept`, `decline` (mot facultatif), `withdraw`. Une seule
+  proposition en attente par genre pour parcours et défi (la nouvelle remplace l'ancienne) ; une par livre. Si le
+  conjoint avait déjà proposé la même chose, c'est un accord : elle démarre. Notifications COUPLE_SANCTUARY vers
+  `/couple#propositions`. Le parcours ou le défi en cours continue tant que rien n'est accepté.
+- Accepter un livre de l'autre que l'on ne voyait pas : le livre devient montré au couple (`sharedWithCouple`).
+- Routes inchangées pour proposer (`app_couple_altar_start`, `app_couple_challenge_start`, `app_couple_library_together`) ;
+  nouvelles routes `/couple/propositions/{id}/accepter|decliner|retirer` (`CoupleProposalController`). Retirer un livre
+  de « À lire ensemble » reste immédiat.
+- Écrans : boutons « Proposer à {prénom} » ; gabarit commun `couple/_proposal_actions.html.twig` ; encadré
+  « Propositions en attente » en haut de l'accueil couple (y compris une retraite à confirmer). Textes `couple.propositions.*`.
+- `CoupleSanctuaryService::startChallenge/startMeditation` prennent `$notify` (faux à l'acceptation : une seule
+  notification « a accepté »).
+- **Reste ouvert** : l'application mobile (`MobileCoupleController`) lance encore directement défi et méditation ;
+  à aligner avec R4 (mobile).
+- Tests : `tests/Couple/CoupleProposalTest.php` (4) ; tests existants du Sanctuaire, des textes et de la bibliothèque
+  passés au circuit proposer → accepter. Vérifié dans le navigateur (couple d'essai local) : proposer, voir « en attente »,
+  côté conjoint accepter ou décliner avec un mot, au format téléphone.
+
 ## 10/12/2026 — Partager le verset du jour sur WhatsApp — déployé
 
 Le partage « collectif » d'Antigravity, en version impersonnelle (décision du fondateur) : seulement le verset du jour.

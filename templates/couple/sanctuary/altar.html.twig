@@ -122,8 +122,9 @@
         {% endif %}
     </section>
 
-    <section class="cs-card">
+    <section class="cs-card" id="parcours">
         <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="list" class="ks-ico" aria-hidden="true"></i> Les parcours</h2></div>
+        <p class="cs-mini" style="margin-top: .6rem;">{{ t('couple.propositions.regle_parcours', 'Un parcours se vit à deux : vous le proposez, il commence quand {prenom} l\'accepte.', 'text', {prenom: partner ? partner.displayName : t('couple.propositions.votre_conjoint', 'votre conjoint')}) }}</p>
         {% for code, m in catalog %}
             <div class="cs-item">
                 <div class="cs-item__body">
@@ -137,10 +138,14 @@
                         {% if code in completedMeditations|default([]) %}
                             <span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> Vécu</span>
                         {% endif %}
-                        <form method="post" action="{{ path('app_couple_altar_start') }}"{% if meditation and meditation.status != 'FINISHED' %} onsubmit="return confirm('Ce parcours remplacera celui en cours. Continuer ?')"{% endif %}>
-                            <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                            <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ code in completedMeditations|default([]) ? 'Revivre' : 'Commencer' }}</button>
-                        </form>
+                        {% if proposals[code] is defined %}
+                            {% include 'couple/_proposal_actions.html.twig' with {p: proposals[code], retour: 'autel', replaces: meditation and meditation.status != 'FINISHED'} %}
+                        {% else %}
+                            <form method="post" action="{{ path('app_couple_altar_start') }}">
+                                <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                                <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ t('couple.propositions.proposer', 'Proposer à {prenom}', 'text', {prenom: partner ? partner.displayName : t('couple.propositions.votre_conjoint', 'votre conjoint')}) }}</button>
+                            </form>
+                        {% endif %}
                     </div>
                 {% endif %}
             </div>

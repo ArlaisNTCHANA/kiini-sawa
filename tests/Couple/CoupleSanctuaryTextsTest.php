@@ -77,13 +77,17 @@ class CoupleSanctuaryTextsTest extends WebTestCase
 
     public function testEditedChallengeDayIsShownOnlyOncePublished(): void
     {
-        [, $a] = $this->activeCouple();
+        [, $a, $b] = $this->activeCouple();
         $code = 'couple.defi.ecoute_7j.jour.1';
         $this->adminEdit($code, 'draft', 'Brouillon : posez une question ouverte.');
         $this->assertSame('Brouillon : posez une question ouverte.', $this->em()->getRepository(SiteText::class)->findOneBy(['code' => $code])?->getDraft(), 'Le brouillon est bien enregistré');
 
         $this->client->loginUser($a);
+        // Proposé par l'un, proposé aussi par l'autre : c'est un accord, le défi commence (10/12/2026)
         $this->client->request('POST', '/couple/defis/commencer', ['code' => 'ecoute_7j', '_csrf_token' => FixedCsrfTokenManager::VALUE]);
+        $this->client->loginUser($b);
+        $this->client->request('POST', '/couple/defis/commencer', ['code' => 'ecoute_7j', '_csrf_token' => FixedCsrfTokenManager::VALUE]);
+        $this->client->loginUser($a);
         $this->client->request('GET', '/couple/defis');
         $this->assertSelectorTextContains('main', CoupleSanctuaryCatalog::CHALLENGES['ecoute_7j']['days'][1]);
         $this->assertSelectorTextNotContains('main', 'Brouillon :');

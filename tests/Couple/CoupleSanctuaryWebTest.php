@@ -57,6 +57,16 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $this->client->request('POST', $action, $fields + ['_csrf_token' => $token]);
     }
 
+    /** Un parcours ou un défi se propose puis s'accepte (10/12/2026) : proposer la même chose tous les deux vaut accord. */
+    private function startTogether(string $page, string $action, string $code, \App\Compte\Entity\User $a, \App\Compte\Entity\User $b): void
+    {
+        $this->client->loginUser($a);
+        $this->post($page, $action, ['code' => $code]);
+        $this->client->loginUser($b);
+        $this->post($page, $action, ['code' => $code]);
+        $this->client->loginUser($a);
+    }
+
     public function testDashboardShowsTheSanctuaryWithTheFourRooms(): void
     {
         [, $a] = $this->activeCouple();
@@ -102,8 +112,8 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $code = array_key_first(CoupleSanctuaryCatalog::MEDITATIONS);
         $steps = \count(CoupleSanctuaryCatalog::MEDITATIONS[$code]['steps']);
 
-        $this->post('/couple/autel', '/couple/autel/commencer', ['code' => $code]);
-        $this->assertResponseRedirects('/couple/autel#meditation');
+        $this->startTogether('/couple/autel', '/couple/autel/commencer', $code, $a, $b);
+        $this->assertResponseRedirects('/couple/autel#parcours');
         $this->client->request('GET', '/couple/autel');
         $this->assertSelectorTextContains('#meditation', 'étape 1 sur '.$steps);
         $this->assertSelectorTextContains('#meditation', CoupleSanctuaryCatalog::MEDITATIONS[$code]['steps'][1]['question']);
@@ -173,7 +183,7 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $code = array_key_first(CoupleSanctuaryCatalog::CHALLENGES);
 
         $this->client->loginUser($a);
-        $this->post('/couple/defis', '/couple/defis/commencer', ['code' => $code]);
+        $this->startTogether('/couple/defis', '/couple/defis/commencer', $code, $a, $b);
         $this->post('/couple/defis', '/couple/defis/valider', ['note' => 'Très beau moment']);
         $this->client->request('GET', '/couple/defis');
         $this->assertSelectorTextContains('main', 'jour 1 sur');
@@ -220,7 +230,7 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $this->assertSelectorTextContains('#aujourdhui .ks-btn--primary', 'Choisir un défi');
 
         $code = array_key_first(CoupleSanctuaryCatalog::CHALLENGES);
-        $this->post('/couple/defis', '/couple/defis/commencer', ['code' => $code]);
+        $this->startTogether('/couple/defis', '/couple/defis/commencer', $code, $a, $b);
         $this->client->request('GET', '/couple');
         $this->assertSelectorTextContains('#aujourdhui .ks-btn--primary', 'Vivre le jour 1');
 
@@ -291,11 +301,11 @@ class CoupleSanctuaryWebTest extends WebTestCase
     /** Jardin des défis & Atelier (10/12/2026) : carnet des mots du défi, pastilles valeurs, projet accompli. */
     public function testChallengeNotesAndWorkshopPolish(): void
     {
-        [$couple, $a] = $this->activeCouple();
+        [$couple, $a, $b] = $this->activeCouple();
         $this->client->loginUser($a);
 
         $code = array_key_first(CoupleSanctuaryCatalog::CHALLENGES);
-        $this->post('/couple/defis', '/couple/defis/commencer', ['code' => $code]);
+        $this->startTogether('/couple/defis', '/couple/defis/commencer', $code, $a, $b);
         $this->post('/couple/defis', '/couple/defis/valider', ['note' => 'Quel bonheur de te retrouver']);
         $this->client->request('GET', '/couple/defis');
         $this->assertSelectorTextContains('main', 'Nos mots de ce défi');

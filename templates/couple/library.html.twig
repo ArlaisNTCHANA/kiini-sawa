@@ -62,7 +62,7 @@
             : t('couple.bibliotheque.elle_cache', '{prenom} ne vous montre que les livres partagés un par un.', 'text', {prenom: them}) }}</p>
     </section>
 
-    {% macro book_card(g, partner, token, view) %}
+    {% macro book_card(g, partner, token, view, proposals) %}
         {% set first = g.copies|first %}
         <article class="nb-book">
             {% include 'livres/_cover.html.twig' with {book: g.cover ?? first} only %}
@@ -84,6 +84,11 @@
                         {% if g.together %}<span class="nb-tag">{{ t('couple.bibliotheque.ensemble', 'À lire ensemble') }}</span>{% endif %}
                     </div>
                 {% endif %}
+                {% set proposal = null %}
+                {% for b in g.copies %}{% if proposals[b.id] is defined %}{% set proposal = proposals[b.id] %}{% endif %}{% endfor %}
+                {% if proposal and not g.together %}
+                    <div style="margin-top: .5rem;">{% include 'couple/_proposal_actions.html.twig' with {p: proposal, retour: 'bibliotheque'} %}</div>
+                {% else %}
                 <form method="post" action="{{ path('app_couple_library_together', {id: first.id}) }}" class="nb-together">
                     <input type="hidden" name="_csrf_token" value="{{ token }}">
                     {% if view != 'tous' %}<input type="hidden" name="voir" value="{{ view }}">{% endif %}
@@ -91,9 +96,10 @@
                         <input type="hidden" name="retirer" value="1">
                         <button type="submit">{{ t('couple.bibliotheque.ensemble_retirer', 'Retirer de « À lire ensemble »') }}</button>
                     {% else %}
-                        <button type="submit">{{ t('couple.bibliotheque.ensemble_ajouter', 'À lire ensemble') }}</button>
+                        <button type="submit">{{ t('couple.bibliotheque.ensemble_proposer', 'Proposer de le lire ensemble') }}</button>
                     {% endif %}
                 </form>
+                {% endif %}
             </div>
         </article>
     {% endmacro %}
@@ -102,7 +108,7 @@
         <section class="cs-card" id="ensemble">
             <div class="cs-rule"><h2 style="margin: 0;"><i data-lucide="heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.bibliotheque.ensemble_titre', 'À lire ensemble') }}</h2></div>
             <div class="nb-list" style="margin-top: .85rem;">
-                {% for g in together %}{{ _self.book_card(g, partner, token, view) }}{% endfor %}
+                {% for g in together %}{{ _self.book_card(g, partner, token, view, proposals) }}{% endfor %}
             </div>
         </section>
     {% endif %}
@@ -123,7 +129,7 @@
                 <p class="cs-sub">{{ t('couple.bibliotheque.aucun_filtre', 'Aucun livre ici pour l\'instant.') }}</p>
             {% else %}
                 <div class="nb-list">
-                    {% for g in shelves %}{{ _self.book_card(g, partner, token, view) }}{% endfor %}
+                    {% for g in shelves %}{{ _self.book_card(g, partner, token, view, proposals) }}{% endfor %}
                 </div>
             {% endif %}
         {% endif %}

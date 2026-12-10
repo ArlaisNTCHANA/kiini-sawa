@@ -24,6 +24,8 @@ class CoupleSanctuaryController extends AbstractController
         private readonly CoupleSanctuaryService $sanctuary,
         private readonly EntityManagerInterface $em,
         private readonly \App\Couple\Service\CoupleSanctuaryTexts $texts,
+        private readonly \App\Couple\Service\CoupleProposals $proposals,
+        private readonly \App\Contenu\Service\SiteTexts $siteTexts,
     ) {
     }
 
@@ -51,6 +53,7 @@ class CoupleSanctuaryController extends AbstractController
             'catalog' => $this->texts->meditations(),
             'intentions' => $openIntentions,
             'answeredIntentions' => $answeredIntentions,
+            'proposals' => $this->proposals->pendingByCode($couple, \App\Couple\Entity\CoupleProposal::MEDITATION),
         ] + $this->retreatView($couple));
     }
 
@@ -58,13 +61,9 @@ class CoupleSanctuaryController extends AbstractController
     public function startMeditation(Request $request): Response
     {
         $couple = $this->postedCouple($request);
-        try {
-            $this->sanctuary->startMeditation($couple, $this->user(), $request->request->getString('code'));
-        } catch (\InvalidArgumentException $e) {
-            $this->addFlash('error', $e->getMessage());
-        }
+        $this->propose($couple, \App\Couple\Entity\CoupleProposal::MEDITATION, $request);
 
-        return $this->redirectToRoute('app_couple_altar', ['_fragment' => 'meditation']);
+        return $this->redirectToRoute('app_couple_altar', ['_fragment' => 'parcours']);
     }
 
     #[Route('/couple/autel/etape', name: 'app_couple_altar_step', methods: ['POST'])]
@@ -176,6 +175,7 @@ class CoupleSanctuaryController extends AbstractController
             'completedCodes' => array_values(array_unique(array_map(static fn (array $x) => $x['challenge']->getChallengeCode(), $completed))),
             'catalog' => $this->texts->challenges(),
             'themes' => CoupleService::THEMES,
+            'proposals' => $this->proposals->pendingByCode($couple, \App\Couple\Entity\CoupleProposal::CHALLENGE),
         ] + $this->retreatView($couple));
     }
 
@@ -183,13 +183,9 @@ class CoupleSanctuaryController extends AbstractController
     public function startChallenge(Request $request): Response
     {
         $couple = $this->postedCouple($request);
-        try {
-            $this->sanctuary->startChallenge($couple, $this->user(), $request->request->getString('code'));
-        } catch (\InvalidArgumentException $e) {
-            $this->addFlash('error', $e->getMessage());
-        }
+        $this->propose($couple, \App\Couple\Entity\CoupleProposal::CHALLENGE, $request);
 
-        return $this->redirectToRoute('app_couple_challenges');
+        return $this->redirectToRoute('app_couple_challenges', ['_fragment' => 'liste']);
     }
 
     #[Route('/couple/defis/valider', name: 'app_couple_challenge_check', methods: ['POST'])]
@@ -284,6 +280,23 @@ class CoupleSanctuaryController extends AbstractController
         }
 
         return $this->redirectToRoute('app_couple', ['_fragment' => 'entre-nous']);
+    }
+
+    /**
+     * Un parcours ou un défi ne démarre plus d'un clic (10/12/2026) : il est proposé au conjoint, qui accepte ou
+     * décline. Si le conjoint l'avait déjà proposé, c'est un accord et il démarre.
+     */
+    private function propose(Couple $couple, string $kind, Request $request): void
+    {
+        try {
+            $proposal = $this->proposals->propose($couple, $this->user(), $kind, $request->request->getString('code'), mb_substr($request->request->getString('note'), 0, 255));
+            $partner = $couple->partnerOf($this->user());
+            $this->addFlash('success', \App\Couple\Entity\CoupleProposal::ACCEPTED === $proposal->getStatus()
+                ? $this->siteTexts->get('couple.propositions.flash_accord', 'Vous l\'aviez proposé tous les deux : c\'est parti, à deux.')
+                : strtr($this->siteTexts->get('couple.propositions.flash_envoyee', 'Proposition envoyée. Elle commencera quand {prenom} l\'aura acceptée.'), ['{prenom}' => $partner?->getDisplayName() ?? '']));
+        } catch (\InvalidArgumentException|\DomainException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
     }
 
     /** @return array{retreat: array<string, mixed>|null, pastRetreats: list<array{retreat: \App\Couple\Entity\CoupleRetreat, days: int}>} */
