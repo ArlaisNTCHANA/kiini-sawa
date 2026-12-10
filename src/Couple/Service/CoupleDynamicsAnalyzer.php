@@ -109,15 +109,11 @@ final class CoupleDynamicsAnalyzer
             $top = $facets[0];
             if ($gap < 20 && $top['gap'] >= 22) {
                 $hiddenNote = sprintf(
-                    'Nuance cachée : vos scores globaux semblent proches (%d %% et %d %% sur %s), mais sur « %s », %s (%d %%) et %s (%d %%) fonctionnent très différemment.',
-                    $sa,
-                    $sb,
+                    'Nuance cachée : vos tendances globales sur %s semblent proches, mais sur « %s », %s y accorde nettement plus de place que %s.',
                     mb_strtolower($label),
                     $top['label'],
                     $top['highName'],
-                    $top['highScore'],
                     $top['lowName'],
-                    $top['lowScore'],
                 );
             } elseif ($gap >= 20 && $top['gap'] >= 20) {
                 $drivers = array_map(fn (array $f) => '« '.$f['label'].' »', \array_slice($facets, 0, 2));
@@ -128,12 +124,16 @@ final class CoupleDynamicsAnalyzer
             }
         }
 
+        $levelOf = static fn (int $score): string => $score >= 65 ? 'Plutôt marqué' : ($score <= 38 ? 'Plutôt discret' : 'Entre les deux');
+
         return [
             'code' => $code,
             'label' => $label,
             'poles' => self::DOMAIN_POLES[$code] ?? ['', ''],
             'a' => $sa,
             'b' => $sb,
+            'aLevel' => $levelOf($sa),
+            'bLevel' => $levelOf($sb),
             'gap' => $gap,
             'mode' => $mode,
             'badge' => $badge,

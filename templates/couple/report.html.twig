@@ -93,10 +93,11 @@
         gap: .6rem;
     }
     .rp-score {
-        font-size: .76rem;
-        font-weight: 700;
-        min-width: 2.3rem;
+        font-size: .74rem;
+        font-weight: 600;
+        min-width: 6.2rem;
         text-align: right;
+        white-space: nowrap;
     }
     .rp-track {
         background: var(--bg-alt);
@@ -306,7 +307,7 @@
                     {% if report.summary.complementarities is not empty %}
                         <ul>
                             {% for d in report.summary.complementarities %}
-                                <li><strong>{{ d.label }}</strong> ({{ d.a }} % / {{ d.b }} %)</li>
+                                <li><a href="#dim-{{ d.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ d.label }}</strong></a> — {{ d.headline }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
@@ -318,7 +319,7 @@
                     {% if report.summary.commonGround is not empty %}
                         <ul>
                             {% for d in report.summary.commonGround %}
-                                <li><strong>{{ d.label }}</strong> ({{ d.a }} % / {{ d.b }} %)</li>
+                                <li><a href="#dim-{{ d.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ d.label }}</strong></a> — {{ d.headline }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
@@ -330,13 +331,13 @@
                     {% if report.summary.hiddenFacets is not empty %}
                         <ul>
                             {% for hf in report.summary.hiddenFacets %}
-                                <li>Sous <strong>{{ hf.domain }}</strong> : écart marqué sur <strong>« {{ hf.facet }} »</strong> ({{ hf.highName }} {{ hf.highScore }} % / {{ hf.lowName }} {{ hf.lowScore }} %).</li>
+                                <li>Sous <strong>{{ hf.domain }}</strong>, vous semblez proches mais vous ne le vivez pas au même endroit : sur <strong>« {{ hf.facet }} »</strong>, {{ hf.highName }} y accorde nettement plus de place que {{ hf.lowName }}.</li>
                             {% endfor %}
                         </ul>
                     {% elseif report.summary.amplifications is not empty %}
                         <ul>
                             {% for am in report.summary.amplifications %}
-                                <li><strong>{{ am.label }}</strong> : {{ am.badge|lower }} partagé.</li>
+                                <li><a href="#dim-{{ am.code }}" style="color: var(--fg); text-decoration: none;"><strong>{{ am.label }}</strong></a> — {{ am.friction }}</li>
                             {% endfor %}
                         </ul>
                     {% else %}
@@ -377,7 +378,7 @@
                 <span class="rp-legend__item" style="color: var(--couple);"><span class="rp-swatch" style="background: var(--couple);"></span> {{ b.user.displayName }}</span>
             </div>
             {% for d in report.domains %}
-                <div class="rp-dim">
+                <div class="rp-dim" id="dim-{{ d.code|default(loop.index) }}">
                     <div class="rp-dim__head">
                         <div class="rp-dim__label">{{ d.label }}</div>
                         <span class="rp-badge {{ d.mode == 'complementarity' ? 'rp-badge--comp' : (d.mode in ['both_high', 'both_low'] ? 'rp-badge--high' : 'rp-badge--ok') }}">{{ d.badge }}</span>
@@ -385,8 +386,8 @@
                     {% if d.poles is defined %}
                         <div class="rp-poles"><span>{{ d.poles[0] }}</span><span>{{ d.poles[1] }}</span></div>
                     {% endif %}
-                    <div class="rp-bar-row">{{ macros.bar(d.a, 'var(--primary)') }}<span class="rp-score" style="color: var(--primary);">{{ d.a }} %</span></div>
-                    <div class="rp-bar-row">{{ macros.bar(d.b, 'var(--couple)') }}<span class="rp-score" style="color: var(--couple);">{{ d.b }} %</span></div>
+                    <div class="rp-bar-row">{{ macros.bar(d.a, 'var(--primary)') }}<span class="rp-score" style="color: var(--primary);">{{ d.aLevel ?? (d.a ~ ' %') }}</span></div>
+                    <div class="rp-bar-row">{{ macros.bar(d.b, 'var(--couple)') }}<span class="rp-score" style="color: var(--couple);">{{ d.bLevel ?? (d.b ~ ' %') }}</span></div>
                     {% if d.headline is defined %}
                         <p class="rp-headline">{{ d.headline }}</p>
                         <div class="rp-grid3">
