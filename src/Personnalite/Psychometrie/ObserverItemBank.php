@@ -9,6 +9,7 @@ namespace App\Personnalite\Psychometrie;
  *   prénom ({prenom}). Le sens (direct ou inversé) reste celui de l'item d'origine : le calcul est celui de
  *   l'autoportrait (Scorer::ipip), donc les deux sont comparables par dimension. Une phrase par facette ne suffit pas
  *   pour juger une facette seule : on ne montre que les 5 dimensions, le type et le style.
+ * - « Comment je pense que tu me vois » (lot R3) : les mêmes 29 phrases au « vous », sans le DISC.
  * - 8 blocs DISC (mêmes mots que le test, Content::get('disc.words')) : le mot qui lui ressemble le plus / le moins.
  *
  * Textes modifiables dans Admin › Textes des tests (source « couple.regard ») ; numéros d'items et blocs dans le code.
@@ -63,6 +64,38 @@ final class ObserverItemBank
             'C5' => '{prenom} a du mal à se mettre au travail.',
             'C6' => '{prenom} se précipite.',
         ],
+        // « Comment je pense que tu me vois » (lot R3) : les mêmes phrases, sur soi, comme l'autre y répondrait
+        'guess' => [
+            'N1' => 'Vous vous faites du souci pour beaucoup de choses.',
+            'N2' => 'Vous vous mettez facilement en colère.',
+            'N3' => 'Vous avez souvent le moral à zéro.',
+            'N4' => 'Vous avez du mal à aller vers les autres.',
+            'N5' => 'Il vous arrive de faire des excès.',
+            'N6' => 'Vous restez calme sous la pression.',
+            'E1' => 'Vous vous faites facilement des amis.',
+            'E2' => 'En soirée, vous parlez avec beaucoup de gens différents.',
+            'E3' => 'Vous prenez les choses en main.',
+            'E4' => 'Vous êtes toujours en mouvement.',
+            'E5' => 'Vous recherchez l\'aventure.',
+            'E6' => 'Vous vous amusez beaucoup.',
+            'O1' => 'Vous avez une imagination débordante.',
+            'O2' => 'Vous voyez de la beauté là où d\'autres ne la remarquent pas.',
+            'O3' => 'Vous ressentez les émotions des autres.',
+            'O4' => 'Vous n\'aimez pas le changement.',
+            'O5' => 'Les discussions d\'idées ne vous intéressent pas.',
+            'A1' => 'Vous vous méfiez des gens.',
+            'A2' => 'Vous vous servez des autres pour arriver à vos fins.',
+            'A3' => 'Vous adorez aider les autres.',
+            'A4' => 'Il vous arrive de crier sur les gens.',
+            'A5' => 'Vous vous vantez de vos qualités.',
+            'A6' => 'Vous avez de la compassion pour ceux qui ont moins de chance.',
+            'C1' => 'Vous menez vos tâches à bien.',
+            'C2' => 'Vous laissez traîner vos affaires.',
+            'C3' => 'Vous tenez vos promesses.',
+            'C4' => 'Vous travaillez dur.',
+            'C5' => 'Vous avez du mal à vous mettre au travail.',
+            'C6' => 'Vous vous précipitez.',
+        ],
         'scale' => [
             1 => 'Pas du tout vrai',
             2 => 'Plutôt pas vrai',
@@ -105,5 +138,11 @@ final class ObserverItemBank
     public static function text(string $facet, string $name): string
     {
         return str_replace('{prenom}', $name, Content::get('couple.regard')['items'][$facet]);
+    }
+
+    /** Phrase de la supposition (« vous ») : même item, même sens. */
+    public static function guessText(string $facet): string
+    {
+        return Content::get('couple.regard')['guess'][$facet];
     }
 }

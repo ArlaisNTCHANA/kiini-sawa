@@ -422,6 +422,7 @@
         <p class="cs-room-head__lead">{{ t('couple.salon.intro_v2', 'La pièce où l\'on s\'assoit ensemble : une question pour ce soir, vos thèmes de croissance, vos rituels, vos lectures partagées et votre revue du mois.') }}</p>
     </header>
 
+    {% include 'couple/_topics.html.twig' %}
 
     <nav class="sl-nav" aria-label="{{ t('couple.salon.navigation', 'Accès rapide dans le Salon') }}">
         <a href="#question-du-soir"><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_question', 'Question du soir') }}</a>

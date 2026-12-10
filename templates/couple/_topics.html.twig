@@ -1,0 +1,48 @@
+{# « À aborder » au Salon (RFC-003, lot R2) : sujets venus du rapport croisé ou écrits par l'un des deux. #}
+{% set topics = couple_topics(couple) %}
+<section class="cs-card cs-card--warm" id="a-aborder">
+    <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="list-checks" class="ks-ico" aria-hidden="true"></i> {{ t('couple.sujets.titre', 'À aborder') }}</h2></div>
+    {% if topics.open is empty %}
+        <p class="cs-sub">{{ t('couple.sujets.vide', 'Rien pour l\'instant. Ajoutez un sujet ici, ou depuis les questions de votre rapport croisé.') }}</p>
+    {% else %}
+        <p class="cs-sub">{{ t('couple.sujets.intro', 'Les sujets que vous avez mis de côté pour en parler ensemble. Cochez-les quand c\'est fait.') }}</p>
+        <ul style="list-style: none; padding: 0; margin: 0 0 1rem;">
+            {% for tp in topics.open %}
+                <li class="cs-item" style="display: flex; gap: .6rem; align-items: flex-start; justify-content: space-between;">
+                    <form method="post" action="{{ path('app_couple_topic_update', {id: tp.id}) }}" style="display: flex; gap: .6rem; align-items: flex-start; margin: 0;">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
+                        <button type="submit" class="cs-icon-btn" aria-label="{{ t('couple.sujets.cocher', 'Nous en avons parlé') }}" title="{{ t('couple.sujets.cocher', 'Nous en avons parlé') }}"><i data-lucide="circle" class="ks-ico" aria-hidden="true"></i></button>
+                        <span>{{ tp.text }}{% if tp.source == 'rapport' %} <span class="cs-pill cs-pill--muted">{{ t('couple.sujets.du_rapport', 'du rapport croisé') }}</span>{% endif %}</span>
+                    </form>
+                    <form method="post" action="{{ path('app_couple_topic_update', {id: tp.id}) }}" style="margin: 0;">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
+                        <input type="hidden" name="action" value="retirer">
+                        <button type="submit" class="cs-icon-btn" aria-label="{{ t('couple.sujets.retirer', 'Retirer ce sujet') }}" title="{{ t('couple.sujets.retirer', 'Retirer ce sujet') }}"><i data-lucide="x" class="ks-ico" aria-hidden="true"></i></button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <form method="post" action="{{ path('app_couple_topic_add') }}" style="display: flex; gap: .55rem; flex-wrap: wrap;">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
+        <label for="sujet-texte" class="sr-only">{{ t('couple.sujets.ajouter_label', 'Nouveau sujet à aborder') }}</label>
+        <input id="sujet-texte" class="cs-input" type="text" name="text" maxlength="300" required placeholder="{{ t('couple.sujets.placeholder', 'Ex. : nos vacances de l\'été, le budget de la rentrée…') }}" style="flex: 1 1 16rem;">
+        <button type="submit" class="ks-btn ks-btn--ghost">{{ t('couple.sujets.ajouter', 'Ajouter') }}</button>
+    </form>
+    {% if topics.done is not empty %}
+        <details class="cs-fold" style="margin-top: 1rem;">
+            <summary>{{ t('couple.sujets.abordes', 'Déjà abordés ({n})', 'text', {n: topics.done|length}) }}</summary>
+            <ul style="list-style: none; padding: 0; margin: .5rem 0 0;">
+                {% for tp in topics.done %}
+                    <li class="cs-item" style="display: flex; gap: .6rem; align-items: flex-start;">
+                        <form method="post" action="{{ path('app_couple_topic_update', {id: tp.id}) }}" style="display: flex; gap: .6rem; align-items: flex-start; margin: 0;">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
+                            <button type="submit" class="cs-icon-btn" aria-label="{{ t('couple.sujets.rouvrir', 'Remettre dans la liste') }}" title="{{ t('couple.sujets.rouvrir', 'Remettre dans la liste') }}"><i data-lucide="circle-check" class="ks-ico" aria-hidden="true"></i></button>
+                            <span style="color: var(--fg-muted); text-decoration: line-through;">{{ tp.text }}</span>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        </details>
+    {% endif %}
+</section>

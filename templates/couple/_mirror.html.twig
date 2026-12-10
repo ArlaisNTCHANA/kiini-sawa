@@ -1,0 +1,147 @@
+{# Rapport croisé du regard (RFC-003, lot R2) : forces, quatre cases par personne, supposition, questions. #}
+{% set m = couple_mirror(couple) %}
+{% if m %}
+{% set partnerName = m.partner.displayName %}
+{% set trait = {
+    E: t('couple.miroir.trait.E', 'd\'élan vers les autres'),
+    A: t('couple.miroir.trait.A', 'de bienveillance'),
+    C: t('couple.miroir.trait.C', 'de rigueur'),
+    N: t('couple.miroir.trait.N', 'de sensibilité aux tensions'),
+    O: t('couple.miroir.trait.O', 'd\'ouverture'),
+} %}
+{% set force = {
+    E: t('couple.miroir.force.E', 'de l\'élan vers les autres'),
+    A: t('couple.miroir.force.A', 'de la bienveillance'),
+    C: t('couple.miroir.force.C', 'de la rigueur'),
+    N: t('couple.miroir.force.N', 'du calme face aux difficultés'),
+    O: t('couple.miroir.force.O', 'de l\'ouverture'),
+} %}
+{% set questions = {
+    E: t('couple.miroir.question.E', 'Quand me vois-tu le plus à l\'aise avec les autres, et quand le moins ?'),
+    A: t('couple.miroir.question.A', 'Quand mon attention aux autres te touche-t-elle, et quand te manque-t-elle ?'),
+    C: t('couple.miroir.question.C', 'Sur quoi peux-tu compter chez moi, et sur quoi as-tu du mal à compter ?'),
+    N: t('couple.miroir.question.N', 'Qu\'est-ce qui me pèse et que tu ne vois peut-être pas ? Qu\'as-tu remarqué que je ne dis pas ?'),
+    O: t('couple.miroir.question.O', 'Quelle nouveauté aimerais-tu vivre avec moi, et laquelle te fait peur ?'),
+} %}
+<style>
+    .mr-card { padding: 1.15rem 1.25rem; border-radius: var(--r-lg); border: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border)); background: color-mix(in srgb, var(--bg) 55%, var(--card-bg)); }
+    .mr-card + .mr-card { margin-top: 1rem; }
+    .mr-card__head { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600; color: var(--fg); margin: 0 0 .6rem; }
+    .mr-box { margin-top: .9rem; }
+    .mr-box__title { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); margin: 0 0 .35rem; }
+    .mr-box ul { margin: 0; padding-left: 1.1rem; color: var(--fg-light); font-size: .93rem; line-height: 1.6; }
+    .mr-dims { display: grid; gap: .5rem; margin-top: .4rem; }
+    .mr-dim__label { font-size: .86rem; color: var(--fg); }
+    .mr-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .8rem; font-weight: 600; margin: 0 0 .4rem; }
+    .mr-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+    .mr-swatch { width: .65rem; height: .65rem; border-radius: 50%; display: inline-block; }
+    .mr-q { display: flex; gap: .8rem; justify-content: space-between; align-items: flex-start; padding: .8rem 0; border-top: 1px solid var(--border); }
+    .mr-q:first-of-type { border-top: 0; }
+    .mr-q p { margin: 0; font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.55; color: var(--fg); }
+    @media print { .mr-q form { display: none; } }
+</style>
+
+{% if m.strengths is not empty %}
+    <section class="cs-card cs-card--featured" id="forces">
+        <h2 class="cs-h2"><i data-lucide="sun" class="ks-ico" aria-hidden="true"></i> {{ t('couple.miroir.forces.titre', 'Nos forces ensemble') }}</h2>
+        <p class="cs-sub">{{ t('couple.miroir.forces.intro', 'Ce que chacun reconnaît en lui-même, et que l\'autre voit aussi.') }}</p>
+        <ul class="mr-box" style="margin: 0; padding-left: 1.1rem; line-height: 1.7; color: var(--fg-light);">
+            {% for s in m.strengths %}
+                <li>{% if s.isMe %}{{ t('couple.miroir.forces.moi', 'Vous vous reconnaissez {force}, et {nom} le voit aussi.', 'text', {force: force[s.domain], nom: partnerName}) }}{% else %}{{ t('couple.miroir.forces.lui', '{nom} se reconnaît {force}, et vous le voyez aussi.', 'text', {force: force[s.domain], nom: partnerName}) }}{% endif %}</li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+
+<section class="cs-card" id="miroir">
+    <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.miroir.titre', 'Le regard de l\'autre') }}</h2></div>
+    {% if not m.hasAny %}
+        <p class="cs-sub">{{ t('couple.miroir.vide', 'Décrivez-vous l\'un l\'autre (15 minutes chacun) : ce rapport montrera ce que vous voyez tous les deux, et ce que l\'autre voit en vous sans que vous le voyiez.') }}</p>
+        <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_regard') }}">{{ t('couple.miroir.vide_bouton', 'Le regard de mon conjoint') }}</a>
+    {% else %}
+        <p class="cs-sub">{{ t('couple.miroir.intro', 'Votre test de personnalité, comparé à ce que l\'autre a répondu sur vous. Ce sont des perceptions : personne n\'a raison ou tort.') }}</p>
+        {% for c in m.cards %}
+            {% set other = c.isMe ? partnerName : t('couple.miroir.vous', 'vous') %}
+            <article class="mr-card" id="{{ c.isMe ? 'miroir-moi' : 'miroir-lui' }}">
+                <h3 class="mr-card__head">{{ c.isMe ? t('couple.miroir.carte.moi', 'Vous, vu par {nom}', 'text', {nom: partnerName}) : t('couple.miroir.carte.lui', '{nom}, vu par vous', 'text', {nom: partnerName}) }}</h3>
+                {% if not c.complete %}
+                    <p class="cs-sub" style="margin: 0;">
+                        {% if c.isMe and c.view is null and not m.state.mineDone %}{{ t('couple.miroir.manque.mon_regard', 'Remplissez d\'abord votre regard sur {nom} : le sien sur vous s\'ouvrira ensuite.', 'text', {nom: partnerName}) }} <a href="{{ path('app_couple_regard') }}">{{ t('couple.miroir.manque.lien_regard', 'Le regard de mon conjoint') }}</a>
+                        {% elseif c.isMe and c.view is null %}{{ t('couple.miroir.manque.son_regard', '{nom} n\'a pas encore rempli son regard sur vous.', 'text', {nom: partnerName}) }}
+                        {% elseif c.isMe %}{{ t('couple.miroir.manque.mon_test', 'Passez le profil complet de personnalité pour comparer avec le regard de {nom}.', 'text', {nom: partnerName}) }} <a href="{{ path('app_assessment_take', {slug: 'profil-complet'}) }}">{{ t('couple.miroir.manque.lien_test', 'Passer le profil complet (15 min)') }}</a>
+                        {% elseif c.view is null %}{{ t('couple.miroir.manque.decrire', 'Vous n\'avez pas encore décrit {nom}.', 'text', {nom: partnerName}) }} <a href="{{ path('app_couple_regard') }}">{{ t('couple.miroir.manque.lien_decrire', 'Décrire {nom}', 'text', {nom: partnerName}) }}</a>
+                        {% else %}{{ t('couple.miroir.manque.son_test', '{nom} n\'a pas encore passé le profil complet, ou ne partage pas ses tests.', 'text', {nom: partnerName}) }}{% endif %}
+                    </p>
+                {% else %}
+                    <p class="mr-legend">
+                        <span style="color: var(--primary);"><span class="mr-swatch" style="background: var(--primary);"></span> {{ c.isMe ? t('couple.miroir.legende.moi_test', 'Votre test') : t('couple.miroir.legende.lui_test', 'Le test de {nom}', 'text', {nom: partnerName}) }}</span>
+                        <span style="color: var(--couple);"><span class="mr-swatch" style="background: var(--couple);"></span> {{ c.isMe ? t('couple.miroir.legende.moi_regard', 'Le regard de {nom}', 'text', {nom: partnerName}) : t('couple.miroir.legende.lui_regard', 'Votre regard') }}</span>
+                    </p>
+                    <div class="mr-dims">
+                        {% for d in ['E', 'A', 'C', 'N', 'O'] %}
+                            <div>
+                                <span class="mr-dim__label">{{ m.labels[d] }}</span>
+                                <div class="rp-track" style="height: 6px;"><div class="rp-fill" style="background: var(--primary); width: {{ max(2, c.self[d]) }}%;"></div></div>
+                                <div class="rp-track" style="height: 6px;"><div class="rp-fill" style="background: var(--couple); width: {{ max(2, c.view[d]) }}%;"></div></div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% if c.agree is not empty %}
+                        <div class="mr-box">
+                            <p class="mr-box__title">{{ t('couple.miroir.box.pareil', 'Ce que vous voyez tous les deux') }}</p>
+                            <ul><li>{{ c.agree|map(d => m.labels[d])|join(', ') }}</li></ul>
+                        </div>
+                    {% endif %}
+                    {% if c.more is not empty %}
+                        <div class="mr-box">
+                            <p class="mr-box__title">{{ c.isMe ? t('couple.miroir.box.moi_plus', 'Ce que {nom} voit en vous, plus que vous', 'text', {nom: partnerName}) : t('couple.miroir.box.lui_plus', 'Ce que vous voyez chez {nom}, plus que {nom}', 'text', {nom: partnerName}) }}</p>
+                            <ul>{% for d in c.more %}<li>{{ c.isMe ? t('couple.miroir.phrase.moi_plus', '{nom} voit chez vous plus {trait} que vous ne vous en reconnaissez.', 'text', {nom: partnerName, trait: trait[d]}) : t('couple.miroir.phrase.lui_plus', 'Vous voyez chez {nom} plus {trait} que {nom} ne s\'en reconnaît.', 'text', {nom: partnerName, trait: trait[d]}) }}</li>{% endfor %}</ul>
+                        </div>
+                    {% endif %}
+                    {% if c.less is not empty %}
+                        <div class="mr-box">
+                            <p class="mr-box__title">{{ c.isMe ? t('couple.miroir.box.moi_moins', 'Ce que vous vivez et montrez peu') : t('couple.miroir.box.lui_moins', 'Ce que {nom} vit et que vous voyez peu', 'text', {nom: partnerName}) }}</p>
+                            <ul>{% for d in c.less %}<li>{{ c.isMe ? t('couple.miroir.phrase.moi_moins', 'Vous vous reconnaissez plus {trait} que {nom} n\'en voit.', 'text', {nom: partnerName, trait: trait[d]}) : t('couple.miroir.phrase.lui_moins', '{nom} se reconnaît plus {trait} que vous n\'en voyez.', 'text', {nom: partnerName, trait: trait[d]}) }}</li>{% endfor %}</ul>
+                        </div>
+                    {% endif %}
+                {% endif %}
+                {% if c.isMe and c.view is not null %}
+                    <div class="mr-box" id="miroir-supposition">
+                        <p class="mr-box__title">{{ t('couple.miroir.box.supposition', 'Ce que vous pensiez que {nom} voyait', 'text', {nom: partnerName}) }}</p>
+                        {% if not m.state.guessDone %}
+                            <p class="cs-sub" style="margin: 0;">{{ t('couple.miroir.supposition.offre', 'Devinez comment {nom} vous voit, puis comparez.', 'text', {nom: partnerName}) }} <a href="{{ path('app_couple_regard_guess') }}">{{ t('couple.miroir.supposition.lien', 'Faire ma supposition (5 min)') }}</a></p>
+                        {% elseif c.guessClose %}
+                            <ul><li>{{ t('couple.miroir.supposition.proche', 'Vous connaissez bien le regard de {nom} : votre supposition est proche de sa réponse.', 'text', {nom: partnerName}) }}</li></ul>
+                        {% else %}
+                            <ul>{% for g in c.guess %}<li>{{ g.more ? t('couple.miroir.supposition.plus', '{nom} voit chez vous plus {trait} que vous ne le pensiez.', 'text', {nom: partnerName, trait: trait[g.domain]}) : t('couple.miroir.supposition.moins', '{nom} voit chez vous moins {trait} que vous ne le pensiez.', 'text', {nom: partnerName, trait: trait[g.domain]}) }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </article>
+        {% endfor %}
+    {% endif %}
+</section>
+
+{% if m.topics is not empty %}
+    {% set openTexts = couple_topics(couple).open|map(tp => tp.text|lower) %}
+    <section class="cs-card cs-card--warm" id="en-parler">
+        <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="messages-square" class="ks-ico" aria-hidden="true"></i> {{ t('couple.miroir.parler.titre', 'À en parler ensemble') }}</h2></div>
+        <p class="cs-sub">{{ t('couple.miroir.parler.intro', 'Là où vos regards diffèrent, une question à vous poser l\'un à l\'autre. Gardez-les pour votre prochain Salon.') }}</p>
+        {% for d in m.topics %}
+            <div class="mr-q">
+                <p>{{ questions[d] }}</p>
+                {% if questions[d]|lower in openTexts %}
+                    <span class="cs-pill cs-pill--green">{{ t('couple.miroir.parler.deja', 'Dans « À aborder »') }}</span>
+                {% else %}
+                    <form method="post" action="{{ path('app_couple_topic_add') }}" style="margin: 0; flex-shrink: 0;">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
+                        <input type="hidden" name="source" value="rapport">
+                        <input type="hidden" name="text" value="{{ questions[d] }}">
+                        <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="plus" class="ks-ico" aria-hidden="true"></i> {{ t('couple.miroir.parler.ajouter', 'Mettre au prochain Salon') }}</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </section>
+{% endif %}
+{% endif %}

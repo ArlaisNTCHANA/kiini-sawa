@@ -178,4 +178,90 @@ class PartnerViewTest extends WebTestCase
         $this->em()->clear();
         $this->assertSame(0, $this->em()->getRepository(PartnerView::class)->count(['couple' => $id]));
     }
+
+    /** Remplit la supposition (lot R3) avec la même réponse partout. */
+    private function fillGuess(int $value): void
+    {
+        for ($page = 1; $page < ObserverItemBank::pages(); ++$page) {
+            $this->client->request('POST', '/couple/regard/supposition/'.$page, ['r' => array_fill_keys(ObserverItemBank::facetsOfPage($page), $value), '_csrf_token' => FixedCsrfTokenManager::VALUE]);
+        }
+        $this->assertResponseRedirects('/couple/regard');
+    }
+
+    private function selfPortrait(\App\Compte\Entity\User $user, int $value): void
+    {
+        $answers = [];
+        foreach (\App\Personnalite\Psychometrie\Instruments::items('profil-complet') as $item) {
+            $answers[$item['key']] = $value;
+        }
+        static::getContainer()->get(\App\Personnalite\Psychometrie\AssessmentService::class)->record($user, 'profil-complet', $answers, 900);
+    }
+
+    /** Lot R3 : la supposition a 5 pages, sans DISC, n'envoie aucune notification et reste privée. */
+    public function testTheGuessIsShortPrivateAndSilent(): void
+    {
+        [$couple, $a, $b] = $this->activeCouple();
+        $this->client->loginUser($a);
+        $before = $this->em()->getRepository(Notification::class)->count(['user' => $b]);
+        $this->fillGuess(3);
+        $guess = $this->em()->getRepository(PartnerView::class)->findOneBy(['rater' => $a, 'kind' => PartnerView::KIND_GUESS]);
+        $this->assertTrue($guess->isCompleted());
+        $this->assertSame($a->getId(), $guess->getSubject()->getId());
+        $this->assertNull($guess->getScores()['disc']);
+        $this->assertSame($before, $this->em()->getRepository(Notification::class)->count(['user' => $b]));
+        // Pas de nouvelle supposition avant 90 jours
+        $this->client->request('GET', '/couple/regard/supposition/1');
+        $this->assertResponseRedirects('/couple/regard');
+        // Le retrait efface aussi la supposition
+        $this->client->request('POST', '/couple/regard/retirer', ['_csrf_token' => FixedCsrfTokenManager::VALUE]);
+        $this->assertSame(0, $this->em()->getRepository(PartnerView::class)->count(['rater' => $a]));
+    }
+
+    /** Lot R2 : le rapport croisé compare l'autoportrait au regard de l'autre, et la supposition à ce regard. */
+    public function testTheCrossReportShowsWhatTheOtherSees(): void
+    {
+        [$couple, $a, $b] = $this->activeCouple();
+        $this->selfPortrait($a, 3); // 50 partout
+
+        // Avant tout regard : une invitation
+        $this->client->loginUser($a);
+        $this->client->request('GET', '/couple/rapport');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('#miroir', 'Décrivez-vous l\'un l\'autre');
+
+        // B voit A « tout à fait » partout : l'élan vers les autres (E, phrases toutes directes) monte à 100
+        $this->client->loginUser($b);
+        $this->fillAll(5);
+        // A remplit son regard (réciprocité) et une supposition très basse
+        $this->client->loginUser($this->findUser($a->getEmail()));
+        $this->fillAll(3);
+        $this->fillGuess(1);
+
+        $this->client->request('GET', '/couple/rapport');
+        $this->assertSelectorTextContains('#miroir-moi', 'voit chez vous plus d\'élan vers les autres que vous ne vous en reconnaissez');
+        $this->assertSelectorTextContains('#miroir-supposition', 'plus d\'élan vers les autres que vous ne le pensiez');
+        // B n'a pas passé de test : sa carte le dit
+        $this->assertSelectorTextContains('#miroir-lui', 'n\'a pas encore passé le profil complet');
+        $this->assertSelectorExists('#en-parler form input[name="source"][value="rapport"]');
+        $this->assertSelectorTextContains('#differences', 'Nos différences');
+
+        // La supposition de A n'apparaît jamais chez B
+        $this->client->loginUser($this->findUser($b->getEmail()));
+        $this->client->request('GET', '/couple/rapport');
+        $this->assertStringNotContainsString('que vous ne le pensiez', $this->client->getResponse()->getContent());
+    }
+
+    /** Forces : autoportrait et regard se rejoignent du bon côté. */
+    public function testSharedStrengths(): void
+    {
+        [$couple, $a, $b] = $this->activeCouple();
+        $this->client->loginUser($a);
+        $this->fillAll(4); // regard de A sur B : élan vers les autres à 75
+        $service = static::getContainer()->get(PartnerViewService::class);
+        $couple = $this->em()->find(\App\Couple\Entity\Couple::class, $couple->getId());
+        $mirror = $service->mirror($couple, $couple->getPartnerA(), null, ['E' => 80, 'A' => 50, 'C' => 50, 'N' => 50, 'O' => 50]);
+        $this->assertSame(['E'], array_column($mirror['strengths'], 'domain'));
+        $this->assertFalse($mirror['strengths'][0]['isMe']);
+        $this->assertContains('E', $mirror['cards'][1]['agree']);
+    }
 }

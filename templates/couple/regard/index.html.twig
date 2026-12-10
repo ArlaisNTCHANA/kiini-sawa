@@ -76,11 +76,24 @@
         {% endif %}
     </section>
 
-    {% if mine %}
+    {% if mineDone %}
+        <section class="cs-card" id="regard-supposition">
+            <h2 class="cs-h2"><i data-lucide="message-circle-question" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.supposition.carte_titre', 'Et vous, comment pensez-vous que {nom} vous voit ?', 'text', {nom: name}) }}</h2>
+            {% if guessDone %}
+                <p class="cs-sub">{{ t('couple.regard.supposition.faite', 'Votre supposition est enregistrée. Le rapport croisé vous montre là où vous vous trompiez, et là où vous voyiez juste.') }}</p>
+                {% if guessRedoFrom and guessRedoFrom <= date() %}<a class="ks-btn ks-btn--ghost" href="{{ path('app_couple_regard_guess') }}">{{ t('couple.regard.supposition.refaire', 'Refaire ma supposition') }}</a>{% endif %}
+            {% else %}
+                <p class="cs-sub">{{ t('couple.regard.supposition.offre', 'Facultatif, 5 minutes : les mêmes phrases sur vous, comme {nom} y répondrait selon vous. Souvent, c\'est là que viennent les plus belles surprises. Vous seul voyez cette réponse.', 'text', {nom: name}) }}</p>
+                <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_regard_guess') }}">{{ guess ? t('couple.regard.supposition.continuer', 'Continuer ma supposition') : t('couple.regard.supposition.commencer', 'Faire ma supposition') }}</a>
+            {% endif %}
+        </section>
+    {% endif %}
+
+    {% if mine or guess %}
         <section class="cs-card cs-card--quiet" id="regard-retirer">
             <form method="post" action="{{ path('app_couple_regard_withdraw') }}" onsubmit="return confirm('{{ t('couple.regard.retirer.confirmer', 'Effacer toutes vos réponses sur {nom} ?', 'text', {nom: name})|e('js') }}');">
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
-                <p class="rg-quiet" style="margin-top: 0;">{{ t('couple.regard.retirer.texte', 'Vous pouvez retirer ce que vous avez répondu sur {nom}.', 'text', {nom: name}) }}</p>
+                <p class="rg-quiet" style="margin-top: 0;">{{ t('couple.regard.retirer.texte', 'Vous pouvez retirer tout ce que vous avez répondu ici (votre regard sur {nom} et votre supposition).', 'text', {nom: name}) }}</p>
                 <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('couple.regard.retirer.bouton', 'Effacer mes réponses') }}</button>
             </form>
         </section>

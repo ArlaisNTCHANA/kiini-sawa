@@ -40,6 +40,19 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   - Intégré dans `CoupleController::salon` et `templates/couple/salon.html.twig` (accès rapide + carte dédiée).
   - Tests : `tests/Couple/CoupleGameTest.php` + suite Couple + gardes Design/Lexicon (`49 tests, 793 assertions` OK).
 
+## 10/12/2026 — Couple : rapport croisé du regard, « À aborder », supposition (RFC-003, lots R2 et R3) — pas encore déployé
+
+- R3 : « Comment je pense que tu me vois » (`/couple/regard/supposition`), 29 phrases au « vous », privée, sans
+  notification. R2 : rapport croisé refait (forces, ma carte / sa carte, supposition, questions) et liste « À aborder »
+  dans le Salon (`CoupleTopic`). Détail : `docs/modules/couple.md`.
+- **Antigravity travaillait en même temps sur le Salon** (jeux à deux : `CoupleGame*`, migration `Version20261210080400`,
+  modifications de `CoupleController::salon` et `salon.html.twig`). Pour ne pas se marcher dessus : aucune modification
+  de `CoupleController` ; données par fonctions Twig ; une seule ligne ajoutée dans `salon.html.twig` (l'include),
+  commitée seule. Les fichiers d'Antigravity ne sont pas dans ce commit.
+- Migration `Version20261210080545` (table `couple_topic`). Tests : `PartnerViewTest` (supposition, rapport, forces),
+  `CoupleTopicTest`.
+- En local, le compte admin a maintenant un profil complet de personnalité (rempli pour vérifier l'écran).
+
 ## 10/12/2026 — Couple : « Le regard de mon conjoint » (RFC-003, lot R1) — déployé
 
 - Vu au déploiement : à 07:39 UTC (avant ce déploiement), 13 erreurs « SQLSTATE[HY000] [2002] Operation not permitted »

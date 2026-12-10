@@ -13,62 +13,83 @@ use App\Personnalite\Psychometrie\Scorer;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * « Le regard de mon conjoint » (RFC-003, lot R1).
+ * « Le regard de mon conjoint » (RFC-003).
+ *
+ * Deux sortes de réponses (PartnerView::kind) :
+ * - VIEW (lot R1) : mon regard sur l'autre, 29 phrases et 8 blocs DISC ;
+ * - GUESS (lot R3) : « comment je pense que tu me vois », les mêmes 29 phrases sur moi, sans DISC. Visible de moi seul.
  *
  * Règles :
  * - réciprocité : je vois le regard de l'autre sur moi seulement quand j'ai terminé le mien sur lui ;
- * - chacun peut retirer ce qu'il a répondu (tout est effacé) ;
- * - un regard terminé se refait au bout de PartnerView::REDO_DAYS (l'ancien est gardé pour l'évolution) ;
+ * - chacun peut retirer ce qu'il a répondu (tout est effacé, supposition comprise) ;
+ * - une réponse terminée se refait au bout de PartnerView::REDO_DAYS (l'ancienne est gardée pour l'évolution) ;
  * - personne d'autre que le couple n'y a accès ; tout part avec l'espace couple.
+ *
+ * mirror() (lot R2) prépare le rapport croisé : autoportrait et regard de l'autre, dimension par dimension.
  */
 final class PartnerViewService
 {
+    /** Écart en dessous duquel les deux regards se rejoignent (points sur 100). */
+    public const AGREE = 15;
+    /** Écart à partir duquel la différence est marquante. */
+    public const GAP = 20;
+    /** Dimensions où un score haut est une force reconnue (N : c'est le calme, score bas). */
+    private const STRENGTH_HIGH = ['E', 'A', 'C', 'O'];
+    private const DOMAIN_ORDER = ['E', 'A', 'C', 'N', 'O'];
+
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly Notifier $notifier,
     ) {
     }
 
-    /** Dernier regard (terminé ou en cours) de $rater sur $subject. */
-    public function latest(Couple $couple, User $rater, User $subject): ?PartnerView
+    /** Dernière réponse (terminée ou en cours) de $rater sur $subject. */
+    public function latest(Couple $couple, User $rater, User $subject, string $kind = PartnerView::KIND_VIEW): ?PartnerView
     {
         return $this->em->getRepository(PartnerView::class)->findOneBy(
-            ['couple' => $couple, 'rater' => $rater, 'subject' => $subject, 'kind' => PartnerView::KIND_VIEW],
+            ['couple' => $couple, 'rater' => $rater, 'subject' => $subject, 'kind' => $kind],
             ['createdAt' => 'DESC', 'id' => 'DESC'],
         );
     }
 
-    /** Dernier regard terminé de $rater sur $subject. */
-    public function latestCompleted(Couple $couple, User $rater, User $subject): ?PartnerView
+    /** Dernière réponse terminée de $rater sur $subject. */
+    public function latestCompleted(Couple $couple, User $rater, User $subject, string $kind = PartnerView::KIND_VIEW): ?PartnerView
     {
         return $this->em->createQueryBuilder()->select('v')->from(PartnerView::class, 'v')
             ->where('v.couple = :c AND v.rater = :r AND v.subject = :s AND v.kind = :k AND v.completedAt IS NOT NULL')
-            ->setParameter('c', $couple)->setParameter('r', $rater)->setParameter('s', $subject)->setParameter('k', PartnerView::KIND_VIEW)
+            ->setParameter('c', $couple)->setParameter('r', $rater)->setParameter('s', $subject)->setParameter('k', $kind)
             ->orderBy('v.completedAt', 'DESC')->addOrderBy('v.id', 'DESC')->setMaxResults(1)
             ->getQuery()->getOneOrNullResult();
     }
 
     /**
-     * Le regard à remplir : celui en cours, ou un nouveau si rien n'est commencé ou si le dernier peut être refait.
-     * null si le dernier est terminé et trop récent pour être refait.
+     * La réponse à remplir : celle en cours, ou une nouvelle si rien n'est commencé ou si la dernière peut être refaite.
+     * null si la dernière est terminée et trop récente pour être refaite.
      */
-    public function draft(Couple $couple, User $rater): ?PartnerView
+    public function draft(Couple $couple, User $rater, string $kind = PartnerView::KIND_VIEW): ?PartnerView
     {
-        $subject = $couple->partnerOf($rater);
-        if (null === $subject) {
+        $partner = $couple->partnerOf($rater);
+        if (null === $partner) {
             return null;
         }
-        $last = $this->latest($couple, $rater, $subject);
+        $subject = PartnerView::KIND_GUESS === $kind ? $rater : $partner;
+        $last = $this->latest($couple, $rater, $subject, $kind);
         if ($last && !$last->isCompleted()) {
             return $last;
         }
         if ($last && $last->redoFrom() > new \DateTimeImmutable()) {
             return null;
         }
-        $view = new PartnerView($couple, $rater, $subject);
+        $view = new PartnerView($couple, $rater, $subject, $kind);
         $this->em->persist($view);
 
         return $view;
+    }
+
+    /** Nombre de pages : phrases, puis le DISC pour le regard sur l'autre. */
+    public static function pages(string $kind): int
+    {
+        return PartnerView::KIND_GUESS === $kind ? ObserverItemBank::pages() - 1 : ObserverItemBank::pages();
     }
 
     /**
@@ -90,7 +111,7 @@ final class PartnerViewService
                 }
                 $answers['ipip:'.ObserverItemBank::ITEM_OF_FACET[$facet]] = $v;
             }
-        } else {
+        } elseif (PartnerView::KIND_VIEW === $view->getKind()) {
             foreach (ObserverItemBank::DISC_BLOCKS as $block) {
                 $most = (string) ($disc[$block]['most'] ?? '');
                 $least = (string) ($disc[$block]['least'] ?? '');
@@ -107,7 +128,9 @@ final class PartnerViewService
         if ($this->isFull($view) && !$view->isCompleted()) {
             $view->complete($this->score($view->getAnswers()));
             $this->em->flush();
-            $this->notifyPartner($view);
+            if (PartnerView::KIND_VIEW === $view->getKind()) {
+                $this->notifyPartner($view);
+            }
 
             return;
         }
@@ -126,7 +149,7 @@ final class PartnerViewService
             }
         }
 
-        return ObserverItemBank::pages();
+        return self::pages($view->getKind());
     }
 
     public function isFull(PartnerView $view): bool
@@ -137,6 +160,9 @@ final class PartnerViewService
                 return false;
             }
         }
+        if (PartnerView::KIND_GUESS === $view->getKind()) {
+            return true;
+        }
         foreach (ObserverItemBank::DISC_BLOCKS as $block) {
             if (!isset($answers['disc:'.$block])) {
                 return false;
@@ -146,16 +172,17 @@ final class PartnerViewService
         return true;
     }
 
-    /** Dimensions (0-100, même calcul que l'autoportrait), type de fonctionnement et style DISC. */
+    /** Dimensions (0-100, même calcul que l'autoportrait), type de fonctionnement et style DISC (s'il a été rempli). */
     public function score(array $answers): array
     {
         $ipip = (new Scorer())->ipip(array_filter($answers, static fn ($k) => str_starts_with((string) $k, 'ipip:'), \ARRAY_FILTER_USE_KEY));
-        $disc = DiscBank::score(array_filter($answers, static fn ($k) => str_starts_with((string) $k, 'disc:'), \ARRAY_FILTER_USE_KEY));
+        $discAnswers = array_filter($answers, static fn ($k) => str_starts_with((string) $k, 'disc:'), \ARRAY_FILTER_USE_KEY);
+        $disc = $discAnswers ? DiscBank::score($discAnswers) : null;
 
         return [
             'domains' => array_map(static fn (array $d) => $d['score'], $ipip['domains']),
             'type' => $ipip['type'] ? ['code' => $ipip['type']['code']] : null,
-            'disc' => ['primary' => $disc['primary'], 'secondary' => $disc['secondary']],
+            'disc' => $disc ? ['primary' => $disc['primary'], 'secondary' => $disc['secondary']] : null,
             'v' => 1,
         ];
     }
@@ -163,7 +190,7 @@ final class PartnerViewService
     /**
      * Ce que la personne peut voir dans l'espace « regard ».
      *
-     * @return array{partner: User, mine: ?PartnerView, mineDone: ?PartnerView, theirsDone: bool, ofMe: ?PartnerView, canRedoFrom: ?\DateTimeImmutable}
+     * @return array{partner: User, mine: ?PartnerView, mineDone: ?PartnerView, theirsDone: bool, ofMe: ?PartnerView, canRedoFrom: ?\DateTimeImmutable, guess: ?PartnerView, guessDone: ?PartnerView, guessRedoFrom: ?\DateTimeImmutable}
      */
     public function state(Couple $couple, User $me): array
     {
@@ -171,6 +198,7 @@ final class PartnerViewService
         $mine = $this->latest($couple, $me, $partner);
         $mineDone = $this->latestCompleted($couple, $me, $partner);
         $theirs = $this->latestCompleted($couple, $partner, $me);
+        $guess = $this->latest($couple, $me, $me, PartnerView::KIND_GUESS);
 
         return [
             'partner' => $partner,
@@ -180,10 +208,93 @@ final class PartnerViewService
             // Réciprocité : le regard de l'autre sur moi ne s'ouvre qu'une fois le mien terminé
             'ofMe' => $mineDone ? $theirs : null,
             'canRedoFrom' => $mine && $mine->isCompleted() ? $mine->redoFrom() : null,
+            'guess' => $guess,
+            'guessDone' => $this->latestCompleted($couple, $me, $me, PartnerView::KIND_GUESS),
+            'guessRedoFrom' => $guess && $guess->isCompleted() ? $guess->redoFrom() : null,
         ];
     }
 
-    /** Retire tout ce que $rater a répondu sur son conjoint (regards terminés et en cours). */
+    /**
+     * Le rapport croisé (lot R2), vu par $me.
+     *
+     * - Ma carte : mon autoportrait, le regard de l'autre sur moi (s'il est ouvert, réciprocité), ma supposition.
+     * - Sa carte : son autoportrait (s'il partage ses tests), mon regard sur lui. Jamais sa supposition (elle est à lui).
+     * - Pour chaque dimension : « nous voyons pareil » (écart < AGREE), « l'autre voit plus / moins » (écart ≥ GAP).
+     * - Forces : dimensions où autoportrait et regard se rejoignent du bon côté.
+     * - Sujets : les dimensions marquées, pour en parler ensemble.
+     *
+     * @param array<string, float>|null $mySelf      mes dimensions (autoportrait), null si pas de test
+     * @param array<string, float>|null $partnerSelf ses dimensions, null s'il ne partage pas ou n'a pas de test
+     */
+    public function mirror(Couple $couple, User $me, ?array $mySelf, ?array $partnerSelf): array
+    {
+        $state = $this->state($couple, $me);
+        $partner = $state['partner'];
+        $viewOfMe = $state['ofMe']?->getScores()['domains'] ?? null;
+        $myViewOfPartner = $state['mineDone']?->getScores()['domains'] ?? null;
+        $guess = $state['guessDone']?->getScores()['domains'] ?? null;
+
+        $cards = [
+            $this->card($me, true, $mySelf, $viewOfMe, $guess),
+            $this->card($partner, false, $partnerSelf, $myViewOfPartner, null),
+        ];
+        $strengths = [];
+        $topics = [];
+        foreach ($cards as $c) {
+            foreach ($c['agree'] as $d) {
+                $self = (float) $c['self'][$d];
+                $view = (float) $c['view'][$d];
+                if ((\in_array($d, self::STRENGTH_HIGH, true) && $self >= 60 && $view >= 60) || ('N' === $d && $self <= 40 && $view <= 40)) {
+                    $strengths[] = ['user' => $c['user'], 'isMe' => $c['isMe'], 'domain' => $d];
+                }
+            }
+            foreach (array_merge($c['more'], $c['less']) as $d) {
+                $topics[$d] = $d;
+            }
+            foreach ($c['guess'] as $g) {
+                $topics[$g['domain']] = $g['domain'];
+            }
+        }
+
+        return [
+            'partner' => $partner,
+            'cards' => $cards,
+            'strengths' => \array_slice($strengths, 0, 4),
+            'topics' => array_values(array_intersect(self::DOMAIN_ORDER, $topics)),
+            'state' => $state,
+            'hasAny' => null !== $viewOfMe || null !== $myViewOfPartner,
+        ];
+    }
+
+    /** Une carte : dimensions communes, plus vues / moins vues par l'autre, écarts de la supposition. */
+    private function card(User $user, bool $isMe, ?array $self, ?array $view, ?array $guess): array
+    {
+        $card = ['user' => $user, 'isMe' => $isMe, 'self' => $self, 'view' => $view, 'agree' => [], 'more' => [], 'less' => [], 'guess' => [], 'complete' => null !== $self && null !== $view];
+        foreach (self::DOMAIN_ORDER as $d) {
+            if (null !== $self && null !== $view && isset($self[$d], $view[$d])) {
+                $gap = (float) $view[$d] - (float) $self[$d];
+                if (abs($gap) < self::AGREE) {
+                    $card['agree'][] = $d;
+                } elseif ($gap >= self::GAP) {
+                    $card['more'][] = $d; // l'autre voit plus que moi
+                } elseif ($gap <= -self::GAP) {
+                    $card['less'][] = $d; // je vis plus que ce que l'autre voit
+                }
+            }
+            // Supposition : ce que je croyais qu'il voyait, comparé à ce qu'il voit vraiment
+            if (null !== $guess && null !== $view && isset($guess[$d], $view[$d])) {
+                $diff = (float) $view[$d] - (float) $guess[$d];
+                if (abs($diff) >= self::GAP) {
+                    $card['guess'][] = ['domain' => $d, 'more' => $diff > 0];
+                }
+            }
+        }
+        $card['guessClose'] = null !== $guess && null !== $view && [] === $card['guess'];
+
+        return $card;
+    }
+
+    /** Retire tout ce que $rater a répondu (regards sur l'autre et supposition, terminés ou en cours). */
     public function withdraw(Couple $couple, User $rater): int
     {
         $views = $this->em->getRepository(PartnerView::class)->findBy(['couple' => $couple, 'rater' => $rater]);

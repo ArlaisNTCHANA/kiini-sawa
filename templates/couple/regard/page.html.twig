@@ -23,7 +23,7 @@
 <div class="cs-wrap cs-wrap--narrow">
     {% include 'couple/regard/_head.html.twig' with {
         back_url: path('app_couple_regard'), back_label: t('couple.regard.retour_regard', 'Le regard de mon conjoint'),
-        title: t('couple.regard.questionnaire.titre', 'Comment voyez-vous {nom} ?', 'text', {nom: name}),
+        title: guess ? t('couple.regard.supposition.titre', 'Comment pensez-vous que {nom} vous voit ?', 'text', {nom: name}) : t('couple.regard.questionnaire.titre', 'Comment voyez-vous {nom} ?', 'text', {nom: name}),
     } %}
     <p class="rg-progress">{{ t('couple.regard.questionnaire.etape', 'Étape {page} sur {pages}', 'text', {page: page, pages: pages}) }}</p>
     <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((page - 1) / pages * 100)|round }}%"></span></div>
@@ -33,7 +33,7 @@
     <form method="post" class="cs-card" id="regard-form">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
         {% if items|length %}
-            <p class="cs-sub" style="margin-top: 0;">{{ t('couple.regard.questionnaire.consigne', 'Pensez à {nom} au quotidien, tel que vous le voyez, sans chercher la bonne réponse.', 'text', {nom: name}) }}</p>
+            <p class="cs-sub" style="margin-top: 0;">{% if guess %}{{ t('couple.regard.supposition.consigne', 'Répondez comme {nom} répondrait sur vous, d\'après vous. Pas ce que vous pensez de vous-même : ce que vous croyez que {nom} pense.', 'text', {nom: name}) }}{% else %}{{ t('couple.regard.questionnaire.consigne', 'Pensez à {nom} au quotidien, tel que vous le voyez, sans chercher la bonne réponse.', 'text', {nom: name}) }}{% endif %}</p>
             {% for it in items %}
                 <fieldset class="rg-q">
                     <legend>{{ it.text }}</legend>

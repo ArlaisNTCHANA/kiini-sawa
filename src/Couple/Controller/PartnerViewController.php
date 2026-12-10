@@ -4,6 +4,7 @@ namespace App\Couple\Controller;
 
 use App\Compte\Entity\User;
 use App\Couple\Entity\Couple;
+use App\Couple\Entity\PartnerView;
 use App\Couple\Service\CoupleService;
 use App\Couple\Service\PartnerViewService;
 use App\Personnalite\Psychometrie\Content;
@@ -41,21 +42,35 @@ class PartnerViewController extends AbstractController
     #[Route('/couple/regard/questionnaire/{page}', name: 'app_couple_regard_page', requirements: ['page' => '\d+'], defaults: ['page' => 0], methods: ['GET', 'POST'])]
     public function page(int $page, Request $request): Response
     {
+        return $this->questionnaire(PartnerView::KIND_VIEW, $page, $request);
+    }
+
+    /** « Comment je pense que tu me vois » (lot R3) : les mêmes phrases, sur soi. */
+    #[Route('/couple/regard/supposition/{page}', name: 'app_couple_regard_guess', requirements: ['page' => '\d+'], defaults: ['page' => 0], methods: ['GET', 'POST'])]
+    public function guess(int $page, Request $request): Response
+    {
+        return $this->questionnaire(PartnerView::KIND_GUESS, $page, $request);
+    }
+
+    private function questionnaire(string $kind, int $page, Request $request): Response
+    {
         $couple = $this->usableCouple();
         if (null === $couple) {
             return $this->redirectToRoute('app_couple');
         }
-        $view = $this->views->draft($couple, $this->user());
+        $guess = PartnerView::KIND_GUESS === $kind;
+        $route = $guess ? 'app_couple_regard_guess' : 'app_couple_regard_page';
+        $view = $this->views->draft($couple, $this->user(), $kind);
         if (null === $view) {
-            $this->addFlash('info', 'Vous avez déjà rempli votre regard. Vous pourrez le refaire plus tard.');
+            $this->addFlash('info', 'Vous avez déjà répondu. Vous pourrez le refaire plus tard.');
 
             return $this->redirectToRoute('app_couple_regard');
         }
-        $pages = ObserverItemBank::pages();
+        $pages = PartnerViewService::pages($kind);
         $next = $this->views->nextPage($view);
         // Pas de saut en avant : on reprend à la première page incomplète
         if ($page < 1 || $page > $next) {
-            return $this->redirectToRoute('app_couple_regard_page', ['page' => $next]);
+            return $this->redirectToRoute($route, ['page' => $next]);
         }
         $error = null;
         if ($request->isMethod('POST')) {
@@ -65,32 +80,37 @@ class PartnerViewController extends AbstractController
             try {
                 $this->views->savePage($view, $page, $request->request->all('r'), $request->request->all('disc'));
                 if ($view->isCompleted()) {
-                    $this->addFlash('success', 'Merci : votre regard sur '.$view->getSubject()->getDisplayName().' est enregistré.');
+                    $this->addFlash('success', $guess
+                        ? 'Merci : votre supposition est enregistrée. Le rapport croisé la comparera au regard de '.$couple->partnerOf($this->user())->getDisplayName().'.'
+                        : 'Merci : votre regard sur '.$view->getSubject()->getDisplayName().' est enregistré.');
 
                     return $this->redirectToRoute('app_couple_regard');
                 }
 
-                return $this->redirectToRoute('app_couple_regard_page', ['page' => $page + 1]);
+                return $this->redirectToRoute($route, ['page' => $page + 1]);
             } catch (\InvalidArgumentException $e) {
                 $error = $e->getMessage();
             }
         }
-        $name = $view->getSubject()->getDisplayName();
+        $partner = $couple->partnerOf($this->user());
+        $name = $partner->getDisplayName();
         $answers = $view->getAnswers();
+        $hasDisc = !$guess && $page === $pages;
 
         return $this->render('couple/regard/page.html.twig', [
             'couple' => $couple,
-            'partner' => $view->getSubject(),
+            'partner' => $partner,
+            'guess' => $guess,
             'page' => $page,
             'pages' => $pages,
             'error' => $error,
             'scale' => Content::get('couple.regard')['scale'],
-            'items' => $page < $pages ? array_map(static fn (string $f) => [
+            'items' => !$hasDisc ? array_map(static fn (string $f) => [
                 'facet' => $f,
-                'text' => ObserverItemBank::text($f, $name),
+                'text' => $guess ? ObserverItemBank::guessText($f) : ObserverItemBank::text($f, $name),
                 'value' => $request->request->all('r')[$f] ?? $answers['ipip:'.ObserverItemBank::ITEM_OF_FACET[$f]] ?? null,
             ], ObserverItemBank::facetsOfPage($page)) : [],
-            'blocks' => $page === $pages ? array_map(static fn (int $b) => [
+            'blocks' => $hasDisc ? array_map(static fn (int $b) => [
                 'block' => $b,
                 'words' => DiscBank::shuffled($b),
                 'most' => $request->request->all('disc')[$b]['most'] ?? substr((string) ($answers['disc:'.$b] ?? ''), 0, 1),

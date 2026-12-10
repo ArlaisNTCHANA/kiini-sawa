@@ -65,6 +65,21 @@ l'accueil et la page de l'abonnement Duo) ; sinon, l'ordre d'arrivée. La logiqu
 - Carte « Le regard de [prénom] » sur l'accueil du couple (`#regard`). À venir : rapport croisé refait (R2), option
   « Comment je pense que tu me vois » (R3, `PartnerView::KIND_GUESS`), mobile (R4).
 
+## Rapport croisé du regard et « À aborder » (RFC-003, lots R2 et R3, 10/12/2026)
+
+- **R3, « Comment je pense que tu me vois »** : `/couple/regard/supposition/{page}`, les 29 phrases au « vous »
+  (`ObserverItemBank::TEXTS['guess']`), sans DISC, `PartnerView::KIND_GUESS` (rater = subject = moi). Proposée après
+  mon regard sur l'autre ; visible de moi seul ; pas de notification ; effacée avec « Effacer mes réponses ».
+- **R2, rapport croisé** (`/couple/rapport`, partiel `templates/couple/_mirror.html.twig`, fonction Twig
+  `couple_mirror(couple)`, calcul `PartnerViewService::mirror`) : « Nos forces ensemble », « Le regard de l'autre »
+  (ma carte : mon test et son regard sur moi, plus ma supposition ; sa carte : son test s'il partage, et mon regard
+  sur lui), « À en parler ensemble » (une question par dimension marquée), puis « Nos différences » (l'ancien rapport).
+  Seuils : `AGREE` 15, `GAP` 20. Jamais de « qui a raison ».
+- **« À aborder » au Salon** : entité `CoupleTopic` (table `couple_topic`, cascade), `CoupleTopicService`,
+  `CoupleTopicController` (`/couple/salon/sujets`, ajouter ; `/couple/salon/sujets/{id}`, cocher ou retirer),
+  partiel `templates/couple/_topics.html.twig` en haut du Salon (fonction Twig `couple_topics`). 20 sujets ouverts
+  au plus, pas de doublon.
+
 ## Dans le code
 
 - `CoupleHomeService` : « Aujourd'hui, à deux », fil « Entre nous », souvenirs de l'accueil.

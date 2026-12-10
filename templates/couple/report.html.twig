@@ -144,8 +144,12 @@
         {% endif %}
     {% endfor %}
 
+    {% include 'couple/_mirror.html.twig' %}
+
+    <div class="cs-rule" id="differences" style="margin: 2rem 0 1rem;"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="git-compare" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.differences', 'Nos différences') }}</h2></div>
+
     {% if report.domains|length %}
-        <section class="cs-card cs-card--featured">
+        <section class="cs-card">
             <h2 class="cs-h2"><i data-lucide="sliders-horizontal" class="ks-ico" aria-hidden="true"></i> Nos cinq grandes dimensions</h2>
             <div class="rp-legend">
                 <span class="rp-legend__item" style="color: var(--primary);"><span class="rp-swatch" style="background: var(--primary);"></span> {{ a.user.displayName }}</span>
