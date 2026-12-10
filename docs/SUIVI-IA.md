@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Accueil : « Repartir en paix » après une absence — pas encore déployé
+
+Première des idées d'Antigravity retenues par le fondateur (ordre décidé : retour après absence, puis bilan avant
+la fin de l'essai, puis rendez-vous quotidien).
+- `Compte\Security\WelcomeBackSubscriber` : si la dernière visite date d'au moins 7 jours, note le nombre de jours
+  dans la session (clé `ks_retour`), à la connexion (`LoginSuccessEvent`) ou à la première page d'une session restée
+  ouverte. Il faut le relever avant `LastActivitySubscriber`, qui met la dernière visite à jour en fin de requête.
+- L'accueil (`DashboardController::index`) l'affiche **une fois** : carte `#bon-retour` (« Heureux de vous revoir »,
+  rien à rattraper, Lamentations 3:22-23, lien « Mon pas d'aujourd'hui : cocher un rituel » vers `/rapide`). Pas
+  montrée en même temps que la carte « Bravo » des nouveaux inscrits. Textes : `accueil.retour.*`.
+- Tests : `tests/Dashboard/WelcomeBackTest.php` (10 jours oui, une seule fois ; 3 jours non ; attend l'accueil ;
+  retour par la page de connexion).
+- En local, la dernière visite du compte admin a été reculée de 9 jours pour voir la carte (remise à jour depuis).
+
 ## 10/12/2026 — Santé du site : contrôle de la file d'e-mails seulement s'il y a une file — déployé
 
 - Relecture des corrections d'Antigravity (3005e22, b3e9a3a) : saines. Un défaut : le contrôle « E-mails en attente

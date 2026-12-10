@@ -43,7 +43,7 @@ class DashboardController extends AbstractController
     }
 
     #[Route('/dashboard', name: 'app_dashboard', methods: ['GET'])]
-    public function index(EntityManagerInterface $entityManager, DashboardData $dashboard, \App\Defis\Service\ChallengeService $challenges, \App\Dashboard\Service\NextStep $nextStep, \App\Bible\Service\VerseOfDay $verseOfDay, \App\Bible\Service\ReadingPlans $readingPlans): Response
+    public function index(EntityManagerInterface $entityManager, DashboardData $dashboard, \App\Defis\Service\ChallengeService $challenges, \App\Dashboard\Service\NextStep $nextStep, \App\Bible\Service\VerseOfDay $verseOfDay, \App\Bible\Service\ReadingPlans $readingPlans, \Symfony\Component\HttpFoundation\Request $request): Response
     {
         /** @var User $user */
         $user = $this->getUser();
@@ -61,7 +61,11 @@ class DashboardController extends AbstractController
         // Parcours de 90 jours (livre, annexe A) : rappel de la semaine en cours
         $journey = $entityManager->getRepository(\App\Methode\Entity\JourneyProgress::class)->findOneBy(['user' => $user]);
 
+        // « Repartir en paix » : retour après une absence, montré une seule fois (Compte\Security\WelcomeBackSubscriber)
+        $backAfterDays = $request->hasSession() ? $request->getSession()->remove(\App\Compte\Security\WelcomeBackSubscriber::SESSION_KEY) : null;
+
         return $this->render('dashboard/index.html.twig', [
+            'backAfterDays' => $backAfterDays,
             'nextStep' => $nextStep->forUser($user),
             'journey' => $journey,
             'journeyWeek' => $journey && !$journey->isFinished() ? \App\Methode\Service\Journey::PLAN[$journey->currentWeek()] + ['n' => $journey->currentWeek()] : null,

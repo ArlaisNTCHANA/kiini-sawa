@@ -205,6 +205,24 @@
     </style>
     {% endif %}
 
+    {# « Repartir en paix » (10/12/2026) : retour après au moins 7 jours, sans reproche, un seul pas proposé #}
+    {% if backAfterDays|default(null) and not welcome %}
+    <section class="back-card" role="status" id="bon-retour">
+        <p class="ks-eyebrow" style="margin: 0;">{{ t('accueil.retour.surtitre', 'Bon retour') }}</p>
+        <h2 class="back-card__title">{{ t('accueil.retour.titre', 'Heureux de vous revoir, {prenom}', 'text', {prenom: app.user.displayName}) }}</h2>
+        <p class="back-card__text">{{ t('accueil.retour.texte', 'Cela faisait {jours} jours. Il n\'y a rien à rattraper : vos plans vous attendent tels quels, et vos séries repartent simplement d\'aujourd\'hui. Un seul pas suffit.', 'text', {jours: backAfterDays}) }}</p>
+        <p class="back-card__verse">{{ t('accueil.retour.verset', '« Ses compassions ne sont pas à leur terme ; elles se renouvellent chaque matin. » Lamentations 3:22-23') }}</p>
+        <a href="{{ path('app_quick') }}" class="back-card__link"><i data-lucide="check-circle-2" class="ks-ico" aria-hidden="true"></i> {{ t('accueil.retour.action', 'Mon pas d\'aujourd\'hui : cocher un rituel') }}</a>
+    </section>
+    <style>
+        .back-card { background: var(--card-bg); border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: var(--r-lg, 16px); padding: 1.5rem; box-shadow: var(--card-shadow); }
+        .back-card__title { font-family: var(--font-serif); font-weight: 600; color: var(--primary-dark); font-size: 1.45rem; margin: .35rem 0 .6rem; }
+        .back-card__text { color: var(--fg-light); margin: 0 0 .75rem; line-height: 1.6; }
+        .back-card__verse { font-family: var(--font-serif); font-style: italic; color: var(--fg-muted); border-left: 3px solid var(--gold); padding-left: .9rem; margin: 0 0 1rem; }
+        .back-card__link { display: inline-flex; align-items: center; gap: .45rem; color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    </style>
+    {% endif %}
+
     {% if startFirst %}{{ nextStepCard }}{% endif %}
 
     {# ══════════════════════════════════════════════════════
