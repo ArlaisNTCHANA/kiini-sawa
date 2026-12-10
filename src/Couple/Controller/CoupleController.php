@@ -146,9 +146,9 @@ class CoupleController extends AbstractController
         ]);
     }
 
-    /** Le Salon : thèmes de croissance, rituels de couple, revue du mois et décisions passées (08/12/2026). */
+    /** Le Salon : thèmes de croissance, rituels de couple, jeux à deux, revue du mois et décisions passées (08/12/2026). */
     #[Route('/couple/salon', name: 'app_couple_salon', methods: ['GET'])]
-    public function salon(): Response
+    public function salon(\App\Couple\Service\CoupleGameService $games): Response
     {
         $couple = $this->usableCouple();
         if (!$couple) {
@@ -168,6 +168,7 @@ class CoupleController extends AbstractController
             'ritualIdeas' => CoupleService::RITUAL_IDEAS,
             'salonQuestions' => CoupleService::SALON_QUESTIONS,
             'questionIndex' => ((int) date('z') + (int) $couple->getId()) % \count(CoupleService::SALON_QUESTIONS),
+            'activeGames' => $games->activeGames($couple),
             'review' => $review,
             'reviews' => $reviews,
             'pastReviews' => $pastReviews,

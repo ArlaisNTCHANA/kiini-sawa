@@ -422,8 +422,10 @@
         <p class="cs-room-head__lead">{{ t('couple.salon.intro_v2', 'La pièce où l\'on s\'assoit ensemble : une question pour ce soir, vos thèmes de croissance, vos rituels, vos lectures partagées et votre revue du mois.') }}</p>
     </header>
 
+
     <nav class="sl-nav" aria-label="{{ t('couple.salon.navigation', 'Accès rapide dans le Salon') }}">
         <a href="#question-du-soir"><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_question', 'Question du soir') }}</a>
+        <a href="{{ path('app_couple_games') }}" class="{{ activeGames|default([]) is not empty ? 'is-highlight' }}"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Nos jeux à deux</a>
         {% if reviewFirst %}
             <a href="#revue" class="is-highlight"><i data-lucide="calendar" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.nav_revue', 'Revue du mois') }}</a>
         {% endif %}
@@ -449,6 +451,23 @@
                 <i data-lucide="refresh-cw" class="ks-ico" aria-hidden="true"></i> {{ t('couple.salon.question_autre', 'Une autre question') }}
             </button>
         </div>
+    </section>
+
+    {# ── Nos jeux à deux (cartes de complicité) ── #}
+    <section class="cs-card" id="jeux">
+        <div class="cs-rule sl-rule-head">
+            <h2 style="margin: 0;"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Nos jeux à deux</h2>
+            <a href="{{ path('app_couple_games') }}" class="ks-btn ks-btn--secondary ks-btn--sm">
+                <i data-lucide="layers" aria-hidden="true"></i> {{ activeGames|default([]) is not empty ? 'Reprendre la partie' : 'Choisir un paquet' }}
+            </a>
+        </div>
+        <p class="cs-sub" style="margin-bottom: 0;">
+            {% if activeGames|default([]) is not empty %}
+                Une partie de cartes est en cours ! Répondez en secret, devinez les réponses de votre conjoint et révélez-les une par une ensemble.
+            {% else %}
+                Des paquets de 6 cartes, de la plus drôle à celle qui fait réfléchir, pour rire ensemble et mieux se connaître.
+            {% endif %}
+        </p>
     </section>
 
     {# À partir du 20 du mois (si pas encore faite), la Revue du mois passe en premier #}

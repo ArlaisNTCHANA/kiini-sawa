@@ -1,0 +1,322 @@
+{% extends 'couple/_layout.html.twig' %}
+
+{% block title %}{{ deck.title }} · Nos jeux à deux · Sanctuaire du Couple{% endblock %}
+
+{% block body %}
+{% include 'couple/_styles.html.twig' %}
+<style>
+    .gm-step-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin: 0 0 1.25rem;
+    }
+    .gm-q-card {
+        border: 1px solid color-mix(in srgb, var(--couple) 16%, var(--border));
+        border-radius: var(--r-lg);
+        padding: 1.15rem 1.25rem;
+        background: color-mix(in srgb, var(--bg) 45%, var(--card-bg));
+        margin-bottom: .9rem;
+    }
+    .gm-q-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        margin-bottom: .45rem;
+    }
+    .gm-q-card label {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--fg);
+        margin-bottom: .55rem;
+        line-height: 1.4;
+    }
+    .gm-reveal-card {
+        border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--border));
+        border-radius: var(--r-xl);
+        padding: 1.6rem 1.5rem;
+        background:
+            radial-gradient(28rem 16rem at 100% 0%, color-mix(in srgb, var(--gold-soft) 72%, transparent), transparent 72%),
+            var(--card-bg);
+    }
+    .gm-reveal-q {
+        font-family: var(--font-serif);
+        font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+        font-weight: 500;
+        color: var(--fg);
+        margin: .65rem 0 1.35rem;
+        line-height: 1.38;
+    }
+    .gm-pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+    .gm-box {
+        border: 1px solid color-mix(in srgb, var(--couple) 16%, var(--border));
+        border-radius: var(--r-lg);
+        padding: 1.1rem 1.15rem;
+        background: var(--card-bg);
+    }
+    .gm-box__who {
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--couple);
+        margin: 0 0 .6rem;
+    }
+    .gm-answer {
+        margin: 0 0 .7rem;
+        font-size: .92rem;
+        line-height: 1.5;
+        color: var(--fg-light);
+    }
+    .gm-answer strong {
+        display: block;
+        font-size: .76rem;
+        color: var(--fg-muted);
+        margin-bottom: .15rem;
+    }
+    .gm-answer--ref {
+        border-left: 3px solid var(--gold);
+        padding: .45rem .75rem;
+        background: color-mix(in srgb, var(--gold-soft) 50%, var(--card-bg));
+        border-radius: 0 var(--r-md) var(--r-md) 0;
+        color: var(--fg);
+        font-family: var(--font-serif);
+        font-size: 1rem;
+    }
+    .gm-verdicts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .35rem;
+        margin-top: .7rem;
+    }
+    .gm-verdict {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        padding: .3rem .68rem;
+        border-radius: var(--r-full);
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        font-size: .78rem;
+        font-weight: 600;
+        color: var(--fg-light);
+        cursor: pointer;
+    }
+    .gm-verdict:has(input:checked) {
+        background: var(--couple);
+        border-color: var(--couple);
+        color: var(--card-bg);
+    }
+    .gm-verdict input { display: none; }
+    .gm-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: .75rem;
+        margin: 1rem 0 1.4rem;
+    }
+    .gm-stat {
+        text-align: center;
+        padding: 1rem .6rem;
+        border-radius: var(--r-lg);
+        border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+        background: color-mix(in srgb, var(--gold-soft) 45%, var(--card-bg));
+    }
+    .gm-stat strong {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--couple);
+        line-height: 1.1;
+    }
+    .gm-stat span { font-size: .78rem; color: var(--fg-muted); font-weight: 600; }
+</style>
+{% set token = csrf_token('couple') %}
+{% set partnerName = partner ? partner.displayName : 'votre conjoint' %}
+{% set nameA = partnerA.displayName %}
+{% set nameB = partnerB ? partnerB.displayName : 'Votre conjoint' %}
+
+<div class="cs-wrap cs-wrap--narrow">
+    <header class="cs-room-head">
+        <a href="{{ path('app_couple_games') }}" class="cs-room-head__back">
+            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> Nos jeux à deux
+        </a>
+        <div><span class="cs-room-head__kicker"><i data-lucide="{{ deck.icon|default('sparkles') }}" class="ks-ico" aria-hidden="true"></i> Le Salon · Jeu à deux</span></div>
+        <h1 class="ks-header__title cs-room-head__title">{{ deck.title }}</h1>
+        <p class="cs-room-head__lead">{{ deck.subtitle }}</p>
+    </header>
+
+    {# ── Phase 1 : Mes vraies réponses (secrètes) ── #}
+    {% if phase == 'self' %}
+        <div class="gm-step-bar">
+            <span class="cs-pill">1. Vos vraies réponses</span>
+            <span class="cs-pill cs-pill--muted">2. Deviner {{ partnerName }}</span>
+            <span class="cs-pill cs-pill--muted">3. Révélation ensemble</span>
+        </div>
+        <section class="cs-card cs-card--featured">
+            <h2 class="cs-h2">Étape 1 · Vos réponses de référence (en secret)</h2>
+            <p class="cs-sub">Répondez spontanément pour vous. {{ partnerName }} ne verra rien tant que vous n'aurez pas tous les deux joué.</p>
+            <form method="post" action="{{ path('app_couple_game_answers', {id: game.id}) }}">
+                <input type="hidden" name="_csrf_token" value="{{ token }}">
+                {% for q in deck.questions %}
+                    <div class="gm-q-card">
+                        <div class="gm-q-card__head">
+                            <span class="cs-mini">Carte {{ loop.index }} sur {{ deck.questions|length }}</span>
+                            <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
+                        </div>
+                        <label for="a-{{ q.id }}">{{ q.self }}</label>
+                        <input id="a-{{ q.id }}" name="answers[{{ q.id }}]" class="cs-input" style="width: 100%;" required maxlength="500" placeholder="Votre réponse…">
+                    </div>
+                {% endfor %}
+                <button type="submit" class="ks-btn ks-btn--primary">Enregistrer et passer aux devinettes →</button>
+            </form>
+        </section>
+
+    {# ── Phase 2 : Deviner son conjoint ── #}
+    {% elseif phase == 'guess' %}
+        <div class="gm-step-bar">
+            <span class="cs-pill cs-pill--green">1. Vos réponses enregistrées</span>
+            <span class="cs-pill">2. Deviner {{ partnerName }}</span>
+            <span class="cs-pill cs-pill--muted">3. Révélation ensemble</span>
+        </div>
+        <section class="cs-card cs-card--featured">
+            <h2 class="cs-h2">Étape 2 · Que va répondre {{ partnerName }} ?</h2>
+            <p class="cs-sub">Mettez-vous à sa place et essayez de deviner chacune de ses réponses.</p>
+            <form method="post" action="{{ path('app_couple_game_guesses', {id: game.id}) }}">
+                <input type="hidden" name="_csrf_token" value="{{ token }}">
+                {% for q in deck.questions %}
+                    <div class="gm-q-card">
+                        <div class="gm-q-card__head">
+                            <span class="cs-mini">Carte {{ loop.index }} sur {{ deck.questions|length }}</span>
+                            <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
+                        </div>
+                        <label for="g-{{ q.id }}">{{ q.guess|replace({'{prenom}': partnerName}) }}</label>
+                        <input id="g-{{ q.id }}" name="guesses[{{ q.id }}]" class="cs-input" style="width: 100%;" required maxlength="500" placeholder="Ce que vous pensez que {{ partnerName }} répond…">
+                    </div>
+                {% endfor %}
+                <button type="submit" class="ks-btn ks-btn--primary">Valider mes devinettes</button>
+            </form>
+        </section>
+
+    {# ── Attente du conjoint ── #}
+    {% elseif phase == 'waiting' %}
+        <section class="cs-card cs-card--warm" style="text-align: center; padding: 2.2rem 1.5rem;">
+            <span class="cs-pill cs-pill--gold">En attente de {{ partnerName }}</span>
+            <h2 class="cs-h2" style="margin-top: .85rem;">Vos cartes sont prêtes !</h2>
+            <p class="cs-sub" style="max-width: 30rem; margin: .4rem auto 1.2rem;">Dès que {{ partnerName }} aura répondu et deviné à son tour, vous pourrez révéler les {{ deck.questions|length }} cartes une par une ensemble.</p>
+            <a href="{{ path('app_couple_games') }}" class="ks-btn ks-btn--secondary">Retour aux paquets</a>
+        </section>
+
+    {# ── Phase 3 : Révélation carte après carte ── #}
+    {% elseif phase == 'reveal' and currentQuestion %}
+        {% set q = currentQuestion %}
+        {% set ansA = game.answersOf(partnerA) %}
+        {% set ansB = game.answersOf(partnerB) %}
+        {% set gsA = game.guessesOf(partnerA) %}
+        {% set gsB = game.guessesOf(partnerB) %}
+        {% set saved = game.verdicts[q.id] ?? {} %}
+        <section class="gm-reveal-card" id="revelation">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap;">
+                <span class="cs-kicker">Carte {{ currentIndex + 1 }} sur {{ deck.questions|length }}</span>
+                <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
+            </div>
+            <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((currentIndex + 1) / deck.questions|length * 100)|round }}%;"></span></div>
+            <h2 class="gm-reveal-q">{{ q.self }}</h2>
+
+            <form method="post" action="{{ path('app_couple_game_reveal', {id: game.id}) }}">
+                <input type="hidden" name="_csrf_token" value="{{ token }}">
+                <input type="hidden" name="qid" value="{{ q.id }}">
+
+                <div class="gm-pair">
+                    <div class="gm-box">
+                        <p class="gm-box__who">Connaître {{ nameB }}</p>
+                        <p class="gm-answer"><strong>Ce que {{ nameA }} a deviné :</strong> {{ gsA[q.id] ?? '—' }}</p>
+                        <p class="gm-answer gm-answer--ref"><strong>La vraie réponse de {{ nameB }} :</strong> {{ ansB[q.id] ?? '—' }}</p>
+                        <div class="gm-verdicts" role="radiogroup" aria-label="Verdict pour {{ nameA }}">
+                            {% for k, label in verdicts %}
+                                <label class="gm-verdict"><input type="radio" name="verdictA" value="{{ k }}" {{ (saved.a ?? '') == k ? 'checked' }}> {{ label }}</label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="gm-box">
+                        <p class="gm-box__who">Connaître {{ nameA }}</p>
+                        <p class="gm-answer"><strong>Ce que {{ nameB }} a deviné :</strong> {{ gsB[q.id] ?? '—' }}</p>
+                        <p class="gm-answer gm-answer--ref"><strong>La vraie réponse de {{ nameA }} :</strong> {{ ansA[q.id] ?? '—' }}</p>
+                        <div class="gm-verdicts" role="radiogroup" aria-label="Verdict pour {{ nameB }}">
+                            {% for k, label in verdicts %}
+                                <label class="gm-verdict"><input type="radio" name="verdictB" value="{{ k }}" {{ (saved.b ?? '') == k ? 'checked' }}> {{ label }}</label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap;">
+                    {% if currentIndex > 0 %}
+                        <button type="submit" name="move" value="prev" class="ks-btn ks-btn--ghost">← Carte précédente</button>
+                    {% else %}
+                        <span></span>
+                    {% endif %}
+                    {% if currentIndex + 1 < deck.questions|length %}
+                        <button type="submit" name="move" value="next" class="ks-btn ks-btn--primary">Carte suivante →</button>
+                    {% else %}
+                        <button type="submit" name="move" value="finish" class="ks-btn ks-btn--primary">Terminer et voir notre bilan</button>
+                    {% endif %}
+                </div>
+            </form>
+        </section>
+
+    {# ── Bilan final ── #}
+    {% elseif phase == 'finished' %}
+        {% set s = game.summary %}
+        {% set ansA = game.answersOf(partnerA) %}
+        {% set ansB = game.answersOf(partnerB) %}
+        {% set gsA = game.guessesOf(partnerA) %}
+        {% set gsB = game.guessesOf(partnerB) %}
+        <section class="cs-card cs-card--featured" id="bilan">
+            <h2 class="cs-h2"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Un beau moment de complicité !</h2>
+            <p class="cs-sub">Chaque « belle surprise » est une porte ouverte pour mieux vous découvrir.</p>
+            <div class="gm-stats">
+                <div class="gm-stat"><strong>{{ s.hit }}</strong><span>Dans le mille</span></div>
+                <div class="gm-stat"><strong>{{ s.close }}</strong><span>Presque !</span></div>
+                <div class="gm-stat"><strong>{{ s.surprise }}</strong><span>Belles surprises</span></div>
+            </div>
+            <div style="display: flex; gap: .6rem; flex-wrap: wrap;">
+                <a href="{{ path('app_couple_games') }}" class="ks-btn ks-btn--primary">Choisir un autre paquet</a>
+                <a href="{{ path('app_couple_salon') }}" class="ks-btn ks-btn--secondary">Retour au Salon</a>
+            </div>
+        </section>
+
+        <section class="cs-card">
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;">Relire toutes nos cartes</h2></div>
+            {% for q in deck.questions %}
+                <div class="gm-q-card">
+                    <div class="gm-q-card__head">
+                        <span class="cs-mini">Carte {{ loop.index }}</span>
+                        <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
+                    </div>
+                    <p style="font-family: var(--font-serif); font-size: 1.06rem; margin: 0 0 .65rem; color: var(--fg);">{{ q.self }}</p>
+                    <div class="gm-pair" style="margin-bottom: 0;">
+                        <div>
+                            <p class="cs-mini"><strong>{{ nameA }} a deviné pour {{ nameB }} :</strong> {{ gsA[q.id] ?? '—' }}</p>
+                            <p class="cs-mini" style="color: var(--fg); margin-top: .2rem;"><strong>Vraie réponse de {{ nameB }} :</strong> {{ ansB[q.id] ?? '—' }}</p>
+                        </div>
+                        <div>
+                            <p class="cs-mini"><strong>{{ nameB }} a deviné pour {{ nameA }} :</strong> {{ gsB[q.id] ?? '—' }}</p>
+                            <p class="cs-mini" style="color: var(--fg); margin-top: .2rem;"><strong>Vraie réponse de {{ nameA }} :</strong> {{ ansA[q.id] ?? '—' }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,178 @@
+<?php
+
+namespace App\Couple\Entity;
+
+use App\Compte\Entity\User;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Partie de « Nos jeux à deux » dans le Salon du Sanctuaire du Couple (10/12/2026).
+ * Phase 1 : chaque conjoint écrit ses vraies réponses (secrètes) puis devine celles de l'autre.
+ * Phase 2 : révélation carte par carte avec réactions bienveillantes (Dans le mille / Presque / Belle surprise).
+ */
+#[ORM\Entity]
+#[ORM\Table(name: 'couple_game')]
+#[ORM\Index(columns: ['couple_id', 'status'], name: 'idx_couple_game_status')]
+class CoupleGame
+{
+    public const STATUS_ANSWERING = 'ANSWERING';
+    public const STATUS_REVEALING = 'REVEALING';
+    public const STATUS_FINISHED = 'FINISHED';
+
+    public const VERDICTS = [
+        'hit' => 'Dans le mille',
+        'close' => 'Presque !',
+        'surprise' => 'Belle surprise',
+    ];
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    private Couple $couple;
+
+    #[ORM\Column(length: 60)]
+    private string $deckCode;
+
+    #[ORM\Column(length: 20)]
+    private string $status = self::STATUS_ANSWERING;
+
+    /** @var array<string, string>|null Vraies réponses du partenaire A */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $answersA = null;
+
+    /** @var array<string, string>|null Vraies réponses du partenaire B */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $answersB = null;
+
+    /** @var array<string, string>|null Devinettes de A sur les réponses de B */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $guessesA = null;
+
+    /** @var array<string, string>|null Devinettes de B sur les réponses de A */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $guessesB = null;
+
+    /** @var array<string, array{a?: string, b?: string}> Réactions par carte */
+    #[ORM\Column(type: Types::JSON)]
+    private array $verdicts = [];
+
+    #[ORM\Column]
+    private int $currentIndex = 0;
+
+    #[ORM\Column]
+    private \DateTimeImmutable $startedAt;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $finishedAt = null;
+
+    public function __construct(Couple $couple, string $deckCode)
+    {
+        $this->couple = $couple;
+        $this->deckCode = $deckCode;
+        $this->startedAt = new \DateTimeImmutable();
+    }
+
+    public function getId(): ?int { return $this->id; }
+    public function getCouple(): Couple { return $this->couple; }
+    public function getDeckCode(): string { return $this->deckCode; }
+    public function getStatus(): string { return $this->status; }
+    public function setStatus(string $status): static { $this->status = $status; return $this; }
+    public function getCurrentIndex(): int { return $this->currentIndex; }
+    public function setCurrentIndex(int $index): static { $this->currentIndex = max(0, $index); return $this; }
+    public function getStartedAt(): \DateTimeImmutable { return $this->startedAt; }
+    public function getFinishedAt(): ?\DateTimeImmutable { return $this->finishedAt; }
+    public function finish(): static { $this->status = self::STATUS_FINISHED; $this->finishedAt = new \DateTimeImmutable(); return $this; }
+
+    public function isA(User $user): bool
+    {
+        return $this->couple->getPartnerA()->getId() === $user->getId();
+    }
+
+    /** @return array<string, string>|null */
+    public function answersOf(User $user): ?array
+    {
+        return $this->isA($user) ? $this->answersA : $this->answersB;
+    }
+
+    /** @return array<string, string>|null */
+    public function guessesOf(User $user): ?array
+    {
+        return $this->isA($user) ? $this->guessesA : $this->guessesB;
+    }
+
+    /** @param array<string, string> $answers */
+    public function setAnswersFor(User $user, array $answers): static
+    {
+        if ($this->isA($user)) {
+            $this->answersA = $answers;
+        } else {
+            $this->answersB = $answers;
+        }
+
+        return $this;
+    }
+
+    /** @param array<string, string> $guesses */
+    public function setGuessesFor(User $user, array $guesses): static
+    {
+        if ($this->isA($user)) {
+            $this->guessesA = $guesses;
+        } else {
+            $this->guessesB = $guesses;
+        }
+
+        return $this;
+    }
+
+    public function hasAnswered(User $user): bool
+    {
+        return null !== $this->answersOf($user);
+    }
+
+    public function hasGuessed(User $user): bool
+    {
+        return null !== $this->guessesOf($user);
+    }
+
+    public function isReadyToReveal(): bool
+    {
+        return null !== $this->answersA && null !== $this->answersB && null !== $this->guessesA && null !== $this->guessesB;
+    }
+
+    /** @return array<string, array{a?: string, b?: string}> */
+    public function getVerdicts(): array
+    {
+        return $this->verdicts;
+    }
+
+    public function setVerdict(string $qid, string $side, string $verdict): static
+    {
+        if (!\in_array($side, ['a', 'b'], true) || !isset(self::VERDICTS[$verdict])) {
+            return $this;
+        }
+        $this->verdicts[$qid][$side] = $verdict;
+
+        return $this;
+    }
+
+    /** @return array{hit: int, close: int, surprise: int} */
+    public function summary(): array
+    {
+        $counts = ['hit' => 0, 'close' => 0, 'surprise' => 0];
+        foreach ($this->verdicts as $pair) {
+            foreach (['a', 'b'] as $side) {
+                $v = $pair[$side] ?? null;
+                if (null !== $v && isset($counts[$v])) {
+                    ++$counts[$v];
+                }
+            }
+        }
+
+        return $counts;
+    }
+}

@@ -27,6 +27,19 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple : « Nos jeux à deux » (cartes de complicité dans Le Salon) — en local, pas encore déployé
+
+- Nouveau jeu de cartes à deux dans **Le Salon** (`/couple/salon/jeux`) :
+  - Catalogue extensible en YAML (`content/couple/jeux.yaml`, chargé par `CoupleGameCatalog`) : 5 paquets de 6 cartes
+    chacun (« Du rire au cœur », « Petites habitudes & fous rires », « Notre histoire », « Cœur à cœur », « Foi & rêves »)
+    allant du plus drôle au plus profond, prêts à être enrichis par simple ajout YAML sans toucher au code PHP.
+  - Entité `CoupleGame` (`migrations/Version20261210080400.php`, table `couple_game`), service `CoupleGameService` et
+    contrôleur `CoupleGameController` : chacun écrit ses 6 réponses en secret, devine celles de son conjoint, puis le
+    couple révèle les cartes une par une en comparant leurs réponses avec des réactions humaines (« Dans le mille ! »,
+    « Presque ! », « Belle surprise »), avant le bilan et l'historique « Nos soirées jeu ».
+  - Intégré dans `CoupleController::salon` et `templates/couple/salon.html.twig` (accès rapide + carte dédiée).
+  - Tests : `tests/Couple/CoupleGameTest.php` + suite Couple + gardes Design/Lexicon (`49 tests, 793 assertions` OK).
+
 ## 10/12/2026 — Couple : « Le regard de mon conjoint » (RFC-003, lot R1) — déployé
 
 - Vu au déploiement : à 07:39 UTC (avant ce déploiement), 13 erreurs « SQLSTATE[HY000] [2002] Operation not permitted »

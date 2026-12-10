@@ -1,0 +1,147 @@
+{% extends 'couple/_layout.html.twig' %}
+
+{% block title %}Nos jeux à deux · Le Salon · Sanctuaire du Couple{% endblock %}
+
+{% block body %}
+{% include 'couple/_styles.html.twig' %}
+<style>
+    .gm-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        gap: 1rem;
+        margin-top: .85rem;
+    }
+    .gm-deck {
+        display: flex;
+        flex-direction: column;
+        padding: 1.3rem 1.35rem;
+        border-radius: var(--r-xl);
+        border: 1px solid color-mix(in srgb, var(--couple) 15%, var(--border));
+        background: color-mix(in srgb, var(--bg) 45%, var(--card-bg));
+        transition: border-color .2s var(--ease), transform .2s var(--ease), background .2s var(--ease);
+    }
+    .gm-deck:hover {
+        border-color: color-mix(in srgb, var(--couple) 38%, var(--border));
+        background: var(--card-bg);
+        transform: translateY(-2px);
+    }
+    .gm-deck__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        margin-bottom: .65rem;
+    }
+    .gm-deck__icon {
+        width: 2.35rem;
+        height: 2.35rem;
+        border-radius: var(--r-md);
+        background: color-mix(in srgb, var(--gold-soft) 80%, var(--couple-soft));
+        color: var(--couple);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .gm-deck__title {
+        font-family: var(--font-serif);
+        font-size: 1.18rem;
+        font-weight: 500;
+        color: var(--fg);
+        margin: 0 0 .3rem;
+    }
+    .gm-deck__sub {
+        font-size: .86rem;
+        color: var(--fg-muted);
+        line-height: 1.55;
+        margin: 0 0 1rem;
+        flex: 1;
+    }
+    .gm-deck__meta {
+        font-size: .76rem;
+        color: var(--fg-muted);
+        margin: 0 0 .85rem;
+    }
+</style>
+{% set token = csrf_token('couple') %}
+
+<div class="cs-wrap cs-wrap--narrow">
+    <header class="cs-room-head">
+        <a href="{{ path('app_couple_salon') }}" class="cs-room-head__back">
+            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> Le Salon
+        </a>
+        <div><span class="cs-room-head__kicker"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Sanctuaire du Couple · Le Salon</span></div>
+        <h1 class="ks-header__title cs-room-head__title">Nos jeux à deux</h1>
+        <p class="cs-room-head__lead">Des paquets de cartes pour rire, se surprendre et mieux se connaître. Chacun répond en secret, devine les réponses de l'autre, puis vous révélez les cartes une par une ensemble.</p>
+    </header>
+
+    {% if activeGames is not empty %}
+        <section class="cs-card cs-card--featured" id="en-cours">
+            <h2 class="cs-h2"><i data-lucide="play" class="ks-ico" aria-hidden="true"></i> Parties en cours</h2>
+            {% for g in activeGames %}
+                {% set d = decks[g.deckCode] ?? null %}
+                {% set myTurn = g.status == 'REVEALING' or not g.hasAnswered(app.user) or not g.hasGuessed(app.user) %}
+                <div class="cs-item">
+                    <div class="cs-item__body">
+                        <strong style="font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500;">{{ d ? d.title : g.deckCode }}</strong>
+                        <p class="cs-mini" style="margin-top: .2rem;">
+                            {% if g.status == 'REVEALING' %}
+                                <span class="cs-pill">Prêt à révéler · Carte {{ g.currentIndex + 1 }} sur {{ d ? d.questions|length : 6 }}</span>
+                            {% elseif myTurn %}
+                                <span class="cs-pill">À vous de jouer</span>
+                            {% else %}
+                                <span class="cs-pill cs-pill--gold">En attente de {{ partner ? partner.displayName : 'votre conjoint' }}</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <a href="{{ path('app_couple_game_play', {id: g.id}) }}" class="ks-btn ks-btn--primary ks-btn--sm">Ouvrir</a>
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    <section class="cs-card" id="paquets">
+        <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="layers" class="ks-ico" aria-hidden="true"></i> Choisir un paquet de cartes</h2></div>
+        <div class="gm-grid">
+            {% for code, d in decks %}
+                <article class="gm-deck">
+                    <div class="gm-deck__top">
+                        <span class="gm-deck__icon"><i data-lucide="{{ d.icon|default('sparkles') }}" class="ks-ico" aria-hidden="true"></i></span>
+                        <div style="display: flex; gap: .35rem; flex-wrap: wrap;">
+                            {% if d.new|default(false) %}<span class="cs-pill cs-pill--gold">Nouveau</span>{% endif %}
+                            {% if code in playedCodes %}<span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> Joué</span>{% endif %}
+                        </div>
+                    </div>
+                    <h3 class="gm-deck__title">{{ d.title }}</h3>
+                    <p class="gm-deck__sub">{{ d.subtitle }}</p>
+                    <p class="gm-deck__meta">{{ d.questions|length }} cartes · environ {{ d.duration|default('10 min') }}</p>
+                    <form method="post" action="{{ path('app_couple_game_start') }}">
+                        <input type="hidden" name="deck" value="{{ code }}">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">{{ code in playedCodes ? 'Rejouer ce paquet' : 'Lancer ce paquet' }}</button>
+                    </form>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% if finishedGames is not empty %}
+        <section class="cs-card cs-card--warm" id="soirees">
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="book-heart" class="ks-ico" aria-hidden="true"></i> Nos soirées jeu</h2></div>
+            {% for g in finishedGames %}
+                {% set d = decks[g.deckCode] ?? null %}
+                {% set s = g.summary %}
+                <div class="cs-item">
+                    <div class="cs-item__body">
+                        <strong style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500;">{{ d ? d.title : g.deckCode }}</strong>
+                        <p class="cs-mini" style="margin-top: .2rem;">
+                            {% if g.finishedAt %}{{ g.finishedAt|format_date(pattern: 'd MMMM y', locale: 'fr') }} · {% endif %}
+                            {{ s.hit }} dans le mille · {{ s.close }} presque · {{ s.surprise }} belle{{ s.surprise > 1 ? 's' }} surprise{{ s.surprise > 1 ? 's' }}
+                        </p>
+                    </div>
+                    <a href="{{ path('app_couple_game_play', {id: g.id}) }}" class="ks-btn ks-btn--ghost ks-btn--sm">Relire</a>
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+</div>
+{% endblock %}
