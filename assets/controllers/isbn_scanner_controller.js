@@ -2,20 +2,33 @@
 import { Controller } from '@hotwired/stimulus';
 
 /*
- * Scan des codes-barres de livres (Mes livres › Ajouter un livre, lot A, 10/12/2026).
- * Lecteur intégré au navigateur quand il existe (BarcodeDetector : Chrome, Android, Edge), sinon ZXing (Safari sur
- * iPhone, Firefox), bibliothèque libre hébergée sur le site et chargée seulement au moment du scan. Chaque numéro ISBN
- * lu (978 ou 979, chiffre de contrôle vérifié) s'ajoute à la liste ; on peut aussi taper ou coller les numéros. Rien
- * n'est envoyé avant le bouton « Ajouter ces livres ». L'image de la caméra reste sur le téléphone.
+ * Scan des codes-barres de livres (Mes livres › Ajouter un livre, amélioré le 10/12/2026).
+ * - Mode « single » : bouton caméra à côté de la recherche ; un scan remplit le champ et lance la fiche immédiatement.
+ * - Mode « bulk » : scan en rafale avec cartes visuelles en direct (/mes-livres/apercu-isbn/{isbn}) : couverture,
+ *   titre, auteur, détection de doublon et bouton pour retirer un scan avant l'ajout.
+ * - Flux HD (1280×720), torche si disponible, bip Web Audio discret + flash visuel sur le viseur (utile sur iPhone).
+ * - BarcodeDetector natif quand disponible, sinon ZXing hébergé localement. L'image reste sur l'appareil.
  */
 export default class extends Controller {
-    static targets = ['start', 'camera', 'video', 'status', 'list', 'submit', 'unsupported'];
+    static targets = ['start', 'camera', 'video', 'aim', 'torch', 'status', 'list', 'cards', 'submit', 'unsupported', 'query', 'searchForm'];
+    static values = {
+        mode: { type: String, default: 'bulk' },
+        previewUrl: { type: String, default: '' },
+    };
 
     connect() {
         this.supported = !!navigator.mediaDevices?.getUserMedia;
-        this.startTarget.hidden = !this.supported;
-        this.unsupportedTarget.hidden = this.supported;
+        if (this.hasStartTarget) this.startTarget.hidden = !this.supported;
+        if (this.hasUnsupportedTarget) this.unsupportedTarget.hidden = this.supported;
+        this.torchOn = false;
+        this.previews = new Map();
+        this.tick = 0;
         this.refresh();
+        if (this.modeValue === 'bulk' && this.hasListTarget) {
+            for (const isbn of this.numbers()) {
+                this.fetchPreview(isbn);
+            }
+        }
     }
 
     disconnect() {
@@ -25,30 +38,63 @@ export default class extends Controller {
     async start() {
         try {
             this.read = await this.reader();
-            this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+            this.stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: 'environment' },
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 },
+                },
+                audio: false,
+            });
         } catch (e) {
             this.say(e && e.name === 'NotAllowedError'
-                ? 'La caméra est refusée. Autorisez-la dans les réglages du navigateur, ou tapez les numéros ci-dessous.'
-                : 'La caméra ne démarre pas. Tapez les numéros ci-dessous.');
-            this.cameraTarget.hidden = false;
+                ? 'La caméra est refusée. Autorisez-la dans les réglages du navigateur, ou tapez le numéro ISBN.'
+                : 'La caméra ne démarre pas. Tapez le numéro ISBN à la main.');
+            if (this.hasCameraTarget) this.cameraTarget.hidden = false;
             return;
         }
         this.videoTarget.srcObject = this.stream;
         this.cameraTarget.hidden = false;
-        this.startTarget.hidden = true;
+        if (this.hasStartTarget) this.startTarget.hidden = true;
+        this.updateTorchButton();
         await this.videoTarget.play().catch(() => {});
         this.say('Placez le code-barres au dos du livre dans le cadre.');
-        this.timer = setInterval(() => this.scan(), 300);
+        this.timer = setInterval(() => this.scan(), 260);
     }
 
     stop() {
         clearInterval(this.timer);
         this.timer = null;
+        this.torchOn = false;
         this.stream?.getTracks().forEach((t) => t.stop());
         this.stream = null;
+        if (this.hasTorchTarget) this.torchTarget.hidden = true;
         if (this.hasCameraTarget) {
             this.cameraTarget.hidden = true;
-            this.startTarget.hidden = !this.supported;
+            if (this.hasStartTarget) this.startTarget.hidden = !this.supported;
+        }
+    }
+
+    updateTorchButton() {
+        if (!this.hasTorchTarget || !this.stream) return;
+        const track = this.stream.getVideoTracks()[0];
+        const caps = track?.getCapabilities?.();
+        this.torchTarget.hidden = !caps?.torch;
+        this.torchTarget.setAttribute('aria-pressed', this.torchOn ? 'true' : 'false');
+    }
+
+    async toggleTorch() {
+        const track = this.stream?.getVideoTracks()[0];
+        if (!track) return;
+        this.torchOn = !this.torchOn;
+        try {
+            await track.applyConstraints({ advanced: [{ torch: this.torchOn }] });
+            if (this.hasTorchTarget) {
+                this.torchTarget.setAttribute('aria-pressed', this.torchOn ? 'true' : 'false');
+                this.torchTarget.textContent = this.torchOn ? 'Éteindre la torche' : 'Allumer la torche';
+            }
+        } catch (e) {
+            this.torchOn = false;
         }
     }
 
@@ -63,14 +109,22 @@ export default class extends Controller {
         }
         const zx = await import('@zxing/library');
         const reader = new zx.MultiFormatReader();
-        reader.setHints(new Map([[zx.DecodeHintType.POSSIBLE_FORMATS, [zx.BarcodeFormat.EAN_13]], [zx.DecodeHintType.TRY_HARDER, true]]));
+        reader.setHints(new Map([
+            [zx.DecodeHintType.POSSIBLE_FORMATS, [zx.BarcodeFormat.EAN_13]],
+            [zx.DecodeHintType.TRY_HARDER, true],
+        ]));
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
         return async (video) => {
-            // Bande centrale de l'image (là où l'on vise), réduite : plus rapide sur un téléphone
-            const w = video.videoWidth, h = video.videoHeight;
-            const cw = Math.min(w, 960), ch = Math.round(cw * 0.45);
-            const sw = w * 0.9, sh = sw * 0.45;
+            const w = video.videoWidth;
+            const h = video.videoHeight;
+            if (!w || !h) return [];
+            // Alterne bande centrale (précise) et image entière (si le livre est un peu plus loin)
+            const full = (++this.tick % 3) === 0;
+            const sw = full ? w : w * 0.9;
+            const sh = full ? h : Math.min(h, Math.max(h * 0.45, sw * 0.42));
+            const cw = Math.min(Math.round(sw), 1000);
+            const ch = Math.max(1, Math.round(cw * (sh / sw)));
             canvas.width = cw;
             canvas.height = ch;
             ctx.drawImage(video, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, cw, ch);
@@ -100,25 +154,170 @@ export default class extends Controller {
         const isbn = String(raw).replace(/\D/g, '');
         if (!this.valid(isbn) || isbn === this.last) return;
         this.last = isbn;
+        this.feedback();
+
+        if (this.modeValue === 'single') {
+            this.say(`Code lu : ${isbn}. Recherche en cours…`);
+            this.stop();
+            if (this.hasQueryTarget) {
+                this.queryTarget.value = isbn;
+                if (this.hasSearchFormTarget) {
+                    this.searchFormTarget.requestSubmit();
+                } else {
+                    this.queryTarget.form?.requestSubmit();
+                }
+            }
+            return;
+        }
+
         if (this.numbers().includes(isbn)) {
-            this.say(`${isbn} est déjà dans la liste.`);
+            this.say(`${isbn} est déjà dans la pile.`);
             return;
         }
         const text = this.listTarget.value.trim();
         this.listTarget.value = (text ? text + '\n' : '') + isbn;
-        navigator.vibrate?.(80);
-        this.say(`Ajouté à la liste : ${isbn}. Livre suivant !`);
+        this.say(`Code lu (${isbn}). Recherche du titre… Livre suivant !`);
         this.refresh();
+        this.fetchPreview(isbn);
+    }
+
+    async fetchPreview(isbn) {
+        if (!this.previewUrlValue || !this.hasCardsTarget || this.previews.has(isbn)) return;
+        this.previews.set(isbn, { loading: true, isbn });
+        this.renderCards();
+        try {
+            const url = this.previewUrlValue.replace('0000000000000', encodeURIComponent(isbn));
+            const res = await fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+            const data = await res.json().catch(() => ({ found: false, isbn }));
+            this.previews.set(isbn, { loading: false, isbn, ...data });
+        } catch (e) {
+            this.previews.set(isbn, { loading: false, found: false, isbn });
+        }
+        this.renderCards();
+    }
+
+    removeIsbn(event) {
+        const isbn = event.currentTarget?.dataset?.isbn;
+        if (!isbn || !this.hasListTarget) return;
+        const kept = this.numbers().filter((n) => n !== isbn);
+        this.listTarget.value = kept.join('\n');
+        this.previews.delete(isbn);
+        if (this.last === isbn) this.last = null;
+        this.refresh();
+        this.renderCards();
+    }
+
+    renderCards() {
+        if (!this.hasCardsTarget) return;
+        const list = this.numbers();
+        if (list.length === 0) {
+            this.cardsTarget.innerHTML = '';
+            this.cardsTarget.hidden = true;
+            return;
+        }
+        this.cardsTarget.hidden = false;
+        this.cardsTarget.innerHTML = '';
+        for (const isbn of list) {
+            const p = this.previews.get(isbn);
+            const card = document.createElement('div');
+            card.className = 'lv-scan-card';
+
+            if (p?.coverUrl) {
+                const img = document.createElement('img');
+                img.src = p.coverUrl;
+                img.alt = '';
+                img.className = 'lv-scan-card__cover';
+                card.appendChild(img);
+            } else {
+                const ph = document.createElement('span');
+                ph.className = 'lv-scan-card__cover lv-scan-card__cover--empty';
+                ph.setAttribute('aria-hidden', 'true');
+                card.appendChild(ph);
+            }
+
+            const body = document.createElement('div');
+            body.className = 'lv-scan-card__body';
+            const title = document.createElement('p');
+            title.className = 'lv-scan-card__title';
+            const meta = document.createElement('p');
+            meta.className = 'lv-scan-card__meta';
+
+            if (!p || p.loading) {
+                title.textContent = isbn;
+                meta.textContent = 'Recherche en cours…';
+            } else if (p.duplicate) {
+                title.textContent = p.title || isbn;
+                meta.textContent = 'Déjà dans votre bibliothèque (sera ignoré)';
+                meta.classList.add('is-muted');
+            } else if (p.found) {
+                title.textContent = p.title;
+                meta.textContent = [p.author, p.year].filter(Boolean).join(' · ') || isbn;
+            } else if (p.limited) {
+                title.textContent = isbn;
+                meta.textContent = 'Limite de recherches atteinte pour cette heure';
+            } else {
+                title.textContent = isbn;
+                meta.textContent = 'Non trouvé dans les bases ouvertes (à saisir à la main)';
+                meta.classList.add('is-warn');
+            }
+
+            body.appendChild(title);
+            body.appendChild(meta);
+            card.appendChild(body);
+
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'lv-scan-card__del';
+            del.dataset.isbn = isbn;
+            del.setAttribute('aria-label', `Retirer ${isbn}`);
+            del.textContent = '×';
+            del.addEventListener('click', (e) => this.removeIsbn(e));
+            card.appendChild(del);
+
+            this.cardsTarget.appendChild(card);
+        }
+    }
+
+    /** Retour visuel + bip doux (utile sur iPhone où vibrate n'existe pas). */
+    feedback() {
+        navigator.vibrate?.(70);
+        if (this.hasAimTarget) {
+            this.aimTarget.classList.add('is-hit');
+            setTimeout(() => this.aimTarget.classList.remove('is-hit'), 450);
+        }
+        try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const ctx = new Ctx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.13);
+            setTimeout(() => ctx.close().catch(() => {}), 250);
+        } catch (e) { /* audio non autorisé : silencieux */ }
     }
 
     refresh() {
+        if (!this.hasListTarget || !this.hasSubmitTarget) return;
         const n = this.numbers().length;
         this.submitTarget.disabled = n === 0;
         this.submitTarget.textContent = n > 1 ? `Ajouter ces ${n} livres` : (n === 1 ? 'Ajouter ce livre' : 'Ajouter ces livres');
     }
 
     numbers() {
-        return this.listTarget.value.split(/[\s,;]+/).map((s) => s.replace(/[^0-9Xx]/g, '')).filter((s) => s.length >= 10);
+        if (!this.hasListTarget) return [];
+        return [...new Set(
+            this.listTarget.value
+                .split(/[\s,;]+/)
+                .map((s) => s.replace(/[^0-9Xx]/g, ''))
+                .filter((s) => s.length >= 10)
+        )];
     }
 
     valid(isbn) {
@@ -128,6 +327,6 @@ export default class extends Controller {
     }
 
     say(text) {
-        this.statusTarget.textContent = text;
+        if (this.hasStatusTarget) this.statusTarget.textContent = text;
     }
 }

@@ -335,4 +335,35 @@ class LivresControllerTest extends WebTestCase
         }
         $this->assertSame(0, (int) $conn->fetchOne('SELECT COUNT(*) FROM book_action WHERE book_id = ?', [$book->getId()]));
     }
+
+    /** BnF (10/12/2026) + aperçu ISBN en direct (/mes-livres/apercu-isbn/{isbn}) + détection de doublon. */
+    public function testBnfFallbackAndLiveIsbnPreview(): void
+    {
+        $user = $this->createUser(pro: true);
+        $this->client->loginUser($user);
+        $this->em()->createQuery('DELETE FROM '.BookReference::class.' r WHERE r.isbn = :i')->setParameter('i', '9782863145005')->execute();
+
+        // Aperçu JSON en direct via BnF
+        $this->client->request('GET', '/mes-livres/apercu-isbn/9782863145005');
+        $this->assertResponseIsSuccessful();
+        $data = json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
+        $this->assertTrue($data['found']);
+        $this->assertFalse($data['duplicate']);
+        $this->assertSame('Bâtir sur le roc', $data['title']);
+        $this->assertSame('Marc Exemple', $data['author']);
+        $this->assertSame(240, $data['pages']);
+
+        // Ajout du livre puis nouvel aperçu : détecté comme doublon + badge « Déjà là » dans la recherche
+        $this->client->request('POST', '/mes-livres/ajouter', [
+            '_csrf_token' => self::TOKEN, 'title' => 'Bâtir sur le roc', 'author' => 'Marc Exemple', 'isbn' => '9782863145005', 'status' => 'READING',
+        ]);
+        $this->client->request('GET', '/mes-livres/apercu-isbn/9782863145005');
+        $dup = json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
+        $this->assertTrue($dup['found']);
+        $this->assertTrue($dup['duplicate']);
+        $this->assertNotNull($dup['bookId']);
+
+        $this->client->request('GET', '/mes-livres/ajouter', ['q' => '9782863145005']);
+        $this->assertSelectorTextContains('main', 'Déjà là');
+    }
 }

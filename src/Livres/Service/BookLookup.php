@@ -19,7 +19,7 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
  */
 final class BookLookup
 {
-    public const SOURCES = ['OPEN_LIBRARY' => 'Open Library', 'GOOGLE_BOOKS' => 'Google Books'];
+    public const SOURCES = ['OPEN_LIBRARY' => 'Open Library', 'GOOGLE_BOOKS' => 'Google Books', 'BNF' => 'BnF'];
     /** Un numéro cherché sans résultat est redemandé au bout de 30 jours (les bases s'enrichissent). */
     private const MISS_TTL = '-30 days';
     /** Couvertures acceptées : seulement depuis ces adresses (jamais une adresse fournie par la personne). */
@@ -60,7 +60,7 @@ final class BookLookup
         }
         $ref ??= new BookReference($isbn);
 
-        $data = $this->openLibraryIsbn($isbn) ?? $this->googleIsbn($isbn);
+        $data = $this->openLibraryIsbn($isbn) ?? $this->googleIsbn($isbn) ?? $this->bnfIsbn($isbn);
         if (null === $data) {
             $ref->markMissing();
         } else {
@@ -80,14 +80,24 @@ final class BookLookup
      *
      * @return list<array{isbn: ?string, title: string, author: ?string, publisher: ?string, year: ?int, source: string}>
      */
-    public function search(string $query, int $max = 6): array
+    public function search(string $query, int $max = 10): array
     {
         $query = trim(mb_substr($query, 0, 120));
         if (mb_strlen($query) < 2) {
             return [];
         }
-        // Open Library d'abord (09/12/2026) : Google Books refuse les demandes sans clé venant du serveur (quota nul)
+        // Open Library d'abord (09/12/2026), complété par la BnF (livres francophones) et Google Books si peu de résultats
         $results = [];
+        $seen = [];
+        $push = static function (array $r) use (&$results, &$seen): void {
+            $key = $r['isbn'] ?? mb_strtolower(trim($r['title']).'|'.trim((string) ($r['author'] ?? '')));
+            if ('' === $key || isset($seen[$key])) {
+                return;
+            }
+            $seen[$key] = true;
+            $results[] = $r;
+        };
+
         $json = $this->getJson('https://openlibrary.org/search.json', ['q' => $query, 'limit' => $max, 'fields' => 'title,author_name,isbn,first_publish_year,publisher,number_of_pages_median,cover_i']);
         foreach ($json['docs'] ?? [] as $doc) {
             $title = trim((string) ($doc['title'] ?? ''));
@@ -100,19 +110,24 @@ final class BookLookup
                     break;
                 }
             }
-            $results[] = [
+            $push([
                 'isbn' => $isbn, 'title' => $title, 'author' => self::names($doc['author_name'] ?? []),
                 'publisher' => self::publisher($doc['publisher'] ?? []),
                 'year' => isset($doc['first_publish_year']) ? (int) $doc['first_publish_year'] : null, 'source' => 'OPEN_LIBRARY',
                 'pages' => self::pages($doc['number_of_pages_median'] ?? null),
                 'coverId' => isset($doc['cover_i']) && is_numeric($doc['cover_i']) ? (int) $doc['cover_i'] : null,
-            ];
+            ]);
+        }
+        if (\count($results) < 4) {
+            foreach ($this->bnfSearch($query, $max) as $r) {
+                $push($r);
+            }
         }
         if ([] === $results) {
             $json = $this->getJson('https://www.googleapis.com/books/v1/volumes', ['q' => $query, 'maxResults' => $max, 'printType' => 'books']);
             foreach ($json['items'] ?? [] as $item) {
                 if (null !== ($r = self::fromGoogle($item['volumeInfo'] ?? []))) {
-                    $results[] = ['isbn' => self::googleIsbn13($item['volumeInfo'] ?? [])] + self::public($r);
+                    $push(['isbn' => self::googleIsbn13($item['volumeInfo'] ?? [])] + self::public($r));
                 }
             }
         }
@@ -150,6 +165,136 @@ final class BookLookup
         $json = $this->getJson('https://www.googleapis.com/books/v1/volumes', ['q' => 'isbn:'.$isbn, 'maxResults' => 1]);
 
         return self::fromGoogle($json['items'][0]['volumeInfo'] ?? []);
+    }
+
+    /**
+     * Catalogue général de la BnF (API SRU ouverte, gratuite, sans clé) : très fiable pour les livres francophones
+     * et maisons d'édition chrétiennes absents d'Open Library (10/12/2026).
+     *
+     * @return array{title: string, author: ?string, publisher: ?string, year: ?int, pages: ?int, source: string, coverUrl: ?string}|null
+     */
+    private function bnfIsbn(string $isbn): ?array
+    {
+        $items = $this->bnfSru('bib.isbn all "'.$isbn.'"', 1);
+        if ([] === $items) {
+            return null;
+        }
+        $r = $items[0];
+
+        return [
+            'title' => $r['title'],
+            'author' => $r['author'],
+            'publisher' => $r['publisher'],
+            'year' => $r['year'],
+            'pages' => $r['pages'],
+            'source' => 'BNF',
+            'coverUrl' => 'https://covers.openlibrary.org/b/isbn/'.$isbn.'-M.jpg?default=false',
+        ];
+    }
+
+    /** @return list<array{isbn: ?string, title: string, author: ?string, publisher: ?string, year: ?int, pages: ?int, source: string}> */
+    private function bnfSearch(string $query, int $max): array
+    {
+        $safe = str_replace('"', ' ', $query);
+
+        return $this->bnfSru('bib.anywhere all "'.$safe.'"', $max);
+    }
+
+    /** @return list<array{isbn: ?string, title: string, author: ?string, publisher: ?string, year: ?int, pages: ?int, source: string}> */
+    private function bnfSru(string $cql, int $max): array
+    {
+        try {
+            $response = $this->send('https://catalogue.bnf.fr/api/SRU', [
+                'query' => [
+                    'version' => '1.2',
+                    'operation' => 'searchRetrieve',
+                    'recordSchema' => 'dublincore',
+                    'maximumRecords' => (string) $max,
+                    'query' => $cql,
+                ],
+                'timeout' => 5,
+                'max_duration' => 8,
+                'headers' => ['Accept' => 'application/xml, text/xml', 'User-Agent' => 'KIINI-SAWA-livres/1.0'],
+            ]);
+            if (200 !== $response->getStatusCode()) {
+                return [];
+            }
+            $body = $response->getContent(false);
+        } catch (\Throwable $e) {
+            $this->logger->info('Mes livres : BnF indisponible', ['error' => $e->getMessage()]);
+
+            return [];
+        }
+
+        if ('' === trim($body) || !str_contains($body, '<')) {
+            return [];
+        }
+        $prev = libxml_use_internal_errors(true);
+        $xml = simplexml_load_string($body);
+        libxml_clear_errors();
+        libxml_use_internal_errors($prev);
+        if (false === $xml) {
+            return [];
+        }
+
+        $xml->registerXPathNamespace('srw', 'http://www.loc.gov/zing/srw/');
+        $xml->registerXPathNamespace('dc', 'http://purl.org/dc/elements/1.1/');
+        $records = $xml->xpath('//srw:recordData/*') ?: [];
+        $out = [];
+        foreach ($records as $dc) {
+            $dc->registerXPathNamespace('dc', 'http://purl.org/dc/elements/1.1/');
+            $rawTitle = trim((string) (($dc->xpath('dc:title')[0] ?? '') ?: ''));
+            if ('' === $rawTitle) {
+                continue;
+            }
+            // La BnF inclut souvent « / par Nom Auteur » dans dc:title
+            $title = trim((string) preg_replace('#\s*/\s*.*$#u', '', $rawTitle));
+            if ('' === $title) {
+                continue;
+            }
+            $creators = [];
+            foreach ($dc->xpath('dc:creator') ?: [] as $c) {
+                $name = trim((string) $c);
+                // Nettoie « Saint-Exupéry, Antoine de (1900-1944). Auteur du texte » → « Antoine de Saint-Exupéry »
+                $name = trim((string) preg_replace('/\s*\([^)]*\).*$/u', '', $name));
+                $name = trim((string) preg_replace('/\.\s*(Auteur|Traducteur|Éditeur|Préfacier).*$/iu', '', $name));
+                if (str_contains($name, ',')) {
+                    [$last, $first] = array_map('trim', explode(',', $name, 2));
+                    $name = trim($first.' '.$last);
+                }
+                if ('' !== $name) {
+                    $creators[] = $name;
+                }
+            }
+            $isbn = null;
+            foreach ($dc->xpath('dc:identifier') ?: [] as $id) {
+                if (preg_match('/ISBN\s*([0-9Xx\-\s]{10,17})/i', (string) $id, $m) && null !== ($norm = Isbn::normalize($m[1]))) {
+                    $isbn = $norm;
+                    break;
+                }
+            }
+            $pubRaw = trim((string) (($dc->xpath('dc:publisher')[0] ?? '') ?: ''));
+            $publisher = '' !== $pubRaw ? trim((string) preg_replace('/\s*\([^)]*\)\s*$/u', '', $pubRaw)) : null;
+            $year = self::year((string) (($dc->xpath('dc:date')[0] ?? '') ?: ''));
+            $pages = null;
+            foreach ($dc->xpath('dc:format') ?: [] as $fmt) {
+                if (preg_match('/\b(\d{2,4})\s*p\b/i', (string) $fmt, $m)) {
+                    $pages = self::pages($m[1]);
+                    break;
+                }
+            }
+            $out[] = [
+                'isbn' => $isbn,
+                'title' => $title,
+                'author' => self::names($creators),
+                'publisher' => $publisher ?: null,
+                'year' => $year,
+                'pages' => $pages,
+                'source' => 'BNF',
+            ];
+        }
+
+        return $out;
     }
 
     /**

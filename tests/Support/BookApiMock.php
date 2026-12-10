@@ -69,6 +69,25 @@ final class BookApiMock extends MockHttpClient
 
                 return $json(['totalItems' => 0]);
             }
+            if (str_starts_with($url, 'https://catalogue.bnf.fr/api/SRU')) {
+                $query = urldecode((string) parse_url($url, \PHP_URL_QUERY));
+                if (str_contains($query, '9782863145005')) {
+                    $xml = '<?xml version="1.0" encoding="UTF-8"?>'
+                        .'<srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+                        .'<srw:records><srw:record><srw:recordData><oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/">'
+                        .'<dc:title>Bâtir sur le roc / Marc Exemple</dc:title>'
+                        .'<dc:creator>Exemple, Marc (1975-....). Auteur du texte</dc:creator>'
+                        .'<dc:publisher>Éditions Farel (Marne-la-Vallée)</dc:publisher>'
+                        .'<dc:date>2022</dc:date>'
+                        .'<dc:format>1 vol. (240 p.)</dc:format>'
+                        .'<dc:identifier>ISBN 978-2-86314-500-5</dc:identifier>'
+                        .'</oai_dc:dc></srw:recordData></srw:record></srw:records></srw:searchRetrieveResponse>';
+
+                    return new MockResponse($xml, ['http_code' => 200, 'response_headers' => ['content-type' => 'application/xml']]);
+                }
+
+                return new MockResponse('<?xml version="1.0" encoding="UTF-8"?><srw:searchRetrieveResponse xmlns:srw="http://www.loc.gov/zing/srw/"><srw:records/></srw:searchRetrieveResponse>', ['http_code' => 200, 'response_headers' => ['content-type' => 'application/xml']]);
+            }
 
             return new MockResponse('', ['http_code' => 404]);
         });

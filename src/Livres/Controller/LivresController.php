@@ -89,8 +89,17 @@ class LivresController extends AbstractController
                 $limited = true;
             } elseif (null !== Isbn::normalize($q)) {
                 $isbnFound = $this->lookup->byIsbn($q);
+                if (null !== $isbnFound) {
+                    $dup = $this->library->duplicateOf($user, ['title' => $isbnFound['title'], 'author' => $isbnFound['author'], 'isbn' => $isbnFound['isbn']]);
+                    $isbnFound['existingId'] = $dup?->getId();
+                }
             } else {
                 $results = $this->lookup->search($q);
+                foreach ($results as &$r) {
+                    $dup = $this->library->duplicateOf($user, ['title' => $r['title'], 'author' => $r['author'], 'isbn' => $r['isbn'] ?? null]);
+                    $r['existingId'] = $dup?->getId();
+                }
+                unset($r);
             }
         }
 
@@ -104,6 +113,52 @@ class LivresController extends AbstractController
             'tags' => $this->library->tags($user),
             // Numéros restés en attente d'un ajout groupé (limite atteinte), remis dans la liste
             'pendingIsbns' => trim(mb_substr((string) preg_replace('/[^0-9Xx ]/', '', $request->query->getString('isbns')), 0, 600)),
+        ]);
+    }
+
+    /** Aperçu JSON en direct d'un code-barres scanné (10/12/2026) : affiche couverture, titre, auteur ou doublon sous la caméra. */
+    #[Route('/apercu-isbn/{isbn}', name: '_isbn_preview', requirements: ['isbn' => '[0-9Xx\-]{10,17}'], methods: ['GET'])]
+    public function isbnPreview(string $isbn): Response
+    {
+        $user = $this->pro();
+        $norm = Isbn::normalize($isbn);
+        if (null === $norm) {
+            return $this->json(['found' => false, 'invalid' => true], 400);
+        }
+        $existing = $this->library->duplicateOf($user, ['title' => '', 'author' => '', 'isbn' => $norm]);
+        if (null !== $existing) {
+            return $this->json([
+                'found' => true,
+                'duplicate' => true,
+                'isbn' => $norm,
+                'bookId' => $existing->getId(),
+                'bookUrl' => $this->generateUrl('app_livres_show', ['id' => $existing->getId()]),
+                'title' => $existing->getTitle(),
+                'author' => $existing->getAuthor(),
+                'coverUrl' => $existing->getCover() ? $this->generateUrl('app_livres_cover', ['name' => $existing->getCover()]) : null,
+            ]);
+        }
+        if (!$this->lookup->allow((int) $user->getId())) {
+            return $this->json(['found' => false, 'limited' => true, 'isbn' => $norm], 429);
+        }
+        $card = $this->lookup->byIsbn($norm);
+        if (null === $card) {
+            return $this->json(['found' => false, 'isbn' => $norm]);
+        }
+        $dupByTitle = $this->library->duplicateOf($user, ['title' => $card['title'], 'author' => $card['author']]);
+
+        return $this->json([
+            'found' => true,
+            'duplicate' => null !== $dupByTitle,
+            'isbn' => $norm,
+            'bookId' => $dupByTitle?->getId(),
+            'bookUrl' => null !== $dupByTitle ? $this->generateUrl('app_livres_show', ['id' => $dupByTitle->getId()]) : null,
+            'title' => $card['title'],
+            'author' => $card['author'],
+            'publisher' => $card['publisher'],
+            'year' => $card['year'],
+            'pages' => $card['pages'] ?? null,
+            'coverUrl' => !empty($card['cover']) ? $this->generateUrl('app_livres_cover', ['name' => $card['cover']]) : null,
         ]);
     }
 
