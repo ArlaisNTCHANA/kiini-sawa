@@ -175,8 +175,8 @@
     {# ── Étape 1 : mes vraies réponses (secrètes) ── #}
     {% if phase == 'self' %}
         <section class="cs-card cs-card--featured">
-            <h2 class="cs-h2">{{ t('couple.jeux.moi.titre', 'Étape 1 · Vos réponses (en secret)') }}</h2>
-            <p class="cs-sub">{{ t('couple.jeux.moi.consigne', 'Répondez spontanément, pour vous. {nom} ne verra rien tant que vous n\'aurez pas joué tous les deux.', 'text', {nom: partnerName}) }}</p>
+            <h2 class="cs-h2">{{ t('couple.jeux.moi.titre', 'Étape 1 · Tes réponses (en secret)') }}</h2>
+            <p class="cs-sub">{{ t('couple.jeux.moi.consigne', 'Réponds spontanément, pour toi. {nom} ne verra rien tant que vous n\'aurez pas joué tous les deux.', 'text', {nom: partnerName}) }}</p>
             <form method="post" action="{{ path('app_couple_game_answers', {id: game.id}) }}">
                 <input type="hidden" name="_csrf_token" value="{{ token }}">
                 {% for q in deck.questions %}
@@ -185,8 +185,8 @@
                             <span class="cs-mini">{{ t('couple.jeux.carte_sur', 'Carte {i} sur {n}', 'text', {i: loop.index, n: n}) }}</span>
                             <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
                         </div>
-                        <label for="a-{{ q.id }}">{{ q.self }}</label>
-                        <input id="a-{{ q.id }}" name="answers[{{ q.id }}]" class="cs-input" style="width: 100%;" required maxlength="500" placeholder="{{ t('couple.jeux.moi.champ', 'Votre réponse…') }}">
+                        <label for="a-{{ q.id }}">{{ q.self|replace({'{prenom}': partnerName}) }}</label>
+                        <input id="a-{{ q.id }}" name="answers[{{ q.id }}]" class="cs-input" style="width: 100%;" required maxlength="500" placeholder="{{ t('couple.jeux.moi.champ', 'Ta réponse…') }}">
                     </div>
                 {% endfor %}
                 <button type="submit" class="ks-btn ks-btn--primary">{{ t('couple.jeux.moi.bouton', 'Enregistrer et passer aux devinettes') }}</button>
@@ -197,7 +197,7 @@
     {% elseif phase == 'guess' %}
         <section class="cs-card cs-card--featured">
             <h2 class="cs-h2">{{ t('couple.jeux.devine.titre', 'Étape 2 · Que va répondre {nom} ?', 'text', {nom: partnerName}) }}</h2>
-            <p class="cs-sub">{{ t('couple.jeux.devine.consigne', 'Mettez-vous à sa place et devinez chacune de ses réponses.') }}</p>
+            <p class="cs-sub">{{ t('couple.jeux.devine.consigne', 'Mets-toi dans la peau de {nom} et devine ce qui va être répondu à chaque carte.', 'text', {nom: partnerName}) }}</p>
             <form method="post" action="{{ path('app_couple_game_guesses', {id: game.id}) }}">
                 <input type="hidden" name="_csrf_token" value="{{ token }}">
                 {% for q in deck.questions %}
@@ -207,7 +207,7 @@
                             <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
                         </div>
                         <label for="g-{{ q.id }}">{{ q.guess|replace({'{prenom}': partnerName}) }}</label>
-                        <input id="g-{{ q.id }}" name="guesses[{{ q.id }}]" class="cs-input" style="width: 100%;" required maxlength="500" placeholder="{{ t('couple.jeux.devine.champ', 'Ce que {nom} va répondre, selon vous…', 'text', {nom: partnerName}) }}">
+                        <input id="g-{{ q.id }}" name="guesses[{{ q.id }}]" class="cs-input" style="width: 100%;" required maxlength="500" placeholder="{{ t('couple.jeux.devine.champ', 'Ce que {nom} va répondre, selon toi…', 'text', {nom: partnerName}) }}">
                     </div>
                 {% endfor %}
                 <button type="submit" class="ks-btn ks-btn--primary">{{ t('couple.jeux.devine.bouton', 'Valider mes devinettes') }}</button>
@@ -218,47 +218,57 @@
     {% elseif phase == 'waiting' %}
         <section class="cs-card cs-card--warm" style="text-align: center; padding: 2.2rem 1.5rem;">
             <span class="cs-pill cs-pill--gold">{{ t('couple.jeux.attente.pastille', 'En attente de {nom}', 'text', {nom: partnerName}) }}</span>
-            <h2 class="cs-h2" style="margin-top: .85rem;">{{ t('couple.jeux.attente.titre', 'Vos cartes sont prêtes') }}</h2>
-            <p class="cs-sub" style="max-width: 30rem; margin: .4rem auto 1.2rem;">{{ t('couple.jeux.attente.texte', 'Quand {nom} aura répondu et deviné à son tour, vous pourrez retourner les {n} cartes une par une.', 'text', {nom: partnerName, n: n}) }}</p>
+            <h2 class="cs-h2" style="margin-top: .85rem;">{{ t('couple.jeux.attente.titre', 'Tes cartes sont prêtes') }}</h2>
+            <p class="cs-sub" style="max-width: 30rem; margin: .4rem auto 1.2rem;">{{ t('couple.jeux.attente.texte', 'Dès que {nom} aura répondu et deviné à son tour, vous pourrez retourner les {n} cartes une par une.', 'text', {nom: partnerName, n: n}) }}</p>
             <a href="{{ path('app_couple_games') }}" class="ks-btn ks-btn--secondary">{{ t('couple.jeux.retour_paquets', 'Retour aux paquets') }}</a>
         </section>
 
-    {# ── Étape 3 : retourner les cartes, chacun à son rythme ── #}
+    {# ── Étape 3 : retourner les cartes bloc par bloc, avec rôle de lecture ── #}
     {% elseif phase == 'reveal' and currentQuestion %}
         {% set q = currentQuestion %}
         {% set mine = game.reactionOf(me, q.id) %}
         {% set his = partner ? game.reactionOf(partner, q.id) : null %}
+        {% set qForMe = q.self|replace({'{prenom}': partnerName}) %}
+        {% set qForPartner = q.guess|replace({'{prenom}': partnerName}) %}
         <section class="gm-reveal-card" id="revelation">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap;">
                 <span class="cs-kicker">{{ t('couple.jeux.carte_sur', 'Carte {i} sur {n}', 'text', {i: currentIndex + 1, n: n}) }}</span>
                 <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
             </div>
             <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((currentIndex + 1) / n * 100)|round }}%;"></span></div>
-            <h2 class="gm-reveal-q">{{ q.self }}</h2>
 
             <form method="post" action="{{ path('app_couple_game_reveal', {id: game.id}) }}">
                 <input type="hidden" name="_csrf_token" value="{{ token }}">
                 <input type="hidden" name="qid" value="{{ q.id }}">
                 <input type="hidden" name="carte" value="{{ currentIndex + 1 }}">
 
-                <div class="gm-pair">
-                    <div class="gm-box">
-                        <p class="gm-box__who">{{ t('couple.jeux.revele.sur_moi', 'Ce que {nom} a deviné sur vous', 'text', {nom: partnerName}) }}</p>
-                        <p class="gm-answer"><strong>{{ t('couple.jeux.revele.sa_devinette', 'Sa devinette :') }}</strong> {{ hisGs[q.id] ?? '—' }}</p>
-                        <p class="gm-answer gm-answer--ref"><strong>{{ t('couple.jeux.revele.ma_reponse', 'Votre réponse :') }}</strong> {{ myAns[q.id] ?? '—' }}</p>
-                        <div class="gm-verdicts" role="radiogroup" aria-label="{{ t('couple.jeux.revele.ma_reaction', 'Votre réaction') }}">
-                            {% for k, label in labels %}
-                                <label class="gm-verdict"><input type="radio" name="verdict" value="{{ k }}" required {{ mine == k ? 'checked' }}> {{ label }}</label>
-                            {% endfor %}
-                        </div>
+                {# ── Bloc 1 : Ta réponse vs la devinette de ton conjoint (à toi de réagir) ── #}
+                <div class="gm-box" style="margin: 1rem 0 1.1rem; border-color: color-mix(in srgb, var(--couple) 36%, var(--border)); background: color-mix(in srgb, var(--gold-soft) 32%, var(--card-bg));">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .5rem;">
+                        <p class="gm-box__who" style="margin: 0;">{{ t('couple.jeux.revele.bloc1_titre', '1 · Ta réponse — à toi de réagir') }}</p>
+                        <span class="cs-pill">{{ t('couple.jeux.revele.bloc1_role', 'Lis ta réponse, puis découvre sa devinette') }}</span>
                     </div>
+                    <p style="font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.45; color: var(--fg); margin: 0 0 .75rem;">{{ qForMe }}</p>
+                    <p class="gm-answer gm-answer--ref"><strong>{{ t('couple.jeux.revele.ma_reponse_tu', 'Ta vraie réponse :') }}</strong> {{ myAns[q.id] ?? '—' }}</p>
+                    <p class="gm-answer"><strong>{{ t('couple.jeux.revele.sa_devinette_tu', 'Ce que {nom} pensait que tu répondrais :', 'text', {nom: partnerName}) }}</strong> {{ hisGs[q.id] ?? '—' }}</p>
+                    <p class="cs-mini" style="margin: .7rem 0 .45rem; font-weight: 600; color: var(--fg);">{{ t('couple.jeux.revele.question_verdict', '{nom} a vu juste ?', 'text', {nom: partnerName}) }}</p>
+                    <div class="gm-verdicts" role="radiogroup" aria-label="{{ t('couple.jeux.revele.ma_reaction_tu', 'Ta réaction') }}">
+                        {% for k, label in labels %}
+                            <label class="gm-verdict"><input type="radio" name="verdict" value="{{ k }}" required {{ mine == k ? 'checked' }}> {{ label }}</label>
+                        {% endfor %}
+                    </div>
+                </div>
 
-                    <div class="gm-box">
-                        <p class="gm-box__who">{{ t('couple.jeux.revele.sur_lui', 'Ce que vous avez deviné sur {nom}', 'text', {nom: partnerName}) }}</p>
-                        <p class="gm-answer"><strong>{{ t('couple.jeux.revele.ma_devinette', 'Votre devinette :') }}</strong> {{ myGs[q.id] ?? '—' }}</p>
-                        <p class="gm-answer gm-answer--ref"><strong>{{ t('couple.jeux.revele.sa_reponse', 'Sa réponse :') }}</strong> {{ hisAns[q.id] ?? '—' }}</p>
-                        <p class="cs-mini">{% if his %}{{ t('couple.jeux.revele.sa_reaction', 'Réaction de {nom} : {reaction}', 'text', {nom: partnerName, reaction: labels[his]}) }}{% else %}{{ t('couple.jeux.revele.pas_encore', '{nom} n\'a pas encore réagi à cette carte.', 'text', {nom: partnerName}) }}{% endif %}</p>
+                {# ── Bloc 2 : La réponse de ton conjoint vs ta devinette ── #}
+                <div class="gm-box" style="margin-bottom: 1.25rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .5rem;">
+                        <p class="gm-box__who" style="margin: 0;">{{ t('couple.jeux.revele.bloc2_titre', '2 · La réponse de {nom}', 'text', {nom: partnerName}) }}</p>
+                        <span class="cs-pill cs-pill--muted">{{ t('couple.jeux.revele.bloc2_role', '{nom} lit sa réponse · à son tour de réagir', 'text', {nom: partnerName}) }}</span>
                     </div>
+                    <p style="font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.45; color: var(--fg-light); margin: 0 0 .7rem;">{{ qForPartner }}</p>
+                    <p class="gm-answer gm-answer--ref"><strong>{{ t('couple.jeux.revele.sa_reponse_tu', 'La vraie réponse de {nom} :', 'text', {nom: partnerName}) }}</strong> {{ hisAns[q.id] ?? '—' }}</p>
+                    <p class="gm-answer"><strong>{{ t('couple.jeux.revele.ma_devinette_tu', 'Ce que tu pensais que {nom} répondrait :', 'text', {nom: partnerName}) }}</strong> {{ myGs[q.id] ?? '—' }}</p>
+                    <p class="cs-mini" style="margin-top: .5rem;">{% if his %}{{ t('couple.jeux.revele.sa_reaction', 'Réaction de {nom} : {reaction}', 'text', {nom: partnerName, reaction: labels[his]}) }}{% else %}{{ t('couple.jeux.revele.pas_encore', '{nom} n\'a pas encore réagi à cette carte.', 'text', {nom: partnerName}) }}{% endif %}</p>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap;">
@@ -283,7 +293,7 @@
         <section class="cs-card cs-card--featured" id="bilan">
             <h2 class="cs-h2"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> {{ t('couple.jeux.bilan.titre', 'Un beau moment de complicité') }}</h2>
             {% if not over %}
-                <p class="cs-sub">{{ t('couple.jeux.bilan.attente', 'Vous avez réagi à toutes les cartes. Le bilan sera complet quand {nom} aura fait de même.', 'text', {nom: partnerName}) }} <a href="{{ path('app_couple_game_play', {id: game.id, carte: 1, revoir: 1}) }}#revelation">{{ t('couple.jeux.bilan.revoir', 'Revoir mes réactions') }}</a></p>
+                <p class="cs-sub">{{ t('couple.jeux.bilan.attente_tu', 'Tu as réagi à toutes les cartes. Le bilan sera complet quand {nom} aura fait de même.', 'text', {nom: partnerName}) }} <a href="{{ path('app_couple_game_play', {id: game.id, carte: 1, revoir: 1}) }}#revelation">{{ t('couple.jeux.bilan.revoir', 'Revoir mes réactions') }}</a></p>
             {% else %}
                 <p class="cs-sub">{{ t('couple.jeux.bilan.intro', 'Chaque « belle surprise » ouvre une porte pour mieux vous découvrir : gardez-la pour votre prochain Salon.') }}</p>
             {% endif %}
@@ -303,24 +313,25 @@
             {% for q in deck.questions %}
                 {% set mine = game.reactionOf(me, q.id) %}
                 {% set his = partner ? game.reactionOf(partner, q.id) : null %}
+                {% set qForMe = q.self|replace({'{prenom}': partnerName}) %}
                 <div class="gm-q-card">
                     <div class="gm-q-card__head">
                         <span class="cs-mini">{{ t('couple.jeux.carte', 'Carte {i}', 'text', {i: loop.index}) }}</span>
                         <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
                     </div>
-                    <p style="font-family: var(--font-serif); font-size: 1.06rem; margin: 0 0 .65rem; color: var(--fg);">{{ q.self }}</p>
+                    <p style="font-family: var(--font-serif); font-size: 1.06rem; margin: 0 0 .65rem; color: var(--fg);">{{ qForMe }}</p>
                     <div class="gm-pair" style="margin-bottom: 0;">
                         <div>
-                            <p class="cs-mini"><strong>{{ t('couple.jeux.relire.sa_devinette', '{nom} a deviné :', 'text', {nom: partnerName}) }}</strong> {{ hisGs[q.id] ?? '—' }}</p>
-                            <p class="cs-mini" style="color: var(--fg); margin-top: .2rem;"><strong>{{ t('couple.jeux.revele.ma_reponse', 'Votre réponse :') }}</strong> {{ myAns[q.id] ?? '—' }}{% if mine %} · {{ labels[mine] }}{% endif %}</p>
+                            <p class="cs-mini" style="color: var(--fg);"><strong>{{ t('couple.jeux.revele.ma_reponse_tu', 'Ta vraie réponse :') }}</strong> {{ myAns[q.id] ?? '—' }}{% if mine %} · {{ labels[mine] }}{% endif %}</p>
+                            <p class="cs-mini" style="margin-top: .2rem;"><strong>{{ t('couple.jeux.relire.sa_devinette_tu', '{nom} pensait que tu répondrais :', 'text', {nom: partnerName}) }}</strong> {{ hisGs[q.id] ?? '—' }}</p>
                         </div>
                         <div>
-                            <p class="cs-mini"><strong>{{ t('couple.jeux.relire.ma_devinette', 'Vous avez deviné :') }}</strong> {{ myGs[q.id] ?? '—' }}</p>
-                            <p class="cs-mini" style="color: var(--fg); margin-top: .2rem;"><strong>{{ t('couple.jeux.relire.sa_reponse', 'Réponse de {nom} :', 'text', {nom: partnerName}) }}</strong> {{ hisAns[q.id] ?? '—' }}{% if his %} · {{ labels[his] }}{% endif %}</p>
+                            <p class="cs-mini" style="color: var(--fg);"><strong>{{ t('couple.jeux.relire.sa_reponse', 'Réponse de {nom} :', 'text', {nom: partnerName}) }}</strong> {{ hisAns[q.id] ?? '—' }}{% if his %} · {{ labels[his] }}{% endif %}</p>
+                            <p class="cs-mini" style="margin-top: .2rem;"><strong>{{ t('couple.jeux.relire.ma_devinette_tu', 'Tu pensais que {nom} répondrait :', 'text', {nom: partnerName}) }}</strong> {{ myGs[q.id] ?? '—' }}</p>
                         </div>
                     </div>
                     {% if 'surprise' in [mine, his] %}
-                        {% set topic = t('couple.jeux.sujet', '{question} (jeu « {paquet} »)', 'text', {question: q.self, paquet: deck.title}) %}
+                        {% set topic = t('couple.jeux.sujet', '{question} (jeu « {paquet} »)', 'text', {question: qForMe, paquet: deck.title}) %}
                         {% if topic|lower in openTopics %}
                             <p style="margin: .6rem 0 0;"><span class="cs-pill cs-pill--green">{{ t('couple.miroir.parler.deja', 'Dans « À aborder »') }}</span></p>
                         {% else %}

@@ -30,7 +30,7 @@ decks:
         guess: Quel moment passé ensemble fait encore sourire {prenom} rien que d'y repenser ?
       - id: q5
         tone: Cœur à cœur
-        self: Quel geste tout simple de ma part te rassure le plus dans une période tendue ?
+        self: Quel geste tout simple de la part de {prenom} te rassure le plus dans une période tendue ?
         guess: Quel geste tout simple de ta part rassure le plus {prenom} dans une période tendue ?
       - id: q6
         tone: Profond
@@ -78,7 +78,7 @@ decks:
     questions:
       - id: q1
         tone: Souvenir
-        self: Quel est le tout premier détail qui t'a marqué chez moi lors de nos débuts ?
+        self: Quel est le tout premier détail qui t'a marqué chez {prenom} lors de vos débuts ?
         guess: Quel est le tout premier détail qui a marqué {prenom} chez toi lors de vos débuts ?
       - id: q2
         tone: Souvenir
@@ -110,7 +110,7 @@ decks:
     questions:
       - id: q1
         tone: Tendresse
-        self: Au quotidien, quelle attention de ma part te touche le plus ?
+        self: Au quotidien, quelle attention de la part de {prenom} te touche le plus ?
         guess: Au quotidien, quelle attention de ta part touche le plus {prenom} ?
       - id: q2
         tone: Paix
@@ -118,11 +118,11 @@ decks:
         guess: "Quand une tension monte, qu'est-ce que {prenom} préfère : en parler tout de suite ou prendre d'abord un temps de calme ?"
       - id: q3
         tone: Écoute
-        self: "Quand tu me racontes un souci, qu'attends-tu d'abord : une écoute silencieuse, un câlin ou des solutions ?"
+        self: "Quand tu racontes un souci à {prenom}, qu'attends-tu d'abord : une écoute silencieuse, un câlin ou des solutions ?"
         guess: "Quand {prenom} te raconte un souci, qu'est-ce qui l'aide d'abord : une écoute silencieuse, un câlin ou des solutions ?"
       - id: q4
         tone: Encouragement
-        self: Quel compliment de ma part te touche le plus profondément ?
+        self: Quel compliment de la part de {prenom} te touche le plus profondément ?
         guess: Quel compliment de ta part touche le plus profondément {prenom} ?
       - id: q5
         tone: Repos
@@ -162,5 +162,5 @@ decks:
         guess: Quelle est la valeur essentielle que {prenom} souhaite laisser en héritage autour de vous ?
       - id: q6
         tone: Prière
-        self: Pour quel projet personnel aimerais-tu que je prie fidèlement pour toi ce mois-ci ?
+        self: Pour quel projet personnel aimerais-tu que {prenom} prie fidèlement pour toi ce mois-ci ?
         guess: Quel est le projet personnel pour lequel {prenom} aimerait que tu pries fidèlement ce mois-ci ?

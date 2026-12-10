@@ -27,6 +27,17 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple (« Nos jeux à deux ») : restitution par bloc guidée, tutoiement et questions sans ambiguïté — en local, pas encore déployé
+
+- `content/couple/jeux.yaml` : remplacement des formulations ambiguës *« chez moi / de ma part / tu me racontes / que je prie »* par `{prenom}` sur les 6 questions réciproques (`du-rire-au-coeur.q5`, `notre-histoire.q1`, `coeur-a-coeur.q1/q3/q4`, `foi-et-reves.q6`), pour éviter toute inversion entre Étape 1 et Étape 2.
+- `templates/couple/games/play.html.twig` :
+  - **Tutoiement chaleureux** sur toutes les étapes du jeu (les couples ne se vouvoient pas).
+  - **Restitution par bloc guidée** à l'Étape 3 :
+    - **Bloc 1 (mis en avant)** : *« 1 · Ta réponse — à toi de réagir »* + guide de rôle (*« Lis ta réponse, puis découvre sa devinette »*) + la question exacte qui t'était posée + **Ta vraie réponse** en premier + **Ce que {nom} pensait que tu répondrais** + verdict.
+    - **Bloc 2 (lecture)** : *« 2 · La réponse de {nom} »* + guide de rôle (*« {nom} lit sa réponse · à son tour de réagir »*) + la question posée à `{nom}` + **La vraie réponse de {nom}** en premier + **Ce que tu pensais que {nom} répondrait** + statut de sa réaction.
+  - Même ordre clair (*Vraie réponse → Devinette*) dans la relecture du bilan final (`#cartes`), tous les libellés via `t()`.
+- Tests : `CoupleGameTest` + gardes `DesignRules`, `InlineScriptTurbo`, `Lexicon` (`12 tests, 359 assertions` OK).
+
 ## 10/12/2026 — Rapport croisé : relecture du travail d'Antigravity (f5c13cc, dfed046) — déployé (deploy62)
 
 Idée gardée (pourcentage + phrase avec les prénoms, repère sous chaque barre). Trois corrections :
