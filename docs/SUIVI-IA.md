@@ -27,6 +27,17 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple : Le Salon réorganisé en 3 onglets — en local, pas encore déployé
+
+- `templates/couple/salon.html.twig` : remplacement de l'empilement de 7 blocs par 3 onglets accessibles (`role="tablist"` /
+  `role="tabpanel"`, libellés via `t('couple.salon.onglet_*')`) adaptés mobile et ordinateur :
+  1. **Ce soir ensemble** (par défaut) : Question du soir, Nos jeux à deux (pastille si partie en cours), À aborder.
+  2. **Notre rythme** : Nos rituels de couple, Nos thèmes de croissance, Nous lisons.
+  3. **Revue du mois** (pastille à partir du 20 du mois si pas encore enregistrée).
+- Conservation des ancres URL (`#ritual`, `#theme`, `#nous-lisons`, `#revue`, `#a-aborder`, `#jeux`) : après soumission d'un
+  formulaire ou clic depuis un lien externe, le bon onglet s'ouvre automatiquement.
+- Tests : `tests/Couple` + gardes `DesignRules`, `DesignSystem`, `InlineScriptTurbo`, `Lexicon` (`61 tests, 919 assertions` OK).
+
 ## 10/12/2026 — Audit d'Antigravity : tri, tâches en retard au retour, garde-fou |raw — déployé
 
 Audit d'Antigravity relu (10/12, 11 h 55) ; le fondateur m'a laissé juger. Constats vérifiés :
