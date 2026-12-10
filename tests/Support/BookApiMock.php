@@ -19,11 +19,16 @@ final class BookApiMock extends MockHttpClient
     public static int $requests = 0;
     /** Appels à la BnF (elle ne sert qu'en complément d'Open Library). */
     public static int $bnfRequests = 0;
+    /** Open Library en panne (délai dépassé) pour simuler l'incident du 10/12/2026. */
+    public static bool $openLibraryDown = false;
 
     public function __construct()
     {
         parent::__construct(function (string $method, string $url): MockResponse {
             ++self::$requests;
+            if (self::$openLibraryDown && str_starts_with($url, 'https://openlibrary.org/')) {
+                return new MockResponse('', ['error' => 'Idle timeout reached for "'.$url.'".']);
+            }
             $json = static fn (array $data) => new MockResponse(json_encode($data, \JSON_THROW_ON_ERROR), ['http_code' => 200, 'response_headers' => ['content-type' => 'application/json']]);
 
             if (str_starts_with($url, 'https://openlibrary.org/api/books')) {

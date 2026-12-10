@@ -26,6 +26,10 @@ final class BookLookup
     private const COVER_HOSTS = ['covers.openlibrary.org', 'books.google.com', 'books.googleusercontent.com'];
 
     private ?HttpClientInterface $native = null;
+    /** Une base qui ne répond pas est laissée de côté pendant ce temps (incident du 10/12/2026 : Open Library muette). */
+    public const DOWN_SECONDS = 300;
+    /** Vrai si la dernière recherche par ISBN n'a pas pu interroger toutes les bases (panne, base mise de côté). */
+    private bool $incomplete = false;
 
     public function __construct(
         private readonly HttpClientInterface $http,
@@ -34,6 +38,8 @@ final class BookLookup
         private readonly LoggerInterface $logger,
         #[Autowire(service: 'limiter.book_lookup')] private readonly RateLimiterFactory $limiter,
         #[Autowire(service: 'cache.app')] private readonly \Psr\Cache\CacheItemPoolInterface $cache,
+        /** Client du second essai (le client PHP de base en production ; les fausses bases pendant les tests). */
+        private readonly ?HttpClientInterface $fallback = null,
     ) {
     }
 
@@ -60,8 +66,21 @@ final class BookLookup
         return null !== $ref && ($ref->isFound() || $ref->getFetchedAt() > new \DateTimeImmutable(self::MISS_TTL));
     }
 
+    /** La dernière recherche par ISBN a-t-elle manqué une base ? Le livre n'est alors pas « introuvable ». */
+    /** Remet en service une base mise de côté (tests, ou après une panne connue réparée). */
+    public function forgetDown(string $host): void
+    {
+        $this->cache->deleteItem('livres_source_down_'.md5($host));
+    }
+
+    public function wasIncomplete(): bool
+    {
+        return $this->incomplete;
+    }
+
     public function byIsbn(string $raw): ?array
     {
+        $this->incomplete = false;
         $isbn = Isbn::normalize($raw);
         if (null === $isbn) {
             return null;
@@ -73,6 +92,10 @@ final class BookLookup
         $ref ??= new BookReference($isbn);
 
         $data = $this->openLibraryIsbn($isbn) ?? $this->googleIsbn($isbn) ?? $this->bnfIsbn($isbn);
+        if (null === $data && $this->incomplete) {
+            // Une base n'a pas répondu : on ne note pas le livre « introuvable » pour 30 jours
+            return null;
+        }
         if (null === $data) {
             $ref->markMissing();
         } else {
@@ -235,6 +258,7 @@ final class BookLookup
             }
             $body = $response->getContent(false);
         } catch (\Throwable $e) {
+            $this->incomplete = true;
             $this->logger->info('Mes livres : BnF indisponible', ['error' => $e->getMessage()]);
 
             return [];
@@ -401,6 +425,10 @@ final class BookLookup
 
             return \is_array($data) ? $data : [];
         } catch (\Throwable $e) {
+            $this->incomplete = true;
+            if ($e instanceof SourceDown) {
+                return [];
+            }
             // Erreur et non simple information (09/12/2026) : une recherche muette donnait « aucun livre trouvé »
             $this->logger->error('Mes livres : base de livres injoignable', ['host' => parse_url($url, \PHP_URL_HOST), 'error' => $e::class.' : '.$e->getMessage()]);
 
@@ -416,6 +444,11 @@ final class BookLookup
      */
     private function send(string $url, array $options): ResponseInterface
     {
+        $host = (string) parse_url($url, \PHP_URL_HOST);
+        $down = $this->cache->getItem('livres_source_down_'.md5($host));
+        if ($down->isHit()) {
+            throw new SourceDown($host);
+        }
         try {
             $response = $this->http->request('GET', $url, $options);
             $response->getStatusCode(); // force la demande ici, pour pouvoir réessayer
@@ -425,12 +458,18 @@ final class BookLookup
             if ($e instanceof \Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface) {
                 throw $e;
             }
-            $this->logger->warning('Mes livres : nouvel essai avec le client PHP de base', ['host' => parse_url($url, \PHP_URL_HOST), 'error' => $e::class.' : '.$e->getMessage()]);
-            $this->native ??= new NativeHttpClient();
-            $response = $this->native->request('GET', $url, $options);
-            $response->getStatusCode();
+            $this->logger->warning('Mes livres : nouvel essai avec le client PHP de base', ['host' => $host, 'error' => $e::class.' : '.$e->getMessage()]);
+            try {
+                $this->native ??= $this->fallback ?? new NativeHttpClient();
+                $response = $this->native->request('GET', $url, $options);
+                $response->getStatusCode();
 
-            return $response;
+                return $response;
+            } catch (\Throwable $second) {
+                // Deux essais sans réponse : la base est laissée de côté quelques minutes, les suivantes prennent le relais
+                $this->cache->save($down->set(true)->expiresAfter(self::DOWN_SECONDS));
+                throw $second;
+            }
         }
     }
 

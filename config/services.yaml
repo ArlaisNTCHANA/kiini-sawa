@@ -47,6 +47,7 @@ when@test:
             autowire: true
             arguments:
                 $http: '@App\Tests\Support\BookApiMock'
+                $fallback: '@App\Tests\Support\BookApiMock'
         # Bibliothèque de l'admin : un dossier à part pour les tests (vidé par BibliothequeTest)
         App\Admin\Service\Bibliotheque:
             arguments:

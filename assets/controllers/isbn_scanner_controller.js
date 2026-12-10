@@ -35,7 +35,7 @@ export default class extends Controller {
         deja: 'Déjà dans votre bibliothèque',
         ouvrir: 'Ouvrir',
         trouve: 'Trouvé',
-        limite: 'Pas encore vérifié (limite de recherches de l\'heure) : il sera ajouté plus tard',
+        limite: 'Pas encore vérifié : il sera cherché de nouveau au moment de l\'ajout',
         absent: 'Non trouvé dans Open Library, la BnF ni Google Books : à saisir à la main',
         a_la_main: 'Saisir à la main',
         retirer: 'Retirer {isbn}',

@@ -133,4 +133,50 @@ class BulkAddTest extends WebTestCase
         $lookup->search('let them theory');
         $this->assertSame(1, \App\Tests\Support\BookApiMock::$bnfRequests);
     }
+
+    /**
+     * Incident du 10/12/2026 : Open Library ne répond plus. Elle est laissée de côté après deux essais (les autres
+     * bases prennent le relais), et un livre qu'elle seule connaît n'est pas déclaré « introuvable » : il reste à
+     * ajouter, sans planter la page.
+     */
+    public function testAnUnreachableSourceIsSetAsideAndNothingIsLost(): void
+    {
+        $lookup = static::getContainer()->get(\App\Livres\Service\BookLookup::class);
+        \App\Tests\Support\BookApiMock::$openLibraryDown = true;
+        try {
+            $user = $this->createUser(pro: true);
+            $this->client->loginUser($user);
+            $onlyOpenLibrary = '9782070612758';
+            $onlyGoogle = '9780000000002';
+            // Fiches gardées par d'autres tests (la base de test n'est pas remise à zéro)
+            foreach ([$onlyOpenLibrary, $onlyGoogle] as $n) {
+                if ($ref = $this->em()->find(\App\Livres\Entity\BookReference::class, $n)) {
+                    $this->em()->remove($ref);
+                }
+            }
+            $this->em()->flush();
+
+            $this->post($onlyOpenLibrary."\n".$onlyGoogle);
+            $this->assertResponseRedirects();
+            $this->client->followRedirect();
+            $page = $this->client->getResponse()->getContent();
+            $this->assertStringContainsString('1 livre ajouté : « Le leader serviteur', $page, 'Google Books prend le relais');
+            $this->assertStringContainsString('répondent lentement', $page);
+            $this->assertStringContainsString($onlyOpenLibrary, $page, 'Gardé pour plus tard, pas perdu');
+            $this->assertStringNotContainsString('Aucune base ne connaît', $page);
+            $this->assertFalse($lookup->isKnown($onlyOpenLibrary), 'Pas noté « introuvable » pendant 30 jours');
+
+            // Mise de côté : plus aucune demande à Open Library pendant quelques minutes
+            $before = \App\Tests\Support\BookApiMock::$requests;
+            $lookup->byIsbn($onlyOpenLibrary);
+            $this->assertTrue($lookup->wasIncomplete());
+            $this->assertSame(2, \App\Tests\Support\BookApiMock::$requests - $before, 'Open Library sautée : seules Google Books et la BnF sont interrogées');
+        } finally {
+            \App\Tests\Support\BookApiMock::$openLibraryDown = false;
+            $lookup->forgetDown('openlibrary.org');
+        }
+
+        // Réparée : le livre est trouvé
+        $this->assertSame('Le Petit Prince', $lookup->byIsbn('9782070612758')['title']);
+    }
 }

@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Mes livres : une base de livres en panne ne bloque plus l'ajout — pas encore déployé
+
+Suite de l'incident de 07:15 UTC (Open Library muette depuis le serveur, ajout groupé arrêté par « MySQL server has
+gone away ») :
+- **Base mise de côté** (`BookLookup::send`) : après deux essais sans réponse, la base est sautée pendant 5 minutes
+  (`DOWN_SECONDS`, clé `livres_source_down_*` dans `cache.app`, exception `SourceDown`) ; les autres bases prennent le
+  relais. `forgetDown()` la remet en service.
+- **Pas de faux « introuvable »** : si une base n'a pas répondu (`wasIncomplete()`), le livre n'est pas noté absent
+  pour 30 jours. À l'ajout groupé il est « gardé pour plus tard » ; dans l'aperçu du scan : « Pas encore vérifié ».
+- **Ajout groupé borné à 20 secondes** (`LivresController::BULK_SECONDS`) : au-delà, les numéros encore à chercher
+  reviennent sur la page avec « Les bases de livres répondent lentement en ce moment ».
+- Second essai : client injectable (`$fallback`), branché sur les fausses bases pendant les tests (`config/services.yaml`).
+- Test : `BulkAddTest::testAnUnreachableSourceIsSetAsideAndNothingIsLost` (`BookApiMock::$openLibraryDown`).
+
 ## 10/12/2026 — Mes livres : corrections de la refonte de l'ajout (Antigravity) — déployé
 
 - **Incident vu au déploiement (07:15 UTC)** : Open Library ne répondait pas depuis le serveur (délai dépassé à

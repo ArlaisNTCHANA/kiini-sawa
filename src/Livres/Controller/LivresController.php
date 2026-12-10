@@ -50,6 +50,8 @@ class LivresController extends AbstractController
 
     /** Plusieurs livres d'un coup : nombre de numéros ISBN traités par envoi. */
     private const BULK_MAX = 20;
+    /** Durée au-delà de laquelle un ajout groupé s'arrête de chercher (les numéros restants sont gardés). */
+    public const BULK_SECONDS = 20;
 
     #[Route('', name: '', methods: ['GET'])]
     public function index(Request $request): Response
@@ -143,7 +145,8 @@ class LivresController extends AbstractController
         }
         $card = $this->lookup->byIsbn($norm);
         if (null === $card) {
-            return $this->json(['found' => false, 'isbn' => $norm]);
+            // Une base n'a pas répondu : « pas encore vérifié », pas « introuvable » (il sera cherché de nouveau à l'ajout)
+            return $this->json(['found' => false, 'isbn' => $norm] + ($this->lookup->wasIncomplete() ? ['limited' => true, 'slow' => true] : []));
         }
         $dupByTitle = $this->library->duplicateOf($user, ['title' => $card['title'], 'author' => $card['author']]);
 
@@ -246,19 +249,27 @@ class LivresController extends AbstractController
         $isbns = \array_slice($isbns, 0, self::BULK_MAX);
         $status = \array_key_exists($request->request->getString('status'), Book::STATUSES) ? $request->request->getString('status') : 'TO_READ';
         $shelves = $this->shelves($request);
-        $added = $already = $missing = $later = [];
+        $added = $already = $missing = $later = $slow = [];
+        // Durée bornée (incident du 10/12/2026) : au-delà, les numéros encore à chercher sont gardés pour plus tard
+        $deadline = microtime(true) + self::BULK_SECONDS;
         foreach ($isbns as $isbn) {
             if (null !== ($existing = $this->library->duplicateOf($user, ['title' => '', 'author' => '', 'isbn' => $isbn]))) {
                 $already[] = '« '.$existing->getTitle().' »';
                 continue;
             }
-            if (!$this->lookup->isKnown($isbn) && !$this->lookup->allow((int) $user->getId())) {
+            $known = $this->lookup->isKnown($isbn);
+            if (!$known && microtime(true) > $deadline) {
+                $slow[] = $isbn;
+                continue;
+            }
+            if (!$known && !$this->lookup->allow((int) $user->getId())) {
                 $later[] = $isbn;
                 continue;
             }
             $card = $this->lookup->byIsbn($isbn);
             if (null === $card) {
-                $missing[] = $isbn;
+                // Une base n'a pas répondu : on ne conclut pas que le livre est introuvable
+                $this->lookup->wasIncomplete() ? $slow[] = $isbn : $missing[] = $isbn;
                 continue;
             }
             // Le même livre, déjà là sous une autre édition (même titre et même auteur)
@@ -294,9 +305,14 @@ class LivresController extends AbstractController
         if ([] !== $invalid) {
             $this->addFlash('warning', 'Numéros non valides, ignorés : '.implode(', ', $invalid).'.');
         }
-        if ([] !== $later || [] !== $tooMany) {
-            $rest = array_merge($later, $tooMany);
-            $this->addFlash('warning', ([] !== $later ? 'Limite de recherches de l\'heure atteinte. ' : self::BULK_MAX.' livres au plus à la fois. ').'Ces numéros restent à ajouter : '.implode(', ', $rest).'.');
+        if ([] !== $later || [] !== $tooMany || [] !== $slow) {
+            $rest = array_merge($slow, $later, $tooMany);
+            $why = match (true) {
+                [] !== $slow => 'Les bases de livres répondent lentement en ce moment. ',
+                [] !== $later => 'Limite de recherches de l\'heure atteinte. ',
+                default => self::BULK_MAX.' livres au plus à la fois. ',
+            };
+            $this->addFlash('warning', $why.'Ces numéros restent à ajouter : '.implode(', ', $rest).'.');
 
             return $this->redirectToRoute('app_livres_add', ['isbns' => implode(' ', $rest)]);
         }
