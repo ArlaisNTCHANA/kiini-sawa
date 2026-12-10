@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Salon en onglets : la revue et « À aborder » retrouvent leur place — pas encore déployé
+## 10/12/2026 — Salon en onglets : la revue et « À aborder » retrouvent leur place — déployé (deploy54)
 
 Les onglets d'Antigravity (entrée suivante) sont gardés, après avis du fondateur. Deux reculs corrigés dans
 `templates/couple/salon.html.twig` :
@@ -37,6 +37,9 @@ Les onglets d'Antigravity (entrée suivante) sont gardés, après avis du fondat
   question du soir ; sans sujet, il reste en bas.
 - L'onglet ouvert d'office n'a pas `x-cloak` (visible sans attendre Alpine). Tests : `CoupleTopicTest` (+2) ; le test de
   la revue dépend du jour (avant ou après le 20), le cas « après le 20 » a été vérifié à la main en local.
+- **Mise en ligne sans « Nos différences »** (ef37161, pas encore relu) : envoyée depuis une copie du dépôt arrêtée sur
+  7dc5e8a (`git archive 7dc5e8a` + `hostinger.local`, puis `envoyer-hostinger.sh` de cette copie), après un essai à blanc de
+  rsync (seuls le Salon et ce journal changeaient). Le prochain envoi depuis `web/` mettra en ligne « Nos différences ».
 
 ## 10/12/2026 — Couple : « Nos différences » approfondi (psychologie conjugale, facettes cachées, dynamiques croisées) — en local, pas encore déployé
 
@@ -48,7 +51,7 @@ Les onglets d'Antigravity (entrée suivante) sont gardés, après avis du fondat
 - Rendu enrichi dans `templates/couple/report.html.twig` (libellés via `t()`, impression PDF préservée, sans migration SQL).
 - Tests : `tests/Couple/CoupleDynamicsAnalyzerTest.php` + toute la suite Couple, Mobile Couple et gardes (`69 tests, 1049 assertions` OK).
 
-## 10/12/2026 — Couple : Le Salon réorganisé en 3 onglets — en local, pas encore déployé
+## 10/12/2026 — Couple : Le Salon réorganisé en 3 onglets — déployé (deploy54, avec les corrections ci-dessus)
 
 - `templates/couple/salon.html.twig` : remplacement de l'empilement de 7 blocs par 3 onglets accessibles (`role="tablist"` /
   `role="tabpanel"`, libellés via `t('couple.salon.onglet_*')`) adaptés mobile et ordinateur :
