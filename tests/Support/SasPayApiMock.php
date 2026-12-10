@@ -43,6 +43,9 @@ final class SasPayApiMock extends MockHttpClient
 
                 return $json(['success' => true, 'data' => ['id' => $id, 'checkout_url' => 'https://sandbox-checkout.saspay.me/checkout/'.$id, 'status' => 'PENDING'], 'code' => 201], 201);
             }
+            if ('GET' === $method && str_ends_with($path, '/checkout-sessions/')) {
+                return $json(['success' => true, 'data' => ['results' => [], 'count' => 0], 'code' => 200]);
+            }
             if ('GET' === $method && preg_match('#/checkout-sessions/([^/]+)/$#', $path, $m) && isset(self::$created[$m[1]])) {
                 $s = self::$created[$m[1]];
 

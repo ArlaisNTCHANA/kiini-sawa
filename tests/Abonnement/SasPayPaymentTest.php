@@ -156,6 +156,35 @@ class SasPayPaymentTest extends WebTestCase
         $this->assertFalse((new SasPayClient(new SasPayApiMock(), 'cle-inconnue', 'whsec'))->isConfigured());
     }
 
+    public function testKeyCanBeCheckedBeforeTheWebhookSecretExists(): void
+    {
+        $c = static::getContainer();
+        $run = static function (SasPayClient $client): array {
+            $payments = new SasPayPayments($client, static::getContainer()->get(SubscriptionManager::class), static::getContainer()->get('doctrine')->getManager(), new NullLogger(), 'prod');
+            $tester = new \Symfony\Component\Console\Tester\CommandTester(new \App\Abonnement\Command\SasPayCheckCommand($client, $payments));
+            $code = $tester->execute(['--connexion' => true]);
+
+            return [$code, $tester->getDisplay()];
+        };
+
+        // Clé seule : vérifiée, mais le paiement en ligne reste fermé
+        [$code, $out] = $run(new SasPayClient(new SasPayApiMock(), 'sk_test_x', null));
+        $this->assertSame(0, $code);
+        $this->assertStringContainsString('la clé est acceptée', $out);
+        $this->assertStringContainsString('reste fermé', $out);
+
+        [$code, $out] = $run(new SasPayClient(new SasPayApiMock(), 'sk_test_x', 'whsec'));
+        $this->assertStringContainsString('ouvert aux administrateurs seulement', $out);
+
+        SasPayApiMock::$down = true;
+        [$code, $out] = $run(new SasPayClient(new SasPayApiMock(), 'sk_live_x', null));
+        $this->assertSame(1, $code);
+        $this->assertStringContainsString('ne répond pas', $out);
+
+        [$code] = $run(new SasPayClient(new SasPayApiMock(), null, null));
+        $this->assertSame(1, $code, 'aucune clé');
+    }
+
     public function testWebhookSignatureAndCheckoutAddress(): void
     {
         $client = new SasPayClient(new SasPayApiMock(), 'sk_test_x', 'secret');

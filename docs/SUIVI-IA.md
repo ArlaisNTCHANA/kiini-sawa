@@ -27,6 +27,14 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — SasPay : poser la clé d'API seule d'abord — pas encore déployé
+
+Le fondateur a sa clé d'API mais pas encore le secret de signature (créé avec le webhook). `bin/ops/configurer-saspay.sh`
+accepte maintenant une réponse vide à chaque question (la valeur déjà enregistrée est gardée) : on pose la clé, elle est
+vérifiée (`app:saspay:verifier --connexion` teste la clé même sans secret), puis on relance le script pour le secret.
+**Le paiement en ligne reste fermé tant que le secret n'est pas posé** (`SasPayClient::isConfigured()` inchangé).
+Test : `SasPayPaymentTest::testKeyCanBeCheckedBeforeTheWebhookSecretExists`.
+
 ## 10/12/2026 — Paiement en ligne par Mobile Money avec SasPay — déployé (deploy58, migration Version20261210194610 appliquée ; fermé : aucune clé posée)
 
 Demande du fondateur : « intégrer l'option de paiement SasPay ». Construit et testé contre un faux SasPay ; **fermé**

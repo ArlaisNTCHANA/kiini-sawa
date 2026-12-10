@@ -31,13 +31,9 @@ class SasPayCheckCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        if (!$this->client->isConfigured()) {
-            $output->writeln('SasPay n\'est pas configuré (clé ou secret de signature absent) : rien à faire.');
-
-            return $input->getOption('connexion') ? Command::FAILURE : Command::SUCCESS;
-        }
         $mode = $this->client->isSandbox() ? 'mode essai' : 'mode réel';
-        if ($input->getOption('connexion')) {
+        // La clé peut être posée seule d'abord : on la vérifie, le paiement en ligne reste fermé sans secret de signature
+        if ($input->getOption('connexion') && null !== $this->client->mode()) {
             try {
                 $this->client->ping();
             } catch (SasPayException $e) {
@@ -46,8 +42,16 @@ class SasPayCheckCommand extends Command
                 return Command::FAILURE;
             }
             $output->writeln(sprintf('SasPay (%s) : la clé est acceptée.', $mode));
+            $output->writeln($this->client->isConfigured()
+                ? ($this->client->isSandbox() ? 'Paiement en ligne ouvert aux administrateurs seulement (clé d\'essai).' : 'Paiement en ligne ouvert à tous.')
+                : 'Secret de signature du webhook pas encore posé : le paiement en ligne reste fermé. Relancez ce script quand vous l\'aurez.');
 
             return Command::SUCCESS;
+        }
+        if (!$this->client->isConfigured()) {
+            $output->writeln('SasPay n\'est pas configuré (clé ou secret de signature absent) : rien à faire.');
+
+            return $input->getOption('connexion') ? Command::FAILURE : Command::SUCCESS;
         }
         $n = $this->payments->syncOpen();
         $output->writeln(sprintf('SasPay (%s) : %d payé(s), %d non abouti(s), %d en attente, %d erreur(s).', $mode, $n['paid'], $n['failed'], $n['pending'], $n['errors']));
