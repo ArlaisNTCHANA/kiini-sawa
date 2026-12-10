@@ -34,6 +34,7 @@ final class QuickDay
         private readonly UrlGeneratorInterface $urls,
         #[\Symfony\Component\DependencyInjection\Attribute\Autowire('%kernel.secret%')] private readonly string $secret,
         private readonly ?\App\Bible\Service\VerseOfDay $verseOfDay = null,
+        private readonly ?\App\Media\Service\ReferralService $referrals = null,
     ) {
     }
 
@@ -91,7 +92,13 @@ final class QuickDay
             return null; // le verset ne doit jamais empêcher d'ouvrir le jour
         }
 
-        return $v ? ['ref' => $v['ref']->label(), 'text' => $v['text']] : null;
+        if (!$v) {
+            return null;
+        }
+        // Lien de parrainage pour le partage sur WhatsApp (10/12/2026)
+        $link = $this->referrals ? $this->urls->generate('app_referral_link', ['code' => $this->referrals->codeFor($user), 'via' => 'verset'], UrlGeneratorInterface::ABSOLUTE_URL) : null;
+
+        return ['ref' => $v['ref']->label(), 'text' => $v['text'], 'link' => $link];
     }
 
     // ── Écriture ─────────────────────────────────────────────────────────────

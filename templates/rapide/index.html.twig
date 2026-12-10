@@ -27,6 +27,7 @@
         .card { background: var(--card); border-radius: 18px; padding: 1.1rem; margin-bottom: 1rem; box-shadow: 0 6px 20px rgba(15, 23, 42, .05); }
         .next { border-left: 5px solid var(--gold); }
         .verse .eyebrow { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .verse .share { display: inline-block; margin-top: .5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
         .verse-text { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.05rem; line-height: 1.55; margin: .4rem 0 .2rem; }
         .next .eyebrow { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
         .next a { display: inline-block; margin-top: .6rem; padding: .6rem 1rem; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; }
@@ -63,6 +64,8 @@
     var L = {{ {
         hello: t('rapide.bonjour', 'Bonjour {name}'),
         verse: t('rapide.verset', 'Verset du jour'),
+        share: t('bible.partage.bouton', 'Partager sur WhatsApp'),
+        shareText: t('bible.partage.texte', '« {verset} »\n{ref}\n\nLu aujourd\'hui sur KIINI SAWA, pour bâtir sa vie sur l\'essentiel : {lien}'),
         subtitle: t('rapide.sous_titre', 'L\'essentiel du jour, même sans réseau.'),
         online: t('rapide.etat_ok', 'À jour'),
         syncing: t('rapide.etat_envoi', 'Envoi…'),
@@ -224,7 +227,7 @@
 
         // Verset du jour (rendez-vous du matin, 10/12/2026)
         if (v.verse) {
-            root.appendChild(el('section', { class: 'card verse' }, [el('div', { class: 'eyebrow', text: L.verse }), el('p', { class: 'verse-text', text: '« ' + v.verse.text + ' »' }), el('p', { class: 'sub', text: v.verse.ref })]));
+            root.appendChild(el('section', { class: 'card verse' }, [el('div', { class: 'eyebrow', text: L.verse }), el('p', { class: 'verse-text', text: '« ' + v.verse.text + ' »' }), el('p', { class: 'sub', text: v.verse.ref }), (off || !v.verse.link) ? null : el('a', { class: 'share', target: '_blank', rel: 'noopener', href: 'https://wa.me/?text=' + encodeURIComponent(L.shareText.replace('{verset}', v.verse.text).replace('{ref}', v.verse.ref).replace('{lien}', v.verse.link)), text: L.share })]));
         }
 
         // Prochaine étape

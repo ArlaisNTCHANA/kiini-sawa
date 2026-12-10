@@ -8,6 +8,11 @@
         <blockquote class="bb-dash__verse" data-bible-verse-of-day>« {{ verseOfDay.text }} »</blockquote>
         <div class="bb-dash__actions">
             <a class="bb-link" style="font-weight: 700;" href="{{ path('app_bible_chapter', {livre: bible_book_slug(r.book), chapitre: r.chapter} + (r.verses ? {versets: r.verses} : {})) }}{{ r.verseStart ? '#v' ~ r.verseStart }}">{{ r.label }} · lire le chapitre</a>
+            {# Partage sur WhatsApp (10/12/2026) : le verset seul et le lien de parrainage, rien de personnel #}
+            {% if shareLink|default(null) %}
+                <a class="bb-link bb-dash__share" target="_blank" rel="noopener" data-verse-share
+                   href="https://wa.me/?text={{ t('bible.partage.texte', '« {verset} »\n{ref}\n\nLu aujourd\'hui sur KIINI SAWA, pour bâtir sa vie sur l\'essentiel : {lien}', 'text', {verset: verseOfDay.text, ref: r.label, lien: shareLink})|url_encode }}"><i data-lucide="message-circle" class="ks-ico" aria-hidden="true"></i> {{ t('bible.partage.bouton', 'Partager sur WhatsApp') }}</a>
+            {% endif %}
         </div>
     {% endif %}
     {% for st in readings %}
@@ -36,7 +41,8 @@
 </section>
 <style>
     .bb-dash__verse { font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.6; color: var(--fg); margin: .5rem 0 .4rem; padding-left: .9rem; border-left: 3px solid var(--gold); }
-    .bb-dash__actions { font-size: .9rem; }
+    .bb-dash__actions { font-size: .9rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; }
+    .bb-dash__share { display: inline-flex; align-items: center; gap: .3rem; }
     .bb-dash__reading { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); }
     .bb-dash .bb-link { color: var(--primary); text-decoration: none; }
 </style>

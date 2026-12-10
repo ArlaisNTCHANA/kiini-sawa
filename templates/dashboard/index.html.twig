@@ -322,7 +322,7 @@
     {% if not startFirst %}{{ nextStepCard }}{% endif %}
 
     {# La Bible : verset du jour, lecture du jour (02/12/2026) #}
-    {% include 'bible/_today.html.twig' with {verseOfDay: verseOfDay|default(null), readings: readings|default([])} %}
+    {% include 'bible/_today.html.twig' with {verseOfDay: verseOfDay|default(null), readings: readings|default([]), shareLink: verseShareLink|default(null)} %}
 
     {# Proposition d'activer les notifications (application installée uniquement) #}
     {% include 'shared/_push_toggle.html.twig' with {compact: true} %}

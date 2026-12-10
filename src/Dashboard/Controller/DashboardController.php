@@ -43,7 +43,7 @@ class DashboardController extends AbstractController
     }
 
     #[Route('/dashboard', name: 'app_dashboard', methods: ['GET'])]
-    public function index(EntityManagerInterface $entityManager, DashboardData $dashboard, \App\Defis\Service\ChallengeService $challenges, \App\Dashboard\Service\NextStep $nextStep, \App\Bible\Service\VerseOfDay $verseOfDay, \App\Bible\Service\ReadingPlans $readingPlans, \Symfony\Component\HttpFoundation\Request $request): Response
+    public function index(EntityManagerInterface $entityManager, DashboardData $dashboard, \App\Defis\Service\ChallengeService $challenges, \App\Dashboard\Service\NextStep $nextStep, \App\Bible\Service\VerseOfDay $verseOfDay, \App\Bible\Service\ReadingPlans $readingPlans, \Symfony\Component\HttpFoundation\Request $request, \App\Media\Service\ReferralService $referrals): Response
     {
         /** @var User $user */
         $user = $this->getUser();
@@ -73,6 +73,8 @@ class DashboardController extends AbstractController
             'quote' => $dashboard->quote(),
             // La Bible (02/12/2026) : verset du jour et lecture du jour des plans en cours
             'verseOfDay' => $verseOfDay->forUser($user),
+            // Partager le verset sur WhatsApp avec son lien de parrainage (10/12/2026)
+            'verseShareLink' => $this->generateUrl('app_referral_link', ['code' => $referrals->codeFor($user), 'via' => 'verset'], \Symfony\Component\Routing\Generator\UrlGeneratorInterface::ABSOLUTE_URL),
             'readings' => array_map(fn ($p) => $readingPlans->status($p), $readingPlans->active($user)),
             'stats' => $dashboard->stats($habits),
             'deadlines' => $dashboard->upcomingDeadlines($user),

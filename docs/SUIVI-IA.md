@@ -27,6 +27,18 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Partager le verset du jour sur WhatsApp — pas encore déployé
+
+Le partage « collectif » d'Antigravity, en version impersonnelle (décision du fondateur) : seulement le verset du jour.
+- Lien « Partager sur WhatsApp » sous le verset de l'accueil (`bible/_today.html.twig`) et dans la carte « Verset du
+  jour » de `/rapide` (masqué hors ligne). Il ouvre `https://wa.me/?text=…` comme les autres partages du site.
+- Message (texte `bible.partage.texte`, modifiable) : le verset, sa référence, puis « Lu aujourd'hui sur KIINI SAWA,
+  pour bâtir sa vie sur l'essentiel : » et le **lien de parrainage** du membre (`/i/{code}?via=verset`). Rien d'autre :
+  ni nom, ni plan, ni progrès.
+- `ReferralController::link` : avec `via=verset`, la visite arrive avec `utm_medium=whatsapp`, `utm_campaign=verset`
+  (la source reste « parrainage »). Le parrain garde sa récompense habituelle.
+- Tests : `tests/Bible/VerseShareTest.php`.
+
 ## 10/12/2026 — Les chiffres du lundi (e-mail aux administrateurs) — déployé
 
 Dernière idée d'Antigravity retenue (le fondateur a suivi la recommandation : chiffres du lundi oui, partage seulement

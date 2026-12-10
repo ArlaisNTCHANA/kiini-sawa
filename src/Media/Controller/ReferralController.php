@@ -23,7 +23,9 @@ class ReferralController extends AbstractController
     #[Route('/i/{code}', name: 'app_referral_link', requirements: ['code' => '[A-Za-z0-9]{5,16}'], methods: ['GET'])]
     public function link(string $code, Request $request): Response
     {
-        $response = $this->redirectToRoute('app_home', ['utm_source' => 'parrainage', 'utm_medium' => 'lien', 'utm_campaign' => 'parrainage']);
+        // Partage du verset du jour sur WhatsApp (10/12/2026) : même parrainage, provenance « verset » dans les chiffres
+        $verse = 'verset' === $request->query->getString('via');
+        $response = $this->redirectToRoute('app_home', ['utm_source' => 'parrainage', 'utm_medium' => $verse ? 'whatsapp' : 'lien', 'utm_campaign' => $verse ? 'verset' : 'parrainage']);
         if (null === $this->getUser() && null !== $this->referrals->referrerFromCode($code)) {
             $this->referrals->rememberCode($code, $request, $response);
         }
