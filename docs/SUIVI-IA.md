@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Mes livres, lot A : scanner les codes-barres et ajouter plusieurs livres — pas encore déployé
+## 10/12/2026 — Mes livres, lot A : scanner les codes-barres et ajouter plusieurs livres — déployé
 
 - **Page « Ajouter un livre »**, section « Plusieurs livres d'un coup » (`livres/add.html.twig`) : bouton « Scanner
   avec la caméra », liste des numéros ISBN (un par ligne, modifiable à la main), statut commun, étagères choisies en
