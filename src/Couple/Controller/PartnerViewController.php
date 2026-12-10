@@ -145,7 +145,7 @@ class PartnerViewController extends AbstractController
             $s = (float) $scores['domains'][$d];
             $domains[] = [
                 'key' => $d, 'label' => $labels[$d], 'score' => $s, 'what' => $what[$d]['what'] ?? '',
-                'level' => $s >= 60 ? 'high' : ($s <= 40 ? 'low' : 'mid'),
+                'level' => \App\Couple\Service\PartnerViewService::level($s),
             ];
         }
         $type = null;

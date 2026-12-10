@@ -27,6 +27,14 @@ final class CoupleDynamicsAnalyzerTest extends TestCase
         $this->assertStringContainsString('Sens de l\'ordre', $d['hiddenNote']);
         $this->assertStringContainsString('Paul', $d['hiddenNote']);
         $this->assertStringContainsString('Sarah', $d['hiddenNote']);
+        // Formulation neutre (10/12/2026) : on « se reconnaît » dans une facette, on ne lui « accorde » pas de place
+        $this->assertStringContainsString('se reconnaît nettement plus', $d['hiddenNote']);
+        $this->assertStringNotContainsString('accorde', $d['hiddenNote']);
+        // Repères identiques à « Le regard » : 60 et plus = marqué, 40 et moins = discret
+        $this->assertSame('high', $d['aLevel']);
+        $this->assertSame('high', $d['bLevel']);
+        $this->assertSame('mid', \App\Couple\Service\PartnerViewService::level(59));
+        $this->assertSame('low', \App\Couple\Service\PartnerViewService::level(40));
     }
 
     public function testDetectsDoubleHighAmplificationAndPursueWithdrawCycle(): void

@@ -108,15 +108,16 @@ final class CoupleDynamicsAnalyzer
         if ([] !== $facets) {
             $top = $facets[0];
             if ($gap < 20 && $top['gap'] >= 22) {
+                // « se reconnaît plus dans » : neutre, même pour Anxiété ou Colère (on ne choisit pas une facette) (10/12/2026)
                 $hiddenNote = sprintf(
-                    'Nuance cachée : vos tendances globales sur %s semblent proches (%d %% et %d %%), mais sur « %s », %s (%d %%) y accorde nettement plus de place que %s (%d %%).',
-                    mb_strtolower($label),
+                    'Nuance cachée : sur « %s », vos scores d\'ensemble sont proches (%d %% et %d %%), mais %s se reconnaît nettement plus que %s dans « %s » (%d %% et %d %%).',
+                    $label,
                     $sa,
                     $sb,
-                    $top['label'],
                     $top['highName'],
-                    $top['highScore'],
                     $top['lowName'],
+                    $top['label'],
+                    $top['highScore'],
                     $top['lowScore'],
                 );
             } elseif ($gap >= 20 && $top['gap'] >= 20) {
@@ -128,16 +129,15 @@ final class CoupleDynamicsAnalyzer
             }
         }
 
-        $levelOf = static fn (int $score): string => $score >= 65 ? 'Plutôt marqué' : ($score <= 38 ? 'Plutôt discret' : 'Entre les deux');
-
         return [
             'code' => $code,
             'label' => $label,
             'poles' => self::DOMAIN_POLES[$code] ?? ['', ''],
             'a' => $sa,
             'b' => $sb,
-            'aLevel' => $levelOf($sa),
-            'bLevel' => $levelOf($sb),
+            // Même repère que « Le regard » (PartnerViewService::level), affiché avec les mêmes textes modifiables
+            'aLevel' => PartnerViewService::level($sa),
+            'bLevel' => PartnerViewService::level($sb),
             'gap' => $gap,
             'mode' => $mode,
             'badge' => $badge,

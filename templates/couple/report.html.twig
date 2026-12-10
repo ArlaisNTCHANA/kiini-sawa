@@ -3,6 +3,8 @@
 {% block title %}Notre rapport croisé{% endblock %}
 
 {% macro bar(score, color) %}<div class="rp-track"><div class="rp-fill" style="background: {{ color }}; width: {{ max(2, score) }}%;"></div></div>{% endmacro %}
+{# Même repère et mêmes textes que « Le regard » (PartnerViewService::level, 10/12/2026) #}
+{% macro level(code) %}{{ code == 'high' ? t('couple.regard.niveau.haut', 'plutôt marqué') : (code == 'low' ? t('couple.regard.niveau.bas', 'plutôt discret') : t('couple.regard.niveau.moyen', 'entre les deux')) }}{% endmacro %}
 
 {% block body %}
 {% include 'couple/_styles.html.twig' %}
@@ -331,7 +333,7 @@
                     {% if report.summary.hiddenFacets is not empty %}
                         <ul>
                             {% for hf in report.summary.hiddenFacets %}
-                                <li>Sous <strong>{{ hf.domain }}</strong>, vous semblez proches mais vous ne le vivez pas au même endroit : sur <strong>« {{ hf.facet }} »</strong> <span class="cs-mini">({{ hf.highName }} {{ hf.highScore }} % / {{ hf.lowName }} {{ hf.lowScore }} %)</span>, {{ hf.highName }} y accorde nettement plus de place que {{ hf.lowName }}.</li>
+                                <li>Sur <strong>{{ hf.domain }}</strong>, vos scores d'ensemble sont proches, mais {{ hf.highName }} se reconnaît nettement plus que {{ hf.lowName }} dans <strong>« {{ hf.facet }} »</strong> <span class="cs-mini">({{ hf.highName }} {{ hf.highScore }} % / {{ hf.lowName }} {{ hf.lowScore }} %)</span>.</li>
                             {% endfor %}
                         </ul>
                     {% elseif report.summary.amplifications is not empty %}
@@ -386,8 +388,8 @@
                     {% if d.poles is defined %}
                         <div class="rp-poles"><span>{{ d.poles[0] }}</span><span>{{ d.poles[1] }}</span></div>
                     {% endif %}
-                    <div class="rp-bar-row">{{ macros.bar(d.a, 'var(--primary)') }}<span class="rp-score" style="color: var(--primary);">{{ d.a }} %{% if d.aLevel is defined %} · {{ d.aLevel }}{% endif %}</span></div>
-                    <div class="rp-bar-row">{{ macros.bar(d.b, 'var(--couple)') }}<span class="rp-score" style="color: var(--couple);">{{ d.b }} %{% if d.bLevel is defined %} · {{ d.bLevel }}{% endif %}</span></div>
+                    <div class="rp-bar-row">{{ macros.bar(d.a, 'var(--primary)') }}<span class="rp-score" style="color: var(--primary);">{{ d.a }} %{% if d.aLevel is defined %} · {{ macros.level(d.aLevel) }}{% endif %}</span></div>
+                    <div class="rp-bar-row">{{ macros.bar(d.b, 'var(--couple)') }}<span class="rp-score" style="color: var(--couple);">{{ d.b }} %{% if d.bLevel is defined %} · {{ macros.level(d.bLevel) }}{% endif %}</span></div>
                     {% if d.headline is defined %}
                         <p class="rp-headline">{{ d.headline }}</p>
                         <div class="rp-grid3">

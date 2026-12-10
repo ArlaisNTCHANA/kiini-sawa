@@ -29,6 +29,15 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 final class PartnerViewService
 {
+    /**
+     * Repère lisible d'un score de 0 à 100 : « plutôt marqué » (high), « entre les deux » (mid), « plutôt discret » (low).
+     * Un seul seuil pour « Le regard » et le Rapport croisé : le même mot veut dire la même chose partout (10/12/2026).
+     */
+    public static function level(float $score): string
+    {
+        return $score >= 60 ? 'high' : ($score <= 40 ? 'low' : 'mid');
+    }
+
     /** Écart en dessous duquel les deux regards se rejoignent (points sur 100). */
     public const AGREE = 15;
     /** Écart à partir duquel la différence est marquante. */

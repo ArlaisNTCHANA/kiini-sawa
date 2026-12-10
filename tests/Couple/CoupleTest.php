@@ -253,6 +253,8 @@ class CoupleTest extends WebTestCase
         $this->client->request('GET', '/couple/rapport');
         $this->assertSelectorTextContains('main', 'Nos cinq grandes dimensions');
         $this->assertSelectorTextContains('main', 'Comment nous parler');
+        // Repères sous les barres : mêmes mots que « Le regard » (10/12/2026)
+        $this->assertMatchesRegularExpression('/\d+ % · (plutôt marqué|entre les deux|plutôt discret)/u', $this->client->getResponse()->getContent());
 
         $couple = $this->em()->find(Couple::class, $couple->getId());
         $couple->setSharesTests($couple->getPartnerB(), false);

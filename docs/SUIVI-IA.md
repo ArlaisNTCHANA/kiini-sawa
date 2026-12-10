@@ -27,6 +27,20 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Rapport croisé : relecture du travail d'Antigravity (f5c13cc, dfed046) — pas encore déployé
+
+Idée gardée (pourcentage + phrase avec les prénoms, repère sous chaque barre). Trois corrections :
+- Repères : Antigravity utilisait 65 / 38 et des textes en dur, alors que « Le regard » dit « plutôt marqué » dès 60
+  et « plutôt discret » à 40. Un seul seuil désormais, `PartnerViewService::level()` (utilisé par
+  `PartnerViewController` et `CoupleDynamicsAnalyzer`, champs `aLevel` / `bLevel` = high / mid / low), et les mêmes
+  textes modifiables `couple.regard.niveau.*` (macro `level` de `couple/report.html.twig`).
+- Facettes : « X y accorde nettement plus de place que Y » laissait entendre un choix (Anxiété, Colère…). Remplacé
+  par « X se reconnaît nettement plus que Y dans « facette » », dans la nuance cachée et dans la synthèse.
+- Phrase peu claire « vous ne le vivez pas au même endroit » retirée ; « sur sensibilité émotionnelle » (article
+  manquant) corrigé en citant le nom de la dimension entre guillemets.
+Tests : `CoupleDynamicsAnalyzerTest` (formulation, seuils 59 / 40), `CoupleTest::testCrossReportRespectsConsent`
+(repère affiché). Suite complète verte. Page non regardée dans le navigateur (il faut deux profils complets).
+
 ## 10/12/2026 — Couple (Rapport croisé) : pourcentages accompagnés d'explications humaines — en local, pas encore déployé
 
 - `CoupleDynamicsAnalyzer.php` & `templates/couple/report.html.twig` :
