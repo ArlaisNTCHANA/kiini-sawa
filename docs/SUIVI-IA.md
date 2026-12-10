@@ -27,6 +27,14 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple : remise au propre du Sanctuaire (Accueil, Navigation, Atelier en 3 onglets, Autel & Jardin) — en local, pas encore déployé
+
+- **Navigation (`CoupleNavigation.php`)** : ajout des indices vivants dans le menu du couple pour les **propositions en attente**, les parties de **Nos jeux à deux** (en cours / prêtes à révéler), les sujets **À aborder** ouverts et **Le regard du conjoint** (en attente ou prêts).
+- **Accueil (`dashboard.html.twig`)** : suppression du doublon photo/prénoms/flamme sur ordinateur (déjà dans la colonne gauche), mise à jour de la carte *Le Salon* (jeux à deux + sujets à aborder), création de la section dédiée **Mieux nous connaître** (*Le regard* + *Rapport croisé*) au-dessus du livre de bord, et repli des **Réglages & confidentialité** (dont la fermeture de l'espace couple) dans un `<details>` discret avec avertissement clair.
+- **L'Atelier (`workshop.html.twig`)** : réorganisé en **3 onglets accessibles** (*Nos fondations* · *Nos projets* · *Rêves & souvenirs*) avec ouverture automatique selon l'ancre URL (`#vision`, `#value`, `#project`, `#reves`, `#a-vivre`, `#vecu`, `#reve-*`).
+- **L'Autel & Le Jardin (`CoupleSanctuaryService.php`, `altar.html.twig`, `challenges.html.twig`, `report.html.twig`)** : relecture possible de l'étape / du défi vécu aujourd'hui quand la suite est verrouillée jusqu'à demain (`lastStep` / `lastPrompt`), suppression du doublon de versets à L'Autel quand une méditation active affiche son propre verset, et passage des titres/intros/boutons par `t()`.
+- Tests : `tests/Couple` + `MobileCoupleSanctuaryTest` + gardes Design/Lexicon/Turbo (`70 tests, 2 298 assertions` OK).
+
 ## 10/12/2026 — « Nos différences » : français corrigé (accords) — déployé (deploy55)
 
 Relecture de l'entrée « Nos différences » d'Antigravity (plus bas, ef37161) : le fond est gardé tel quel, deux fautes

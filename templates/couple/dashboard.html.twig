@@ -479,6 +479,61 @@
     @media (min-width: 760px) {
         .ch-foot { grid-template-columns: 1.15fr 1fr; }
     }
+    /* ── C. Pied de page : Réglages repliés ── */
+    @media (min-width: 1024px) {
+        /* Sur ordinateur, la colonne de gauche affiche déjà photo, date et flamme : évite le doublon */
+        .ch-hero .ch-photo-frame,
+        .ch-hero .cs-duo,
+        .ch-hero .ch-since,
+        .ch-hero .ch-meta-row { display: none; }
+        .ch-hero__grid--photo { grid-template-columns: 1fr; }
+        .ch-hero { padding: 1.75rem 2.1rem 1.65rem; }
+    }
+    .ch-know {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.15rem;
+        margin-bottom: 1.5rem;
+    }
+    .ch-know .cs-card {
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .ch-know .cs-card .ks-btn {
+        margin-top: auto;
+        align-self: flex-start;
+    }
+    .ch-settings-fold {
+        margin-top: 1.75rem;
+        border: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));
+        border-radius: var(--r-lg);
+        background: color-mix(in srgb, var(--card-bg) 75%, transparent);
+        padding: .85rem 1.2rem;
+    }
+    .ch-settings-fold > summary {
+        cursor: pointer;
+        font-size: .88rem;
+        font-weight: 600;
+        color: var(--fg-muted);
+        display: flex;
+        align-items: center;
+        gap: .45rem;
+        list-style: none;
+    }
+    .ch-settings-fold > summary::-webkit-details-marker { display: none; }
+    .ch-settings-fold__body {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+    }
+    .ch-danger-zone {
+        margin-top: 1.15rem;
+        padding: .9rem 1rem;
+        border-radius: var(--r-md);
+        border: 1px solid color-mix(in srgb, var(--danger, #B91C1C) 22%, var(--border));
+        background: color-mix(in srgb, var(--danger-soft, #FEF2F2) 55%, var(--card-bg));
+    }
 </style>
 {% set token = csrf_token('couple') %}
 {% set me = app.user %}
@@ -783,7 +838,7 @@
                     <span class="ch-room__num" aria-hidden="true">IV</span>
                 </div>
                 <strong>Le Salon</strong>
-                <p>{{ t('couple.pieces.salon_v2', 'Question du soir, thèmes, rituels, nous lisons et revue du mois.') }}</p>
+                <p>{{ t('couple.pieces.salon_v3', 'Question du soir, jeux à deux, sujets à aborder, rituels, lectures et revue du mois.') }}</p>
                 <div class="ch-room__foot">
                     {% if reviewReminder|default(false) %}
                         <span class="cs-pill">{{ t('couple.pieces.revue_a_faire', 'Revue du mois à faire') }}</span>
@@ -797,6 +852,35 @@
                     <span class="ch-room__arrow" aria-hidden="true"><i data-lucide="arrow-right" class="ks-ico"></i></span>
                 </div>
             </a>
+        </div>
+    </section>
+
+    {# ── Mieux nous connaître (Regard + Rapport croisé) ── #}
+    <section id="connaitre" style="margin-top: 1.65rem;">
+        <div class="ch-section-head">
+            <div class="ch-section-head__row">
+                <h2><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.connaitre.titre', 'Mieux nous connaître') }}</h2>
+            </div>
+            <p class="cs-sub" style="margin-bottom: 0;">{{ t('couple.connaitre.intro', 'Découvrir comment l\'autre vous perçoit et explorer vos complémentarités.') }}</p>
+        </div>
+        <div class="ch-know">
+            <section class="cs-card" id="regard">
+                <h3 class="cs-h2"><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.carte.titre', 'Le regard de {nom}', 'text', {nom: partner.displayName}) }}</h3>
+                <p class="cs-sub">
+                    {% if regard.ofMe %}{{ t('couple.regard.carte.pret', 'Vos deux regards sont prêts : découvrez comment {nom} vous voit.', 'text', {nom: partner.displayName}) }}
+                    {% elseif regard.mineDone %}{{ t('couple.regard.carte.attente', 'Votre regard est enregistré. On attend celui de {nom}.', 'text', {nom: partner.displayName}) }}
+                    {% elseif regard.theirsDone %}{{ t('couple.regard.carte.a_vous', '{nom} a rempli son regard sur vous. À votre tour, pour découvrir les deux.', 'text', {nom: partner.displayName}) }}
+                    {% elseif regard.mine %}{{ t('couple.regard.carte.encours', 'Votre regard sur {nom} est commencé.', 'text', {nom: partner.displayName}) }}
+                    {% else %}{{ t('couple.regard.carte.intro', 'Chacun décrit l\'autre tel qu\'il le voit (15 minutes). Puis vous découvrez comment l\'autre vous voit.') }}{% endif %}
+                </p>
+                <a class="ks-btn {{ regard.theirsDone and not regard.mineDone ? 'ks-btn--primary' : 'ks-btn--secondary' }}" href="{{ path('app_couple_regard') }}">{{ regard.ofMe ? t('couple.regard.carte.voir', 'Voir son regard') : t('couple.regard.carte.ouvrir', 'Ouvrir') }}</a>
+            </section>
+
+            <section class="cs-card">
+                <h3 class="cs-h2"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.titre', 'Notre rapport croisé') }}</h3>
+                <p class="cs-sub">{{ t('couple.rapport.intro', 'Vos profils de personnalité côte à côte, avec des pistes pour mieux vous comprendre.') }}</p>
+                <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_report') }}">{{ t('couple.rapport.ouvrir', 'Ouvrir notre rapport') }}</a>
+            </section>
         </div>
     </section>
 
@@ -820,27 +904,10 @@
         <p style="margin-top: 1.15rem;"><a class="ks-btn ks-btn--ghost" href="{{ path('app_couple_workshop', {'_fragment': 'reves'}) }}">{{ counts.lived > 0 ? t('couple.livre_de_bord.tout', 'Tous nos rêves et souvenirs') : t('couple.livre_de_bord.rever', 'Nos rêves à deux') }} <i data-lucide="arrow-right" class="ks-ico" aria-hidden="true"></i></a></p>
     </section>
 
-    <div class="ch-foot">
-        <section class="cs-card" id="regard">
-            <h2 class="cs-h2"><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.carte.titre', 'Le regard de {nom}', 'text', {nom: partner.displayName}) }}</h2>
-            <p class="cs-sub">
-                {% if regard.ofMe %}{{ t('couple.regard.carte.pret', 'Vos deux regards sont prêts : découvrez comment {nom} vous voit.', 'text', {nom: partner.displayName}) }}
-                {% elseif regard.mineDone %}{{ t('couple.regard.carte.attente', 'Votre regard est enregistré. On attend celui de {nom}.', 'text', {nom: partner.displayName}) }}
-                {% elseif regard.theirsDone %}{{ t('couple.regard.carte.a_vous', '{nom} a rempli son regard sur vous. À votre tour, pour découvrir les deux.', 'text', {nom: partner.displayName}) }}
-                {% elseif regard.mine %}{{ t('couple.regard.carte.encours', 'Votre regard sur {nom} est commencé.', 'text', {nom: partner.displayName}) }}
-                {% else %}{{ t('couple.regard.carte.intro', 'Chacun décrit l\'autre tel qu\'il le voit (15 minutes). Puis vous découvrez comment l\'autre vous voit.') }}{% endif %}
-            </p>
-            <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_regard') }}">{{ regard.ofMe ? t('couple.regard.carte.voir', 'Voir son regard') : t('couple.regard.carte.ouvrir', 'Ouvrir') }}</a>
-        </section>
-
-        <section class="cs-card">
-            <h2 class="cs-h2"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.titre', 'Notre rapport croisé') }}</h2>
-            <p class="cs-sub">{{ t('couple.rapport.intro', 'Vos profils de personnalité côte à côte, avec des pistes pour mieux vous comprendre.') }}</p>
-            <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_report') }}">{{ t('couple.rapport.ouvrir', 'Ouvrir notre rapport') }}</a>
-        </section>
-
-        <section class="cs-card cs-card--quiet" id="reglages">
-            <h2 class="cs-h2"><i data-lucide="settings" class="ks-ico" aria-hidden="true"></i> {{ t('couple.reglages.titre', 'Réglages') }}</h2>
+    {# ── Réglages & confidentialité (repliés pour ne pas exposer la fermeture par erreur) ── #}
+    <details class="ch-settings-fold" id="reglages">
+        <summary><i data-lucide="settings" class="ks-ico" aria-hidden="true"></i> {{ t('couple.reglages.titre_complet', 'Réglages et confidentialité de l\'espace couple') }}</summary>
+        <div class="ch-settings-fold__body">
             <form method="post" action="{{ path('app_couple_settings') }}">
                 <label style="display: flex; gap: .65rem; align-items: flex-start; cursor: pointer; font-size: .92rem; line-height: 1.5;">
                     <input type="checkbox" name="shareTests" value="1" {{ sharesTests ? 'checked' }} style="accent-color: var(--couple); margin-top: .25rem;">
@@ -849,12 +916,15 @@
                 <input type="hidden" name="action" value="share"><input type="hidden" name="_csrf_token" value="{{ token }}">
                 <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit" style="margin-top: .85rem;">{{ t('couple.reglages.enregistrer', 'Enregistrer') }}</button>
             </form>
-            <form method="post" action="{{ path('app_couple_settings') }}" style="margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--border);" onsubmit="return confirm('Fermer l\'espace couple ? Tout ce qui est commun (vision, projets, revues) sera supprimé. Vos espaces personnels restent intacts.')">
-                <input type="hidden" name="action" value="dissolve"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                <button type="submit" class="cs-link">Fermer l'espace couple</button>
-            </form>
-        </section>
-    </div>
+            <div class="ch-danger-zone">
+                <p class="cs-mini" style="margin: 0 0 .55rem;">{{ t('couple.reglages.fermer_avertissement', 'Fermer l\'espace couple supprime définitivement vos éléments communs (vision, projets, revues, souvenirs). Vos espaces personnels restent intacts.') }}</p>
+                <form method="post" action="{{ path('app_couple_settings') }}" onsubmit="return confirm({{ t('couple.reglages.fermer_confirmer', 'Fermer définitivement l\'espace couple ? Tout ce qui est commun sera supprimé.')|json_encode|e('html_attr') }})">
+                    <input type="hidden" name="action" value="dissolve"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                    <button type="submit" class="cs-link">{{ t('couple.reglages.fermer', 'Fermer l\'espace couple') }}</button>
+                </form>
+            </div>
+        </div>
+    </details>
 </div>
 
 <script>

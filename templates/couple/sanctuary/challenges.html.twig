@@ -100,21 +100,27 @@
 <div class="cs-wrap cs-wrap--narrow">
     <header class="cs-room-head">
         <a href="{{ path('app_couple', {'_fragment': 'sanctuaire'}) }}" class="cs-room-head__back">
-            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> Notre couple
+            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> {{ t('couple.retour', 'Notre couple') }}
         </a>
-        <div><span class="cs-room-head__kicker"><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i> Sanctuaire du Couple · Pièce II</span></div>
+        <div><span class="cs-room-head__kicker"><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i> {{ t('couple.sanctuaire', 'Sanctuaire du Couple') }} · Pièce II</span></div>
         <h1 class="ks-header__title cs-room-head__title">Le Jardin des défis</h1>
-        <p class="cs-room-head__lead">Un petit pas par jour, vécu à deux. Le jour suivant s'ouvre le lendemain, une fois que vous l'avez validé tous les deux.</p>
+        <p class="cs-room-head__lead">{{ t('couple.jardin.intro', 'Un petit pas par jour, vécu à deux. Le jour suivant s\'ouvre le lendemain, une fois que vous l\'avez validé tous les deux.') }}</p>
     </header>
 
     <section class="cs-card cs-card--featured">
-        <h2 class="cs-h2"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Notre défi en cours</h2>
+        <h2 class="cs-h2"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> {{ t('couple.jardin.defi_en_cours', 'Notre défi en cours') }}</h2>
         {% if active %}
             <p class="cs-kicker" style="margin-top: .7rem;">{{ challenge.title }} · jour {{ challenge.currentDay }} sur {{ challenge.totalDays }}</p>
             <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((challenge.currentDay - 1) / challenge.totalDays * 100)|round }}%;"></span></div>
             {% set partnerName = partner ? partner.displayName : 'votre conjoint' %}
             {% if challenge.locked %}
                 <p class="cs-rhythm"><i data-lucide="sunrise" class="ks-ico" aria-hidden="true"></i> <span>Jour {{ challenge.currentDay - 1 }} vécu ensemble. {{ challenge.rhythmMessage }}</span></p>
+                {% if challenge.lastPrompt %}
+                    <details class="cs-fold" style="margin-top: .85rem;">
+                        <summary><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i> {{ t('couple.jardin.relire_jour', 'Relire le défi vécu aujourd\'hui') }}</summary>
+                        <p class="jd-prompt" style="margin: .6rem 0 0; font-size: 1.12rem;">{{ challenge.lastPrompt }}</p>
+                    </details>
+                {% endif %}
             {% else %}
                 <p class="jd-prompt">{{ challenge.todayPrompt }}</p>
                 <div class="cs-who">

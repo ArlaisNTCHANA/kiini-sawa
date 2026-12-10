@@ -71,27 +71,46 @@
 <div class="cs-wrap cs-wrap--narrow">
     <header class="cs-room-head">
         <a href="{{ path('app_couple', {'_fragment': 'sanctuaire'}) }}" class="cs-room-head__back">
-            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> Notre couple
+            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> {{ t('couple.retour', 'Notre couple') }}
         </a>
-        <div><span class="cs-room-head__kicker"><i data-lucide="flame" class="ks-ico" aria-hidden="true"></i> Sanctuaire du Couple · Pièce I</span></div>
+        <div><span class="cs-room-head__kicker"><i data-lucide="flame" class="ks-ico" aria-hidden="true"></i> {{ t('couple.sanctuaire', 'Sanctuaire du Couple') }} · Pièce I</span></div>
         <h1 class="ks-header__title cs-room-head__title">L'Autel</h1>
-        <p class="cs-room-head__lead">Un temps simple pour méditer la Parole à deux et porter ensemble vos sujets de prière.</p>
+        <p class="cs-room-head__lead">{{ t('couple.autel.intro', 'Un temps simple pour méditer la Parole à deux et porter ensemble vos sujets de prière.') }}</p>
     </header>
 
-    <section class="cs-card cs-card--warm">
-        <span class="cs-kicker"><i data-lucide="sunrise" class="ks-ico" aria-hidden="true"></i> La parole du jour pour votre foyer</span>
-        <div class="cs-scripture" style="margin-bottom: 0; margin-top: .4rem; background: color-mix(in srgb, var(--card-bg) 70%, transparent);">
-            <p class="cs-scripture__text">« {{ dailyVerse.text }} »</p>
-            <span class="cs-scripture__ref">{{ dailyVerse.reference }}</span>
-        </div>
-    </section>
+    {% set showMeditationStep = meditation and meditation.status != 'FINISHED' and not meditation.locked and meditation.step %}
+    {% if not showMeditationStep %}
+        <section class="cs-card cs-card--warm">
+            <span class="cs-kicker"><i data-lucide="sunrise" class="ks-ico" aria-hidden="true"></i> {{ t('couple.autel.parole_foyer', 'La parole du jour pour votre foyer') }}</span>
+            <div class="cs-scripture" style="margin-bottom: 0; margin-top: .4rem; background: color-mix(in srgb, var(--card-bg) 70%, transparent);">
+                <p class="cs-scripture__text">« {{ dailyVerse.text }} »</p>
+                <span class="cs-scripture__ref">{{ dailyVerse.reference }}</span>
+            </div>
+        </section>
+    {% endif %}
 
     <section class="cs-card cs-card--featured" id="meditation">
-        <h2 class="cs-h2"><i data-lucide="book-open" class="ks-ico" aria-hidden="true"></i> Méditation à deux</h2>
+        <h2 class="cs-h2"><i data-lucide="book-open" class="ks-ico" aria-hidden="true"></i> {{ t('couple.autel.meditation_titre', 'Méditation à deux') }}</h2>
         {% if meditation and meditation.locked %}
             <p class="cs-kicker" style="margin-top: .75rem;">{{ meditation.title }} · étape {{ meditation.currentStep }} sur {{ meditation.totalSteps }}</p>
             <p class="cs-rhythm"><i data-lucide="sunrise" class="ks-ico" aria-hidden="true"></i> <span>Étape {{ meditation.currentStep - 1 }} vécue ensemble. {{ meditation.rhythmMessage }}</span></p>
-        {% elseif meditation and meditation.status != 'FINISHED' and meditation.step %}
+            {% if meditation.lastStep %}
+                <details class="cs-fold" style="margin-top: .85rem;">
+                    <summary><i data-lucide="book-open" class="ks-ico" aria-hidden="true"></i> {{ t('couple.autel.relire_etape', 'Relire l\'étape vécue aujourd\'hui') }}</summary>
+                    <div style="margin-top: .65rem;">
+                        <h3 class="al-step-title" style="margin-top: .2rem;">{{ meditation.lastStep.title }}</h3>
+                        <div class="cs-scripture" style="margin-bottom: .75rem;">
+                            <p class="cs-scripture__text">{{ meditation.lastStep.verse }}</p>
+                        </div>
+                        <p class="al-reflection">{{ meditation.lastStep.reflection }}</p>
+                        <div class="cs-callout" style="margin-bottom: 0;">
+                            <span class="cs-callout__label">{{ t('couple.autel.a_partager', 'À partager ensemble') }}</span>
+                            <p class="al-question-text">{{ meditation.lastStep.question }}</p>
+                        </div>
+                    </div>
+                </details>
+            {% endif %}
+        {% elseif showMeditationStep %}
             <p class="cs-kicker" style="margin-top: .75rem;">{{ meditation.title }} · étape {{ meditation.currentStep }} sur {{ meditation.totalSteps }}</p>
             <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((meditation.currentStep - 1) / meditation.totalSteps * 100)|round }}%;"></span></div>
             <h3 class="al-step-title">{{ meditation.step.title }}</h3>

@@ -271,14 +271,14 @@
 <div class="cs-wrap cs-wrap--narrow">
     <header class="cs-room-head">
         <a href="{{ path('app_couple') }}" class="cs-room-head__back">
-            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> Notre couple
+            <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> {{ t('couple.retour', 'Notre couple') }}
         </a>
-        <div><span class="cs-room-head__kicker"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> Sanctuaire du Couple</span></div>
-        <h1 class="ks-header__title cs-room-head__title">Notre rapport croisé</h1>
-        <p class="cs-room-head__lead">Vos personnalités côte à côte : pour vous comprendre, pas pour vous juger. Les différences sont souvent une force, à condition de les connaître.</p>
+        <div><span class="cs-room-head__kicker"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> {{ t('couple.sanctuaire', 'Sanctuaire du Couple') }}</span></div>
+        <h1 class="ks-header__title cs-room-head__title">{{ t('couple.rapport.titre', 'Notre rapport croisé') }}</h1>
+        <p class="cs-room-head__lead">{{ t('couple.rapport.chapeau', 'Vos personnalités côte à côte : pour vous comprendre, pas pour vous juger. Les différences sont souvent une force, à condition de les connaître.') }}</p>
         <p style="margin-top: .9rem;" class="rp-print-btn">
             <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" onclick="window.print()">
-                <i data-lucide="printer" class="ks-ico" aria-hidden="true"></i> Imprimer / PDF
+                <i data-lucide="printer" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.imprimer', 'Imprimer / PDF') }}
             </button>
         </p>
     </header>
@@ -491,6 +491,6 @@
         </section>
     {% endif %}
 
-    <p class="cs-mini" style="text-align: center; margin-top: 1.5rem;">Ce rapport est un outil de dialogue, pas un verdict. Lisez-le ensemble, et reprenez <a href="{{ path('app_couple_salon', {'_fragment': 'theme'}) }}" style="color: var(--primary); font-weight: 600;">vos thèmes de croissance dans le Salon</a>.</p>
+    <p class="cs-mini" style="text-align: center; margin-top: 1.5rem;">{{ t('couple.rapport.pied', 'Ce rapport est un outil de dialogue, pas un verdict. Lisez-le ensemble, et reprenez') }} <a href="{{ path('app_couple_salon', {'_fragment': 'theme'}) }}" style="color: var(--primary); font-weight: 600;">{{ t('couple.rapport.pied_lien', 'vos thèmes de croissance dans le Salon') }}</a>.</p>
 </div>
 {% endblock %}

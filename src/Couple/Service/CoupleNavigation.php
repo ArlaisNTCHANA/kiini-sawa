@@ -19,6 +19,10 @@ final class CoupleNavigation
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly CoupleSanctuaryService $sanctuary,
+        private readonly ?CoupleGameService $games = null,
+        private readonly ?CoupleTopicService $topics = null,
+        private readonly ?PartnerViewService $partnerViews = null,
+        private readonly ?CoupleProposals $proposals = null,
     ) {
     }
 
@@ -32,8 +36,20 @@ final class CoupleNavigation
         $hints = [];
         $hint = static fn (string $code, string $text, string $tone, array $vars = []) => ['code' => 'couple.cadre.indice.'.$code, 'text' => $text, 'vars' => $vars, 'tone' => $tone];
 
-        // Accueil : un mot du conjoint depuis moins d'un jour.
-        if (null !== $partner) {
+        // Accueil : proposition en attente de réponse, sinon mot du conjoint depuis moins d'un jour.
+        $pendingForMe = 0;
+        if (null !== $this->proposals) {
+            foreach ($this->proposals->pending($couple) as $prop) {
+                if ($prop->getProposedBy()->getId() !== $user->getId()) {
+                    ++$pendingForMe;
+                }
+            }
+        }
+        if ($pendingForMe > 0) {
+            $hints['app_couple'] = 1 === $pendingForMe
+                ? $hint('proposition', '1 proposition à voir', 'action')
+                : $hint('propositions', '{n} propositions à voir', 'action', ['n' => $pendingForMe]);
+        } elseif (null !== $partner) {
             $last = $this->em->getRepository(CoupleSignal::class)->findOneBy(['couple' => $couple, 'sender' => $partner], ['createdAt' => 'DESC']);
             if (null !== $last && $last->getCreatedAt() > $now->modify('-1 day')) {
                 $hints['app_couple'] = $hint('mot', 'Un mot de {prenom}', 'action', $p);
@@ -72,9 +88,32 @@ final class CoupleNavigation
             $hints['app_couple_workshop'] = $hint('vision', 'Vision à écrire', 'calm');
         }
 
-        // Le Salon : la revue du mois, à partir du 20.
-        if (!$data['reviewDoneThisMonth'] && (int) $now->format('j') >= 20) {
+        // Le Salon : partie de jeu en cours, puis revue du mois à partir du 20, sinon sujets « À aborder ».
+        $activeGames = $this->games ? $this->games->activeGames($couple) : [];
+        if ([] !== $activeGames) {
+            $g = $activeGames[0];
+            $hints['app_couple_salon'] = \App\Couple\Entity\CoupleGame::STATUS_REVEALING === $g->getStatus()
+                ? $hint('jeu_reveler', 'Jeu prêt à révéler', 'action')
+                : $hint('jeu_en_cours', 'Partie de cartes en cours', 'action');
+        } elseif (!$data['reviewDoneThisMonth'] && (int) $now->format('j') >= 20) {
             $hints['app_couple_salon'] = $hint('revue', 'Revue du mois à faire', 'action');
+        } elseif (null !== $this->topics) {
+            $openTopics = \count($this->topics->list($couple)['open']);
+            if ($openTopics > 0) {
+                $hints['app_couple_salon'] = 1 === $openTopics
+                    ? $hint('sujet', '1 sujet à aborder', 'calm')
+                    : $hint('sujets', '{n} sujets à aborder', 'calm', ['n' => $openTopics]);
+            }
+        }
+
+        // Notre rapport : regard du conjoint prêt ou en attente de votre tour.
+        if (null !== $this->partnerViews) {
+            $regard = $this->partnerViews->state($couple, $user);
+            if ($regard['theirsDone'] && !$regard['mineDone']) {
+                $hints['app_couple_report'] = $hint('regard_a_vous', '{prenom} attend votre regard', 'action', $p);
+            } elseif ($regard['ofMe']) {
+                $hints['app_couple_report'] = $hint('regard_pret', 'Vos regards sont prêts', 'calm');
+            }
         }
 
         return $hints;

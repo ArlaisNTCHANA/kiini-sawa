@@ -160,10 +160,71 @@
     }
     .wk-idea:hover { border-style: solid; border-color: var(--couple); background: var(--couple-soft); }
     .wk-idea .ks-ico { width: 13px; height: 13px; color: var(--couple); }
+    .wk-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: .35rem;
+        padding: .32rem;
+        border-radius: var(--r-xl);
+        background: color-mix(in srgb, var(--couple) 7%, var(--card-bg));
+        border: 1px solid color-mix(in srgb, var(--couple) 14%, var(--border));
+        margin: -.35rem 0 1.6rem;
+    }
+    .wk-tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .45rem;
+        padding: .68rem .8rem;
+        border-radius: calc(var(--r-xl) - .28rem);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--fg-muted);
+        font: inherit;
+        font-size: .88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .wk-tab:hover { color: var(--couple); background: color-mix(in srgb, var(--card-bg) 60%, transparent); }
+    .wk-tab.is-active {
+        background: var(--card-bg);
+        color: var(--couple);
+        border-color: color-mix(in srgb, var(--couple) 22%, var(--border));
+        box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--couple) 34%, transparent);
+    }
+    .wk-tab .ks-ico { width: 15px; height: 15px; flex: none; }
+    @media (max-width: 560px) {
+        .wk-tab {
+            flex-direction: column;
+            gap: .22rem;
+            padding: .55rem .35rem;
+            font-size: .76rem;
+            line-height: 1.2;
+            text-align: center;
+        }
+    }
 </style>
 {% set token = csrf_token('couple') %}
 
-<div class="cs-wrap cs-wrap--narrow">
+<div class="cs-wrap cs-wrap--narrow"
+     x-data="{
+         tab: 'fondations',
+         fromHash() {
+             var h = (window.location.hash || '').replace('#', '');
+             if (['project', 'projets'].includes(h)) return 'projets';
+             if (['reves', 'a-vivre', 'vecu'].includes(h) || h.indexOf('reve-') === 0) return 'reves';
+             return 'fondations';
+         },
+         pick(next) {
+             this.tab = next;
+             if (window.history && window.history.replaceState) {
+                 window.history.replaceState(null, '', '#' + next);
+             }
+         }
+     }"
+     x-init="tab = fromHash()"
+     @hashchange.window="tab = fromHash()">
     <header class="cs-room-head">
         <a href="{{ path('app_couple') }}" class="cs-room-head__back">
             <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> {{ t('couple.retour', 'Notre couple') }}
@@ -173,13 +234,23 @@
         <p class="cs-room-head__lead">{{ t('couple.atelier.intro', 'Ici, vous posez ce que vous bâtissez ensemble : votre vision, vos valeurs, vos projets et vos rêves. Tout ce qui est ici est visible par vous deux, et seulement par vous deux.') }}</p>
     </header>
 
-    <nav class="wk-nav" aria-label="{{ t('couple.atelier.navigation', 'Accès rapide dans L\'Atelier') }}">
-        <a href="#vision"><i data-lucide="compass" class="ks-ico" aria-hidden="true"></i> Vision</a>
-        <a href="#value"><i data-lucide="gem" class="ks-ico" aria-hidden="true"></i> Valeurs</a>
-        <a href="#project"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Projets</a>
-        <a href="#a-vivre"><i data-lucide="plane" class="ks-ico" aria-hidden="true"></i> Rêves</a>
-        <a href="#vecu"><i data-lucide="book-heart" class="ks-ico" aria-hidden="true"></i> Souvenirs</a>
-    </nav>
+    <div class="wk-tabs" role="tablist" aria-label="{{ t('couple.atelier.navigation', 'Espaces de L\'Atelier') }}">
+        <button type="button" role="tab" class="wk-tab" :class="tab === 'fondations' ? 'is-active' : ''" :aria-selected="tab === 'fondations' ? 'true' : 'false'" aria-controls="wk-panel-fondations" @click="pick('fondations')">
+            <i data-lucide="compass" class="ks-ico" aria-hidden="true"></i>
+            <span>{{ t('couple.atelier.onglet_fondations', 'Nos fondations') }}</span>
+        </button>
+        <button type="button" role="tab" class="wk-tab" :class="tab === 'projets' ? 'is-active' : ''" :aria-selected="tab === 'projets' ? 'true' : 'false'" aria-controls="wk-panel-projets" @click="pick('projets')">
+            <i data-lucide="target" class="ks-ico" aria-hidden="true"></i>
+            <span>{{ t('couple.atelier.onglet_projets', 'Nos projets') }}</span>
+        </button>
+        <button type="button" role="tab" class="wk-tab" :class="tab === 'reves' ? 'is-active' : ''" :aria-selected="tab === 'reves' ? 'true' : 'false'" aria-controls="wk-panel-reves" @click="pick('reves')">
+            <i data-lucide="plane" class="ks-ico" aria-hidden="true"></i>
+            <span>{{ t('couple.atelier.onglet_reves', 'Rêves & souvenirs') }}</span>
+        </button>
+    </div>
+
+    {# ══ ONGLET 1 : NOS FONDATIONS (Vision & Valeurs) ══ #}
+    <div id="wk-panel-fondations" role="tabpanel" x-show="tab === 'fondations'">
 
     {# ── Vision ───────────────────────────── #}
     <section class="cs-card cs-card--warm" id="vision">
@@ -233,13 +304,15 @@
         </form>
     </section>
 
-    {# ── Nos rêves à deux ───────────────────── #}
-    <section class="cs-card cs-card--featured" id="reves">
-        <h2><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> {{ t('couple.reves.titre', 'Nos rêves à deux') }}</h2>
-        <p class="cs-sub">{{ t('couple.reves.intro', 'Ce que nous voulons bâtir, découvrir et vivre ensemble. Tout ce qui est ici est visible par vous deux, et seulement par vous deux.') }}</p>
+    </div>
 
-        <h3 class="cs-h3" id="project" style="margin-top: .75rem; padding-top: 0; border-top: none;"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> {{ t('couple.projets.titre', 'Nos projets communs') }}</h3>
-        <p class="cs-sub">{{ t('couple.projets.intro', 'Ce que nous voulons être, faire, avoir et donner ensemble.') }}</p>
+    {# Conteneur #reves regroupant Projets et Rêves & souvenirs #}
+    <div id="reves">
+        {# ══ ONGLET 2 : NOS PROJETS ══ #}
+        <div id="wk-panel-projets" role="tabpanel" x-show="tab === 'projets'" x-cloak>
+            <section class="cs-card cs-card--featured">
+                <h2 class="cs-h2" id="project" style="margin-top: 0;"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> {{ t('couple.projets.titre', 'Nos projets communs') }}</h2>
+                <p class="cs-sub">{{ t('couple.projets.intro', 'Ce que nous voulons être, faire, avoir et donner ensemble.') }}</p>
         {% for p in couple.itemsOfKind('PROJECT') %}
             <div class="cs-item">
                 <div class="cs-item__body">
@@ -284,10 +357,18 @@
                 <input name="details" class="cs-input cs-full" maxlength="1000" placeholder="Premier pas, détails (facultatif)" aria-label="Détails">
                 <div><button class="ks-btn ks-btn--secondary" type="submit">Ajouter le projet</button></div>
             </form>
-        </details>
+            </details>
+            </section>
+        </div>
 
-        {# Voyages et expériences #}
-        <h3 class="cs-h3" id="a-vivre"><i data-lucide="plane" class="ks-ico" aria-hidden="true"></i> {{ t('couple.voyages.titre', 'Nos voyages et ce que nous voulons vivre') }}</h3>
+        {# ══ ONGLET 3 : RÊVES & SOUVENIRS ══ #}
+        <div id="wk-panel-reves" role="tabpanel" x-show="tab === 'reves'" x-cloak>
+            <section class="cs-card cs-card--featured">
+                <h2 style="margin-top: 0;"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> {{ t('couple.reves.titre', 'Nos rêves à deux') }}</h2>
+                <p class="cs-sub">{{ t('couple.reves.intro', 'Ce que nous voulons bâtir, découvrir et vivre ensemble. Tout ce qui est ici est visible par vous deux, et seulement par vous deux.') }}</p>
+
+                {# Voyages et expériences #}
+                <h3 class="cs-h3" id="a-vivre"><i data-lucide="plane" class="ks-ico" aria-hidden="true"></i> {{ t('couple.voyages.titre', 'Nos voyages et ce que nous voulons vivre') }}</h3>
         <p class="cs-sub">{{ t('couple.voyages.intro', 'Les voyages à faire, les expériences à vivre ensemble. Chacun avance à son rythme : on en rêve, c\'est prévu, puis c\'est vécu.') }}</p>
         {% if dreams.toLive is empty %}
             <p class="cs-mini">{{ t('couple.voyages.vide', 'Rien pour l\'instant. Idées : revoir l\'endroit de notre rencontre, une retraite à deux, visiter la famille au pays, un voyage pour nos 10 ans.') }}</p>
@@ -380,6 +461,8 @@
         {% else %}
             <p class="cs-mini">{{ t('couple.vecu.vide', 'Quand un rêve est vécu, il s\'inscrit ici avec votre souvenir : le petit livre de bord de votre couple.') }}</p>
         {% endfor %}
-    </section>
+            </section>
+        </div>
+    </div>
 </div>
 {% endblock %}
