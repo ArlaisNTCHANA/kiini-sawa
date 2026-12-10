@@ -64,7 +64,7 @@ class SecurityGuardsTest extends WebTestCase
                     return '1';
                 }
                 // Première valeur simple acceptée par la contrainte
-                $candidates = ['1', 'a', 'abcdef0123456789'];
+                $candidates = ['1', 'a', 'abcdef0123456789', '9782070612758'];
                 if (preg_match('/^[A-Za-z_\-]+/', $requirement, $alt)) {
                     array_unshift($candidates, $alt[0]);
                 }
