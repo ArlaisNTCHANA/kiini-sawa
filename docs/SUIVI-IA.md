@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — « Nos différences » : français corrigé (accords) — pas encore déployé
+## 10/12/2026 — « Nos différences » : français corrigé (accords) — déployé (deploy55)
 
 Relecture de l'entrée « Nos différences » d'Antigravity (plus bas, ef37161) : le fond est gardé tel quel, deux fautes
 corrigées dans `src/Couple/Service/CoupleDynamicsAnalyzer.php` :
@@ -52,9 +52,9 @@ Les onglets d'Antigravity (entrée suivante) sont gardés, après avis du fondat
   la revue dépend du jour (avant ou après le 20), le cas « après le 20 » a été vérifié à la main en local.
 - **Mise en ligne sans « Nos différences »** (ef37161, pas encore relu) : envoyée depuis une copie du dépôt arrêtée sur
   7dc5e8a (`git archive 7dc5e8a` + `hostinger.local`, puis `envoyer-hostinger.sh` de cette copie), après un essai à blanc de
-  rsync (seuls le Salon et ce journal changeaient). Le prochain envoi depuis `web/` mettra en ligne « Nos différences ».
+  rsync (seuls le Salon et ce journal changeaient). « Nos différences » est parti ensuite avec deploy55.
 
-## 10/12/2026 — Couple : « Nos différences » approfondi (psychologie conjugale, facettes cachées, dynamiques croisées) — en local, pas encore déployé
+## 10/12/2026 — Couple : « Nos différences » approfondi (psychologie conjugale, facettes cachées, dynamiques croisées) — déployé (deploy55, avec les corrections ci-dessus)
 
 - Nouveau service `src/Couple/Service/CoupleDynamicsAnalyzer.php` branché dans `CoupleService::crossReport()` (100 % rétrocompatible avec l'API mobile) :
   - **5 configurations cliniques par dimension Big Five** (`complementarity`, `nuance`, `both_high`, `both_low`, `balanced`), nommées par les prénoms des conjoints, avec **Force du duo**, **Malentendu possible**, **Geste concret** et question prête pour **« Mettre au prochain Salon »** (`source=rapport`).
