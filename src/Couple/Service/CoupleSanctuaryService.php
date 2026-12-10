@@ -46,6 +46,61 @@ final class CoupleSanctuaryService
         );
     }
 
+    /** @return list<string> codes des parcours de méditation déjà terminés par ce couple */
+    public function completedMeditationCodes(Couple $couple): array
+    {
+        $rows = $this->em->getRepository(CoupleMeditation::class)->findBy(
+            ['couple' => $couple, 'status' => CoupleMeditation::STATUS_FINISHED],
+            ['completedAt' => 'DESC']
+        );
+
+        return array_values(array_unique(array_map(static fn (CoupleMeditation $m) => $m->getPlanCode(), $rows)));
+    }
+
+    /** @return list<array{challenge: CoupleChallenge, title: string, theme: string, notes: list<array{day: int, who: string, text: string}>}> */
+    public function completedChallenges(Couple $couple): array
+    {
+        $rows = $this->em->getRepository(CoupleChallenge::class)->findBy(
+            ['couple' => $couple, 'status' => CoupleChallenge::STATUS_COMPLETED],
+            ['completedAt' => 'DESC'],
+            12
+        );
+        $out = [];
+        foreach ($rows as $c) {
+            $meta = $this->texts->challenge($c->getChallengeCode());
+            $out[] = [
+                'challenge' => $c,
+                'title' => $meta['title'] ?? $c->getChallengeCode(),
+                'theme' => $meta['theme'] ?? '',
+                'notes' => $this->challengeNotes($c, $couple),
+            ];
+        }
+
+        return $out;
+    }
+
+    /** @return list<array{day: int, who: string, text: string}> mots laissés dans un défi, du plus récent au plus ancien */
+    public function challengeNotes(CoupleChallenge $challenge, Couple $couple): array
+    {
+        $notes = [];
+        $a = $couple->getPartnerA();
+        $b = $couple->getPartnerB();
+        foreach ($challenge->getDays() as $day) {
+            foreach ([[$day->getNoteA(), $a], [$day->getNoteB(), $b]] as [$text, $who]) {
+                if (null !== $text && '' !== trim($text)) {
+                    $notes[] = [
+                        'day' => $day->getDayNumber(),
+                        'who' => $who?->getDisplayName() ?? 'L\'un de vous',
+                        'text' => trim($text),
+                    ];
+                }
+            }
+        }
+        usort($notes, static fn (array $x, array $y) => $y['day'] <=> $x['day']);
+
+        return $notes;
+    }
+
     /** @return array<string, mixed> */
     public function homeData(Couple $couple, User $user): array
     {
@@ -54,7 +109,7 @@ final class CoupleSanctuaryService
         $meditation = $this->activeMeditation($couple);
 
         $projects = $couple->itemsOfKind('PROJECT');
-        $intentions = $couple->itemsOfKind('INTENTION');
+        $intentions = array_values(array_filter($couple->itemsOfKind('INTENTION'), static fn (CoupleItem $i) => 'ANSWERED' !== $i->getCategory()));
         $rituals = $couple->itemsOfKind('RITUAL');
         $values = $couple->itemsOfKind('VALUE');
 

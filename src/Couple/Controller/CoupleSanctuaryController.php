@@ -37,14 +37,20 @@ class CoupleSanctuaryController extends AbstractController
             return $this->redirectToRoute('app_couple');
         }
         $active = $this->sanctuary->activeMeditation($couple);
+        $allIntentions = $couple->itemsOfKind('INTENTION');
+        $openIntentions = array_values(array_filter($allIntentions, static fn (CoupleItem $i) => 'ANSWERED' !== $i->getCategory()));
+        $answeredIntentions = array_values(array_filter($allIntentions, static fn (CoupleItem $i) => 'ANSWERED' === $i->getCategory()));
+        usort($answeredIntentions, static fn (CoupleItem $a, CoupleItem $b) => ($b->getLivedAt() ?? $b->getCreatedAt()) <=> ($a->getLivedAt() ?? $a->getCreatedAt()));
 
         return $this->render('couple/sanctuary/altar.html.twig', [
             'couple' => $couple,
             'partner' => $couple->partnerOf($this->user()),
             'dailyVerse' => $this->texts->dailyVerse(),
             'meditation' => $active ? $this->sanctuary->serializeMeditation($active, $this->user()) : null,
+            'completedMeditations' => $this->sanctuary->completedMeditationCodes($couple),
             'catalog' => $this->texts->meditations(),
-            'intentions' => $couple->itemsOfKind('INTENTION'),
+            'intentions' => $openIntentions,
+            'answeredIntentions' => $answeredIntentions,
         ] + $this->retreatView($couple));
     }
 
@@ -93,6 +99,48 @@ class CoupleSanctuaryController extends AbstractController
         return $this->redirectToRoute('app_couple_altar', ['_fragment' => 'intentions']);
     }
 
+    #[Route('/couple/autel/intentions/{id}/prier', name: 'app_couple_intention_pray', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function prayIntention(int $id, Request $request): Response
+    {
+        $couple = $this->postedCouple($request);
+        $item = $this->em->getRepository(CoupleItem::class)->find($id);
+        if (!$item instanceof CoupleItem || $item->getCouple() !== $couple || 'INTENTION' !== $item->getKind()) {
+            throw $this->createNotFoundException();
+        }
+        $item->setLivedAt(new \DateTimeImmutable('today'));
+        $this->em->flush();
+        $this->addFlash('success', 'Temps de prière noté pour « '.$item->getTitle().' ».');
+
+        return $this->redirectToRoute('app_couple_altar', ['_fragment' => 'intentions']);
+    }
+
+    #[Route('/couple/autel/intentions/{id}/exaucee', name: 'app_couple_intention_answer', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function answerIntention(int $id, Request $request): Response
+    {
+        $couple = $this->postedCouple($request);
+        $item = $this->em->getRepository(CoupleItem::class)->find($id);
+        if (!$item instanceof CoupleItem || $item->getCouple() !== $couple || 'INTENTION' !== $item->getKind()) {
+            throw $this->createNotFoundException();
+        }
+        if ('reopen' === $request->request->getString('action')) {
+            $item->setCategory(null);
+            $this->em->flush();
+            $this->addFlash('success', 'Intention remise en prière.');
+
+            return $this->redirectToRoute('app_couple_altar', ['_fragment' => 'intentions']);
+        }
+        $item->setCategory('ANSWERED');
+        $item->setLivedAt($item->getLivedAt() ?? new \DateTimeImmutable('today'));
+        $memory = mb_substr(trim($request->request->getString('memory')), 0, 2000);
+        if ('' !== $memory || $request->request->has('memory')) {
+            $item->setMemory('' !== $memory ? $memory : null);
+        }
+        $this->em->flush();
+        $this->addFlash('success', 'Gloire à Dieu ! Cette intention rejoint votre Mur des grâces.');
+
+        return $this->redirectToRoute('app_couple_altar', ['_fragment' => 'mur-des-graces']);
+    }
+
     #[Route('/couple/autel/intentions/{id}/retirer', name: 'app_couple_intention_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function deleteIntention(int $id, Request $request): Response
     {
@@ -117,11 +165,15 @@ class CoupleSanctuaryController extends AbstractController
             return $this->redirectToRoute('app_couple');
         }
         $active = $this->sanctuary->activeChallenge($couple);
+        $completed = $this->sanctuary->completedChallenges($couple);
 
         return $this->render('couple/sanctuary/challenges.html.twig', [
             'couple' => $couple,
             'partner' => $couple->partnerOf($this->user()),
             'challenge' => $active ? $this->sanctuary->serializeChallenge($active, $this->user()) : null,
+            'challengeNotes' => $active ? $this->sanctuary->challengeNotes($active, $couple) : [],
+            'completedChallenges' => $completed,
+            'completedCodes' => array_values(array_unique(array_map(static fn (array $x) => $x['challenge']->getChallengeCode(), $completed))),
             'catalog' => $this->texts->challenges(),
             'themes' => CoupleService::THEMES,
         ] + $this->retreatView($couple));

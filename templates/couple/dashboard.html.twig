@@ -390,6 +390,7 @@
         text-decoration: none;
         color: inherit;
         position: relative;
+        overflow: hidden;
         transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
     }
     .ch-room:hover {
@@ -452,6 +453,14 @@
         transform: translateX(3px);
     }
     .ch-room__arrow .ks-ico { width: 16px; height: 16px; }
+    .ch-room__ill {
+        display: block;
+        width: calc(100% + 2.9rem);
+        margin: -1.45rem -1.45rem 1.05rem;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-bottom: 1px solid color-mix(in srgb, var(--gold) 24%, var(--border));
+    }
 
     /* ── Livre de bord (souvenirs) ───────────────────────────── */
     .ch-memories {
@@ -677,6 +686,7 @@
         {% set med = sanctuary.activeMeditation %}
         <div class="ch-rooms">
             <a class="ch-room" href="{{ path('app_couple_altar') }}">
+                <img src="{{ asset('images/couple/piece-autel.jpg') }}" alt="" class="ch-room__ill" loading="lazy">
                 <div class="ch-room__top">
                     <span class="ch-room__icon"><i data-lucide="book-open" class="ks-ico" aria-hidden="true"></i></span>
                     <span class="ch-room__num" aria-hidden="true">I</span>
@@ -697,6 +707,7 @@
                 {% endif %}
             </a>
             <a class="ch-room" href="{{ path('app_couple_challenges') }}">
+                <img src="{{ asset('images/couple/piece-jardin.jpg') }}" alt="" class="ch-room__ill" loading="lazy">
                 <div class="ch-room__top">
                     <span class="ch-room__icon"><i data-lucide="sprout" class="ks-ico" aria-hidden="true"></i></span>
                     <span class="ch-room__num" aria-hidden="true">II</span>
@@ -717,6 +728,7 @@
                 {% endif %}
             </a>
             <a class="ch-room" href="{{ path('app_couple_workshop') }}">
+                <img src="{{ asset('images/couple/piece-atelier.jpg') }}" alt="" class="ch-room__ill" loading="lazy">
                 <div class="ch-room__top">
                     <span class="ch-room__icon"><i data-lucide="hammer" class="ks-ico" aria-hidden="true"></i></span>
                     <span class="ch-room__num" aria-hidden="true">III</span>
@@ -729,14 +741,23 @@
                 </div>
             </a>
             <a class="ch-room" href="{{ path('app_couple_salon') }}">
+                <img src="{{ asset('images/couple/piece-salon.jpg') }}" alt="" class="ch-room__ill" loading="lazy">
                 <div class="ch-room__top">
                     <span class="ch-room__icon"><i data-lucide="sofa" class="ks-ico" aria-hidden="true"></i></span>
                     <span class="ch-room__num" aria-hidden="true">IV</span>
                 </div>
                 <strong>Le Salon</strong>
-                <p>{{ t('couple.pieces.salon', 'Thèmes de croissance, rituels de couple et revue du mois.') }}</p>
+                <p>{{ t('couple.pieces.salon_v2', 'Question du soir, thèmes, rituels, nous lisons et revue du mois.') }}</p>
                 <div class="ch-room__foot">
-                    {% if not reviewDone %}<span class="cs-pill">{{ t('couple.pieces.revue_a_faire', 'Revue du mois à faire') }}</span>{% else %}<span class="cs-pill cs-pill--green">{{ t('couple.pieces.revue_faite', 'Revue du mois faite') }}</span>{% endif %}
+                    {% if reviewReminder|default(false) %}
+                        <span class="cs-pill">{{ t('couple.pieces.revue_a_faire', 'Revue du mois à faire') }}</span>
+                    {% elseif nextSalonDate|default(null) %}
+                        <span class="cs-pill cs-pill--gold">{{ t('couple.pieces.prochain_salon', 'Rendez-vous : {date}', 'text', {date: nextSalonDate|format_date(pattern: 'd MMM', locale: 'fr')}) }}</span>
+                    {% elseif reviewDone %}
+                        <span class="cs-pill cs-pill--green">{{ t('couple.pieces.revue_faite', 'Revue du mois faite') }}</span>
+                    {% else %}
+                        <span></span>
+                    {% endif %}
                     <span class="ch-room__arrow" aria-hidden="true"><i data-lucide="arrow-right" class="ks-ico"></i></span>
                 </div>
             </a>

@@ -56,6 +56,11 @@ class CoupleController extends AbstractController
         }
 
         $sanctuaryData = $sanctuary->homeData($couple, $user);
+        $currentReview = $this->couples->reviewFor($couple, new \DateTimeImmutable('first day of this month midnight'));
+        $nextSalonDate = $currentReview?->getAnswers()['nextDate'] ?? null;
+        if (null !== $nextSalonDate && $nextSalonDate < date('Y-m-d')) {
+            $nextSalonDate = null;
+        }
 
         return $this->render('couple/dashboard.html.twig', [
             'couple' => $couple,
@@ -65,7 +70,9 @@ class CoupleController extends AbstractController
             'moments' => $home->moments($couple),
             'memories' => $home->memories($couple),
             'sharesTests' => $couple->sharesTests($user),
-            'reviewDone' => null !== $this->couples->reviewFor($couple, new \DateTimeImmutable('first day of this month midnight')),
+            'reviewDone' => null !== $currentReview,
+            'reviewReminder' => null === $currentReview && (int) date('j') >= 20,
+            'nextSalonDate' => $nextSalonDate,
             'counts' => [
                 'values' => \count($couple->itemsOfKind('VALUE')),
                 'projects' => \count($couple->itemsOfKind('PROJECT')),
@@ -131,6 +138,7 @@ class CoupleController extends AbstractController
             'couple' => $couple,
             'partner' => $couple->partnerOf($this->user()),
             'categories' => CoupleService::PROJECT_CATEGORIES,
+            'valueIdeas' => CoupleService::VALUE_IDEAS,
             'dreams' => $this->couples->dreams($couple),
             'dreamStatuses' => CoupleItem::DREAM_STATUSES,
         ]);

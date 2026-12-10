@@ -112,6 +112,11 @@
         color: var(--fg-light);
     }
     .rp-axes li:first-child { border-top: none; }
+    @media print {
+        #ks-top-nav, .cn-mobile, #ks-bottom-nav, .cs-room-head__back, .rp-print-btn { display: none !important; }
+        body .ks-main { margin-left: 0 !important; }
+        .cs-card { break-inside: avoid; box-shadow: none !important; }
+    }
 </style>
 {% import _self as macros %}
 {% set a = report.people[0] %}
@@ -124,6 +129,11 @@
         <div><span class="cs-room-head__kicker"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> Sanctuaire du Couple</span></div>
         <h1 class="ks-header__title cs-room-head__title">Notre rapport croisé</h1>
         <p class="cs-room-head__lead">Vos personnalités côte à côte : pour vous comprendre, pas pour vous juger. Les différences sont souvent une force, à condition de les connaître.</p>
+        <p style="margin-top: .9rem;" class="rp-print-btn">
+            <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" onclick="window.print()">
+                <i data-lucide="printer" class="ks-ico" aria-hidden="true"></i> Imprimer / PDF
+            </button>
+        </p>
     </header>
 
     {% for p in [a, b] %}
@@ -207,6 +217,6 @@
         </section>
     {% endif %}
 
-    <p class="cs-mini" style="text-align: center; margin-top: 1.5rem;">Ce rapport est un outil de dialogue, pas un verdict. Lisez-le ensemble, et reprenez vos thèmes de croissance dans votre espace couple.</p>
+    <p class="cs-mini" style="text-align: center; margin-top: 1.5rem;">Ce rapport est un outil de dialogue, pas un verdict. Lisez-le ensemble, et reprenez <a href="{{ path('app_couple_salon', {'_fragment': 'theme'}) }}" style="color: var(--primary); font-weight: 600;">vos thèmes de croissance dans le Salon</a>.</p>
 </div>
 {% endblock %}

@@ -44,6 +44,9 @@ final class CoupleService
     public const PROJECT_CATEGORIES = ['BE' => 'Être', 'DO' => 'Faire', 'HAVE' => 'Avoir', 'GIVE' => 'Donner'];
     public const RITUAL_FREQUENCIES = ['DAILY' => 'Chaque jour', 'WEEKLY' => 'Chaque semaine', 'MONTHLY' => 'Chaque mois'];
 
+    /** Idées de valeurs communes cliquables en un clic quand la liste est vide (10/12/2026). */
+    public const VALUE_IDEAS = ['Fidélité', 'Vérité', 'Pardon', 'Douceur', 'Hospitalité', 'Générosité'];
+
     /** Idées de rituels de couple cliquables en un clic quand la liste est vide (10/12/2026). */
     public const RITUAL_IDEAS = [
         ['Prier ensemble avant de dormir', 'DAILY'],

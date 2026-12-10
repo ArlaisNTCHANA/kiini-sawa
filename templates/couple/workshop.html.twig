@@ -116,6 +116,50 @@
         font-weight: 600;
     }
     .wk-step .ks-ico { width: 13px; height: 13px; }
+    .wk-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin: -.5rem 0 1.5rem;
+    }
+    .wk-nav a {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .36rem .78rem;
+        border-radius: var(--r-full);
+        border: 1px solid color-mix(in srgb, var(--couple) 16%, var(--border));
+        background: color-mix(in srgb, var(--card-bg) 88%, transparent);
+        color: var(--fg-muted);
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+    }
+    .wk-nav a:hover { border-color: var(--couple); color: var(--couple); background: var(--card-bg); }
+    .wk-nav a .ks-ico { width: 13px; height: 13px; }
+    .wk-ideas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin: .35rem 0 1rem;
+    }
+    .wk-idea {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        padding: .34rem .76rem;
+        border-radius: var(--r-full);
+        border: 1px dashed color-mix(in srgb, var(--couple) 34%, var(--border));
+        background: color-mix(in srgb, var(--couple-soft) 35%, var(--card-bg));
+        color: var(--fg);
+        font-size: .82rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color .2s var(--ease), background .2s var(--ease);
+    }
+    .wk-idea:hover { border-style: solid; border-color: var(--couple); background: var(--couple-soft); }
+    .wk-idea .ks-ico { width: 13px; height: 13px; color: var(--couple); }
 </style>
 {% set token = csrf_token('couple') %}
 
@@ -128,6 +172,14 @@
         <h1 class="ks-header__title cs-room-head__title">L'Atelier</h1>
         <p class="cs-room-head__lead">{{ t('couple.atelier.intro', 'Ici, vous posez ce que vous bâtissez ensemble : votre vision, vos valeurs, vos projets et vos rêves. Tout ce qui est ici est visible par vous deux, et seulement par vous deux.') }}</p>
     </header>
+
+    <nav class="wk-nav" aria-label="{{ t('couple.atelier.navigation', 'Accès rapide dans L\'Atelier') }}">
+        <a href="#vision"><i data-lucide="compass" class="ks-ico" aria-hidden="true"></i> Vision</a>
+        <a href="#value"><i data-lucide="gem" class="ks-ico" aria-hidden="true"></i> Valeurs</a>
+        <a href="#project"><i data-lucide="target" class="ks-ico" aria-hidden="true"></i> Projets</a>
+        <a href="#a-vivre"><i data-lucide="plane" class="ks-ico" aria-hidden="true"></i> Rêves</a>
+        <a href="#vecu"><i data-lucide="book-heart" class="ks-ico" aria-hidden="true"></i> Souvenirs</a>
+    </nav>
 
     {# ── Vision ───────────────────────────── #}
     <section class="cs-card cs-card--warm" id="vision">
@@ -159,9 +211,21 @@
                     <button class="cs-icon-btn" type="submit" title="Retirer" aria-label="Retirer {{ v.title }}"><i data-lucide="x" class="ks-ico" aria-hidden="true"></i></button>
                 </form>
             {% else %}
-                <span class="cs-mini">{{ t('couple.valeurs.vide', 'Aucune valeur pour l\'instant.') }}</span>
+                <span class="cs-mini">{{ t('couple.valeurs.vide_v2', 'Choisissez une idée en un clic, ou écrivez vos propres valeurs :') }}</span>
             {% endfor %}
         </div>
+        {% if couple.itemsOfKind('VALUE') is empty and valueIdeas|default([]) is not empty %}
+            <div class="wk-ideas">
+                {% for idea in valueIdeas %}
+                    <form method="post" action="{{ path('app_couple_item_add') }}" style="margin: 0;">
+                        <input type="hidden" name="kind" value="VALUE">
+                        <input type="hidden" name="title" value="{{ idea }}">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button type="submit" class="wk-idea"><i data-lucide="plus" class="ks-ico" aria-hidden="true"></i> {{ idea }}</button>
+                    </form>
+                {% endfor %}
+            </div>
+        {% endif %}
         <form method="post" action="{{ path('app_couple_item_add') }}" style="display: flex; gap: .55rem; flex-wrap: wrap;">
             <input type="hidden" name="kind" value="VALUE"><input type="hidden" name="_csrf_token" value="{{ token }}">
             <input name="title" class="cs-input" required maxlength="255" placeholder="Ex. : Fidélité, Pardon, Générosité" style="flex: 1; min-width: 200px;" aria-label="Valeur">
@@ -181,19 +245,24 @@
                 <div class="cs-item__body">
                     <div style="display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;">
                         <span class="cs-pill">{{ categories[p.category] ?? 'Projet' }}</span>
+                        {% if p.progress >= 100 %}<span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> Accompli</span>{% endif %}
                         <strong style="font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500;">{{ p.title }}</strong>
                     </div>
                     {% if p.details %}<p class="cs-mini" style="margin-top: .3rem; color: var(--fg-light);">{{ p.details }}</p>{% endif %}
                     <div class="cs-bar" aria-hidden="true"><span style="width: {{ p.progress }}%;"></span></div>
                     <p class="cs-mini">{{ p.progress }} %{% if p.deadline %} · {{ t('couple.projets.echeance', 'échéance') }} {{ p.deadline|format_date(pattern: 'd MMMM y', locale: 'fr') }}{% endif %}</p>
                     <details class="cs-fold" style="margin-top: .45rem;">
-                        <summary><i data-lucide="pencil" class="ks-ico" aria-hidden="true"></i> {{ t('couple.projets.avancer', 'Avancement et échéance') }}</summary>
-                        <form method="post" action="{{ path('app_couple_item_update', {id: p.id}) }}" style="display: flex; gap: .55rem; align-items: center; margin-top: .45rem; flex-wrap: wrap;" x-data="{ v: {{ p.progress }} }">
-                            <input type="range" name="progress" min="0" max="100" step="5" x-model="v" style="accent-color: var(--couple); width: 140px;" aria-label="Avancement">
-                            <span class="cs-mini" x-text="v + ' %'"></span>
-                            <input type="date" name="deadline" class="cs-input" style="padding: .35rem .55rem;" value="{{ p.deadline ? p.deadline|date('Y-m-d') }}" aria-label="Échéance">
-                            <input type="hidden" name="_csrf_token" value="{{ token }}">
-                            <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">OK</button>
+                        <summary><i data-lucide="pencil" class="ks-ico" aria-hidden="true"></i> {{ t('couple.projets.modifier', 'Modifier, avancement et échéance') }}</summary>
+                        <form method="post" action="{{ path('app_couple_item_update', {id: p.id}) }}" style="display: grid; gap: .55rem; margin-top: .55rem;" x-data="{ v: {{ p.progress }} }">
+                            <input name="title" class="cs-input" required maxlength="255" value="{{ p.title }}" aria-label="Titre du projet">
+                            <input name="details" class="cs-input" maxlength="1000" value="{{ p.details }}" placeholder="Premier pas, détails (facultatif)" aria-label="Détails du projet">
+                            <div style="display: flex; gap: .55rem; align-items: center; flex-wrap: wrap;">
+                                <input type="range" name="progress" min="0" max="100" step="5" x-model="v" style="accent-color: var(--couple); width: 140px;" aria-label="Avancement">
+                                <span class="cs-mini" x-text="v + ' %'"></span>
+                                <input type="date" name="deadline" class="cs-input" style="padding: .35rem .55rem;" value="{{ p.deadline ? p.deadline|date('Y-m-d') }}" aria-label="Échéance">
+                                <input type="hidden" name="_csrf_token" value="{{ token }}">
+                                <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">OK</button>
+                            </div>
                         </form>
                     </details>
                 </div>

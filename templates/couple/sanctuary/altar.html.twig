@@ -37,6 +37,34 @@
         font-weight: 500;
         color: var(--fg);
     }
+    .al-intent-actions {
+        display: flex;
+        align-items: center;
+        gap: .35rem;
+        flex-wrap: wrap;
+        margin-top: .55rem;
+    }
+    .al-grace {
+        border-left: 3px solid var(--gold);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--gold-soft) 68%, var(--card-bg)), var(--card-bg) 72%);
+        border-radius: 0 var(--r-lg) var(--r-lg) 0;
+        padding: 1rem 1.15rem;
+        margin-bottom: .75rem;
+    }
+    .al-grace__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: .75rem;
+    }
+    .al-grace__memory {
+        margin: .45rem 0 0;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: .98rem;
+        line-height: 1.55;
+        color: var(--fg);
+    }
 </style>
 {% set token = csrf_token('couple') %}
 
@@ -105,10 +133,15 @@
                 {% if meditation and meditation.status != 'FINISHED' and meditation.code == code %}
                     <span class="cs-pill">En cours</span>
                 {% else %}
-                    <form method="post" action="{{ path('app_couple_altar_start') }}"{% if meditation and meditation.status != 'FINISHED' %} onsubmit="return confirm('Ce parcours remplacera celui en cours. Continuer ?')"{% endif %}>
-                        <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                        <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">Commencer</button>
-                    </form>
+                    <div style="display: flex; align-items: center; gap: .5rem; flex-shrink: 0;">
+                        {% if code in completedMeditations|default([]) %}
+                            <span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> Vécu</span>
+                        {% endif %}
+                        <form method="post" action="{{ path('app_couple_altar_start') }}"{% if meditation and meditation.status != 'FINISHED' %} onsubmit="return confirm('Ce parcours remplacera celui en cours. Continuer ?')"{% endif %}>
+                            <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
+                            <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ code in completedMeditations|default([]) ? 'Revivre' : 'Commencer' }}</button>
+                        </form>
+                    </div>
                 {% endif %}
             </div>
         {% endfor %}
@@ -120,11 +153,29 @@
         <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="hand-heart" class="ks-ico" aria-hidden="true"></i> Nos intentions de prière</h2></div>
         <p class="cs-sub">Les sujets que vous confiez à Dieu ensemble. Vous les voyez tous les deux.</p>
         {% for i in intentions %}
-            <div class="cs-item">
+            <div class="cs-item" x-data="{ answering: false }">
                 <div class="cs-item__body">
                     <strong class="al-intent-title">{{ i.title }}</strong>
                     {% if i.details %}<p class="cs-mini" style="margin-top: .25rem; color: var(--fg-light);">{{ i.details }}</p>{% endif %}
-                    <p class="cs-mini" style="margin-top: .25rem;">Ajoutée par {{ i.createdBy ? i.createdBy.displayName : 'l\'un de vous' }} le {{ i.createdAt|format_date(pattern: 'd MMMM', locale: 'fr') }}</p>
+                    <p class="cs-mini" style="margin-top: .25rem;">
+                        Ajoutée par {{ i.createdBy ? i.createdBy.displayName : 'l\'un de vous' }} le {{ i.createdAt|format_date(pattern: 'd MMMM', locale: 'fr') }}
+                        {% if i.livedAt %} · <span style="color: var(--couple); font-weight: 600;">Prié le {{ i.livedAt|format_date(pattern: 'd MMM', locale: 'fr') }}</span>{% endif %}
+                    </p>
+                    <div class="al-intent-actions">
+                        <form method="post" action="{{ path('app_couple_intention_pray', {id: i.id}) }}" style="margin: 0;">
+                            <input type="hidden" name="_csrf_token" value="{{ token }}">
+                            <button class="ks-btn ks-btn--ghost ks-btn--sm" type="submit"><i data-lucide="hand-heart" class="ks-ico" aria-hidden="true"></i> Prié aujourd'hui</button>
+                        </form>
+                        <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" @click="answering = !answering"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Exaucé</button>
+                    </div>
+                    <form method="post" action="{{ path('app_couple_intention_answer', {id: i.id}) }}" x-show="answering" x-cloak style="margin-top: .65rem; display: grid; gap: .5rem;">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <input name="memory" class="cs-input" maxlength="2000" placeholder="Comment Dieu a-t-il répondu ? (mot de reconnaissance, facultatif)" aria-label="Mot de reconnaissance">
+                        <div style="display: flex; gap: .45rem;">
+                            <button class="ks-btn ks-btn--primary ks-btn--sm" type="submit">Inscrire au Mur des grâces</button>
+                            <button type="button" class="ks-btn ks-btn--ghost ks-btn--sm" @click="answering = false">Annuler</button>
+                        </div>
+                    </form>
                 </div>
                 <form method="post" action="{{ path('app_couple_intention_delete', {id: i.id}) }}" onsubmit="return confirm('Retirer cette intention ?')">
                     <input type="hidden" name="_csrf_token" value="{{ token }}">
@@ -132,7 +183,7 @@
                 </form>
             </div>
         {% else %}
-            <p class="cs-mini">Aucune intention pour l'instant.</p>
+            <p class="cs-mini">Aucune intention en cours pour l'instant.</p>
         {% endfor %}
         <form method="post" action="{{ path('app_couple_intention_add') }}" style="display: grid; gap: .6rem; margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border));">
             <input type="hidden" name="_csrf_token" value="{{ token }}">
@@ -140,6 +191,30 @@
             <input name="details" class="cs-input" maxlength="1000" placeholder="Précisions (facultatif)" aria-label="Précisions">
             <div><button class="ks-btn ks-btn--primary ks-btn--sm" type="submit">Ajouter l'intention</button></div>
         </form>
+    </section>
+
+    {# ── Mur des grâces (prières exaucées) ── #}
+    <section class="cs-card cs-card--warm" id="mur-des-graces">
+        <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> Notre Mur des grâces</h2></div>
+        <p class="cs-sub">Les prières exaucées que vous gardez en mémoire pour rendre grâce ensemble dans les jours plus difficiles.</p>
+        {% for g in answeredIntentions|default([]) %}
+            <article class="al-grace">
+                <div class="al-grace__top">
+                    <div>
+                        <strong class="al-intent-title">{{ g.title }}</strong>
+                        {% if g.livedAt %}<p class="cs-mini" style="margin-top: .15rem;">Exaucée · {{ g.livedAt|format_date(pattern: 'd MMMM y', locale: 'fr') }}</p>{% endif %}
+                    </div>
+                    <form method="post" action="{{ path('app_couple_intention_answer', {id: g.id}) }}">
+                        <input type="hidden" name="action" value="reopen">
+                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                        <button type="submit" class="cs-link">Remettre en prière</button>
+                    </form>
+                </div>
+                {% if g.memory %}<p class="al-grace__memory">« {{ g.memory }} »</p>{% endif %}
+            </article>
+        {% else %}
+            <p class="cs-mini">Quand Dieu répond à une de vos intentions ci-dessus, cliquez sur « Exaucé » : elle s'inscrira ici.</p>
+        {% endfor %}
     </section>
 </div>
 {% endblock %}

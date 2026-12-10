@@ -50,6 +50,49 @@
         margin-bottom: 1rem;
         flex: 1;
     }
+    .jd-notes {
+        list-style: none;
+        margin: .65rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: .6rem;
+    }
+    .jd-note {
+        border-left: 2px solid var(--gold);
+        padding: .45rem .85rem;
+        background: color-mix(in srgb, var(--gold-soft) 45%, var(--card-bg));
+        border-radius: 0 var(--r-md) var(--r-md) 0;
+    }
+    .jd-note__meta {
+        font-size: .74rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin: 0 0 .15rem;
+    }
+    .jd-note__text {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: .96rem;
+        color: var(--fg);
+    }
+    .jd-herbier-item {
+        border: 1px solid color-mix(in srgb, var(--couple) 14%, var(--border));
+        border-radius: var(--r-lg);
+        padding: .9rem 1.05rem;
+        background: color-mix(in srgb, var(--card-bg) 88%, transparent);
+        margin-bottom: .65rem;
+    }
+    .jd-herbier-item summary {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: .75rem;
+        flex-wrap: wrap;
+        list-style: none;
+    }
+    .jd-herbier-item summary::-webkit-details-marker { display: none; }
 </style>
 {% set token = csrf_token('couple') %}
 {% set active = challenge and challenge.status == 'ACTIVE' %}
@@ -97,6 +140,19 @@
         {% else %}
             <p class="cs-sub" style="margin-bottom: 0;">{{ t('couple.defis.aucun', 'Aucun défi en cours. Choisissez-en un ci-dessous : nous préviendrons {prenom}.', 'text', {prenom: partner ? partner.displayName : 'votre conjoint'}) }}</p>
         {% endif %}
+        {% if active and challengeNotes|default([]) is not empty %}
+            <details class="cs-fold" style="margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));">
+                <summary><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> Nos mots de ce défi ({{ challengeNotes|length }})</summary>
+                <ul class="jd-notes">
+                    {% for n in challengeNotes %}
+                        <li class="jd-note">
+                            <p class="jd-note__meta">Jour {{ n.day }} · {{ n.who }}</p>
+                            <p class="jd-note__text">« {{ n.text }} »</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </details>
+        {% endif %}
     </section>
 
     {% include 'couple/sanctuary/_retreat.html.twig' with {retour: 'defis'} %}
@@ -106,8 +162,12 @@
         <div class="jd-grid">
             {% for code, c in catalog %}
                 {% set isCurrent = active and challenge.code == code %}
+                {% set wasDone = code in completedCodes|default([]) %}
                 <article class="jd-tile{{ isCurrent ? ' jd-tile--active' : '' }}">
-                    <p class="cs-kicker" style="margin-bottom: .15rem;">{{ themes[c.theme][0] ?? '' }} · {{ c.durationDays }} jours</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: .4rem; flex-wrap: wrap;">
+                        <p class="cs-kicker" style="margin-bottom: .15rem;">{{ themes[c.theme][0] ?? '' }} · {{ c.durationDays }} jours</p>
+                        {% if wasDone and not isCurrent %}<span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> Déjà vécu</span>{% endif %}
+                    </div>
                     <strong class="jd-tile__title">{{ c.title }}</strong>
                     <p class="jd-tile__sub">{{ c.subtitle }}</p>
                     {% if isCurrent %}
@@ -115,12 +175,39 @@
                     {% else %}
                         <form method="post" action="{{ path('app_couple_challenge_start') }}"{% if active %} onsubmit="return confirm('Ce défi remplacera celui en cours. Continuer ?')"{% endif %}>
                             <input type="hidden" name="code" value="{{ code }}"><input type="hidden" name="_csrf_token" value="{{ token }}">
-                            <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">Commencer ce défi</button>
+                            <button class="ks-btn ks-btn--secondary ks-btn--sm" type="submit">{{ wasDone ? 'Revivre ce défi' : 'Commencer ce défi' }}</button>
                         </form>
                     {% endif %}
                 </article>
             {% endfor %}
         </div>
     </section>
+
+    {% if completedChallenges|default([]) is not empty %}
+        <section class="cs-card cs-card--warm" id="herbier">
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="book-heart" class="ks-ico" aria-hidden="true"></i> L'Herbier de nos défis vécus</h2></div>
+            <p class="cs-sub">Les défis que vous avez traversés jusqu'au bout et les mots que vous vous êtes confiés.</p>
+            {% for item in completedChallenges %}
+                <details class="jd-herbier-item">
+                    <summary>
+                        <span><strong style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500;">{{ item.title }}</strong>{% if item.challenge.completedAt %} <span class="cs-mini">· terminé le {{ item.challenge.completedAt|format_date(pattern: 'd MMMM y', locale: 'fr') }}</span>{% endif %}</span>
+                        {% if item.notes is not empty %}<span class="cs-mini" style="color: var(--couple); font-weight: 600;">{{ item.notes|length }} mot{{ item.notes|length > 1 ? 's' }}</span>{% endif %}
+                    </summary>
+                    {% if item.notes is not empty %}
+                        <ul class="jd-notes">
+                            {% for n in item.notes %}
+                                <li class="jd-note">
+                                    <p class="jd-note__meta">Jour {{ n.day }} · {{ n.who }}</p>
+                                    <p class="jd-note__text">« {{ n.text }} »</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="cs-mini" style="margin-top: .5rem;">Défi vécu ensemble sur {{ item.challenge.totalDays }} jours.</p>
+                    {% endif %}
+                </details>
+            {% endfor %}
+        </section>
+    {% endif %}
 </div>
 {% endblock %}

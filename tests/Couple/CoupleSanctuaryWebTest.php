@@ -242,4 +242,52 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $this->assertSelectorTextContains('#entre-nous', $a->getDisplayName().' a envoyé un signal');
         $this->assertSelectorTextContains('#entre-nous', 'Je pense à toi');
     }
+
+    /** L'Autel (10/12/2026) : prier pour une intention, la passer au Mur des grâces, la remettre en prière. */
+    public function testAltarPrayerWallOfGraces(): void
+    {
+        [$couple, $a] = $this->activeCouple();
+        $this->client->loginUser($a);
+
+        $this->post('/couple/autel', '/couple/autel/intentions', ['title' => 'Paix pour notre famille', 'details' => 'Cette semaine']);
+        $this->em()->clear();
+        $intention = $this->em()->find(\App\Couple\Entity\Couple::class, $couple->getId())->itemsOfKind('INTENTION')[0];
+
+        $this->post('/couple/autel', '/couple/autel/intentions/'.$intention->getId().'/prier');
+        $this->em()->clear();
+        $this->assertNotNull($this->em()->find(CoupleItem::class, $intention->getId())->getLivedAt());
+
+        $this->post('/couple/autel', '/couple/autel/intentions/'.$intention->getId().'/exaucee', ['memory' => 'Une réconciliation inespérée !']);
+        $this->client->request('GET', '/couple/autel');
+        $this->assertSelectorTextContains('#mur-des-graces', 'Paix pour notre famille');
+        $this->assertSelectorTextContains('#mur-des-graces', 'Une réconciliation inespérée !');
+
+        $this->post('/couple/autel', '/couple/autel/intentions/'.$intention->getId().'/exaucee', ['action' => 'reopen']);
+        $this->client->request('GET', '/couple/autel');
+        $this->assertSelectorTextContains('#intentions', 'Paix pour notre famille');
+    }
+
+    /** Jardin des défis & Atelier (10/12/2026) : carnet des mots du défi, pastilles valeurs, projet accompli. */
+    public function testChallengeNotesAndWorkshopPolish(): void
+    {
+        [$couple, $a] = $this->activeCouple();
+        $this->client->loginUser($a);
+
+        $code = array_key_first(CoupleSanctuaryCatalog::CHALLENGES);
+        $this->post('/couple/defis', '/couple/defis/commencer', ['code' => $code]);
+        $this->post('/couple/defis', '/couple/defis/valider', ['note' => 'Quel bonheur de te retrouver']);
+        $this->client->request('GET', '/couple/defis');
+        $this->assertSelectorTextContains('main', 'Nos mots de ce défi');
+        $this->assertSelectorTextContains('main', 'Quel bonheur de te retrouver');
+
+        // Atelier : pastilles valeurs visibles + projet à 100 % marqué Accompli
+        $this->client->request('GET', '/couple/atelier');
+        $this->assertSelectorTextContains('#value', 'Fidélité');
+        $this->post('/couple/atelier', '/couple/elements', ['kind' => 'PROJECT', 'title' => 'Rénover le salon', 'category' => 'DO']);
+        $this->em()->clear();
+        $proj = $this->em()->find(\App\Couple\Entity\Couple::class, $couple->getId())->itemsOfKind('PROJECT')[0];
+        $this->post('/couple/atelier', '/couple/elements/'.$proj->getId(), ['title' => 'Rénover le salon', 'progress' => '100']);
+        $this->client->request('GET', '/couple/atelier');
+        $this->assertSelectorTextContains('#reves', 'Accompli');
+    }
 }
