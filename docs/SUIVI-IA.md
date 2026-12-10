@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Accueil : « Repartir en paix » après une absence — pas encore déployé
+## 10/12/2026 — Accueil : « Repartir en paix » après une absence — déployé
 
 Première des idées d'Antigravity retenues par le fondateur (ordre décidé : retour après absence, puis bilan avant
 la fin de l'essai, puis rendez-vous quotidien).
