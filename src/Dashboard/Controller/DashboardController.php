@@ -43,7 +43,7 @@ class DashboardController extends AbstractController
     }
 
     #[Route('/dashboard', name: 'app_dashboard', methods: ['GET'])]
-    public function index(EntityManagerInterface $entityManager, DashboardData $dashboard, \App\Defis\Service\ChallengeService $challenges, \App\Dashboard\Service\NextStep $nextStep, \App\Bible\Service\VerseOfDay $verseOfDay, \App\Bible\Service\ReadingPlans $readingPlans, \Symfony\Component\HttpFoundation\Request $request, \App\Media\Service\ReferralService $referrals): Response
+    public function index(EntityManagerInterface $entityManager, DashboardData $dashboard, \App\Defis\Service\ChallengeService $challenges, \App\Dashboard\Service\NextStep $nextStep, \App\Bible\Service\VerseOfDay $verseOfDay, \App\Bible\Service\ReadingPlans $readingPlans, \Symfony\Component\HttpFoundation\Request $request, \App\Media\Service\ReferralService $referrals, \App\Planner\Service\OverdueTasks $overdueTasks): Response
     {
         /** @var User $user */
         $user = $this->getUser();
@@ -66,6 +66,8 @@ class DashboardController extends AbstractController
 
         return $this->render('dashboard/index.html.twig', [
             'backAfterDays' => $backAfterDays,
+            // Et ses tâches de l'Agenda restées en retard, à remettre à aujourd'hui d'un clic (10/12/2026)
+            'overdueTasks' => $backAfterDays ? $overdueTasks->count($user, new \DateTimeImmutable('today')) : 0,
             'nextStep' => $nextStep->forUser($user),
             'journey' => $journey,
             'journeyWeek' => $journey && !$journey->isFinished() ? \App\Methode\Service\Journey::PLAN[$journey->currentWeek()] + ['n' => $journey->currentWeek()] : null,

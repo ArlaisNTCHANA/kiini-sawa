@@ -27,6 +27,29 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Audit d'Antigravity : tri, tâches en retard au retour, garde-fou |raw — pas encore déployé
+
+Audit d'Antigravity relu (10/12, 11 h 55) ; le fondateur m'a laissé juger. Constats vérifiés :
+- « Pas de protection CSRF/Origin sur les /api/* en session » : **faux**. `Shared/Security/SameOriginRequestSubscriber`
+  couvre toutes les requêtes POST/PUT/PATCH/DELETE ; vérifié en ligne (POST d'une autre origine sur
+  `/api/journal/entries/create` → 403). Rien à faire.
+- « 2 connexions MySQL par requête » (`PdoSessionHandler` avec `DATABASE_URL`) : vrai, mais la cause des pannes de
+  ce matin (rafales d'aperçus ISBN) est corrigée depuis b3e9a3a ; plus aucune erreur 2002 après 10 h 09. Partager la
+  connexion Doctrine touche au verrouillage des sessions de tout le site : **à faire seulement si les pannes reviennent**.
+- CSP `unsafe-inline` / `unsafe-eval` : vrai, dette connue (Alpine, scripts en ligne) ; gros chantier, plus tard.
+- Raccourci permanent vers `/rapide` depuis l'accueil : écarté (l'accueil est déjà « Aujourd'hui » ; deux pages
+  « aujourd'hui » côte à côte troubleraient). Parcours de l'Académie en organisation : décision produit, non lancé.
+
+Fait :
+- **Garde-fou `|raw`** : `tests/Shared/Security/RawOutputGuardTest.php` liste les 10 gabarits (19 usages) relus et
+  justifiés ; tout nouvel usage fait échouer le test tant qu'il n'est pas vérifié.
+- **« Repartir en paix » + tâches en retard** : si l'Agenda garde des tâches non faites datées d'avant aujourd'hui, le
+  mot de bienvenue propose « Les remettre à aujourd'hui » (`#taches-en-retard`). Rien n'est supprimé ; même heure pour
+  les tâches horaires. `Planner/Service/OverdueTasks`, `OverdueTasksController` (`POST /planner/retard/aujourdhui`, jeton
+  `agenda_retard`), redirection vers l'Agenda. Textes `accueil.retour.taches*`. Tests `WelcomeBackTest` (+2).
+- **Piège** : `tests/Dashboard/NextStepTest` et `DashboardTest` lancés seuls peuvent échouer selon l'état de la base de
+  test (un parcours de l'Académie publié par un autre test change le « premier pas ») ; ils passent dans la suite complète.
+
 ## 10/12/2026 — Application mobile : propositions entre conjoints — déployé (API ; appli dans la prochaine version d'essai)
 
 Suite du chantier ci-dessous : l'application mobile suit les mêmes règles.
