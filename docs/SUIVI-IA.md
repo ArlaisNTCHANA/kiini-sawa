@@ -27,6 +27,34 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple et organisation : pas de compte gratuit rattaché, 15 jours de grâce ; trois corrections du Sanctuaire — pas encore déployé
+
+Décision du fondateur : un abonné gratuit ne peut être rattaché ni à un couple, ni à une organisation ; quand
+l'organisation (ou le PRO d'un conjoint) expire, ce qui est dedans n'est plus accessible, après une période de grâce.
+
+- **Couple** : `CoupleService::create()` et `join()` refusent un compte qui n'est pas PRO (avis `#couple-pro` à la
+  place des formulaires). Le Duo peut se régler pendant que l'invitation attend : l'année PRO va à la personne invitée
+  si elle a un compte (`CoupleRepository::duoPartnerOf`, utilisé par la déclaration, la validation et le
+  remboursement). Grâce de 15 jours quand l'un n'est plus PRO (`Entitlements::GRACE_DAYS`, `graceUntil()`,
+  `isProOrGrace()`, `CoupleService::canUse()` / `closesOn()`, avis `#couple-grace`).
+- **Organisation** : rejoindre et inviter par e-mail demandent des places valides. Places échues : 15 jours de grâce
+  (`Organisation::openUntil()` / `isOpen()` / `isInGrace()`, avis `#org-grace` dans le cadre ; les membres restent
+  PRO jusque-là, `Entitlements::organisationProUntil`). Ensuite fermée : page `organisation/closed.html.twig` pour les
+  membres, le propriétaire est mené aux places (`OrganisationController::closed()`). « Ma place » reste ouverte.
+- **Déjà rattachés sans PRO** : personne n'est détaché ; leur espace reste fermé jusqu'à ce qu'ils soient PRO (ou
+  jusqu'au renouvellement des places).
+- **Corrections du travail d'Antigravity (Sanctuaire du Couple)**, migration `Version20261210064053` :
+  - Mur des grâces : date d'exaucement dans `CoupleItem.answeredAt` (avant : la date du dernier « Prié aujourd'hui »).
+    Les intentions déjà exaucées reprennent cette ancienne date.
+  - Revue du mois : `_updatedBy` (nom figé) et `nextDate` sortent des réponses vers `CoupleReview.updatedBy` (compte)
+    et `CoupleReview.nextDate` ; la migration déplace les dates et retire les deux clés (l'ancien « par … » disparaît
+    pour les revues déjà faites).
+  - API mobile : `GET /couple/intentions` sépare `intentions` (en prière) et `answered` (exaucées) ; la revue renvoie
+    `updatedBy` et `nextDate` à part, et accepte `nextDate`. **L'application mobile n'affiche pas encore le Mur des
+    grâces** (dépôt `kiini-mobile`, à faire).
+- Tests : `CoupleTest` (compte gratuit, Duo qui ouvre l'invitation, grâce), `OrganisationTest` (grâce, fermeture,
+  pas de membre sans places), assertions ajoutées dans `CoupleSanctuaryWebTest` et `MobileCoupleSanctuaryTest`.
+
 ## 10/12/2026 — Mes livres, lot A : scanner les codes-barres et ajouter plusieurs livres — déployé
 
 - **Page « Ajouter un livre »**, section « Plusieurs livres d'un coup » (`livres/add.html.twig`) : bouton « Scanner
@@ -292,7 +320,7 @@ Le fondateur trouvait le bandeau doré sous le menu (ordinateur) trop intrusif ;
   actif et si la personne l'a choisi (dit dans le message de confirmation).
 - Tests : `tests/Livres/ReadingTrackTest.php` (2 nouveaux).
 
-## 10/12/2026 — Sanctuaire du Couple : L'Autel, Le Jardin, L'Atelier, L'Accueil (4 illustrations) et Rapport croisé — en local, pas encore déployé
+## 10/12/2026 — Sanctuaire du Couple : L'Autel, Le Jardin, L'Atelier, L'Accueil (4 illustrations) et Rapport croisé — déployé
 
 - **L'Autel** (`CoupleSanctuaryController`, `CoupleSanctuaryService`, `templates/couple/sanctuary/altar.html.twig`) : bouton « Prié aujourd'hui » (`app_couple_intention_pray`), bouton « Exaucé » + **Notre Mur des grâces** (`app_couple_intention_answer` avec mot de reconnaissance et possibilité de remettre en prière), badge « Vécu » sur les parcours de méditation déjà terminés. Zéro migration SQL.
 - **Le Jardin des défis** (`templates/couple/sanctuary/challenges.html.twig`) : tiroir « Nos mots de ce défi » pour relire les mots échangés jour après jour, **L'Herbier de nos défis vécus**, badge « Déjà vécu » sur les tuiles du catalogue.

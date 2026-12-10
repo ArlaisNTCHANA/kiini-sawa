@@ -97,6 +97,31 @@ class Organisation
         return $this->seats > 0 && null !== $this->seatsValidUntil && $this->seatsValidUntil >= new \DateTimeImmutable('today');
     }
 
+    /** Places arrivées à échéance : l'organisation reste ouverte GRACE_DAYS jours de plus (décision du 10/12/2026). */
+    public const GRACE_DAYS = 15;
+
+    /** Dernier jour d'ouverture : fin des places plus la période de grâce ; null si aucune place n'a jamais été active. */
+    public function openUntil(): ?\DateTimeImmutable
+    {
+        if ($this->seats <= 0 || null === $this->seatsValidUntil) {
+            return null;
+        }
+
+        return \DateTimeImmutable::createFromInterface($this->seatsValidUntil)->modify('+'.self::GRACE_DAYS.' days');
+    }
+
+    /** Ouverte : places valides, ou échues depuis moins de GRACE_DAYS jours. */
+    public function isOpen(): bool
+    {
+        return null !== ($end = $this->openUntil()) && $end >= new \DateTimeImmutable('today');
+    }
+
+    /** En période de grâce : places échues, organisation encore ouverte. */
+    public function isInGrace(): bool
+    {
+        return !$this->isLicenseValid() && $this->isOpen();
+    }
+
     public function getUsedSeats(): int
     {
         return \count($this->getActiveMemberships());

@@ -38,4 +38,15 @@
     leave_label: t('organisation.cadre.quitter', 'Quitter l\'espace'),
     leave_short: t('organisation.cadre.quitter_court', 'Quitter'),
 } only %}
+{% if org.inGrace %}
+    <div class="ks-alert ks-alert--warning" id="org-grace" role="status" style="max-width: 1100px; margin: 1rem auto 0;">
+        <i data-lucide="hourglass" class="ks-ico" aria-hidden="true"></i>
+        <span>{{ t('organisation.grace.texte', 'Les places de {nom} ont pris fin le {fin}. L\'organisation reste ouverte jusqu\'au {date}, puis son contenu ne sera plus accessible (rien n\'est effacé) tant que les places ne sont pas renouvelées.', 'text', {nom: org.name, fin: org.seatsValidUntil|format_date(pattern: 'd MMMM y', locale: 'fr'), date: org.openUntil|format_date(pattern: 'd MMMM y', locale: 'fr')}) }}{% if me.owner %} <a href="{{ path('app_organisation_seats', {id: org.id}) }}" style="font-weight: 700;">{{ t('organisation.grace.renouveler', 'Renouveler les places') }}</a>{% endif %}</span>
+    </div>
+{% elseif not org.open and me.owner %}
+    <div class="ks-alert ks-alert--warning" id="org-ferme" role="status" style="max-width: 1100px; margin: 1rem auto 0;">
+        <i data-lucide="lock" class="ks-ico" aria-hidden="true"></i>
+        <span>{{ t('organisation.ferme.proprietaire', 'Les places de {nom} ne sont pas actives : l\'organisation est fermée à ses membres (rien n\'est effacé). Choisissez un pack pour l\'ouvrir.', 'text', {nom: org.name}) }}</span>
+    </div>
+{% endif %}
 {% endblock %}

@@ -14,7 +14,10 @@
     } only %}
 
     <div class="og-stack">
-        {% if org.licenseValid and not org.hasFreeSeat %}
+        {% if not org.licenseValid %}
+            <div class="ks-alert ks-alert--warning" id="org-invite-sans-places"><i data-lucide="lock" class="ks-ico" aria-hidden="true"></i>
+                <span>{{ t('organisation.inviter.sans_places', 'Les places ne sont pas actives : personne ne peut rejoindre l\'organisation tant qu\'elles ne sont pas activées.') }}</span></div>
+        {% elseif org.licenseValid and not org.hasFreeSeat %}
             <div class="ks-alert ks-alert--warning"><i data-lucide="users" class="ks-ico" aria-hidden="true"></i>
                 <span>{{ t('organisation.inviter.complet', 'Toutes les places sont prises : une nouvelle personne ne pourra pas rejoindre tant qu\'une place n\'est pas libérée ou ajoutée.') }}</span></div>
         {% endif %}

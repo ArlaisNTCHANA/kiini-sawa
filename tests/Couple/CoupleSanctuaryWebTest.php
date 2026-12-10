@@ -29,12 +29,24 @@ class CoupleSanctuaryWebTest extends WebTestCase
     private function activeCouple(bool $pro = true): array
     {
         $couples = static::getContainer()->get(CoupleService::class);
-        $a = $this->createUser(pro: $pro);
-        $b = $this->createUser(pro: $pro);
+        $a = $this->createUser(pro: true);
+        $b = $this->createUser(pro: true);
         $couple = $couples->create($a, null);
         $couples->join($b, $couple, true);
+        if (!$pro) {
+            $this->endPro($a);
+            $this->endPro($b);
+        }
 
         return [$couple, $a, $b];
+    }
+
+    /** Fait finir PRO il y a $daysAgo jours (au-delà de 15 jours, la grâce est passée). */
+    private function endPro(\App\Compte\Entity\User $user, int $daysAgo = 30): void
+    {
+        $user->getSubscription()->setStatus(\App\Abonnement\Enum\SubscriptionStatus::EXPIRED)
+            ->setCurrentPeriodEnd(new \DateTime('-'.$daysAgo.' days'));
+        $this->em()->flush();
     }
 
     /** Envoie un formulaire du Sanctuaire avec un vrai jeton CSRF (lu sur la page). */
@@ -257,12 +269,21 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $this->em()->clear();
         $this->assertNotNull($this->em()->find(CoupleItem::class, $intention->getId())->getLivedAt());
 
+        // La date d'exaucement est à part de celle de la dernière prière (10/12/2026)
+        $this->em()->find(CoupleItem::class, $intention->getId())->setLivedAt(new \DateTimeImmutable('2026-01-05'));
+        $this->em()->flush();
         $this->post('/couple/autel', '/couple/autel/intentions/'.$intention->getId().'/exaucee', ['memory' => 'Une réconciliation inespérée !']);
+        $this->em()->clear();
+        $answered = $this->em()->find(CoupleItem::class, $intention->getId());
+        $this->assertSame((new \DateTimeImmutable('today'))->format('Y-m-d'), $answered->getAnsweredAt()?->format('Y-m-d'));
+        $this->assertSame('2026-01-05', $answered->getLivedAt()->format('Y-m-d'));
         $this->client->request('GET', '/couple/autel');
         $this->assertSelectorTextContains('#mur-des-graces', 'Paix pour notre famille');
         $this->assertSelectorTextContains('#mur-des-graces', 'Une réconciliation inespérée !');
 
         $this->post('/couple/autel', '/couple/autel/intentions/'.$intention->getId().'/exaucee', ['action' => 'reopen']);
+        $this->em()->clear();
+        $this->assertNull($this->em()->find(CoupleItem::class, $intention->getId())->getAnsweredAt());
         $this->client->request('GET', '/couple/autel');
         $this->assertSelectorTextContains('#intentions', 'Paix pour notre famille');
     }

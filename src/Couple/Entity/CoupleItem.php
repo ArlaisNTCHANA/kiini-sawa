@@ -77,6 +77,10 @@ class CoupleItem
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $livedAt = null;
 
+    /** Intention exaucée : jour où le couple l'a notée exaucée (Mur des grâces, 10/12/2026). */
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $answeredAt = null;
+
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?User $createdBy;
@@ -119,6 +123,8 @@ class CoupleItem
     public function setMemory(?string $memory): static { $this->memory = $memory; return $this; }
     public function getLivedAt(): ?\DateTimeImmutable { return $this->livedAt; }
     public function setLivedAt(?\DateTimeImmutable $livedAt): static { $this->livedAt = $livedAt; return $this; }
+    public function getAnsweredAt(): ?\DateTimeImmutable { return $this->answeredAt; }
+    public function setAnsweredAt(?\DateTimeImmutable $answeredAt): static { $this->answeredAt = $answeredAt; return $this; }
     public function isDream(): bool { return \in_array($this->kind, self::DREAM_KINDS, true); }
     public function isLived(): bool { return $this->isDream() && 'LIVED' === $this->category; }
 }

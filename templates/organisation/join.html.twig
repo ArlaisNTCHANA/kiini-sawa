@@ -10,6 +10,8 @@
         {% if alreadyMember %}
             <p style="color: var(--fg-light);">Vous faites déjà partie de cette organisation.</p>
             <a href="{{ path('app_organisation_index', {org: org.id}) }}" style="display: inline-block; margin-top: 1rem; color: var(--primary); font-weight: 700;">Ouvrir l'espace →</a>
+        {% elseif not org.licenseValid %}
+            <p style="color: var(--fg-light);" id="org-sans-places">{{ t('organisation.rejoindre.sans_places', '{nom} n\'a pas de places actives pour le moment. Prévenez un responsable : vous pourrez rejoindre dès qu\'elles seront activées.', 'text', {nom: org.name}) }}</p>
         {% else %}
             <p style="color: var(--fg-light); margin-bottom: 1.25rem;">{{ org.typeLabel }}. {% if org.licenseValid %}En rejoignant, vous bénéficiez de <strong>KIINI SAWA PRO</strong> offert par l'organisation.{% endif %} Vos responsables verront votre engagement (fondations posées, revues faites, régularité), jamais votre journal.</p>
             <form method="post">

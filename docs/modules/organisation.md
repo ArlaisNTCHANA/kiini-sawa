@@ -17,7 +17,12 @@ chaque membre devient PRO, les responsables suivent l'engagement, les accompagna
 
 1. Un responsable crée l'espace (gratuit) ou l'administrateur le crée pour un pilote, avec des places offertes.
 2. Il partage le lien d'invitation (copie, WhatsApp, emails groupés). Un visiteur sans compte est accueilli, s'inscrit, et revient automatiquement sur l'invitation.
-3. Le membre rejoint en choisissant de partager ou non ses plans. Avec une licence valide, il est PRO.
+3. Le membre rejoint en choisissant de partager ou non ses plans. Il faut des places valides pour rejoindre (règle
+   du 10/12/2026 : pas de membre gratuit) ; la place le rend PRO. Sans places valides, pas d'invitation par e-mail.
+   - **Fin des places** : 15 jours de grâce (`Organisation::GRACE_DAYS`, `openUntil()`, `isOpen()`, `isInGrace()`),
+     avec un avis `#org-grace` ; les membres restent PRO jusque-là. Ensuite l'organisation est fermée : les membres
+     voient `organisation/closed.html.twig`, le propriétaire est mené aux places ; « Ma place » reste ouverte pour
+     partir. Rien n'est effacé, tout revient au renouvellement.
 4. Le responsable principal commande un pack et déclare son paiement ; l'administrateur valide dans `/admin/paiements` ; un reçu est émis (numérotation commune aux abonnements).
 
 ## L'espace organisation (09/12/2026)

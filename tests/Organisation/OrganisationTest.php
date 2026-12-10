@@ -60,9 +60,12 @@ class OrganisationTest extends WebTestCase
         $crawler = $this->client->request('GET', '/organisation');
         $this->assertSelectorTextContains('main', 'Packs de places');
         $this->client->submit($crawler->selectButton('Créer l\'organisation')->form(), ['name' => 'Église de Bonapriso', 'type' => 'EGLISE']);
+        // Sans places actives, l'organisation est fermée : le propriétaire est mené au choix des places (10/12/2026)
         $this->client->followRedirect();
-        $this->assertSelectorTextContains('h1', 'Église de Bonapriso');
-        $this->assertSelectorTextContains('main', 'Inviter des membres');
+        $this->assertResponseRedirects();
+        $this->client->followRedirect();
+        $this->assertStringEndsWith('/places', $this->client->getRequest()->getPathInfo());
+        $this->assertSelectorExists('#org-ferme');
     }
 
     public function testInvitationLinkJoinWithConsentAndPro(): void
@@ -83,11 +86,35 @@ class OrganisationTest extends WebTestCase
         $this->assertTrue($m->isSharePlans());
         $this->assertTrue(static::getContainer()->get(Entitlements::class)->isPro($this->findUser($member->getEmail())), 'Une place rend PRO');
 
-        // Licence expirée : retour en gratuit
+        // Places échues : 15 jours de grâce (toujours PRO, avis affiché), puis retour en gratuit et organisation fermée
         $org = $this->em()->find(Organisation::class, $org->getId());
         $org->setSeatsValidUntil(new \DateTimeImmutable('-1 day'));
         $this->em()->flush();
+        $this->assertTrue(static::getContainer()->get(Entitlements::class)->isPro($this->findUser($member->getEmail())), 'Période de grâce');
+        $this->client->request('GET', '/organisation?org='.$org->getId());
+        $this->assertSelectorExists('#org-grace');
+
+        $org = $this->em()->find(Organisation::class, $org->getId());
+        $org->setSeatsValidUntil(new \DateTimeImmutable('-16 days'));
+        $this->em()->flush();
         $this->assertFalse(static::getContainer()->get(Entitlements::class)->isPro($this->findUser($member->getEmail())));
+        $this->client->request('GET', '/organisation?org='.$org->getId());
+        $this->assertSelectorExists('#org-fermee');
+        $this->client->request('GET', '/organisation/'.$org->getId().'/moi');
+        $this->assertResponseIsSuccessful('« Ma place » reste ouverte pour pouvoir partir');
+    }
+
+    /** Règle du 10/12/2026 : sans places valides, personne ne rejoint l'organisation. */
+    public function testNobodyJoinsWithoutValidSeats(): void
+    {
+        $owner = $this->createUser();
+        $org = $this->orgs()->create($owner, 'Église Sans Places '.uniqid(), 'EGLISE');
+        $member = $this->createUser();
+        $this->client->loginUser($member);
+        $this->client->request('GET', '/rejoindre/'.$org->getInviteCode());
+        $this->assertSelectorExists('#org-sans-places');
+        $this->expectException(\DomainException::class);
+        $this->orgs()->join($member, $org, false);
     }
 
     public function testFullOrganisationRefusesNewMembers(): void

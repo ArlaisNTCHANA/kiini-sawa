@@ -34,17 +34,29 @@ class CoupleTest extends WebTestCase
 
     private function activeCouple(bool $pro = true): array
     {
-        $a = $this->createUser(pro: $pro);
-        $b = $this->createUser(pro: $pro);
+        $a = $this->createUser(pro: true);
+        $b = $this->createUser(pro: true);
         $couple = $this->couples()->create($a, null);
         $this->couples()->join($b, $couple, true);
+        if (!$pro) {
+            $this->endPro($a);
+            $this->endPro($b);
+        }
 
         return [$couple, $a, $b];
     }
 
+    /** Fait finir PRO il y a $daysAgo jours (au-delà de 15 jours, la grâce est passée). */
+    private function endPro(\App\Compte\Entity\User $user, int $daysAgo = 30): void
+    {
+        $user->getSubscription()->setStatus(\App\Abonnement\Enum\SubscriptionStatus::EXPIRED)
+            ->setCurrentPeriodEnd(new \DateTime('-'.$daysAgo.' days'));
+        $this->em()->flush();
+    }
+
     public function testInvitationFlowWithAnonymousSpouse(): void
     {
-        $a = $this->createUser();
+        $a = $this->createUser(pro: true);
         $this->client->loginUser($a);
         $crawler = $this->client->request('GET', '/couple');
         $this->client->submit($crawler->selectButton('Créer notre espace couple')->form(), ['email' => 'conjoint-'.uniqid().'@exemple.org']);
@@ -56,7 +68,7 @@ class CoupleTest extends WebTestCase
         $this->client->getCookieJar()->clear();
         $this->client->request('GET', '/couple/rejoindre/'.$couple->getInviteCode());
         $this->assertSelectorTextContains('h1', 'vous invite');
-        $b = $this->createUser();
+        $b = $this->createUser(pro: true);
         $this->client->loginUser($b);
         $crawler = $this->client->request('GET', '/couple/rejoindre/'.$couple->getInviteCode());
         $form = $crawler->selectButton('Rejoindre notre espace couple')->form();
@@ -73,8 +85,8 @@ class CoupleTest extends WebTestCase
     /** Le conjoint qui a déjà un compte voit l'invitation sur sa page Couple et dans ses notifications (08/12/2026). */
     public function testInviteeWithAccountSeesTheInvitationInTheirSpace(): void
     {
-        $a = $this->createUser();
-        $b = $this->createUser();
+        $a = $this->createUser(pro: true);
+        $b = $this->createUser(pro: true);
         $this->couples()->create($a, strtoupper($b->getEmail()));
 
         $notification = static::getContainer()->get('doctrine')->getManager()->getRepository(\App\Notification\Entity\Notification::class)
@@ -89,8 +101,8 @@ class CoupleTest extends WebTestCase
         $this->assertTrue($this->couples()->coupleOf($b)->isActive(), 'Rejoint depuis sa propre page');
 
         // Une autre personne invitée peut quand même créer son propre espace
-        $c = $this->createUser();
-        $d = $this->createUser();
+        $c = $this->createUser(pro: true);
+        $d = $this->createUser(pro: true);
         $this->couples()->create($c, $d->getEmail());
         $this->client->loginUser($d);
         $this->client->request('GET', '/couple?creer=1');
@@ -320,8 +332,67 @@ class CoupleTest extends WebTestCase
         $this->assertCount(1, $intentions, 'Le sujet de prière est déposé une seule fois sur l\'Autel');
         $this->assertSame('Paix et clarté pour notre projet', $intentions[0]->getTitle());
 
+        // Auteur et prochain rendez-vous rangés à part : les réponses ne gardent que les 5 questions (10/12/2026)
+        $review = $this->em()->getRepository(\App\Couple\Entity\CoupleReview::class)->findOneBy(['couple' => $freshCouple, 'month' => new \DateTimeImmutable('first day of this month midnight')]);
+        $this->assertEqualsCanonicalizing(array_keys(\App\Couple\Entity\CoupleReview::QUESTIONS), array_keys($review->getAnswers()));
+        $this->assertSame('2027-01-25', $review->getNextDate()?->format('Y-m-d'));
+        $this->assertSame($a->getId(), $review->getUpdatedBy()?->getId());
+
         $this->client->request('GET', '/couple/salon');
         $this->assertSelectorTextContains('#revue', 'par '.$a->getDisplayName());
         $this->assertSelectorTextContains('#revue', '25 janvier 2027');
+    }
+
+    /** Règle du 10/12/2026 : un compte gratuit ne crée ni ne rejoint un espace couple ; le Duo du conjoint lui ouvre la porte. */
+    public function testFreeAccountCannotCreateOrJoinButDuoOpensTheInvitation(): void
+    {
+        $free = $this->createUser();
+        $this->client->loginUser($free);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorExists('#couple-pro');
+        $this->assertSelectorNotExists('form[action$="/couple/creer"]');
+        try {
+            $this->couples()->create($free, null);
+            $this->fail('Un compte gratuit ne crée pas d\'espace couple');
+        } catch (\DomainException) {
+        }
+
+        $a = $this->createUser(pro: true);
+        $couple = $this->couples()->create($a, $free->getEmail());
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorExists('#couple-pro');
+        $this->assertSelectorNotExists('form[action*="/couple/rejoindre/"]');
+        try {
+            $this->couples()->join($free, $couple, true);
+            $this->fail('Un compte gratuit ne rejoint pas d\'espace couple');
+        } catch (\DomainException) {
+        }
+
+        // Le Duo réglé par la personne qui invite rend PRO la personne invitée, qui peut alors accepter
+        $a = $this->findUser($a->getEmail());
+        $manager = static::getContainer()->get(SubscriptionManager::class);
+        $manager->validate($manager->declare($a, 'DUO', 'XAF', 'MOBILE_MONEY', 'DUO-'.uniqid(), null, null));
+        $free = $this->findUser($free->getEmail());
+        $this->assertTrue(static::getContainer()->get(Entitlements::class)->isPro($free));
+        $this->couples()->join($free, $this->couples()->coupleOf($a), true);
+        $this->assertTrue($this->couples()->coupleOf($free)->isActive());
+    }
+
+    /** Quand l'un n'est plus PRO, l'espace reste ouvert 15 jours (avec un avis), puis se ferme sans rien effacer. */
+    public function testCoupleSpaceGracePeriod(): void
+    {
+        [$couple, $a, $b] = $this->activeCouple();
+        $this->couples()->addItem($couple, $a, 'VALUE', ['title' => 'Fidélité']);
+        $this->endPro($b, 5);
+        $this->client->loginUser($a);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorExists('#couple-grace');
+        $this->assertSelectorTextContains('#couple-grace', 'reste ouvert jusqu');
+
+        $this->endPro($b, 20);
+        $this->client->request('GET', '/couple');
+        $this->assertSelectorTextContains('main', 'Choisir Duo');
+        $this->em()->clear();
+        $this->assertCount(1, $this->em()->find(Couple::class, $couple->getId())->itemsOfKind('VALUE'), 'Rien n\'est effacé');
     }
 }

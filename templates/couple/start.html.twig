@@ -66,6 +66,13 @@
         {% endfor %}
     </div>
 
+    {% if not is_pro() %}
+    <section class="cs-card cs-card--featured" id="couple-pro">
+        <h2 class="cs-h2"><i data-lucide="lock" class="ks-ico" aria-hidden="true"></i> {{ t('couple.debut.pro_titre', 'L\'espace couple fait partie de PRO') }}</h2>
+        <p class="cs-sub" style="margin: .5rem 0 1rem;">{{ t('couple.debut.pro_texte', 'Pour créer votre espace couple, passez à PRO. Avec l\'offre Duo, un seul paiement vous rend PRO tous les deux.') }}</p>
+        <a href="{{ path('app_subscription') }}#duo" class="ks-btn ks-btn--primary" style="background: var(--couple);">{{ t('couple.debut.pro_bouton', 'Voir les offres') }}</a>
+    </section>
+    {% else %}
     <form method="post" action="{{ path('app_couple_create') }}" class="cs-card cs-card--featured">
         <h2 class="cs-h2"><i data-lucide="send" class="ks-ico" aria-hidden="true"></i> {{ t('couple.debut.inviter', 'Inviter mon conjoint') }}</h2>
         <input type="email" name="email" class="cs-input" placeholder="{{ t('couple.debut.email', 'Adresse e-mail de votre conjoint (facultatif)') }}" aria-label="Email du conjoint" style="width: 100%; margin: .7rem 0 .6rem;">
@@ -73,6 +80,7 @@
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
         <button type="submit" class="ks-btn ks-btn--primary" style="background: var(--couple);">Créer notre espace couple</button>
     </form>
+    {% endif %}
     <p class="cs-sub" style="padding: 0 .25rem;">{{ t('couple.debut.duo', 'L\'espace couple est inclus dans l\'abonnement **Duo** : {eur} ou {xaf} par an pour vous deux (au lieu de {deux_pro} pour deux abonnements PRO). Il est aussi ouvert si vous êtes PRO tous les deux.', 'inline', {eur: duo.EUR|money('EUR'), xaf: duo.XAF|money('XAF'), deux_pro: duo.twoProEur|money('EUR')}) }}</p>
 </div>
 {% endblock %}

@@ -340,16 +340,16 @@
             <p style="margin-bottom: 1.15rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;">
                 <span class="cs-pill cs-pill--green">
                     <i data-lucide="check" class="ks-ico" aria-hidden="true"></i>
-                    {% if review.answers._updatedBy|default(null) %}
-                        {{ t('couple.revue.enregistree_par', 'Enregistrée le {date} par {prenom}', 'text', {date: review.updatedAt|format_date(pattern: 'd MMMM', locale: 'fr'), prenom: review.answers._updatedBy}) }}
+                    {% if review.updatedBy %}
+                        {{ t('couple.revue.enregistree_par', 'Enregistrée le {date} par {prenom}', 'text', {date: review.updatedAt|format_date(pattern: 'd MMMM', locale: 'fr'), prenom: review.updatedBy.displayName}) }}
                     {% else %}
                         {{ t('couple.revue.enregistree', 'Enregistrée le {date}', 'text', {date: review.updatedAt|format_date(pattern: 'd MMMM', locale: 'fr')}) }}
                     {% endif %}
                 </span>
-                {% if review.answers.nextDate|default(null) %}
+                {% if review.nextDate %}
                     <span class="cs-pill">
                         <i data-lucide="clock" class="ks-ico" aria-hidden="true"></i>
-                        {{ t('couple.revue.prochain_rdv', 'Prochain rendez-vous : {date}', 'text', {date: review.answers.nextDate|format_date(pattern: 'd MMMM y', locale: 'fr')}) }}
+                        {{ t('couple.revue.prochain_rdv', 'Prochain rendez-vous : {date}', 'text', {date: review.nextDate|format_date(pattern: 'd MMMM y', locale: 'fr')}) }}
                     </span>
                 {% endif %}
             </p>
@@ -378,7 +378,7 @@
                 </label>
                 <div class="sl-next-row">
                     <label for="r-next-date"><i data-lucide="calendar-heart" class="ks-ico" style="width: 15px; height: 15px; vertical-align: -2px; color: var(--couple);" aria-hidden="true"></i> {{ t('couple.revue.prochain_label', 'Notre prochain moment au Salon (facultatif)') }}</label>
-                    <input id="r-next-date" type="date" name="nextDate" class="cs-input" value="{{ review ? review.answers.nextDate ?? '' : '' }}" style="width: auto;">
+                    <input id="r-next-date" type="date" name="nextDate" class="cs-input" value="{{ review and review.nextDate ? review.nextDate|date('Y-m-d') : '' }}" style="width: auto;">
                 </div>
             </div>
 

@@ -26,6 +26,28 @@ class CoupleRepository extends ServiceEntityRepository
     }
 
     /**
+     * Le conjoint qui reçoit l'année PRO d'un abonnement Duo : celui de l'espace couple, ou la personne invitée
+     * (si elle a déjà un compte) tant que l'invitation attend. Un compte gratuit ne pouvant plus rejoindre un
+     * couple, le Duo est ce qui lui permet d'accepter l'invitation (10/12/2026).
+     */
+    public function duoPartnerOf(User $user): ?User
+    {
+        $couple = $this->findFor($user);
+        if (null === $couple) {
+            return null;
+        }
+        if ($couple->isActive()) {
+            return $couple->partnerOf($user);
+        }
+        if ($couple->getPartnerA() !== $user || null === $couple->getInvitedEmail()) {
+            return null;
+        }
+        $invitee = $this->getEntityManager()->getRepository(User::class)->findOneBy(['email' => $couple->getInvitedEmail()]);
+
+        return $invitee instanceof User && $invitee !== $user ? $invitee : null;
+    }
+
+    /**
      * Invitation en attente adressée à l'adresse e-mail de ce membre (08/12/2026) : la plus récente, d'un autre membre,
      * pas encore rejointe. Permet de la montrer sur sa page Couple, sans dépendre du lien de l'e-mail.
      */

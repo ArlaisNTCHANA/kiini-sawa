@@ -41,31 +41,19 @@ class AntiSpamTest extends WebTestCase
 
     // ── Invitations d'organisation ───────────────────────────────────────────
 
-    public function testAnOrganisationWithoutLicenceCannotSendMoreThanFiveInvitationsADay(): void
+    /** Règle du 10/12/2026 : sans places valides, aucune invitation (avant : 5 par jour). */
+    public function testAnOrganisationWithoutLicenceSendsNoInvitation(): void
     {
         $client = static::createClient();
         [$orgId, $owner] = $this->org(false);
         $client->loginUser($owner);
-        $token = $this->token($client, '/organisation/'.$orgId.'/invitations', 'form[action$="/invitations"]');
-
-        $client->request('POST', "/organisation/$orgId/invitations", ['_csrf_token' => $token, 'emails' => $this->emails(5)]);
-        $this->assertQueuedEmailCount(5);
+        $token = $this->token($client, '/organisation/'.$orgId.'/places', 'form[action$="/places"]');
 
         $client->request('POST', "/organisation/$orgId/invitations", ['_csrf_token' => $token, 'emails' => $this->emails(1)]);
         $this->assertResponseRedirects();
         $this->assertQueuedEmailCount(0);
         $flash = $client->getRequest()->getSession()->getFlashBag()->peekAll();
-        $this->assertStringContainsString('Limite quotidienne', implode(' ', $flash['error'] ?? []));
-    }
-
-    public function testAMassInvitationWithoutLicenceIsRefusedAsAWhole(): void
-    {
-        $client = static::createClient();
-        [$orgId, $owner] = $this->org(false);
-        $client->loginUser($owner);
-        $token = $this->token($client, '/organisation/'.$orgId.'/invitations', 'form[action$="/invitations"]');
-        $client->request('POST', "/organisation/$orgId/invitations", ['_csrf_token' => $token, 'emails' => $this->emails(50)]);
-        $this->assertQueuedEmailCount(0);
+        $this->assertStringContainsString('Activez d\'abord des places', implode(' ', $flash['error'] ?? []));
     }
 
     public function testALicensedOrganisationHasAHigherCeiling(): void

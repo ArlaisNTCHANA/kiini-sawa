@@ -11,6 +11,12 @@
         <p class="cs-room-head__lead">{{ t('couple.invitation.intro', 'Un espace commun pour votre vision, vos valeurs, vos projets et vos thèmes de croissance. Votre Plan de Vie et votre journal personnels restent privés.') }}</p>
     </header>
     <section class="cs-card cs-card--featured">
+        {% if not is_pro() %}
+        <div id="couple-pro">
+            <p class="cs-sub" style="margin-bottom: 1rem;">{{ t('couple.invitation.pro_texte', 'L\'espace couple fait partie de PRO. Pour accepter l\'invitation, passez à PRO, ou demandez à {prenom} de régler l\'offre Duo : un seul paiement vous rend PRO tous les deux.', 'text', {prenom: couple.partnerA.displayName}) }}</p>
+            <a href="{{ path('app_subscription') }}" class="ks-btn ks-btn--primary" style="width: 100%; justify-content: center; background: var(--couple);">{{ t('couple.debut.pro_bouton', 'Voir les offres') }}</a>
+        </div>
+        {% else %}
         <form method="post" action="{{ path('app_couple_join', {code: couple.inviteCode}) }}">
             <label style="display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; background: color-mix(in srgb, var(--gold-soft) 55%, var(--card-bg)); border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent); border-radius: var(--r-lg); padding: 1.1rem 1.2rem; line-height: 1.55;">
                 <input type="checkbox" name="shareTests" value="1" checked style="margin-top: .3rem; accent-color: var(--couple);">
@@ -19,6 +25,7 @@
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple_join') }}">
             <button type="submit" class="ks-btn ks-btn--primary" style="margin-top: 1.35rem; width: 100%; justify-content: center; background: var(--couple);">Rejoindre notre espace couple</button>
         </form>
+        {% endif %}
         {% if fromSpace|default(false) %}
             <p class="cs-mini" style="margin-top: 1.15rem; text-align: center; font-size: .88rem;">{{ t('couple.invitation.pas_pour_moi', 'Cette invitation ne vous concerne pas ?') }} <a href="{{ path('app_couple', {creer: 1}) }}" style="color: var(--couple); font-weight: 600;">{{ t('couple.invitation.creer_le_mien', 'Créer mon propre espace couple') }}</a></p>
         {% endif %}

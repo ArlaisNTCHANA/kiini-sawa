@@ -55,6 +55,9 @@ class OrganisationController extends AbstractController
                 $current = $m;
             }
         }
+        if ($closed = $this->closed($current)) {
+            return $closed;
+        }
         $context = $this->frame($current, $memberships);
         if ($current->isManager() || 'MENTOR' === $current->getRole()) {
             $stats = $this->statsOf($current);
@@ -73,6 +76,9 @@ class OrganisationController extends AbstractController
     public function members(Organisation $org): Response
     {
         $me = $this->activeMembership($org);
+        if ($closed = $this->closed($me)) {
+            return $closed;
+        }
         if (!$me->isManager() && 'MENTOR' !== $me->getRole()) {
             return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
         }
@@ -88,6 +94,9 @@ class OrganisationController extends AbstractController
     public function invitePage(Organisation $org): Response
     {
         $me = $this->activeMembership($org);
+        if ($closed = $this->closed($me)) {
+            return $closed;
+        }
         if (!$me->isManager()) {
             return $this->redirectToRoute('app_organisation_index', ['org' => $org->getId()]);
         }
@@ -177,6 +186,9 @@ class OrganisationController extends AbstractController
     public function updateMember(Organisation $org, int $memberId, Request $request): Response
     {
         $me = $this->managerOf($org, $request);
+        if (!$org->isOpen()) {
+            throw $this->createAccessDeniedException();
+        }
         $member = $this->memberOf($org, $memberId);
         $action = $request->request->getString('action');
 
@@ -251,6 +263,9 @@ class OrganisationController extends AbstractController
         if (!$me || !$this->orgs->canReadPlans($me, $member)) {
             throw $this->createAccessDeniedException('Ce membre ne partage pas ses plans avec vous.');
         }
+        if ($closed = $this->closed($me)) {
+            return $closed;
+        }
         $data = $plans->getLifePlanData($member->getUser());
 
         return $this->render('plan_de_vie/visualize.html.twig', $data + [
@@ -269,6 +284,9 @@ class OrganisationController extends AbstractController
         if (!$me || !$this->orgs->canSeeReadings($me, $member)) {
             throw $this->createAccessDeniedException('Ce membre ne vous montre pas ses lectures.');
         }
+        if ($closed = $this->closed($me)) {
+            return $closed;
+        }
 
         return $this->render('organisation/readings.html.twig', $this->frame($me) + [
             'member' => $member,
@@ -280,6 +298,12 @@ class OrganisationController extends AbstractController
     public function invite(Organisation $org, Request $request, MailerInterface $mailer, ValidatorInterface $validator, #[Autowire('%app.mailer_from%')] string $from, \App\Shared\Security\RateLimits $limits): Response
     {
         $me = $this->managerOf($org, $request);
+        // Pas d'invitation sans places valides : un compte gratuit ne peut pas être rattaché (10/12/2026)
+        if (!$org->isLicenseValid()) {
+            $this->addFlash('error', 'Activez d\'abord des places : sans places valides, personne ne peut rejoindre '.$org->getName().'.');
+
+            return $this->redirectToRoute('app_organisation_invite_page', ['id' => $org->getId()]);
+        }
         if ('regenerate' === $request->request->getString('action')) {
             $org->regenerateInviteCode();
             $this->em->flush();
@@ -356,6 +380,24 @@ class OrganisationController extends AbstractController
     }
 
     /** Ce que le cadre de l'espace affiche sur chaque pièce. */
+    /**
+     * Organisation fermée (places jamais activées, ou échues depuis plus de Organisation::GRACE_DAYS jours) : son
+     * contenu n'est plus accessible, rien n'est effacé. Le propriétaire est mené aux places pour les (re)activer ;
+     * les autres voient une page d'explication. « Ma place » reste ouverte pour pouvoir partir (10/12/2026).
+     */
+    private function closed(Membership $me): ?Response
+    {
+        $org = $me->getOrganisation();
+        if ($org->isOpen()) {
+            return null;
+        }
+        if ($me->isOwner()) {
+            return $this->redirectToRoute('app_organisation_seats', ['id' => $org->getId()]);
+        }
+
+        return $this->render('organisation/closed.html.twig', $this->frame($me));
+    }
+
     private function frame(Membership $me, ?array $memberships = null): array
     {
         return [

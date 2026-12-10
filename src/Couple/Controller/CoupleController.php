@@ -57,8 +57,8 @@ class CoupleController extends AbstractController
 
         $sanctuaryData = $sanctuary->homeData($couple, $user);
         $currentReview = $this->couples->reviewFor($couple, new \DateTimeImmutable('first day of this month midnight'));
-        $nextSalonDate = $currentReview?->getAnswers()['nextDate'] ?? null;
-        if (null !== $nextSalonDate && $nextSalonDate < date('Y-m-d')) {
+        $nextSalonDate = $currentReview?->getNextDate();
+        if (null !== $nextSalonDate && $nextSalonDate < new \DateTimeImmutable('today')) {
             $nextSalonDate = null;
         }
 
@@ -70,6 +70,7 @@ class CoupleController extends AbstractController
             'moments' => $home->moments($couple),
             'memories' => $home->memories($couple),
             'sharesTests' => $couple->sharesTests($user),
+            'closesOn' => $this->couples->closesOn($couple),
             'reviewDone' => null !== $currentReview,
             'reviewReminder' => null === $currentReview && (int) date('j') >= 20,
             'nextSalonDate' => $nextSalonDate,
@@ -340,7 +341,7 @@ class CoupleController extends AbstractController
     {
         $couple = $this->activeCouple($request);
         $answers = $request->request->all('answers');
-        $nextDate = $request->request->getString('nextDate') ?: null;
+        $nextDate = $request->request->has('nextDate') ? $request->request->getString('nextDate') : null;
         $addToAltar = $request->request->getBoolean('addToAltar');
         $this->couples->saveReview($couple, $this->user(), $answers, $nextDate, $addToAltar);
         $hasPrayer = '' !== trim((string) ($answers['prayer'] ?? ''));

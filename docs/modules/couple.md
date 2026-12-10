@@ -33,6 +33,16 @@ l'accueil et la page de l'abonnement Duo) ; sinon, l'ordre d'arrivée. La logiqu
 ## Règles
 
 - **Accès** : les deux conjoints doivent être PRO. L'abonnement **Duo** (par défaut 119,99 € ou 78 500 FCFA par an) rend les deux PRO en un seul paiement, validé dans `/admin/paiements` (`SubscriptionManager`, période `DUO`).
+- **Règles du 10/12/2026** : un compte gratuit ne crée ni ne rejoint un espace couple (`CoupleService::create()` /
+  `join()`, avis `#couple-pro` sur les pages « Créer » et « Invitation »). Le Duo peut être réglé pendant que
+  l'invitation attend : l'année PRO va alors à la personne invitée si elle a un compte (`CoupleRepository::duoPartnerOf`),
+  qui peut ensuite accepter. Quand l'un des deux n'est plus PRO, l'espace reste ouvert **15 jours**
+  (`Entitlements::GRACE_DAYS`, `graceUntil()`, `isProOrGrace()`, avis `#couple-grace` avec la date), puis il se ferme
+  sans rien effacer.
+- **Revue du mois** : l'auteur de la dernière modification (`CoupleReview.updatedBy`) et « Notre prochain moment au
+  Salon » (`CoupleReview.nextDate`) sont des colonnes, hors des réponses (qui ne gardent que les 5 questions).
+- **Mur des grâces** : date d'exaucement dans `CoupleItem.answeredAt` (distincte de `livedAt`, « Prié le »). L'API
+  mobile (`GET /couple/intentions`) renvoie les intentions en prière dans `intentions` et les exaucées dans `answered`.
 - **Sanctuaire du Couple** (RFC-001, sur le web et dans l'application mobile, même service `CoupleSanctuaryService`) : accueil `/couple` (parole du jour, flamme commune, les 4 pièces, signal au conjoint : voir « Pages ») ; **L'Autel** `/couple/autel` (méditations à deux, intentions de prière `CoupleItem` INTENTION) ; **Le Jardin des défis** `/couple/defis` (le jour suivant s'ouvre quand les deux ont validé) ; **L'Atelier** `/couple/atelier` (vision, verset, valeurs, projets, rêves) et **Le Salon** `/couple/salon` (thèmes, rituels, revue du mois). Contrôleur web : `CoupleSanctuaryController`. Textes d'origine dans `CoupleSanctuaryCatalog`, **modifiables dans Admin › Textes du site (partie « Sanctuaire du Couple »)** : versets (`couple.verset.N.reference|texte`), défis (`couple.defi.<code>.titre|sous_titre|jour.N`), méditations (`couple.meditation.<code>.titre|sous_titre|etape.N.titre|verset|reflexion|question`), signaux (`couple.signal.<code>.bouton|titre|message`, `{prenom}` = expéditeur). Toujours les lire via `CoupleSanctuaryTexts`, jamais par les constantes.
 - **Rythme (décision du fondateur, 23/11/2026)** : un jour de défi et une étape de méditation par date du calendrier ; une étape de méditation n'avance que quand les deux conjoints l'ont validée. Message discret : « La suite s'ouvre demain. Ici, c'est la régularité qui fait grandir, pas la vitesse. » (`CoupleSanctuaryService::RHYTHM_MESSAGE`).
 - **Temps de retraite** (`CoupleRetreat`) : proposé par un conjoint, effectif seulement après confirmation de l'autre ; dates choisies par le couple, date de fin obligatoire (se termine d'elle-même), pas de limite de durée ni de fréquence ; l'un ou l'autre peut l'arrêter. Pendant ces dates, plusieurs jours de défi et étapes de méditation le même jour. Historique visible (jours de défi vécus pendant chaque retraite). La flamme compte toujours un jour par date. Spécification : [RFC-001](../roadmap/RFC-001-sanctuaire-couple-360.md).

@@ -71,7 +71,11 @@ final class OrganisationService
         if ($membership?->isActive()) {
             return $membership->setSharePlans($sharePlans);
         }
-        if ($org->isLicenseValid() && !$org->hasFreeSeat()) {
+        // Rejoindre donne une place, donc PRO : sans places valides, personne n'est rattaché (10/12/2026)
+        if (!$org->isLicenseValid()) {
+            throw new \DomainException($org->getName().' n\'a pas de places actives pour le moment. Prévenez un responsable : vous pourrez rejoindre dès qu\'elles seront activées.');
+        }
+        if (!$org->hasFreeSeat()) {
             throw new \DomainException('Toutes les places de cette organisation sont occupées. Prévenez un responsable pour qu\'il en ajoute.');
         }
         if ($membership) {

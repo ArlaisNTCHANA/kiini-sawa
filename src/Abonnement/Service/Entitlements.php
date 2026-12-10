@@ -108,7 +108,10 @@ final class Entitlements
         };
     }
 
-    /** Fin des droits apportés par une organisation (place active, licence valide). */
+    /**
+     * Fin des droits apportés par une organisation : place active, organisation ouverte. Les membres gardent PRO
+     * pendant la période de grâce qui suit la fin des places (Organisation::GRACE_DAYS, 10/12/2026).
+     */
     public function organisationProUntil(User $user): ?\DateTimeInterface
     {
         if (null === $user->getId()) {
@@ -117,13 +120,41 @@ final class Entitlements
         $best = null;
         foreach ($this->em->getRepository(Membership::class)->findBy(['user' => $user, 'active' => true]) as $m) {
             $org = $m->getOrganisation();
-            if ($org->isLicenseValid()) {
-                $end = $org->getSeatsValidUntil()->setTime(23, 59, 59);
+            if ($org->isOpen()) {
+                $end = $org->openUntil()->setTime(23, 59, 59);
                 $best = null === $best || $end > $best ? $end : $best;
             }
         }
 
         return $best;
+    }
+
+    /** Jours de grâce après la fin de PRO pour les espaces partagés (couple) : décision du 10/12/2026. */
+    public const GRACE_DAYS = 15;
+
+    /**
+     * Fin de la période de grâce d'un compte qui n'est plus PRO : fin de son essai ou de sa période payée, plus
+     * GRACE_DAYS jours. Null s'il est PRO, s'il ne l'a jamais été, ou si la grâce est passée.
+     */
+    public function graceUntil(User $user): ?\DateTimeImmutable
+    {
+        if ($this->isPro($user)) {
+            return null;
+        }
+        $sub = $user->getSubscription();
+        $end = null === $sub ? null : (SubscriptionStatus::TRIAL === $sub->getStatus() ? $sub->getTrialEndAt() : ($sub->getCurrentPeriodEnd() ?? $sub->getTrialEndAt()));
+        if (null === $end) {
+            return null;
+        }
+        $grace = \DateTimeImmutable::createFromInterface($end)->modify('+'.self::GRACE_DAYS.' days');
+
+        return $grace > new \DateTimeImmutable() ? $grace : null;
+    }
+
+    /** PRO, ou dans les jours de grâce qui suivent. */
+    public function isProOrGrace(?User $user): bool
+    {
+        return null !== $user && ($this->isPro($user) || null !== $this->graceUntil($user));
     }
 
     public function personalProUntil(User $user): ?\DateTimeInterface

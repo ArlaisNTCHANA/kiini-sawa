@@ -106,9 +106,9 @@ class AbonnementController extends AbstractController
             }
         }
         $paidAt = \DateTimeImmutable::createFromFormat('!Y-m-d', $payload->getString('paidAt')) ?: null;
-        if ('DUO' === $payload->getString('period') && !$this->couples->findFor($user)?->isActive()) {
+        if ('DUO' === $payload->getString('period') && null === $this->couples->duoPartnerOf($user)) {
             $proofs->delete((int) $user->getId(), $proof);
-            $this->addFlash('error', 'L\'abonnement Duo nécessite un espace couple : invitez d\'abord votre conjoint depuis « Notre couple ».');
+            $this->addFlash('error', 'L\'abonnement Duo nécessite un espace couple : invitez d\'abord votre conjoint par e-mail depuis « Notre couple » (il doit avoir créé son compte).');
 
             return $this->redirectToRoute('app_subscription');
         }

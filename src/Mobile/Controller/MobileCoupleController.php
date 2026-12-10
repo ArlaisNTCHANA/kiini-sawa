@@ -160,12 +160,17 @@ final class MobileCoupleController extends AbstractController
             return $couple;
         }
 
-        $items = array_map(
-            fn (CoupleItem $i) => $this->sanctuary->serializeItem($i),
-            $couple->itemsOfKind('INTENTION')
-        );
+        // Les intentions exaucées (Mur des grâces) sont à part : « intentions » ne garde que celles en prière.
+        $open = $answered = [];
+        foreach ($couple->itemsOfKind('INTENTION') as $i) {
+            if ('ANSWERED' === $i->getCategory()) {
+                $answered[] = $this->sanctuary->serializeItem($i);
+            } else {
+                $open[] = $this->sanctuary->serializeItem($i);
+            }
+        }
 
-        return $this->jsonNoStore(['intentions' => $items]);
+        return $this->jsonNoStore(['intentions' => $open, 'answered' => $answered]);
     }
 
     #[Route('/intentions', name: 'api_mobile_v1_couple_intentions_create', methods: ['POST'])]
@@ -453,6 +458,8 @@ final class MobileCoupleController extends AbstractController
                 'month' => $r->getMonth()->format('Y-m'),
                 'answers' => $r->getAnswers(),
                 'updatedAt' => $r->getUpdatedAt()->format('Y-m-d'),
+                'updatedBy' => $r->getUpdatedBy()?->getDisplayName(),
+                'nextDate' => $r->getNextDate()?->format('Y-m-d'),
             ],
             \array_slice($this->coupleService->reviews($couple), 0, 6)
         );
@@ -466,6 +473,7 @@ final class MobileCoupleController extends AbstractController
             'currentMonth' => $month->format('Y-m'),
             'questions' => $questions,
             'currentAnswers' => $current?->getAnswers() ?? [],
+            'currentNextDate' => $current?->getNextDate()?->format('Y-m-d'),
             'history' => $history,
         ]);
     }
@@ -481,7 +489,8 @@ final class MobileCoupleController extends AbstractController
         $body = $this->decodeJson($request) ?? [];
         $answers = \is_array($body['answers'] ?? null) ? $body['answers'] : [];
 
-        $review = $this->coupleService->saveReview($couple, $this->currentMobileUser(), $answers);
+        $nextDate = \array_key_exists('nextDate', $body) ? (string) ($body['nextDate'] ?? '') : null;
+        $review = $this->coupleService->saveReview($couple, $this->currentMobileUser(), $answers, $nextDate);
         $couple->recordActivity();
         $this->em->flush();
 
@@ -493,6 +502,8 @@ final class MobileCoupleController extends AbstractController
                 'month' => $review->getMonth()->format('Y-m'),
                 'answers' => $review->getAnswers(),
                 'updatedAt' => $review->getUpdatedAt()->format('Y-m-d'),
+                'updatedBy' => $review->getUpdatedBy()?->getDisplayName(),
+                'nextDate' => $review->getNextDate()?->format('Y-m-d'),
             ],
         ]);
     }

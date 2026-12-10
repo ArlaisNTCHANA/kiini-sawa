@@ -564,6 +564,9 @@ final class CoupleSanctuaryService
             'progress' => $item->getProgress(),
             'createdBy' => $item->getCreatedBy()?->getDisplayName(),
             'createdAt' => $item->getCreatedAt()->format('Y-m-d'),
+            'livedAt' => $item->getLivedAt()?->format('Y-m-d'),
+            'answeredAt' => $item->getAnsweredAt()?->format('Y-m-d'),
+            'memory' => $item->getMemory(),
         ];
     }
 

@@ -40,7 +40,7 @@ class CoupleSanctuaryController extends AbstractController
         $allIntentions = $couple->itemsOfKind('INTENTION');
         $openIntentions = array_values(array_filter($allIntentions, static fn (CoupleItem $i) => 'ANSWERED' !== $i->getCategory()));
         $answeredIntentions = array_values(array_filter($allIntentions, static fn (CoupleItem $i) => 'ANSWERED' === $i->getCategory()));
-        usort($answeredIntentions, static fn (CoupleItem $a, CoupleItem $b) => ($b->getLivedAt() ?? $b->getCreatedAt()) <=> ($a->getLivedAt() ?? $a->getCreatedAt()));
+        usort($answeredIntentions, static fn (CoupleItem $a, CoupleItem $b) => ($b->getAnsweredAt() ?? $b->getCreatedAt()) <=> ($a->getAnsweredAt() ?? $a->getCreatedAt()));
 
         return $this->render('couple/sanctuary/altar.html.twig', [
             'couple' => $couple,
@@ -123,14 +123,14 @@ class CoupleSanctuaryController extends AbstractController
             throw $this->createNotFoundException();
         }
         if ('reopen' === $request->request->getString('action')) {
-            $item->setCategory(null);
+            $item->setCategory(null)->setAnsweredAt(null);
             $this->em->flush();
             $this->addFlash('success', 'Intention remise en prière.');
 
             return $this->redirectToRoute('app_couple_altar', ['_fragment' => 'intentions']);
         }
         $item->setCategory('ANSWERED');
-        $item->setLivedAt($item->getLivedAt() ?? new \DateTimeImmutable('today'));
+        $item->setAnsweredAt(new \DateTimeImmutable('today'));
         $memory = mb_substr(trim($request->request->getString('memory')), 0, 2000);
         if ('' !== $memory || $request->request->has('memory')) {
             $item->setMemory('' !== $memory ? $memory : null);

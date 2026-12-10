@@ -1,0 +1,23 @@
+{% extends 'organisation/_layout.html.twig' %}
+
+{# Organisation fermée (10/12/2026) : places jamais activées, ou échues depuis plus de 15 jours. Rien n'est effacé. #}
+{% block title %}{{ org.name }}{% endblock %}
+
+{% block body %}
+{% include 'organisation/_styles.html.twig' %}
+<div class="ks-page ks-page--narrow">
+    {% include 'shared/_page_header.html.twig' with {
+        eyebrow: org.name,
+        icon: 'lock',
+        title: t('organisation.ferme.titre', '{nom} est fermée pour le moment', 'text', {nom: org.name}),
+        lead: org.seatsValidUntil
+            ? t('organisation.ferme.echu', 'Les places de l\'organisation ont pris fin le {date}. Son contenu n\'est plus accessible tant qu\'un responsable ne les a pas renouvelées. Rien n\'est effacé : tout reviendra à ce moment-là.', 'text', {date: org.seatsValidUntil|format_date(pattern: 'd MMMM y', locale: 'fr')})
+            : t('organisation.ferme.jamais', 'Les places de l\'organisation ne sont pas encore activées. Son contenu sera accessible dès qu\'un responsable les aura activées.'),
+    } only %}
+
+    <section class="ks-card og-card" id="org-fermee">
+        <p>{{ t('organisation.ferme.vos_donnees', 'Votre Plan de Vie, votre journal et tout votre espace personnel restent à vous, comme avant.') }}</p>
+        <p style="margin-top: .8rem;"><a href="{{ path('app_organisation_me', {id: org.id}) }}">{{ t('organisation.ferme.ma_place', 'Ma place dans l\'organisation') }} →</a></p>
+    </section>
+</div>
+{% endblock %}

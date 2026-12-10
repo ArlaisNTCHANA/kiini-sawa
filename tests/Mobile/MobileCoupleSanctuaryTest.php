@@ -91,7 +91,7 @@ class MobileCoupleSanctuaryTest extends WebTestCase
 
     public function testFullSanctuaryWorkflow(): void
     {
-        $userA = $this->createUser();
+        $userA = $this->createUser(pro: true);
         $userB = $this->createUser();
 
         $container = static::getContainer();
@@ -100,10 +100,11 @@ class MobileCoupleSanctuaryTest extends WebTestCase
         /** @var SubscriptionManager $subs */
         $subs = $container->get(SubscriptionManager::class);
 
+        // Un compte gratuit ne rejoint pas un couple : le Duo réglé par A rend B PRO, puis B accepte (10/12/2026)
         $couple = $coupleService->create($userA, $userB->getEmail());
-        $coupleService->join($userB, $couple, true);
         $tx = $subs->declare($userA, 'DUO', 'XAF', 'MOBILE_MONEY', 'DUO-'.uniqid(), null, null);
         $subs->validate($tx);
+        $coupleService->join($userB, $couple, true);
 
         $tokenA = $this->login((string) $userA->getEmail());
         $tokenB = $this->login((string) $userB->getEmail());
@@ -142,6 +143,18 @@ class MobileCoupleSanctuaryTest extends WebTestCase
         $listInt = $this->api('GET', '/api/mobile/v1/couple/intentions', null, $tokenA);
         $this->assertSame(200, $listInt['status']);
         $this->assertCount(1, $listInt['json']['intentions']);
+        $this->assertSame([], $listInt['json']['answered']);
+
+        // Une intention exaucée sur le web passe au Mur des grâces : plus dans « intentions » (10/12/2026)
+        $em = static::getContainer()->get('doctrine')->getManager();
+        $answeredItem = $em->getRepository(\App\Couple\Entity\CoupleItem::class)->find($intentionId);
+        $answeredItem->setCategory('ANSWERED')->setAnsweredAt(new \DateTimeImmutable('today'));
+        $em->flush();
+        $listInt = $this->api('GET', '/api/mobile/v1/couple/intentions', null, $tokenA);
+        $this->assertSame([], $listInt['json']['intentions']);
+        $this->assertSame($intentionId, $listInt['json']['answered'][0]['id']);
+        $answeredItem->setCategory(null)->setAnsweredAt(null);
+        $em->flush();
 
         // 4. Défis de couple : catalogue, démarrage, validation croisée A + B -> jour 2
         $catalog = $this->api('GET', '/api/mobile/v1/couple/defis', null, $tokenA);

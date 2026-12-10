@@ -20,7 +20,8 @@ class FinalChecksTest extends WebTestCase
 
     // ── 1. Invitations : plafond par compte, création d'organisations limitée ──
 
-    public function testSeveralFreeOrganisationsDoNotMultiplyTheDailyInvitations(): void
+    /** Règle du 10/12/2026 : des organisations sans places n'envoient aucune invitation, quel que soit leur nombre. */
+    public function testSeveralFreeOrganisationsSendNoInvitation(): void
     {
         $client = static::createClient();
         $owner = $this->createUser();
@@ -30,15 +31,11 @@ class FinalChecksTest extends WebTestCase
         $this->em()->flush();
         $client->loginUser($owner);
 
-        $mails = fn (int $n) => implode("\n", array_map(fn ($i) => "x$i-".bin2hex(random_bytes(3)).'@example.com', range(1, $n)));
-        $tokenA = $this->token($client, '/organisation/'.$a->getId().'/invitations', 'form[action$="/invitations"]');
-        $client->request('POST', '/organisation/'.$a->getId().'/invitations', ['_csrf_token' => $tokenA, 'emails' => $mails(5)]);
-        $this->assertQueuedEmailCount(5);
-
-        $tokenB = $this->token($client, '/organisation/'.$b->getId().'/invitations', 'form[action$="/invitations"]');
-        $client->request('POST', '/organisation/'.$b->getId().'/invitations', ['_csrf_token' => $tokenB, 'emails' => $mails(1)]);
-        $this->assertQueuedEmailCount(0);
-        $this->assertStringContainsString('Limite quotidienne', implode(' ', $client->getRequest()->getSession()->getFlashBag()->peekAll()['error'] ?? []), 'la 2e organisation du même compte partage le plafond');
+        foreach ([$a, $b] as $org) {
+            $token = $this->token($client, '/organisation/'.$org->getId().'/places', 'form[action$="/places"]');
+            $client->request('POST', '/organisation/'.$org->getId().'/invitations', ['_csrf_token' => $token, 'emails' => 'x-'.bin2hex(random_bytes(3)).'@example.com']);
+            $this->assertQueuedEmailCount(0);
+        }
     }
 
     public function testALicensedOrganisationStillHasItsOwnCeiling(): void

@@ -202,7 +202,7 @@
                 <div class="al-grace__top">
                     <div>
                         <strong class="al-intent-title">{{ g.title }}</strong>
-                        {% if g.livedAt %}<p class="cs-mini" style="margin-top: .15rem;">Exaucée · {{ g.livedAt|format_date(pattern: 'd MMMM y', locale: 'fr') }}</p>{% endif %}
+                        {% if g.answeredAt %}<p class="cs-mini" style="margin-top: .15rem;">Exaucée · {{ g.answeredAt|format_date(pattern: 'd MMMM y', locale: 'fr') }}</p>{% endif %}
                     </div>
                     <form method="post" action="{{ path('app_couple_intention_answer', {id: g.id}) }}">
                         <input type="hidden" name="action" value="reopen">

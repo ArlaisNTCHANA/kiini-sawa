@@ -487,6 +487,13 @@
 {% set partnerName = partner ? partner.displayName : 'votre conjoint' %}
 
 <div class="cs-wrap">
+    {% if closesOn|default(null) %}
+    <p class="cs-card cs-card--warm" id="couple-grace" role="status" style="margin-bottom: 1rem;">
+        <i data-lucide="hourglass" class="ks-ico" aria-hidden="true"></i>
+        {{ t('couple.grace.texte', 'L\'un de vous n\'est plus PRO. Votre espace couple reste ouvert jusqu\'au {date}, puis il se fermera sans rien effacer : il rouvrira dès que vous serez PRO tous les deux.', 'text', {date: closesOn|format_date(pattern: 'd MMMM y', locale: 'fr')}) }}
+        <a href="{{ path('app_subscription') }}#duo" style="color: var(--couple); font-weight: 600;">{{ t('couple.debut.pro_bouton', 'Voir les offres') }}</a>
+    </p>
+    {% endif %}
     {# ── A. Accueil du couple ───────────────────────── #}
     <header class="ch-hero{{ couple.photo ? '' : ' ch-hero--centered' }}" id="accueil">
         <div class="ch-hero__grid{{ couple.photo ? ' ch-hero__grid--split' : '' }}">

@@ -120,7 +120,7 @@ final class SubscriptionManager
             ->setAdminNote($note)->setReceiptNumber($this->receipts->next());
         $end = $this->extend($user, $transaction->getPeriod());
         // Duo : le conjoint (espace couple actif) reçoit aussi un an de PRO
-        $partner = 'DUO' === $transaction->getPeriod() ? $this->couples->findFor($user)?->partnerOf($user) : null;
+        $partner = 'DUO' === $transaction->getPeriod() ? $this->couples->duoPartnerOf($user) : null;
         if ($partner) {
             $partnerEnd = $this->extend($partner, 'YEARLY');
         }
@@ -169,7 +169,7 @@ final class SubscriptionManager
         }
         if ($endPro) {
             $this->shorten($user, $transaction->getPeriod());
-            $partner = 'DUO' === $transaction->getPeriod() ? $this->couples->findFor($user)?->partnerOf($user) : null;
+            $partner = 'DUO' === $transaction->getPeriod() ? $this->couples->duoPartnerOf($user) : null;
             if ($partner) {
                 $this->shorten($partner, 'YEARLY');
             }

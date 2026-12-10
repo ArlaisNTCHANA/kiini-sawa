@@ -98,16 +98,33 @@ final class CoupleService
         return null === $this->coupleOf($user) ? $this->couples->findPendingInvitationFor($user) : null;
     }
 
-    /** L'espace couple est ouvert si les deux conjoints sont PRO. */
+    /**
+     * L'espace couple est ouvert si les deux conjoints sont PRO. Quand l'un ne l'est plus, il reste ouvert pendant
+     * les jours de grâce (Entitlements::GRACE_DAYS), puis se ferme sans rien effacer (10/12/2026).
+     */
     public function canUse(Couple $couple): bool
     {
-        return $couple->isActive() && $this->entitlements->isPro($couple->getPartnerA()) && $this->entitlements->isPro($couple->getPartnerB());
+        return $couple->isActive() && $this->entitlements->isProOrGrace($couple->getPartnerA()) && $this->entitlements->isProOrGrace($couple->getPartnerB());
+    }
+
+    /** Dernier jour d'ouverture quand l'un des conjoints est en période de grâce ; null sinon. */
+    public function closesOn(Couple $couple): ?\DateTimeImmutable
+    {
+        $ends = array_filter([
+            $couple->getPartnerA() ? $this->entitlements->graceUntil($couple->getPartnerA()) : null,
+            $couple->getPartnerB() ? $this->entitlements->graceUntil($couple->getPartnerB()) : null,
+        ]);
+
+        return [] === $ends ? null : min($ends);
     }
 
     public function create(User $user, ?string $invitedEmail): Couple
     {
         if ($this->coupleOf($user)) {
             throw new \DomainException('Vous avez déjà un espace couple.');
+        }
+        if (!$this->entitlements->isPro($user)) {
+            throw new \DomainException('L\'espace couple fait partie de l\'offre PRO : passez à PRO (ou à l\'offre Duo) pour le créer.');
         }
         $couple = new Couple($user, $invitedEmail ? mb_strtolower(trim($invitedEmail)) : null);
         $this->em->persist($couple);
@@ -136,6 +153,9 @@ final class CoupleService
         $existing = $this->coupleOf($user);
         if ($existing) {
             throw new \DomainException('Vous faites déjà partie d\'un espace couple.');
+        }
+        if (!$this->entitlements->isPro($user)) {
+            throw new \DomainException('L\'espace couple fait partie de l\'offre PRO : passez à PRO, ou demandez à '.$couple->getPartnerA()->getDisplayName().' de régler l\'offre Duo pour vous deux.');
         }
         $couple->join($user, $shareTests);
         $this->em->flush();
@@ -272,12 +292,11 @@ final class CoupleService
         foreach (array_keys(CoupleReview::QUESTIONS) as $k) {
             $clean[$k] = mb_substr(trim((string) ($answers[$k] ?? '')), 0, 3000);
         }
-        $clean['_updatedBy'] = $by->getDisplayName();
-        $parsedNext = null !== $nextDate && '' !== trim($nextDate) ? \DateTimeImmutable::createFromFormat('!Y-m-d', trim($nextDate)) : false;
-        if (false !== $parsedNext && $parsedNext->format('Y-m-d') === trim((string) $nextDate)) {
-            $clean['nextDate'] = $parsedNext->format('Y-m-d');
+        $review->setAnswers($clean)->setUpdatedBy($by);
+        if (null !== $nextDate) {
+            $parsedNext = \DateTimeImmutable::createFromFormat('!Y-m-d', trim($nextDate));
+            $review->setNextDate(false !== $parsedNext && $parsedNext->format('Y-m-d') === trim($nextDate) ? $parsedNext : null);
         }
-        $review->setAnswers($clean);
         $this->em->persist($review);
 
         if ($addToAltar && '' !== $clean['prayer']) {

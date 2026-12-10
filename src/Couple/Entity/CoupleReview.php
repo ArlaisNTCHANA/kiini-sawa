@@ -2,6 +2,7 @@
 
 namespace App\Couple\Entity;
 
+use App\Compte\Entity\User;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -38,6 +39,15 @@ class CoupleReview
     #[ORM\Column]
     private \DateTimeImmutable $updatedAt;
 
+    /** Qui a enregistré en dernier (le nom affiché suit le compte). */
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?User $updatedBy = null;
+
+    /** « Notre prochain moment au Salon ». */
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $nextDate = null;
+
     public function __construct(Couple $couple, \DateTimeImmutable $month)
     {
         $this->couple = $couple;
@@ -51,4 +61,8 @@ class CoupleReview
     public function getAnswers(): array { return $this->answers; }
     public function setAnswers(array $answers): static { $this->answers = $answers; $this->updatedAt = new \DateTimeImmutable(); return $this; }
     public function getUpdatedAt(): \DateTimeImmutable { return $this->updatedAt; }
+    public function getUpdatedBy(): ?User { return $this->updatedBy; }
+    public function setUpdatedBy(?User $user): static { $this->updatedBy = $user; return $this; }
+    public function getNextDate(): ?\DateTimeImmutable { return $this->nextDate; }
+    public function setNextDate(?\DateTimeImmutable $date): static { $this->nextDate = $date; return $this; }
 }
