@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — CGV v3 et confidentialité v9 : paiement en ligne SasPay — pas encore déployé
+## 10/12/2026 — CGV v3 et confidentialité v9 : paiement en ligne SasPay — déployé (deploy61)
 
 Demande du fondateur (« Ajoute alors ») après l'ouverture du paiement SasPay en mode réel. Avant : vérifié que les
 textes en ligne étaient les textes d'origine (aucune version modifiée dans Admin › Textes du site, rien d'écrasé).
