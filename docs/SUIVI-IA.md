@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Sanctuaire remis au propre : trois défauts corrigés — pas encore déployé
+## 10/12/2026 — Sanctuaire remis au propre : trois défauts corrigés — déployé (deploy56)
 
 Relecture du travail d'Antigravity (entrée suivante, b3fbf58) : gardé, trois défauts corrigés.
 - **Accueil, couple avec photo, sur ordinateur** (`templates/couple/dashboard.html.twig`) : la grande photo était cachée
@@ -40,7 +40,7 @@ Relecture du travail d'Antigravity (entrée suivante, b3fbf58) : gardé, trois d
   rester ouverte des semaines, la revue a une échéance) ; même logique que l'ouverture du Salon sur la revue.
 - Tests : `tests/Couple/CoupleNavigationTest.php` (nouveau, 2 tests) ; la photo vérifiée à la main en local.
 
-## 10/12/2026 — Couple : remise au propre du Sanctuaire (Accueil, Navigation, Atelier en 3 onglets, Autel & Jardin) — en local, pas encore déployé
+## 10/12/2026 — Couple : remise au propre du Sanctuaire (Accueil, Navigation, Atelier en 3 onglets, Autel & Jardin) — déployé (deploy56, avec les corrections ci-dessus)
 
 - **Navigation (`CoupleNavigation.php`)** : ajout des indices vivants dans le menu du couple pour les **propositions en attente**, les parties de **Nos jeux à deux** (en cours / prêtes à révéler), les sujets **À aborder** ouverts et **Le regard du conjoint** (en attente ou prêts).
 - **Accueil (`dashboard.html.twig`)** : suppression du doublon photo/prénoms/flamme sur ordinateur (déjà dans la colonne gauche), mise à jour de la carte *Le Salon* (jeux à deux + sujets à aborder), création de la section dédiée **Mieux nous connaître** (*Le regard* + *Rapport croisé*) au-dessus du livre de bord, et repli des **Réglages & confidentialité** (dont la fermeture de l'espace couple) dans un `<details>` discret avec avertissement clair.
