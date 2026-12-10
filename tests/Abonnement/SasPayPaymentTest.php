@@ -101,10 +101,15 @@ class SasPayPaymentTest extends WebTestCase
         SasPayApiMock::$status[$transaction->getProviderReference()] = 'PAID';
         $this->client->getCookieJar()->clear(); // SasPay n'a pas de session
 
+        // Avis mal signé ou trop ancien : répondu « ok » (SasPay prend tout refus pour une panne) mais sans effet
+        $calls = SasPayApiMock::$requests;
         $this->webhook('transaction.success', 'mauvais-secret');
-        $this->assertResponseStatusCodeSame(401);
+        $this->assertResponseIsSuccessful();
         $this->webhook('transaction.success', self::WEBHOOK_SECRET, time() - 900);
-        $this->assertResponseStatusCodeSame(401, 'avis trop ancien : rejoué');
+        $this->assertResponseIsSuccessful('avis trop ancien : rejoué');
+        $this->assertSame($calls, SasPayApiMock::$requests, 'aucune question posée à SasPay');
+        $this->client->request('GET', '/paiement/saspay/avis');
+        $this->assertResponseIsSuccessful('SasPay vérifie que l\'adresse répond');
         $this->assertSame(Transaction::STATUS_ONLINE, $this->em()->getRepository(Transaction::class)->find($transaction->getId())->getStatus());
 
         $this->webhook('transaction.success');

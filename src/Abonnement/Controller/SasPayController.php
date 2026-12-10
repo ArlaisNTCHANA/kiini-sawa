@@ -97,11 +97,19 @@ final class SasPayController extends AbstractController
      * Avis de paiement envoyé par SasPay (adresse à enregistrer dans le tableau de bord de SasPay, événements
      * transaction.*). Signature vérifiée sur le corps brut ; l'avis déclenche seulement une vérification auprès de SasPay.
      */
-    #[Route('/paiement/saspay/avis', name: 'app_saspay_webhook', methods: ['POST'])]
-    public function webhook(Request $request, SasPayClient $client): Response
+    #[Route('/paiement/saspay/avis', name: 'app_saspay_webhook', methods: ['GET', 'HEAD', 'POST'])]
+    public function webhook(Request $request, SasPayClient $client, LoggerInterface $logger): Response
     {
+        // Toujours « ok » (10/12/2026) : à la création du webhook, SasPay essaie l'adresse avec un avis signé d'un secret
+        // que le site ne connaît pas encore, et prend tout refus pour une panne. Un avis non signé ou mal signé ne
+        // déclenche rien ; et même un avis valide ne sert qu'à aller demander à SasPay l'état des paiements ouverts.
+        if (!$request->isMethod('POST')) {
+            return new Response('ok');
+        }
         if (!$client->isValidWebhook($request->getContent(), $request->headers->get('X-Webhook-Timestamp'), $request->headers->get('X-Webhook-Signature'))) {
-            return new Response('Signature invalide', Response::HTTP_UNAUTHORIZED);
+            $logger->notice('Avis SasPay ignoré : signature absente ou invalide', ['event' => $request->headers->get('X-Webhook-Event')]);
+
+            return new Response('ok');
         }
         $event = (string) $request->headers->get('X-Webhook-Event', '');
         if ('' === $event) {

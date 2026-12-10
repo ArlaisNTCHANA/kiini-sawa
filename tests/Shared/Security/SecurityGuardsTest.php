@@ -44,7 +44,7 @@ class SecurityGuardsTest extends WebTestCase
         'app_organisation_join', // lien d'invitation d'une organisation
         'app_couple_join', // lien d'invitation du conjoint
         'api_mobile_login', 'api_mobile_refresh', 'api_mobile_logout', // authentification mobile par jeton (endpoints sans session)
-        'app_saspay_webhook', // avis de paiement de SasPay : sans session, refusé (401) sans signature valide (10/12/2026)
+        'app_saspay_webhook', // avis de paiement de SasPay : sans session ; sans signature valide, répondu « ok » mais sans effet (10/12/2026)
     ];
 
     public function testEveryPageRequiresAuthenticationExceptPublicOnes(): void

@@ -27,6 +27,16 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — SasPay : l'adresse du webhook répond « ok » à l'essai de SasPay — pas encore déployé
+
+À la création du webhook, SasPay a refusé l'adresse (« Cet endpoint webhook ne répond pas correctement ») : elle
+répondait 405 en GET/HEAD et 401 à un avis non signé ou signé d'un secret encore inconnu du site. Désormais
+`/paiement/saspay/avis` répond toujours 200 ; seul un avis bien signé déclenche la vérification des paiements ouverts
+(un avis ne valide jamais rien par lui-même). Un avis ignoré est noté (`notice`) dans le journal.
+Constat au même moment : la clé posée par le fondateur est une **clé réelle** et un texte a été saisi comme secret de
+signature : le paiement en ligne est **ouvert à tous**, sans essai de bout en bout. Question posée au fondateur :
+refermer le temps de créer le webhook et d'essayer.
+
 ## 10/12/2026 — SasPay : poser la clé d'API seule d'abord — déployé (deploy59)
 
 Le fondateur a sa clé d'API mais pas encore le secret de signature (créé avec le webhook). `bin/ops/configurer-saspay.sh`
