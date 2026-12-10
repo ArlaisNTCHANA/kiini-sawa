@@ -159,12 +159,16 @@ Toutes ces routes demandent un couple actif et utilisable (les deux conjoints PR
 
 | Route | Corps | Réponse | Rôle |
 |---|---|---|---|
-| `GET /couple/accueil` | — | `200 { couple, activeChallenge, activeMeditation, retreat, counts, nextReviewDate, reviewDoneThisMonth, pingPresets }` | Vue d'ensemble du Sanctuaire. |
-| `GET /couple/defis` | — | `200 { active, catalog }` | Défi en cours et catalogue. |
-| `POST /couple/defis/commencer` | `{ code }` | `201 { challenge }` | Lance un défi (remplace celui en cours). |
+| `GET /couple/accueil` | — | `200 { couple, activeChallenge, activeMeditation, retreat, counts, nextReviewDate, reviewDoneThisMonth, pingPresets, proposals }` | Vue d'ensemble du Sanctuaire. |
+| `GET /couple/defis` | — | `200 { active, catalog, proposals, partnerName }` | Défi en cours, catalogue et défis proposés en attente. |
+| `POST /couple/defis/commencer` | `{ code, note? }` | `202 { proposal, started: false, challenge: null }` ou `201 { proposal, started: true, challenge }` | **Propose** le défi au conjoint (10/12/2026). Il démarre (et remplace celui en cours) quand l'autre accepte, ou tout de suite si l'autre l'avait déjà proposé. |
 | `POST /couple/defis/valider-jour` | `{ note? }` | `200 { streakDays, challenge }` ou `409 { error }` | Valide le jour pour le conjoint connecté. Le jour suivant s'ouvre **le lendemain** de la double validation (`challenge.locked`, `challenge.rhythmMessage`), sauf pendant un temps de retraite confirmé. |
-| `GET /couple/meditations` | — | `200 { active, catalog }` | Méditation en cours et catalogue. |
-| `POST /couple/meditations/commencer` | `{ code }` | `201 { meditation }` | Ouvre un parcours. |
+| `GET /couple/meditations` | — | `200 { active, catalog, proposals, partnerName }` | Méditation en cours, catalogue et parcours proposés en attente. |
+| `POST /couple/meditations/commencer` | `{ code, note? }` | `202 { proposal, started: false, meditation: null }` ou `201 { proposal, started: true, meditation }` | **Propose** le parcours, mêmes règles que les défis. |
+| `GET /couple/propositions` | — | `200 { proposals, retreat \| null }` | Propositions en attente (parcours, défis, livres à lire ensemble) : `{ id, kind: MEDITATION\|CHALLENGE\|BOOK, code, title, note, proposedByMe, proposedBy, canAnswer, status, createdAt }` ; `retreat` : retraite à confirmer. |
+| `POST /couple/propositions/{id}/accepter` | — | `200 { proposal }`, `404` ou `409` | Le conjoint accepte : le parcours, le défi ou la lecture commune commence. |
+| `POST /couple/propositions/{id}/decliner` | `{ note? }` | `200 { proposal }` ou `409` | Le conjoint décline ; le mot est transmis à celui qui a proposé. |
+| `POST /couple/propositions/{id}/retirer` | — | `200 { proposal }` ou `409` | Celui qui a proposé retire sa proposition. |
 | `POST /couple/meditations/valider-etape` | — | `200 { streakDays, meditation }` ou `409 { error }` | Le conjoint valide l'étape : elle n'avance que quand **les deux** l'ont validée (`stepDoneByMe`, `stepDoneByPartner`), et l'étape suivante s'ouvre le lendemain (`locked`), sauf pendant une retraite. |
 | `GET /couple/retraite` | — | `200 { retreat \| null }` | Temps de retraite en attente, à venir ou en cours : `{ id, status: pending\|upcoming\|active\|finished, startsOn, endsOn, note, proposedByMe, proposedBy, canConfirm }`. |
 | `POST /couple/retraite/proposer` | `{ startsOn, endsOn, note? }` (AAAA-MM-JJ) | `201 { retreat }`, `422` ou `409` | Un conjoint propose ; dates choisies par le couple, fin obligatoire, pas de début dans le passé. |

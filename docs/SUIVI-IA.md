@@ -27,6 +27,24 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Application mobile : propositions entre conjoints — pas encore déployé
+
+Suite du chantier ci-dessous : l'application mobile suit les mêmes règles.
+- API (`MobileCoupleController`) : `POST /couple/defis/commencer` et `/couple/meditations/commencer` **proposent**
+  (`202 { proposal, started: false }`) ; `201` avec le défi ou le parcours seulement si les deux l'avaient proposé.
+  Nouvelles routes `GET /couple/propositions`, `POST /couple/propositions/{id}/accepter|decliner|retirer`. Les catalogues
+  renvoient `proposals` et `partnerName`, l'accueil `proposals`. `CoupleProposals::serialize`. Doc : `docs/api-mobile.md` §13.
+- Application (`../mobile-v1`, commit 903e2f2) : boutons « Proposer à {prénom} » (L'Autel, Défis), composant
+  `src/components/couple/ProposalActions.tsx`, encadré « Propositions en attente » sur l'accueil couple (livres compris),
+  notification `/couple#propositions` → accueil couple. Tests `__tests__/coupleProposals.test.ts`.
+- **Piège** : `npx expo lint` installe ESLint tout seul la première fois (dépendances + `eslint.config.js`) ; annulé,
+  car toute nouvelle dépendance demande l'accord du fondateur. Les erreurs de lint signalées (setState dans un effet)
+  existaient déjà dans tous les écrans du couple.
+- Une version de l'application déjà installée qui reçoit 202 n'affiche pas le défi (il attend l'accord) : sans
+  conséquence, l'application n'est pas encore publiée dans les magasins.
+- Tests : `tests/Mobile/MobileCoupleSanctuaryTest.php` (proposer, accepter, décliner, accord mutuel). Écrans mobiles
+  non vérifiés sur un téléphone (types et tests seulement).
+
 ## 10/12/2026 — Couple : proposer puis accepter (parcours, défi, livre à lire ensemble) — déployé
 
 Remarque du fondateur : un conjoint pouvait lancer seul un parcours de L'Autel, un défi ou un livre « à lire
@@ -46,8 +64,7 @@ ensemble » ; lancer un parcours ou un défi **abandonnait** même celui en cour
   « Propositions en attente » en haut de l'accueil couple (y compris une retraite à confirmer). Textes `couple.propositions.*`.
 - `CoupleSanctuaryService::startChallenge/startMeditation` prennent `$notify` (faux à l'acceptation : une seule
   notification « a accepté »).
-- **Reste ouvert** : l'application mobile (`MobileCoupleController`) lance encore directement défi et méditation ;
-  à aligner avec R4 (mobile).
+- Application mobile alignée le même jour (entrée ci-dessus).
 - Tests : `tests/Couple/CoupleProposalTest.php` (4) ; tests existants du Sanctuaire, des textes et de la bibliothèque
   passés au circuit proposer → accepter. Vérifié dans le navigateur (couple d'essai local) : proposer, voir « en attente »,
   côté conjoint accepter ou décliner avec un mot, au format téléphone.

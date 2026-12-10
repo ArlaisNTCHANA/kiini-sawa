@@ -161,11 +161,31 @@ class MobileCoupleSanctuaryTest extends WebTestCase
         $this->assertSame(200, $catalog['status']);
         $this->assertGreaterThanOrEqual(4, \count($catalog['json']['catalog']));
 
-        $startCh = $this->api('POST', '/api/mobile/v1/couple/defis/commencer', [
+        // Proposé par A (202, rien ne démarre), accepté par B (10/12/2026)
+        $proposeCh = $this->api('POST', '/api/mobile/v1/couple/defis/commencer', [
             'code' => 'ecoute_7j',
+            'note' => 'On s\'y met cette semaine ?',
         ], $tokenA);
-        $this->assertSame(201, $startCh['status']);
-        $this->assertSame(1, $startCh['json']['challenge']['currentDay']);
+        $this->assertSame(202, $proposeCh['status']);
+        $this->assertFalse($proposeCh['json']['started']);
+        $this->assertNull($proposeCh['json']['challenge']);
+        $this->assertTrue($proposeCh['json']['proposal']['proposedByMe']);
+        $this->assertNull($this->api('GET', '/api/mobile/v1/couple/defis', null, $tokenA)['json']['active']);
+        $proposalId = $proposeCh['json']['proposal']['id'];
+        $this->assertSame(409, $this->api('POST', '/api/mobile/v1/couple/propositions/'.$proposalId.'/accepter', [], $tokenA)['status'], 'Personne n\'accepte sa propre proposition');
+
+        $pendingB = $this->api('GET', '/api/mobile/v1/couple/propositions', null, $tokenB);
+        $this->assertSame(200, $pendingB['status']);
+        $this->assertSame('On s\'y met cette semaine ?', $pendingB['json']['proposals'][0]['note']);
+        $this->assertTrue($pendingB['json']['proposals'][0]['canAnswer']);
+        $this->assertSame($proposalId, $this->api('GET', '/api/mobile/v1/couple/defis', null, $tokenB)['json']['proposals'][0]['id']);
+        $this->assertCount(1, $this->api('GET', '/api/mobile/v1/couple/accueil', null, $tokenB)['json']['proposals']);
+
+        $accept = $this->api('POST', '/api/mobile/v1/couple/propositions/'.$proposalId.'/accepter', [], $tokenB);
+        $this->assertSame(200, $accept['status']);
+        $this->assertSame('ACCEPTED', $accept['json']['proposal']['status']);
+        $this->assertSame(1, $this->api('GET', '/api/mobile/v1/couple/defis', null, $tokenA)['json']['active']['currentDay']);
+        $this->assertSame([], $this->api('GET', '/api/mobile/v1/couple/propositions', null, $tokenA)['json']['proposals']);
 
         $checkA = $this->api('POST', '/api/mobile/v1/couple/defis/valider-jour', [
             'note' => 'Merci pour ce beau moment d\'écoute !',
@@ -189,10 +209,19 @@ class MobileCoupleSanctuaryTest extends WebTestCase
         $this->assertStringContainsString('régularité', $tooFast['json']['error']);
 
         // 5. Méditation à deux : démarrage & validation d'une étape
+        // Un autre parcours proposé par A puis décliné par B avec un mot ; puis proposé par les deux : il démarre
+        $other = $this->api('POST', '/api/mobile/v1/couple/meditations/commencer', ['code' => 'communication_coeur'], $tokenA);
+        $this->assertSame(202, $other['status']);
+        $decline = $this->api('POST', '/api/mobile/v1/couple/propositions/'.$other['json']['proposal']['id'].'/decliner', ['note' => 'Pas cette semaine.'], $tokenB);
+        $this->assertSame('DECLINED', $decline['json']['proposal']['status']);
+        $this->assertNull($this->api('GET', '/api/mobile/v1/couple/meditations', null, $tokenA)['json']['active']);
+
+        $this->assertSame(202, $this->api('POST', '/api/mobile/v1/couple/meditations/commencer', ['code' => 'fondations_solides'], $tokenA)['status']);
         $startMed = $this->api('POST', '/api/mobile/v1/couple/meditations/commencer', [
             'code' => 'fondations_solides',
         ], $tokenB);
         $this->assertSame(201, $startMed['status']);
+        $this->assertTrue($startMed['json']['started']);
         $this->assertSame(1, $startMed['json']['meditation']['currentStep']);
         $this->assertNotEmpty($startMed['json']['meditation']['step']['question']);
 

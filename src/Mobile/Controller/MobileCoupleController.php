@@ -3,6 +3,7 @@
 namespace App\Mobile\Controller;
 
 use App\Couple\Entity\Couple;
+use App\Couple\Entity\CoupleProposal;
 use App\Couple\Entity\CoupleItem;
 use App\Couple\Entity\CoupleReview;
 use App\Couple\Service\CoupleSanctuaryService;
@@ -29,6 +30,7 @@ final class MobileCoupleController extends AbstractController
         private readonly CoupleSanctuaryService $sanctuary,
         private readonly EntityManagerInterface $em,
         private readonly \App\Couple\Service\CoupleSanctuaryTexts $texts,
+        private readonly \App\Couple\Service\CoupleProposals $proposals,
     ) {
     }
 
@@ -68,7 +70,11 @@ final class MobileCoupleController extends AbstractController
             return $couple;
         }
 
-        return $this->jsonNoStore($this->sanctuary->homeData($couple, $this->currentMobileUser()));
+        $me = $this->currentMobileUser();
+
+        return $this->jsonNoStore($this->sanctuary->homeData($couple, $me) + [
+            'proposals' => $this->proposals->serializeAll($this->proposals->pending($couple), $me),
+        ]);
     }
 
     #[Route('/projets', name: 'api_mobile_v1_couple_projects_list', methods: ['GET'])]
@@ -236,6 +242,8 @@ final class MobileCoupleController extends AbstractController
         return $this->jsonNoStore([
             'active' => $active ? $this->sanctuary->serializeChallenge($active, $this->currentMobileUser()) : null,
             'catalog' => $catalog,
+            'proposals' => $this->proposals->serializeAll(array_values($this->proposals->pendingByCode($couple, CoupleProposal::CHALLENGE)), $this->currentMobileUser()),
+            'partnerName' => $couple->partnerOf($this->currentMobileUser())?->getDisplayName(),
         ]);
     }
 
@@ -249,15 +257,8 @@ final class MobileCoupleController extends AbstractController
 
         $body = $this->decodeJson($request) ?? [];
         $code = trim((string) ($body['code'] ?? ''));
-        try {
-            $challenge = $this->sanctuary->startChallenge($couple, $this->currentMobileUser(), $code);
-        } catch (\InvalidArgumentException $e) {
-            return $this->jsonError($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        return $this->jsonNoStore([
-            'challenge' => $this->sanctuary->serializeChallenge($challenge, $this->currentMobileUser()),
-        ], Response::HTTP_CREATED);
+        // Depuis le 10/12/2026 : le défi est proposé au conjoint ; il ne démarre qu'une fois accepté (ou proposé par les deux)
+        return $this->proposeResponse($couple, CoupleProposal::CHALLENGE, $code, $body);
     }
 
     #[Route('/defis/valider-jour', name: 'api_mobile_v1_couple_challenges_check_day', methods: ['POST'])]
@@ -306,6 +307,8 @@ final class MobileCoupleController extends AbstractController
         return $this->jsonNoStore([
             'active' => $active ? $this->sanctuary->serializeMeditation($active, $this->currentMobileUser()) : null,
             'catalog' => $catalog,
+            'proposals' => $this->proposals->serializeAll(array_values($this->proposals->pendingByCode($couple, CoupleProposal::MEDITATION)), $this->currentMobileUser()),
+            'partnerName' => $couple->partnerOf($this->currentMobileUser())?->getDisplayName(),
         ]);
     }
 
@@ -319,15 +322,8 @@ final class MobileCoupleController extends AbstractController
 
         $body = $this->decodeJson($request) ?? [];
         $code = trim((string) ($body['code'] ?? ''));
-        try {
-            $meditation = $this->sanctuary->startMeditation($couple, $this->currentMobileUser(), $code);
-        } catch (\InvalidArgumentException $e) {
-            return $this->jsonError($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        return $this->jsonNoStore([
-            'meditation' => $this->sanctuary->serializeMeditation($meditation, $this->currentMobileUser()),
-        ], Response::HTTP_CREATED);
+        // Depuis le 10/12/2026 : le parcours est proposé au conjoint ; il ne démarre qu'une fois accepté
+        return $this->proposeResponse($couple, CoupleProposal::MEDITATION, $code, $body);
     }
 
     #[Route('/meditations/valider-etape', name: 'api_mobile_v1_couple_meditations_complete_step', methods: ['POST'])]
@@ -371,6 +367,98 @@ final class MobileCoupleController extends AbstractController
         }
 
         return $this->jsonNoStore(['sent' => true]);
+    }
+
+    // ── Propositions entre conjoints (10/12/2026) ─────────────
+
+    /** Propositions en attente (parcours, défis, livres à lire ensemble) et retraite à confirmer. */
+    #[Route('/propositions', name: 'api_mobile_v1_couple_proposals', methods: ['GET'])]
+    public function proposals(): JsonResponse
+    {
+        $couple = $this->requireUsableCouple();
+        if ($couple instanceof JsonResponse) {
+            return $couple;
+        }
+        $me = $this->currentMobileUser();
+        $retreat = $this->sanctuary->serializeRetreat($this->sanctuary->currentRetreat($couple), $me);
+
+        return $this->jsonNoStore([
+            'proposals' => $this->proposals->serializeAll($this->proposals->pending($couple), $me),
+            'retreat' => null !== $retreat && 'pending' === $retreat['status'] ? $retreat : null,
+        ]);
+    }
+
+    #[Route('/propositions/{id}/accepter', name: 'api_mobile_v1_couple_proposal_accept', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function acceptProposal(int $id): JsonResponse
+    {
+        return $this->answer($id, fn (CoupleProposal $p) => $this->proposals->accept($p, $this->currentMobileUser()));
+    }
+
+    /** Décliner : { note? } (un mot facultatif, transmis à celui qui a proposé). */
+    #[Route('/propositions/{id}/decliner', name: 'api_mobile_v1_couple_proposal_decline', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function declineProposal(int $id, Request $request): JsonResponse
+    {
+        $body = $this->decodeJson($request) ?? [];
+        $note = isset($body['note']) ? mb_substr((string) $body['note'], 0, 255) : null;
+
+        return $this->answer($id, fn (CoupleProposal $p) => $this->proposals->decline($p, $this->currentMobileUser(), $note));
+    }
+
+    #[Route('/propositions/{id}/retirer', name: 'api_mobile_v1_couple_proposal_withdraw', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function withdrawProposal(int $id): JsonResponse
+    {
+        return $this->answer($id, fn (CoupleProposal $p) => $this->proposals->withdraw($p, $this->currentMobileUser()));
+    }
+
+    /** @param callable(CoupleProposal): void $action */
+    private function answer(int $id, callable $action): JsonResponse
+    {
+        $couple = $this->requireUsableCouple();
+        if ($couple instanceof JsonResponse) {
+            return $couple;
+        }
+        $proposal = $this->em->find(CoupleProposal::class, $id);
+        if (null === $proposal || $proposal->getCouple() !== $couple) {
+            return $this->jsonError('Proposition introuvable.', Response::HTTP_NOT_FOUND);
+        }
+        try {
+            $action($proposal);
+        } catch (\DomainException $e) {
+            return $this->jsonError($e->getMessage(), Response::HTTP_CONFLICT);
+        } catch (\InvalidArgumentException $e) {
+            return $this->jsonError($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        return $this->jsonNoStore(['proposal' => $this->proposals->serialize($proposal, $this->currentMobileUser())]);
+    }
+
+    /**
+     * Réponse commune de « commencer » : 202 et la proposition quand elle attend l'accord du conjoint ;
+     * 201 avec le défi ou le parcours quand les deux l'avaient proposé (il démarre).
+     *
+     * @param array<string, mixed> $body
+     */
+    private function proposeResponse(Couple $couple, string $kind, string $code, array $body): JsonResponse
+    {
+        $me = $this->currentMobileUser();
+        try {
+            $proposal = $this->proposals->propose($couple, $me, $kind, $code, isset($body['note']) ? mb_substr((string) $body['note'], 0, 255) : null);
+        } catch (\InvalidArgumentException $e) {
+            return $this->jsonError($e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        } catch (\DomainException $e) {
+            return $this->jsonError($e->getMessage(), Response::HTTP_CONFLICT);
+        }
+        $started = CoupleProposal::ACCEPTED === $proposal->getStatus();
+        $payload = ['proposal' => $this->proposals->serialize($proposal, $me), 'started' => $started];
+        if (CoupleProposal::CHALLENGE === $kind) {
+            $active = $started ? $this->sanctuary->activeChallenge($couple) : null;
+            $payload['challenge'] = $active ? $this->sanctuary->serializeChallenge($active, $me) : null;
+        } else {
+            $active = $started ? $this->sanctuary->activeMeditation($couple) : null;
+            $payload['meditation'] = $active ? $this->sanctuary->serializeMeditation($active, $me) : null;
+        }
+
+        return $this->jsonNoStore($payload, $started ? Response::HTTP_CREATED : Response::HTTP_ACCEPTED);
     }
 
     #[Route('/retraite', name: 'api_mobile_v1_couple_retreat_get', methods: ['GET'])]

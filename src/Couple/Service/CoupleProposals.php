@@ -51,6 +51,35 @@ final class CoupleProposals
     }
 
     /**
+     * Pour l'application mobile.
+     *
+     * @return array{id: ?int, kind: string, code: string, title: string, note: ?string, proposedByMe: bool, proposedBy: ?string, canAnswer: bool, status: string, createdAt: string}
+     */
+    public function serialize(CoupleProposal $p, User $viewer): array
+    {
+        $mine = $p->getProposedBy() === $viewer;
+
+        return [
+            'id' => $p->getId(),
+            'kind' => $p->getKind(),
+            'code' => $p->getCode(),
+            'title' => $p->getTitle(),
+            'note' => $p->getNote(),
+            'proposedByMe' => $mine,
+            'proposedBy' => $p->getProposedBy()?->getDisplayName(),
+            'canAnswer' => $p->isPending() && !$mine,
+            'status' => $p->getStatus(),
+            'createdAt' => $p->getCreatedAt()->format(\DATE_ATOM),
+        ];
+    }
+
+    /** @return list<array<string, mixed>> */
+    public function serializeAll(array $proposals, User $viewer): array
+    {
+        return array_values(array_map(fn (CoupleProposal $p) => $this->serialize($p, $viewer), $proposals));
+    }
+
+    /**
      * Propose au conjoint. Si le conjoint avait déjà proposé la même chose, c'est un accord : elle démarre tout de
      * suite. Pour un parcours ou un défi, une nouvelle proposition remplace celle qui attendait.
      */
