@@ -27,6 +27,19 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Rendez-vous du jour : le rappel du matin ouvre /rapide, avec le verset du jour — pas encore déployé
+
+Troisième idée d'Antigravity (« trois minutes matin et soir »), en version simple, sans nouvelle tâche planifiée :
+- Rappel du matin (`ReminderService::dailyRituals`, sur le téléphone seulement, comme avant) : le verset du jour en
+  tête du message, et le lien ouvre `/rapide` au lieu de l'accueil.
+- `/rapide` : carte « Verset du jour » en haut (`QuickDay::snapshot` → `verse`, même verset que sur l'accueil via
+  `VerseOfDay`, texte `rapide.verset`). Elle se garde hors ligne avec le reste du jour.
+- `/rapide#bilan` ouvre directement « Mon bilan du jour » (pour un futur rappel du soir).
+- Pas fait, décision du fondateur : **l'heure choisie par chaque membre et le rappel du soir**. La tâche planifiée
+  `cron-rappels.sh` ne tourne qu'une fois par jour (7 h UTC, réglée dans hPanel) ; il faudrait la lancer toutes les
+  heures et ajouter une préférence d'heure.
+- Tests : `tests/Rapide/QuickDayTest.php`, `tests/Notification/PushTest.php`.
+
 ## 10/12/2026 — Abonnement : « Ce que vous avez déjà bâti » avant et après la fin de l'essai — déployé
 
 Deuxième idée d'Antigravity retenue (après « Repartir en paix ») : rappeler ce que le membre a déjà construit, pour

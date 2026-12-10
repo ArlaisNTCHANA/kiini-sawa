@@ -78,6 +78,9 @@ class QuickDayTest extends WebTestCase
         $this->assertSame([['id' => $this->habitId, 'title' => 'Prière du matin', 'frequency' => 'DAILY', 'done' => false]], $snap['habits']);
         $this->assertNull($snap['review']);
         $this->assertArrayHasKey('title', $snap['next']);
+        // Rendez-vous du matin : le verset du jour, le même que sur l'accueil
+        $this->assertNotEmpty($snap['verse']['text'] ?? null);
+        $this->assertIsString($snap['verse']['ref'] ?? null);
         $this->assertStringContainsString('no-store', $this->client->getResponse()->headers->get('Cache-Control'));
     }
 

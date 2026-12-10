@@ -33,6 +33,7 @@ final class QuickDay
         private readonly NextStep $nextStep,
         private readonly UrlGeneratorInterface $urls,
         #[\Symfony\Component\DependencyInjection\Attribute\Autowire('%kernel.secret%')] private readonly string $secret,
+        private readonly ?\App\Bible\Service\VerseOfDay $verseOfDay = null,
     ) {
     }
 
@@ -71,12 +72,26 @@ final class QuickDay
             'date' => $now->format('Y-m-d'),
             'account' => $this->accountKey($user),
             'name' => $user->getDisplayName(),
+            // Rendez-vous du jour (10/12/2026) : le verset du jour, le même que sur l'accueil
+            'verse' => $this->verse($user, $now),
             'next' => ['title' => $next['title'], 'eyebrow' => $next['eyebrow'], 'text' => $next['text'], 'cta' => $next['cta'], 'url' => $this->urls->generate($next['route'], $next['params'] ?? [])],
             'habits' => $habits,
             'review' => $log ? ['intention' => $log->getIntention(), 'kept' => $log->isIntentionKept(), 'energy' => $log->getEnergyLevel(), 'mood' => $log->getMoodLevel(), 'stress' => $log->getStressLevel(), 'gratitude' => $log->getGratitude()] : null,
             'journal' => array_map(fn (ReflectionNote $n) => ['id' => $n->getId(), 'text' => mb_strimwidth((string) $n->getContent(), 0, 280, '…'), 'type' => $n->getType()->value, 'at' => $n->getDate()?->format('c')], $notes),
             'types' => self::JOURNAL_TYPES,
         ];
+    }
+
+    /** @return array{ref: string, text: string}|null */
+    private function verse(User $user, \DateTimeImmutable $now): ?array
+    {
+        try {
+            $v = $this->verseOfDay?->forUser($user, $now->setTime(0, 0));
+        } catch (\Throwable) {
+            return null; // le verset ne doit jamais empêcher d'ouvrir le jour
+        }
+
+        return $v ? ['ref' => $v['ref']->label(), 'text' => $v['text']] : null;
     }
 
     // ── Écriture ─────────────────────────────────────────────────────────────

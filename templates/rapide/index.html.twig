@@ -26,6 +26,8 @@
         .banner a { color: inherit; font-weight: 700; }
         .card { background: var(--card); border-radius: 18px; padding: 1.1rem; margin-bottom: 1rem; box-shadow: 0 6px 20px rgba(15, 23, 42, .05); }
         .next { border-left: 5px solid var(--gold); }
+        .verse .eyebrow { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .verse-text { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.05rem; line-height: 1.55; margin: .4rem 0 .2rem; }
         .next .eyebrow { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
         .next a { display: inline-block; margin-top: .6rem; padding: .6rem 1rem; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; }
         .habit { display: flex; align-items: center; gap: .85rem; width: 100%; padding: .85rem .5rem; border: 0; border-top: 1px solid var(--border); background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 56px; }
@@ -60,6 +62,7 @@
     'use strict';
     var L = {{ {
         hello: t('rapide.bonjour', 'Bonjour {name}'),
+        verse: t('rapide.verset', 'Verset du jour'),
         subtitle: t('rapide.sous_titre', 'L\'essentiel du jour, même sans réseau.'),
         online: t('rapide.etat_ok', 'À jour'),
         syncing: t('rapide.etat_envoi', 'Envoi…'),
@@ -219,6 +222,11 @@
             root.appendChild(el('p', { class: 'sub', text: L.stale.replace('{date}', fmtDate(v.date)) }));
         }
 
+        // Verset du jour (rendez-vous du matin, 10/12/2026)
+        if (v.verse) {
+            root.appendChild(el('section', { class: 'card verse' }, [el('div', { class: 'eyebrow', text: L.verse }), el('p', { class: 'verse-text', text: '« ' + v.verse.text + ' »' }), el('p', { class: 'sub', text: v.verse.ref })]));
+        }
+
         // Prochaine étape
         root.appendChild(el('section', { class: 'card next' }, [el('div', { class: 'eyebrow', text: v.next.eyebrow }), el('h2', { text: v.next.title }), el('p', { class: 'sub', text: v.next.text }), off ? null : el('a', { href: v.next.url, text: v.next.cta })]));
 
@@ -235,7 +243,7 @@
 
         // Bilan du jour
         if (S.formFor !== v.date) { var r = v.review || {}; S.form = { kept: r.kept === undefined ? null : r.kept, energy: r.energy || null, mood: r.mood || null, stress: r.stress || null }; S.formFor = v.date; }
-        var rv = el('section', { class: 'card' }, [el('h2', { text: L.review })]);
+        var rv = el('section', { class: 'card', id: 'bilan' }, [el('h2', { text: L.review })]);
         rv.appendChild(el('label', { class: 'l', for: 'intention', text: L.intention }));
         rv.appendChild(el('input', { type: 'text', id: 'intention', maxlength: '255', value: (keep.intention !== undefined ? keep.intention : (v.review && v.review.intention) || '') }));
         rv.appendChild(el('label', { class: 'l', text: L.kept }));
@@ -255,6 +263,8 @@
         } }));
         if (S.savedMsg) rv.appendChild(el('span', { class: 'saved', text: '✓ ' + L.saved }));
         root.appendChild(rv);
+        // Rappel du soir : /rapide#bilan ouvre directement le bilan du jour (une fois, la page étant dessinée en JavaScript)
+        if (location.hash === '#bilan' && !S.jumped) { S.jumped = true; setTimeout(function () { rv.scrollIntoView({ block: 'start' }); }, 0); }
 
         // Journal
         var jn = el('section', { class: 'card' }, [el('h2', { text: L.journal })]);

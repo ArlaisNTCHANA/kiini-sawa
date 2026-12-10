@@ -71,6 +71,9 @@ class PushTest extends WebTestCase
         static::getContainer()->get(PushSender::class)->subscribe($user, self::ENDPOINT.uniqid(), 'BKey', 'secret', 'test');
         $before = \count($this->getMailerMessages());
         $this->assertTrue($reminders->dailyRituals($user, $today));
+        $push = $this->em()->getRepository(\App\Notification\Entity\Notification::class)->findOneBy(['user' => $user], ['id' => 'DESC']);
+        $this->assertSame('/rapide', $push?->getActionUrl(), 'Le rappel du matin ouvre le mode rapide (rendez-vous du jour)');
+        $this->assertStringContainsString('« ', (string) $push?->getMessage(), 'avec le verset du jour');
         $this->assertCount($before, $this->getMailerMessages(), 'Aucun email pour le rappel du matin');
         $this->assertFalse($reminders->dailyRituals($user, $today), 'Une fois par jour');
     }

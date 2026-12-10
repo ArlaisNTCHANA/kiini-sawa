@@ -31,6 +31,7 @@ final class ReminderService
         private readonly ?EmailSettings $emailSettings = null,
         private readonly ?\App\Abonnement\Service\Entitlements $entitlements = null,
         private readonly ?\App\Abonnement\Service\TrialFootprint $footprint = null,
+        private readonly ?\App\Bible\Service\VerseOfDay $verseOfDay = null,
     ) {
     }
 
@@ -271,8 +272,17 @@ final class ReminderService
         }
         $title = 'Vos rituels du jour';
         $message = 1 === $count ? 'Un petit rituel vous attend aujourd\'hui. Un pas après l\'autre.' : $count.' rituels vous attendent aujourd\'hui. Commencez par le plus simple.';
+        // Rendez-vous du matin (10/12/2026) : le verset du jour, puis trois minutes sur /rapide (rituels, intention, journal)
+        try {
+            $verse = $this->verseOfDay?->forUser($user, $today);
+        } catch (\Throwable) {
+            $verse = null;
+        }
+        if ($verse) {
+            $message = '« '.mb_strimwidth($verse['text'], 0, 160, '…').' » ('.$verse['ref']->label().') '.$message;
+        }
 
-        return $this->notifier->notify($user, NotificationType::DAILY_RITUALS, $title, $message, '/dashboard', 'rituels '.$today->format('Y-m-d'));
+        return $this->notifier->notify($user, NotificationType::DAILY_RITUALS, $title, $message, '/rapide', 'rituels '.$today->format('Y-m-d'));
     }
 
     /** Action du jour des défis en cours, chaque matin (une fois par jour et par défi). */
