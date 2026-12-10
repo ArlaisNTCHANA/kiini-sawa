@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Paiement en ligne par Mobile Money avec SasPay — pas encore déployé
+## 10/12/2026 — Paiement en ligne par Mobile Money avec SasPay — déployé (deploy58, migration Version20261210194610 appliquée ; fermé : aucune clé posée)
 
 Demande du fondateur : « intégrer l'option de paiement SasPay ». Construit et testé contre un faux SasPay ; **fermé**
 tant que les clés ne sont pas posées sur le serveur. Détail complet : `docs/modules/abonnement.md` (section SasPay).
