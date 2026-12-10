@@ -48,6 +48,13 @@ when@test:
             arguments:
                 $http: '@App\Tests\Support\BookApiMock'
                 $fallback: '@App\Tests\Support\BookApiMock'
+        # Paiement en ligne SasPay : faux service et secrets d'essai (aucune requête vers SasPay pendant les tests)
+        App\Tests\Support\SasPayApiMock: ~
+        App\Abonnement\Service\SasPay\SasPayClient:
+            arguments:
+                $http: '@App\Tests\Support\SasPayApiMock'
+                $secretKey: 'sk_test_kiini_tests'
+                $webhookSecret: 'whsec_kiini_tests'
         # Bibliothèque de l'admin : un dossier à part pour les tests (vidé par BibliothequeTest)
         App\Admin\Service\Bibliotheque:
             arguments:

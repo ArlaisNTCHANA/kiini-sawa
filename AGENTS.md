@@ -13,8 +13,9 @@ vers le Faire (6 plans, rituels, revues).
 - **Autour** : rituels, journal, agenda, bilan (revues de la semaine et du mois), partenaires de redevabilité, tests
   de personnalité, espace couple, organisations (églises, associations), la méthode (chapitres du livre).
 - **Monétisation** : offre gratuite + PRO (mensuel, annuel, Duo couple, places d'organisation), en **EUR et FCFA**.
-  Paiements **manuels** (virement, Mobile Money) validés par l'administrateur ; pas de paiement en ligne tant que la
-  structure juridique n'existe pas.
+  Paiements **manuels** (virement, Mobile Money) validés par l'administrateur ; paiement **en ligne par Mobile Money
+  avec SasPay** (FCFA) construit le 10/12/2026, ouvert seulement quand ses clés sont posées sur le serveur
+  (`docs/modules/abonnement.md`).
 
 ## 2. Règles à respecter absolument
 
@@ -149,8 +150,9 @@ signature et marqueurs de travail (« [HISTOIRE PERSONNELLE] »…). Les 3 premi
 - **Structure juridique** : il n'y en a pas pour l'instant. Le site se présente comme « un projet indépendant, en cours
   de création » (mentions légales), sans raison sociale ni numéro inventés ; les reçus sont des « reçus de paiement »
   au nom de KIINI SAWA. Ne rien inventer. Le jour venu : mentions légales, reçus, puis paiement en ligne.
-- **Paiements** : manuels seulement. Mobile Money (Orange Money, en francs CFA, preuve obligatoire) actif ; paiement en
-  euros en pause (décision du fondateur). Paiement en ligne : après la structure juridique.
+- **Paiements** : manuels. Mobile Money (Orange Money, en francs CFA, preuve obligatoire) actif ; paiement en
+  euros en pause (décision du fondateur). Paiement en ligne SasPay (Mobile Money, FCFA) : construit le 10/12/2026, fermé
+  tant que le compte marchand SasPay et ses clés (`bin/ops/configurer-saspay.sh`) ne sont pas en place.
 - **Livre imprimé** : mise en page et espaces insécables, à faire.
 - **Modifier le livre en ligne** : non prévu ; une option « notes de correction depuis les chapitres » a été proposée
   au fondateur, sans décision.

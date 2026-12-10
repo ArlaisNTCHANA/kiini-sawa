@@ -27,6 +27,11 @@
     .ab-field input, .ab-field select, .ab-field textarea { padding: .65rem .85rem; border: 1.5px solid var(--border); border-radius: var(--r-md); font: inherit; background: #fff; }
     .ab-instructions { white-space: pre-line; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--r-md); padding: 1rem; font-size: .92rem; line-height: 1.6; margin-bottom: 1rem; }
     .ab-btn { padding: .85rem 1.5rem; border: none; border-radius: var(--r-md); background: var(--primary); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    /* Paiement en ligne (SasPay, 10/12/2026) : le paiement déclaré à la main passe dans un volet, en action secondaire */
+    .ab-btn--secondary { background: var(--card-bg); color: var(--primary); border: 1px solid var(--primary); }
+    .ab-online .ab-btn span { margin-left: .35rem; opacity: .9; }
+    .ab-other { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .ab-other > summary { cursor: pointer; font-weight: 600; color: var(--primary); margin-bottom: .75rem; }
 </style>
 
 {% set methods = [] %}
@@ -147,14 +152,42 @@
 
     <section class="ab-card" id="payer">
         {# Point 9 (26/11/2026) : pas de titre « Payer » tant que le paiement n'est pas ouvert, et une adresse où écrire #}
-        <h2>{{ methods is empty ? 'Passer à PRO' : 'Payer' }}</h2>
-        {% if methods is empty %}
+        {% set paymentOpen = methods is not empty or online %}
+        <h2>{{ paymentOpen ? 'Payer' : 'Passer à PRO' }}</h2>
+        {% if not paymentOpen %}
             <p style="color: var(--fg-light);">{{ t('abonnement.ferme.texte', 'Le paiement en ligne n\'est pas encore ouvert. Écrivez-nous pour passer à PRO : nous vous indiquerons comment régler.') }}</p>
             <p style="margin-top: .75rem;"><a class="ab-btn" style="display: inline-block; text-decoration: none;" href="mailto:contact@kiinisawa.com?subject={{ 'Passer à KIINI SAWA PRO'|url_encode }}">{{ t('abonnement.ferme.bouton', 'Écrire à contact@kiinisawa.com') }}</a></p>
             {% if is_granted('ROLE_ADMIN') %}
                 <p style="margin-top: .5rem; font-size: .85rem; color: var(--danger);">Administrateur : renseignez vos coordonnées de virement et/ou de Mobile Money dans <a href="{{ path('admin_config') }}">Configuration</a> pour ouvrir le paiement.</p>
             {% endif %}
         {% else %}
+            {# Paiement en ligne par Mobile Money avec SasPay (10/12/2026) : l'action principale quand il est ouvert #}
+            {% if online %}
+                <div class="ab-online" id="payer-en-ligne">
+                    {% if onlineSandbox %}
+                        <p class="ks-alert ks-alert--warning" style="margin-bottom: .75rem;">{{ t('abonnement.en_ligne.essai', 'Mode essai de SasPay : aucun argent réel ne circule. En production, seuls les administrateurs voient ce paiement tant qu\'une clé d\'essai est posée.') }}</p>
+                    {% endif %}
+                    <p style="color: var(--fg-light); margin-bottom: 1rem;" x-show="currency === 'XAF'" {{ defaultCurrency != 'XAF' ? 'x-cloak' }}>
+                        {{ t('abonnement.en_ligne.texte', 'Payez par Mobile Money (Orange Money, MTN…) sur la page sécurisée de SasPay. PRO s\'active dès que votre opérateur confirme : rien à déclarer.') }}
+                    </p>
+                    <p class="ks-alert ks-alert--info" x-show="currency === 'EUR'" {{ defaultCurrency != 'EUR' ? 'x-cloak' }} style="margin-bottom: 1rem;">
+                        {{ t('abonnement.en_ligne.fcfa', 'Le paiement en ligne se fait en francs CFA.') }}
+                        <button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" @click="currency = 'XAF'">{{ t('abonnement.mobile_money_fcfa_bouton', 'Voir les prix en francs CFA') }}</button>
+                    </p>
+                    {% if not pending %}
+                        <form method="post" action="{{ path('app_subscription_online') }}" data-turbo="false" x-show="currency === 'XAF'" {{ defaultCurrency != 'XAF' ? 'x-cloak' }}>
+                            <input type="hidden" name="period" :value="period">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('subscription_online') }}">
+                            <button type="submit" class="ab-btn">
+                                {{ t('abonnement.en_ligne.bouton', 'Payer en ligne') }}
+                                {% for p in ['YEARLY', 'MONTHLY'] %}<span x-show="period === '{{ p }}'">{{ (prices.XAF[p])|money('XAF') }}</span>{% endfor %}<span x-show="period === 'DUO'" x-cloak>{{ duoPrices.XAF|money('XAF') }}</span>
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endif %}
+            {% if methods is not empty %}
+            {% if online %}<details class="ab-other"><summary>{{ t('abonnement.en_ligne.autrement', 'Payer autrement : virement, ou Mobile Money envoyé vous-même') }}</summary>{% endif %}
             <p style="color: var(--fg-light); margin-bottom: 1rem;">
                 1. Payez <strong><span x-show="currency === 'EUR'">{% for p in ['YEARLY', 'MONTHLY'] %}<span x-show="period === '{{ p }}'">{{ (prices.EUR[p])|money('EUR') }}</span>{% endfor %}<span x-show="period === 'DUO'">{{ duoPrices.EUR|money('EUR') }}</span></span><span x-show="currency === 'XAF'" x-cloak>{% for p in ['YEARLY', 'MONTHLY'] %}<span x-show="period === '{{ p }}'">{{ (prices.XAF[p])|money('XAF') }}</span>{% endfor %}<span x-show="period === 'DUO'">{{ duoPrices.XAF|money('XAF') }}</span></span></strong> avec le moyen de votre choix.
                 2. Déclarez votre paiement ci-dessous. 3. Nous activons PRO dès réception.
@@ -190,8 +223,10 @@
                     </div>
                     <div class="ab-field"><label for="note">Message (facultatif)</label><textarea id="note" name="note" rows="2" maxlength="500" placeholder="Nom du titulaire du compte, numéro d'envoi…"></textarea></div>
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token('subscription_declare') }}">
-                    <button type="submit" class="ab-btn">J'ai payé : déclarer mon paiement</button>
+                    <button type="submit" class="ab-btn{{ online ? ' ab-btn--secondary' }}">J'ai payé : déclarer mon paiement</button>
                 </form>
+            {% endif %}
+            {% if online %}</details>{% endif %}
             {% endif %}
         {% endif %}
     </section>

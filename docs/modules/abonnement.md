@@ -37,9 +37,45 @@ centaine, euros au centime. Par défaut : 6 500 FCFA (9,91 €) par mois, 52 500
 3. Dans `/admin/paiements`, l'administrateur vérifie son compte et valide (ou refuse avec un motif).
 4. Le client est prévenu, PRO est actif, le reçu PDF est téléchargeable.
 
-## Paiement en ligne : à brancher quand la société existera
+## Paiement en ligne par Mobile Money : SasPay (10/12/2026)
 
-Le parcours de validation est déjà le bon : un fournisseur en ligne appellera `SubscriptionManager::validate()` depuis son webhook au lieu de l'administrateur.
+Construit, **fermé tant que les clés ne sont pas posées sur le serveur**. Francs CFA seulement (SasPay ne fait pas l'euro).
+Documentation de SasPay : https://docs.saspay.me (lue le 10/12/2026).
+
+Parcours :
+1. `/abonnement` montre « Payer en ligne » (action principale) ; le paiement déclaré à la main passe dans un volet
+   « Payer autrement ». `POST /abonnement/payer-en-ligne` enregistre une transaction `SASPAY` au statut **`ONLINE`**
+   (invisible du client et de l'administrateur), ouvre une session de paiement SasPay (`POST /checkout-sessions/`,
+   frais retenus sur la somme reçue : `fee_charge_mode = DEDUCTED`, le client paie le prix affiché) et y envoie le client.
+2. SasPay renvoie le client sur `/abonnement/retour/{id}` ; SasPay envoie aussi un avis signé à
+   **`POST /paiement/saspay/avis`** (page publique). Dans les deux cas on **demande à SasPay** l'état de la session
+   (`GET /checkout-sessions/{id}/`) : rien n'est cru sur parole.
+3. Session payée (montant et devise vérifiés) -> `SubscriptionManager::confirmOnline()` : même suite qu'une validation à
+   la main (reçu, PRO, Duo, notification), sous verrou de ligne pour ne prolonger PRO qu'une fois ; les administrateurs
+   reçoivent « Paiement en ligne reçu ». Session expirée ou annulée, ou ouverte depuis plus de 7 jours -> **`ABANDONED`**.
+4. `app:saspay:verifier` (dans `bin/ops/cron-rappels.sh`) revérifie chaque jour les sessions restées ouvertes.
+
+Code : `Service/SasPay/SasPayClient` (appels, signature des avis : HMAC-SHA256 de « horodatage.corps brut », en-têtes
+`X-Webhook-Signature` et `X-Webhook-Timestamp`, 5 minutes de tolérance), `Service/SasPay/SasPayPayments`,
+`Controller/SasPayController`. Tests : `tests/Abonnement/SasPayPaymentTest.php` contre un faux SasPay
+(`tests/Support/SasPayApiMock.php`). La politique de sécurité autorise `form-action https://*.saspay.me`.
+
+Mise en route (le fondateur, sur le serveur) :
+1. Créer le compte marchand SasPay (vérification d'identité de SasPay pour le mode réel ; le mode essai n'en demande pas).
+2. Dans le tableau de bord SasPay, créer une clé d'API et un webhook vers `https://kiinisawa.com/paiement/saspay/avis`
+   (événements `transaction.success`, `transaction.failed`, `transaction.cancelled`) ; noter son secret de signature.
+3. `bash bin/ops/configurer-saspay.sh` : saisie masquée des deux secrets (`SASPAY_SECRET_KEY`,
+   `SASPAY_WEBHOOK_SECRET` dans `.env.prod.local`), puis test de la clé. `--retirer` referme le paiement en ligne.
+4. Le mode se lit sur la clé : `sk_test_…` = bac à sable (en production, **seuls les administrateurs** voient alors le
+   bouton : un membre ne peut pas obtenir PRO avec un faux paiement) ; `sk_live_…` = réel, ouvert à tous.
+
+Admin › Paiements affiche l'état de SasPay (`#saspay-etat`). Les statuts `ONLINE` et `ABANDONED` sont exclus de
+l'historique du client, de la liste des paiements traités et des exports comptables.
+
+Reste à faire : paiement en ligne dans l'application mobile ; mention de SasPay dans les CGV et la politique de
+confidentialité (textes du fondateur, dans Admin › Textes du site) ; places d'organisation en ligne.
+
+## Autres fournisseurs possibles
 
 | Besoin | Fournisseur possible | Condition |
 |---|---|---|

@@ -86,6 +86,7 @@ security:
         - { path: ^/academie/images/, roles: PUBLIC_ACCESS } # illustrations des leçons (nom aléatoire), aussi pour l'application mobile
         - { path: ^/confirmer/, roles: PUBLIC_ACCESS }
         - { path: ^/redevabilite/, roles: PUBLIC_ACCESS }
+        - { path: ^/paiement/saspay/avis$, roles: PUBLIC_ACCESS } # avis de paiement de SasPay, signés (SasPayController::webhook)
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/, roles: ROLE_USER }
 

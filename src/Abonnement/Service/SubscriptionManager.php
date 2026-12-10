@@ -109,6 +109,54 @@ final class SubscriptionManager
         return $transaction;
     }
 
+    /**
+     * Paiement en ligne commencé (SasPay) : enregistré au statut ONLINE, invisible tant que SasPay n'a pas confirmé.
+     * Voir App\Abonnement\Service\SasPay\SasPayPayments.
+     */
+    public function startOnline(User $user, string $period, string $currency): Transaction
+    {
+        if (!isset(self::PERIODS[$period], self::CURRENCIES[$currency])) {
+            throw new \InvalidArgumentException('Formule inconnue.');
+        }
+        $transaction = (new Transaction())
+            ->setAmount($this->price($period, $currency))->setCurrency($currency)->setPeriod($period)->setMethod('SASPAY')
+            ->setStatus(Transaction::STATUS_ONLINE)->setDescription('PRO '.mb_strtolower(self::PERIODS[$period]));
+        $this->subscription($user)->addTransaction($transaction);
+        $this->em->persist($transaction);
+        $this->em->flush();
+
+        return $transaction;
+    }
+
+    /**
+     * SasPay confirme le paiement : même suite qu'une validation à la main (reçu, PRO prolongé, conjoint en Duo,
+     * notification). Verrou sur la ligne : le retour du client et l'avis de SasPay arrivent souvent ensemble, le PRO
+     * ne doit être prolongé qu'une fois.
+     */
+    public function confirmOnline(Transaction $transaction, ?string $providerTransaction = null): void
+    {
+        $confirmed = $this->em->wrapInTransaction(function () use ($transaction, $providerTransaction): bool {
+            $this->em->refresh($transaction, \Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE);
+            if (!$transaction->isOnline()) {
+                return false;
+            }
+            $transaction->setStatus(Transaction::STATUS_PENDING)->setPaidAt(new \DateTimeImmutable('today'))
+                ->setReference(mb_substr($providerTransaction ?: (string) $transaction->getProviderReference(), 0, 255));
+            $this->validate($transaction, 'Payé en ligne (SasPay)');
+
+            return true;
+        });
+        if (!$confirmed) {
+            return;
+        }
+        $user = $transaction->getSubscription()->getUser();
+        $summary = sprintf('%s a payé %s en ligne (SasPay). PRO est activé, rien à vérifier.', $user->getDisplayName().' ('.$user->getEmail().')',
+            self::formatAmount($transaction->getAmount(), $transaction->getCurrency()));
+        foreach ($this->em->getRepository(User::class)->findAdmins() as $admin) {
+            $this->notifier->notify($admin, NotificationType::PAYMENT_DECLARED, 'Paiement en ligne reçu', $summary, '/admin/paiements', 'paiement '.$transaction->getId());
+        }
+    }
+
     /** L'administrateur confirme avoir reçu le paiement. */
     public function validate(Transaction $transaction, ?string $note = null): void
     {

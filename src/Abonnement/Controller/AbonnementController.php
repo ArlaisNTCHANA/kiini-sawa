@@ -26,12 +26,13 @@ class AbonnementController extends AbstractController
     }
 
     #[Route('', name: '', methods: ['GET'])]
-    public function index(Request $request, \App\Abonnement\Service\CurrencyResolver $currencies, \App\Abonnement\Service\TrialFootprint $footprint): Response
+    public function index(Request $request, \App\Abonnement\Service\CurrencyResolver $currencies, \App\Abonnement\Service\TrialFootprint $footprint, \App\Abonnement\Service\SasPay\SasPayPayments $online): Response
     {
         $user = $this->user();
         $config = $this->entitlements->config();
         $feature = $request->query->getString('fonction');
-        $transactions = $user->getSubscription()?->getTransactions()->toArray() ?? [];
+        // Un paiement en ligne commencé ou abandonné n'apparaît pas (SasPay, 10/12/2026)
+        $transactions = array_values(array_filter($user->getSubscription()?->getTransactions()->toArray() ?? [], fn (Transaction $t) => $t->isShown()));
         usort($transactions, fn ($a, $b) => $b->getCreatedAt() <=> $a->getCreatedAt());
 
         return $this->render('abonnement/index.html.twig', [
@@ -57,6 +58,8 @@ class AbonnementController extends AbstractController
             'bankInstructions' => $config->getBankTransferInstructions(),
             'mobileMoneyInstructions' => $config->getMobileMoneyInstructions(),
             'pending' => $this->manager->pendingFor($user),
+            'online' => $online->isAvailableFor($user),
+            'onlineSandbox' => $online->isSandbox(),
             'transactions' => $transactions,
             'freeHabits' => $config->getMaxHabitsFree(),
             'freeConnections' => $config->getMaxConnectionsFree(),

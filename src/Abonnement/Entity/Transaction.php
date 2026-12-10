@@ -34,7 +34,7 @@ class Transaction
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $stripeInvoiceId = null;
 
-    /** Moyen de paiement : BANK_TRANSFER, MOBILE_MONEY, CASH, CARD, GIFT (offert par l'administration). */
+    /** Moyen de paiement : BANK_TRANSFER, MOBILE_MONEY, CASH, CARD, SASPAY (paiement en ligne), GIFT (offert par l'administration). */
     #[ORM\Column(length: 30, options: ['default' => 'BANK_TRANSFER'])]
     private string $method = 'BANK_TRANSFER';
 
@@ -49,6 +49,10 @@ class Transaction
     /** Preuve jointe par le client (capture du SMS, reçu), dans var/preuves-paiement/<membre>/ : voir PaymentProofs. */
     #[ORM\Column(length: 40, nullable: true)]
     private ?string $proofFile = null;
+
+    /** Paiement en ligne : identifiant de la session de paiement chez le fournisseur (SasPay), pour la retrouver. */
+    #[ORM\Column(length: 64, nullable: true, unique: true)]
+    private ?string $providerReference = null;
 
     /** Date du paiement déclarée par le client. */
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
@@ -171,12 +175,20 @@ class Transaction
     public const STATUS_PENDING = 'PENDING';
     public const STATUS_VALIDATED = 'VALIDATED';
     public const STATUS_REJECTED = 'REJECTED';
+    /**
+     * Paiement en ligne commencé : le client est sur la page de SasPay. Ce n'est pas un paiement « à vérifier » : il ne
+     * s'affiche ni dans la liste de l'administrateur ni dans l'historique du client tant que SasPay n'a pas confirmé.
+     */
+    public const STATUS_ONLINE = 'ONLINE';
+    /** Paiement en ligne non abouti (abandonné, expiré, refusé par l'opérateur) : gardé pour la trace, jamais affiché. */
+    public const STATUS_ABANDONED = 'ABANDONED';
 
     public const METHODS = [
         'BANK_TRANSFER' => 'Virement bancaire',
         'MOBILE_MONEY' => 'Mobile Money',
         'CASH' => 'Espèces',
         'CARD' => 'Carte bancaire',
+        'SASPAY' => 'Mobile Money en ligne (SasPay)',
         'GIFT' => 'Offert',
     ];
 
@@ -189,6 +201,11 @@ class Transaction
     public function setReference(?string $reference): static { $this->reference = $reference; return $this; }
     public function getProofFile(): ?string { return $this->proofFile; }
     public function setProofFile(?string $proofFile): static { $this->proofFile = $proofFile; return $this; }
+    public function getProviderReference(): ?string { return $this->providerReference; }
+    public function setProviderReference(?string $providerReference): static { $this->providerReference = $providerReference; return $this; }
+    public function isOnline(): bool { return self::STATUS_ONLINE === $this->status; }
+    /** Visible du client et de l'administrateur : tout sauf un paiement en ligne en cours ou non abouti. */
+    public function isShown(): bool { return !\in_array($this->status, [self::STATUS_ONLINE, self::STATUS_ABANDONED], true); }
     public function getPaidAt(): ?\DateTimeImmutable { return $this->paidAt; }
     public function setPaidAt(?\DateTimeImmutable $paidAt): static { $this->paidAt = $paidAt; return $this; }
     public function getReceiptNumber(): ?string { return $this->receiptNumber; }

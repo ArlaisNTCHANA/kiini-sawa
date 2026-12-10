@@ -8,3 +8,5 @@ echo "== $(date '+%Y-%m-%d %H:%M')" >> var/log/rappels.log
 APP_ENV=prod "$PHP" -d disable_functions= bin/console app:reminders:send --no-interaction >> var/log/rappels.log 2>&1
 # Annonces de l'équipe dont l'envoi a été interrompu (Admin › Écrire aux membres)
 APP_ENV=prod "$PHP" -d disable_functions= bin/console app:annonces:envoyer --no-interaction >> var/log/rappels.log 2>&1
+# Paiements en ligne SasPay restés ouverts (avis de paiement perdu) ; sans clé SasPay, ne fait rien (10/12/2026)
+APP_ENV=prod "$PHP" -d disable_functions= bin/console app:saspay:verifier --no-interaction >> var/log/rappels.log 2>&1

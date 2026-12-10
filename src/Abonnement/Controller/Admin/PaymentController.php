@@ -20,7 +20,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class PaymentController extends AbstractController
 {
     #[Route('', name: '', methods: ['GET'])]
-    public function index(EntityManagerInterface $em): Response
+    public function index(EntityManagerInterface $em, \App\Abonnement\Service\SasPay\SasPayClient $saspay): Response
     {
         $repo = $em->getRepository(Transaction::class);
         $conn = $em->getConnection();
@@ -32,9 +32,11 @@ class PaymentController extends AbstractController
         );
 
         return $this->render('abonnement/admin/payments.html.twig', [
+            // Paiement en ligne SasPay (10/12/2026) : null = pas configuré, « test » ou « live »
+            'saspayMode' => $saspay->isConfigured() ? $saspay->mode() : null,
             'pending' => $repo->findBy(['status' => Transaction::STATUS_PENDING], ['createdAt' => 'ASC']),
             'pendingOrders' => $em->getRepository(SeatOrder::class)->findBy(['status' => SeatOrder::STATUS_PENDING], ['createdAt' => 'ASC']),
-            'processed' => $repo->createQueryBuilder('t')->where('t.status <> :p')->setParameter('p', Transaction::STATUS_PENDING)->orderBy('t.processedAt', 'DESC')->setMaxResults(30)->getQuery()->getResult(),
+            'processed' => $repo->createQueryBuilder('t')->where('t.status NOT IN (:p)')->setParameter('p', [Transaction::STATUS_PENDING, Transaction::STATUS_ONLINE, Transaction::STATUS_ABANDONED])->orderBy('t.processedAt', 'DESC')->setMaxResults(30)->getQuery()->getResult(),
             'revenue' => $revenue,
             'totals' => $conn->fetchAllKeyValue("SELECT currency, SUM(amount) FROM (SELECT currency, amount - COALESCE(refunded_amount, 0) AS amount FROM transaction WHERE status = 'VALIDATED' AND method <> 'GIFT' UNION ALL SELECT currency, amount FROM seat_order WHERE status = 'VALIDATED') p GROUP BY currency"),
             'proCount' => (int) $conn->fetchOne("SELECT COUNT(*) FROM subscription WHERE tier <> 'FREE' AND status = 'ACTIVE' AND current_period_end > NOW()"),

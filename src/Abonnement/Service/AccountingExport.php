@@ -30,6 +30,7 @@ final class AccountingExport
         $list = $this->em->createQueryBuilder()->select('t', 's', 'u')->from(Transaction::class, 't')
             ->join('t.subscription', 's')->join('s.user', 'u')
             ->where('t.createdAt >= :from AND t.createdAt < :to')->setParameter('from', $from)->setParameter('to', $to)
+            ->andWhere('t.status NOT IN (:hidden)')->setParameter('hidden', [Transaction::STATUS_ONLINE, Transaction::STATUS_ABANDONED])
             ->orderBy('t.createdAt', 'ASC')->getQuery()->getResult();
         foreach ($list as $t) {
             \assert($t instanceof Transaction);

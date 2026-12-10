@@ -27,6 +27,27 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Paiement en ligne par Mobile Money avec SasPay — pas encore déployé
+
+Demande du fondateur : « intégrer l'option de paiement SasPay ». Construit et testé contre un faux SasPay ; **fermé**
+tant que les clés ne sont pas posées sur le serveur. Détail complet : `docs/modules/abonnement.md` (section SasPay).
+- Parcours : « Payer en ligne » sur `/abonnement` (francs CFA ; le paiement déclaré à la main passe dans le volet
+  « Payer autrement ») -> page de paiement SasPay -> retour `/abonnement/retour/{id}` + avis signé
+  `POST /paiement/saspay/avis` -> on interroge SasPay -> `SubscriptionManager::confirmOnline()` (reçu, PRO, Duo).
+- Transaction : méthode `SASPAY`, statuts `ONLINE` (en cours, invisible) et `ABANDONED` ; colonne
+  `provider_reference` (migration Version20261210194610). Exclus de l'historique client, des paiements traités et des exports.
+- Sécurité : avis vérifiés (HMAC-SHA256, 5 min) puis revérifiés auprès de SasPay ; montant et devise contrôlés ; verrou
+  de ligne contre la double prolongation ; clé d'essai en production = bouton visible des seuls administrateurs ;
+  `form-action https://*.saspay.me` dans la CSP ; route publique ajoutée à `SecurityGuardsTest`.
+- Ops : `bin/ops/configurer-saspay.sh` (saisie masquée, `--retirer`), `app:saspay:verifier` (+ `--connexion`) dans
+  `cron-rappels.sh`, lignes commentées dans `env.prod.local.exemple`. Aucune nouvelle dépendance (symfony/http-client déjà là).
+- Tests : `tests/Abonnement/SasPayPaymentTest.php` (5 tests), faux service `tests/Support/SasPayApiMock.php`.
+- Pièges : SasPay répond dans `data` ; ses avis ne disent pas quelle session ils concernent (on revérifie les sessions
+  ouvertes) ; pas de clé d'idempotence sur `/checkout-sessions/` ; documentation muette sur le Ghana, l'euro et les
+  réseaux du Cameroun : à vérifier avec le compte d'essai.
+- Reste (fondateur) : compte marchand SasPay et sa vérification d'identité (l'exemple de SasPay demande RCCM et numéro
+  fiscal), clé + webhook, mention dans les CGV et la confidentialité. Reste (code) : application mobile, places d'organisation.
+
 ## 10/12/2026 — L'Autel : la réponse du conjoint se lit après avoir vécu l'étape — déployé (deploy57)
 
 Relecture de l'entrée suivante (fb35e3e, partages par étape) : gardée, un choix changé après accord du fondateur.

@@ -6,6 +6,16 @@
 
 {% block content %}
 <div class="ks-stack">
+    {# Paiement en ligne SasPay (10/12/2026) : les paiements confirmés par SasPay sont validés tout seuls #}
+    <p class="ks-alert {{ saspayMode == 'live' ? 'ks-alert--success' : 'ks-alert--info' }}" id="saspay-etat">
+        {% if saspayMode == 'live' %}
+            {{ t('admin.paiements.saspay.reel', 'Paiement en ligne SasPay : ouvert à tous, en francs CFA. Les paiements confirmés par SasPay sont validés tout seuls et apparaissent ci-dessous comme « Mobile Money en ligne (SasPay) ».') }}
+        {% elseif saspayMode == 'test' %}
+            {{ t('admin.paiements.saspay.essai', 'Paiement en ligne SasPay : mode essai (aucun argent réel). Seuls les administrateurs le voient sur la page Abonnement.') }}
+        {% else %}
+            {{ t('admin.paiements.saspay.ferme', 'Paiement en ligne SasPay : pas encore configuré. Les clés se posent sur le serveur avec bin/ops/configurer-saspay.sh (voir docs/modules/abonnement.md).') }}
+        {% endif %}
+    </p>
     <div class="ks-stat-grid">
         <div class="ks-stat{{ pending|length ? ' ks-stat--attention' }}"><div class="ks-stat__value">{{ pending|length }}</div><div class="ks-stat__label">paiement(s) à vérifier</div></div>
         <div class="ks-stat"><div class="ks-stat__value">{{ proCount }}</div><div class="ks-stat__label">abonnés PRO payants actifs</div></div>

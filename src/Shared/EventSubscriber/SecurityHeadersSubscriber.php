@@ -32,7 +32,7 @@ final class SecurityHeadersSubscriber implements EventSubscriberInterface
         "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
         "frame-ancestors 'none'",
         "base-uri 'self'",
-        "form-action 'self'",
+        "form-action 'self' https://*.saspay.me", // départ vers la page de paiement de SasPay (redirection après envoi du formulaire)
         "object-src 'none'",
     ];
 
