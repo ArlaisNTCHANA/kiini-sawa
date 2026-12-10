@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — L'Autel : la réponse du conjoint se lit après avoir vécu l'étape — pas encore déployé
+## 10/12/2026 — L'Autel : la réponse du conjoint se lit après avoir vécu l'étape — déployé (deploy57)
 
 Relecture de l'entrée suivante (fb35e3e, partages par étape) : gardée, un choix changé après accord du fondateur.
 - La réponse écrite par le conjoint à l'**étape en cours** reste cachée tant qu'on n'a pas validé l'étape soi-même ; une
@@ -38,7 +38,7 @@ Relecture de l'entrée suivante (fb35e3e, partages par étape) : gardée, un cho
 - Test : `CoupleSanctuaryWebTest::testMeditationStepNotesAreSharedAndReadable` adapté.
 - Reste : l'application mobile ne permet pas encore d'écrire ces partages.
 
-## 10/12/2026 — Couple (L'Autel) : répondre et partager sur chaque étape de méditation — en local, pas encore déployé
+## 10/12/2026 — Couple (L'Autel) : répondre et partager sur chaque étape de méditation — déployé (deploy57, migration Version20261210165900 appliquée)
 
 - `CoupleMeditation` + migration `Version20261210165900` (colonne JSON `step_notes`) : chacun des deux conjoints peut
   écrire une réponse ou un partage facultatif (jusqu'à 1 000 caractères) en validant l'étape de méditation (et le
