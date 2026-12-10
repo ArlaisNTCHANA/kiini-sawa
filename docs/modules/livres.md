@@ -138,6 +138,6 @@ le téléphone ; seul le texte est envoyé à l'API.
 
 - Page « Ajouter un livre », section « Plusieurs livres d'un coup » : scan des codes-barres (`BarcodeDetector`,
   contrôleur `isbn_scanner`) ou numéros tapés, un par ligne ; envoi à `app_livres_bulk` (20 au plus).
-- Caméra permise sur cette seule page (`Permissions-Policy: camera=(self)`). Pas de lecteur intégré dans Safari
-  (iPhone) ni Firefox : saisie des numéros à la main.
+- Caméra permise sur cette seule page (`Permissions-Policy: camera=(self)`). Sans lecteur intégré (Safari sur
+  iPhone, Firefox) : ZXing (`@zxing/library`, importmap), chargé seulement au moment du scan.
 

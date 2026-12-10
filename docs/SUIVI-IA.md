@@ -35,9 +35,9 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
 - **Scan** : contrôleur Stimulus `assets/controllers/isbn_scanner_controller.js` (chargé seulement sur cette page),
   lecteur intégré au navigateur `BarcodeDetector` (Chrome, Android, Edge ; macOS avec Chrome). Seuls les EAN-13
   978/979 au chiffre de contrôle juste entrent dans la liste ; vibration à chaque livre. L'image reste sur l'appareil.
-  **Safari (iPhone) et Firefox n'ont pas ce lecteur** : le bouton est caché et un message invite à taper les numéros.
-  Pour l'iPhone il faudrait une bibliothèque de lecture (ZXing, hébergée sur le site) : ajout d'une dépendance refusé
-  par l'outil sans accord du fondateur, question posée.
+  **Safari (iPhone) et Firefox n'ont pas ce lecteur** : ZXing (`@zxing/library` 0.23.0, licence Apache 2.0, ajouté
+  à `importmap.php` avec l'accord du fondateur ; ~450 Ko, hébergé sur le site, chargé seulement au moment du scan)
+  lit la bande centrale de l'image. Sans accès à la caméra, un message invite à taper les numéros.
 - **Caméra** : `Permissions-Policy` passe à `camera=(self)` sur `/mes-livres/ajouter` seulement
   (`SecurityHeadersSubscriber`) ; partout ailleurs `camera=()`.
 - **Envoi** : `POST /mes-livres/ajouter-plusieurs` (`app_livres_bulk`), 20 numéros au plus. Pour chacun : déjà là
@@ -45,7 +45,9 @@ contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), aligné
   introuvable → signalé (à ajouter à la main) ; limite `book_lookup` atteinte ou plus de 20 → numéros restants remis
   dans la liste (`?isbns=`). La présentation de l'éditeur n'est pas cherchée (bouton « Compléter » sur la fiche).
 - Tests : `tests/Livres/BulkAddTest.php` (4). Vérifié au format téléphone (affichage, contrôle des numéros, compte du
-  bouton) ; la caméra elle-même n'a pas pu être essayée ici.
+  bouton) ; ZXing vérifié dans le navigateur sur un code-barres dessiné et sur une vidéo, lecteur du navigateur
+  retiré. La caméra d'un vrai téléphone n'a pas pu être essayée ici.
+- Déploiement : `assets/vendor` n'est pas envoyé ; `mise-a-jour.sh` télécharge ZXing sur le serveur (importmap:install).
 
 ## 10/12/2026 — Admin › Réglages : tableaux des prix plus lisibles — déployé
 
@@ -289,6 +291,14 @@ Le fondateur trouvait le bandeau doré sous le menu (ordinateur) trop intrusif ;
   Piège : la page `/redevabilite/{token}` est ouverte sans connexion ; les notes n'y paraissent que pour un engagement
   actif et si la personne l'a choisi (dit dans le message de confirmation).
 - Tests : `tests/Livres/ReadingTrackTest.php` (2 nouveaux).
+
+## 10/12/2026 — Sanctuaire du Couple : L'Autel, Le Jardin, L'Atelier, L'Accueil (4 illustrations) et Rapport croisé — en local, pas encore déployé
+
+- **L'Autel** (`CoupleSanctuaryController`, `CoupleSanctuaryService`, `templates/couple/sanctuary/altar.html.twig`) : bouton « Prié aujourd'hui » (`app_couple_intention_pray`), bouton « Exaucé » + **Notre Mur des grâces** (`app_couple_intention_answer` avec mot de reconnaissance et possibilité de remettre en prière), badge « Vécu » sur les parcours de méditation déjà terminés. Zéro migration SQL.
+- **Le Jardin des défis** (`templates/couple/sanctuary/challenges.html.twig`) : tiroir « Nos mots de ce défi » pour relire les mots échangés jour après jour, **L'Herbier de nos défis vécus**, badge « Déjà vécu » sur les tuiles du catalogue.
+- **L'Atelier** (`CoupleService::VALUE_IDEAS`, `templates/couple/workshop.html.twig`) : barre d'accès rapide en haut, 6 pastilles d'idées cliquables pour les valeurs, édition complète des projets (titre, détails, avancement, échéance) et badge vert « Accompli » à 100 %.
+- **Accueil & Rapport croisé** (`templates/couple/dashboard.html.twig`, `templates/couple/report.html.twig`) : 4 illustrations éditoriales dans `public/images/couple/piece-{autel,jardin,atelier,salon}.jpg` en bandeau sur les cartes des 4 pièces, badge « Revue du mois à faire » aligné sur le 20 du mois + rappel du prochain rendez-vous au Salon, lien cliquable vers les thèmes et bouton « Imprimer / PDF » sur le rapport croisé.
+- Tests ajoutés : `CoupleSanctuaryWebTest::testAltarPrayerWallOfGraces`, `CoupleSanctuaryWebTest::testChallengeNotesAndWorkshopPolish`.
 
 ## 10/12/2026 — Sanctuaire du Couple › Le Salon : enrichissement UX et continuité — déployé
 

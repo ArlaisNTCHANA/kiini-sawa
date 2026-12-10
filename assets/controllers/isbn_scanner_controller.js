@@ -3,15 +3,16 @@ import { Controller } from '@hotwired/stimulus';
 
 /*
  * Scan des codes-barres de livres (Mes livres › Ajouter un livre, lot A, 10/12/2026).
- * Lecteur intégré au navigateur (BarcodeDetector : Chrome, Android, Edge). Chaque numéro ISBN lu (978 ou 979, chiffre
- * de contrôle vérifié) s'ajoute à la liste ; on peut aussi taper ou coller les numéros. Rien n'est envoyé avant le
- * bouton « Ajouter ces livres ». L'image de la caméra reste sur le téléphone.
+ * Lecteur intégré au navigateur quand il existe (BarcodeDetector : Chrome, Android, Edge), sinon ZXing (Safari sur
+ * iPhone, Firefox), bibliothèque libre hébergée sur le site et chargée seulement au moment du scan. Chaque numéro ISBN
+ * lu (978 ou 979, chiffre de contrôle vérifié) s'ajoute à la liste ; on peut aussi taper ou coller les numéros. Rien
+ * n'est envoyé avant le bouton « Ajouter ces livres ». L'image de la caméra reste sur le téléphone.
  */
 export default class extends Controller {
     static targets = ['start', 'camera', 'video', 'status', 'list', 'submit', 'unsupported'];
 
     connect() {
-        this.supported = 'BarcodeDetector' in window && !!navigator.mediaDevices?.getUserMedia;
+        this.supported = !!navigator.mediaDevices?.getUserMedia;
         this.startTarget.hidden = !this.supported;
         this.unsupportedTarget.hidden = this.supported;
         this.refresh();
@@ -23,12 +24,7 @@ export default class extends Controller {
 
     async start() {
         try {
-            const formats = await window.BarcodeDetector.getSupportedFormats();
-            if (!formats.includes('ean_13')) {
-                this.showUnsupported();
-                return;
-            }
-            this.detector = new window.BarcodeDetector({ formats: ['ean_13'] });
+            this.read = await this.reader();
             this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
         } catch (e) {
             this.say(e && e.name === 'NotAllowedError'
@@ -56,12 +52,45 @@ export default class extends Controller {
         }
     }
 
+    /** Fonction de lecture d'une image de la vidéo : lecteur du navigateur, ou ZXing à défaut. */
+    async reader() {
+        if ('BarcodeDetector' in window) {
+            const formats = await window.BarcodeDetector.getSupportedFormats().catch(() => []);
+            if (formats.includes('ean_13')) {
+                const detector = new window.BarcodeDetector({ formats: ['ean_13'] });
+                return async (video) => (await detector.detect(video)).map((c) => c.rawValue);
+            }
+        }
+        const zx = await import('@zxing/library');
+        const reader = new zx.MultiFormatReader();
+        reader.setHints(new Map([[zx.DecodeHintType.POSSIBLE_FORMATS, [zx.BarcodeFormat.EAN_13]], [zx.DecodeHintType.TRY_HARDER, true]]));
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        return async (video) => {
+            // Bande centrale de l'image (là où l'on vise), réduite : plus rapide sur un téléphone
+            const w = video.videoWidth, h = video.videoHeight;
+            const cw = Math.min(w, 960), ch = Math.round(cw * 0.45);
+            const sw = w * 0.9, sh = sw * 0.45;
+            canvas.width = cw;
+            canvas.height = ch;
+            ctx.drawImage(video, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, cw, ch);
+            try {
+                const bitmap = new zx.BinaryBitmap(new zx.HybridBinarizer(new zx.HTMLCanvasElementLuminanceSource(canvas)));
+                return [reader.decodeWithState(bitmap).getText()];
+            } catch (e) {
+                return [];
+            } finally {
+                reader.reset();
+            }
+        };
+    }
+
     async scan() {
-        if (this.busy || !this.detector || this.videoTarget.readyState < 2) return;
+        if (this.busy || !this.read || this.videoTarget.readyState < 2) return;
         this.busy = true;
         try {
-            for (const code of await this.detector.detect(this.videoTarget)) {
-                this.add(code.rawValue);
+            for (const code of await this.read(this.videoTarget)) {
+                this.add(code);
             }
         } catch (e) { /* image illisible : on réessaie */ }
         this.busy = false;
@@ -96,12 +125,6 @@ export default class extends Controller {
         if (!/^97[89]\d{10}$/.test(isbn)) return false;
         const sum = [...isbn.slice(0, 12)].reduce((acc, d, i) => acc + Number(d) * (i % 2 ? 3 : 1), 0);
         return (10 - (sum % 10)) % 10 === Number(isbn[12]);
-    }
-
-    showUnsupported() {
-        this.supported = false;
-        this.startTarget.hidden = true;
-        this.unsupportedTarget.hidden = false;
     }
 
     say(text) {

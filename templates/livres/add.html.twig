@@ -100,7 +100,7 @@
         <p class="lv-scan__lead">{{ t('livres.ajout.plusieurs.intro', 'Scannez le code-barres au dos de chaque livre, l\'un après l\'autre, ou tapez leurs numéros ISBN. Vous vérifiez la liste, puis vous ajoutez tout en une fois.') }}</p>
         <div>
             <button type="button" class="ks-btn ks-btn--primary" data-isbn-scanner-target="start" data-action="isbn-scanner#start" hidden><i data-lucide="scan-barcode" style="width: 16px; height: 16px;"></i> {{ t('livres.ajout.plusieurs.scanner', 'Scanner avec la caméra') }}</button>
-            <p class="lv-scan__note" data-isbn-scanner-target="unsupported" hidden>{{ t('livres.ajout.plusieurs.pas_de_scan', 'Ce navigateur ne lit pas les codes-barres. Tapez les numéros ISBN ci-dessous (ils sont imprimés sous le code-barres), ou ouvrez cette page avec Chrome.') }}</p>
+            <p class="lv-scan__note" data-isbn-scanner-target="unsupported" hidden>{{ t('livres.ajout.plusieurs.pas_de_camera', 'Ce navigateur n\'accède pas à la caméra. Tapez les numéros ISBN ci-dessous : ils sont imprimés sous le code-barres.') }}</p>
         </div>
         <div class="lv-scan__camera" data-isbn-scanner-target="camera" hidden>
             <div class="lv-scan__frame"><video data-isbn-scanner-target="video" playsinline muted></video><span class="lv-scan__aim" aria-hidden="true"></span></div>

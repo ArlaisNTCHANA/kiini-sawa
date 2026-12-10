@@ -30,4 +30,6 @@ return [
     '@symfony/ux-live-component' => ['path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js'],
     'chart.js' => ['version' => '4.6.1'],
     '@kurkle/color' => ['version' => '0.3.4'],
+    '@zxing/library' => ['version' => '0.23.0'],
+    'ts-custom-error' => ['version' => '3.3.1'],
 ];
