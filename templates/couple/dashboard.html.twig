@@ -792,6 +792,18 @@
     </section>
 
     <div class="ch-foot">
+        <section class="cs-card" id="regard">
+            <h2 class="cs-h2"><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.carte.titre', 'Le regard de {nom}', 'text', {nom: partner.displayName}) }}</h2>
+            <p class="cs-sub">
+                {% if regard.ofMe %}{{ t('couple.regard.carte.pret', 'Vos deux regards sont prêts : découvrez comment {nom} vous voit.', 'text', {nom: partner.displayName}) }}
+                {% elseif regard.mineDone %}{{ t('couple.regard.carte.attente', 'Votre regard est enregistré. On attend celui de {nom}.', 'text', {nom: partner.displayName}) }}
+                {% elseif regard.theirsDone %}{{ t('couple.regard.carte.a_vous', '{nom} a rempli son regard sur vous. À votre tour, pour découvrir les deux.', 'text', {nom: partner.displayName}) }}
+                {% elseif regard.mine %}{{ t('couple.regard.carte.encours', 'Votre regard sur {nom} est commencé.', 'text', {nom: partner.displayName}) }}
+                {% else %}{{ t('couple.regard.carte.intro', 'Chacun décrit l\'autre tel qu\'il le voit (15 minutes). Puis vous découvrez comment l\'autre vous voit.') }}{% endif %}
+            </p>
+            <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_regard') }}">{{ regard.ofMe ? t('couple.regard.carte.voir', 'Voir son regard') : t('couple.regard.carte.ouvrir', 'Ouvrir') }}</a>
+        </section>
+
         <section class="cs-card">
             <h2 class="cs-h2"><i data-lucide="search" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.titre', 'Notre rapport croisé') }}</h2>
             <p class="cs-sub">{{ t('couple.rapport.intro', 'Vos profils de personnalité côte à côte, avec des pistes pour mieux vous comprendre.') }}</p>

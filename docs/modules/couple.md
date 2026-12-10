@@ -52,6 +52,19 @@ l'accueil et la page de l'abonnement Duo) ; sinon, l'ordre d'arrivée. La logiqu
 - Un conjoint sans compte ouvre le lien, s'inscrit, et revient automatiquement sur l'invitation (`PendingInvitation::COUPLE_KEY`).
 - Un conjoint qui a déjà un compte (même adresse que l'invitation) voit l'invitation sur sa page `/couple` et reçoit une notification dans l'application (08/12/2026). `/couple?creer=1` : créer son propre espace malgré une invitation.
 
+## Le regard de mon conjoint (RFC-003, lot R1, 10/12/2026)
+
+- `/couple/regard` : chacun décrit l'autre (29 phrases, une par facette, + 8 blocs DISC, environ 15 minutes, page par
+  page avec reprise). Banque : `Personnalite\Psychometrie\ObserverItemBank` (items IPIP réécrits avec {prenom}, même
+  calcul que l'autoportrait par `Scorer::ipip`) ; textes modifiables dans Admin › Textes des tests (« Regard du conjoint »).
+- Entité `PartnerView` (table `couple_partner_view`, cascade avec le couple), service `PartnerViewService`,
+  contrôleur `PartnerViewController`, gabarits `templates/couple/regard/`.
+- Règles : réciprocité (je vois le regard de l'autre seulement après avoir terminé le mien), retrait à tout moment,
+  refaire au bout de 90 jours (`PartnerView::REDO_DAYS`), notification au conjoint (`COUPLE_SANCTUARY`).
+- Affichage : 5 dimensions (niveau en mots), type de fonctionnement, style DISC ; jamais les facettes.
+- Carte « Le regard de [prénom] » sur l'accueil du couple (`#regard`). À venir : rapport croisé refait (R2), option
+  « Comment je pense que tu me vois » (R3, `PartnerView::KIND_GUESS`), mobile (R4).
+
 ## Dans le code
 
 - `CoupleHomeService` : « Aujourd'hui, à deux », fil « Entre nous », souvenirs de l'accueil.

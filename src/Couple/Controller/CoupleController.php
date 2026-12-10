@@ -33,7 +33,7 @@ class CoupleController extends AbstractController
     }
 
     #[Route('/couple', name: 'app_couple', methods: ['GET'])]
-    public function index(Request $request, SubscriptionManager $prices, \App\Couple\Service\CoupleSanctuaryService $sanctuary, \App\Couple\Service\CoupleHomeService $home): Response
+    public function index(Request $request, SubscriptionManager $prices, \App\Couple\Service\CoupleSanctuaryService $sanctuary, \App\Couple\Service\CoupleHomeService $home, \App\Couple\Service\PartnerViewService $views): Response
     {
         $user = $this->user();
         $couple = $this->couples->coupleOf($user);
@@ -74,6 +74,7 @@ class CoupleController extends AbstractController
             'reviewDone' => null !== $currentReview,
             'reviewReminder' => null === $currentReview && (int) date('j') >= 20,
             'nextSalonDate' => $nextSalonDate,
+            'regard' => $views->state($couple, $user),
             'counts' => [
                 'values' => \count($couple->itemsOfKind('VALUE')),
                 'projects' => \count($couple->itemsOfKind('PROJECT')),

@@ -1,0 +1,89 @@
+{% extends 'couple/_layout.html.twig' %}
+
+{% block title %}{{ t('couple.regard.titre', 'Le regard de mon conjoint') }}{% endblock %}
+
+{% block body %}
+{% include 'couple/_styles.html.twig' %}
+<style>
+    .rg-dim { padding: .85rem 0; border-top: 1px solid var(--border); }
+    .rg-dim:first-of-type { border-top: 0; }
+    .rg-dim__head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+    .rg-dim__label { font-weight: 600; color: var(--fg); }
+    .rg-dim__level { font-size: .85rem; color: var(--fg-muted); }
+    .rg-dim__what { font-size: .9rem; color: var(--fg-light); margin: 0; }
+    .rg-steps { margin: .75rem 0 1rem; padding-left: 1.2rem; color: var(--fg-light); line-height: 1.7; }
+    .rg-quiet { font-size: .88rem; color: var(--fg-muted); }
+</style>
+{% set name = partner.displayName %}
+<div class="cs-wrap cs-wrap--narrow">
+    {% include 'couple/regard/_head.html.twig' with {
+        back_url: path('app_couple'), back_label: t('couple.regard.retour', 'Notre couple'),
+        title: t('couple.regard.titre', 'Le regard de mon conjoint'),
+        lead: t('couple.regard.lead', 'Chacun décrit l\'autre tel qu\'il le voit au quotidien. Ce ne sont pas des notes : ce sont des perceptions, pour mieux vous comprendre.'),
+    } %}
+
+    {% if result %}
+        <section class="cs-card cs-card--featured" id="regard-resultat">
+            <h2 class="cs-h2"><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.resultat.titre', 'Comment {nom} vous voit', 'text', {nom: name}) }}</h2>
+            <p class="cs-sub">{{ t('couple.regard.resultat.intro', 'Voici ce que {nom} a répondu sur vous. Bientôt, le rapport croisé le comparera à ce que vous dites de vous-même.', 'text', {nom: name}) }}</p>
+            {% for d in result.domains %}
+                <div class="rg-dim">
+                    <div class="rg-dim__head">
+                        <span class="rg-dim__label">{{ d.label }}</span>
+                        <span class="rg-dim__level">{{ d.level == 'high' ? t('couple.regard.niveau.haut', 'plutôt marqué') : (d.level == 'low' ? t('couple.regard.niveau.bas', 'plutôt discret') : t('couple.regard.niveau.moyen', 'entre les deux')) }}</span>
+                    </div>
+                    <div class="cs-bar" aria-hidden="true"><span style="width: {{ d.score|round }}%"></span></div>
+                    <p class="rg-dim__what">{{ d.what }}</p>
+                </div>
+            {% endfor %}
+            {% if result.type or result.disc %}
+                <div class="cs-callout" style="margin-top: 1rem;">
+                    {% if result.type %}<p style="margin: 0 0 .4rem;">{{ t('couple.regard.resultat.type', 'Type de fonctionnement vu par {nom} : {type}', 'text', {nom: name, type: result.type.code ~ ' · ' ~ result.type.name}) }}</p>{% endif %}
+                    {% if result.disc %}<p style="margin: 0;">{{ t('couple.regard.resultat.disc', 'Style vu par {nom} : {style}', 'text', {nom: name, style: result.disc.primary ~ (result.disc.secondary ? ' · ' ~ result.disc.secondary : '')}) }}{% if result.disc.essence %} <span class="rg-quiet">{{ result.disc.essence }}</span>{% endif %}</p>{% endif %}
+                </div>
+            {% endif %}
+            <p style="margin-top: 1.1rem;"><a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_report') }}">{{ t('couple.regard.resultat.rapport', 'Notre rapport croisé') }}</a></p>
+        </section>
+    {% endif %}
+
+    <section class="cs-card" id="regard-mon-tour">
+        {% if mine and not mine.completed %}
+            <h2 class="cs-h2"><i data-lucide="pencil" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.encours.titre', 'Votre regard sur {nom} est commencé', 'text', {nom: name}) }}</h2>
+            <p class="cs-sub">{{ t('couple.regard.encours.texte', 'Vos réponses sont gardées : reprenez où vous vous étiez arrêté.') }}</p>
+            <a class="ks-btn ks-btn--primary" href="{{ path('app_couple_regard_page') }}">{{ t('couple.regard.encours.bouton', 'Continuer') }}</a>
+        {% elseif mineDone %}
+            <h2 class="cs-h2"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.fait.titre', 'Votre regard sur {nom} est enregistré', 'text', {nom: name}) }}</h2>
+            {% if not theirsDone %}
+                <p class="cs-sub" id="regard-attente">{{ t('couple.regard.fait.attente', 'Le regard de {nom} sur vous apparaîtra ici quand {nom} aura rempli le sien.', 'text', {nom: name}) }}</p>
+            {% endif %}
+            {% if canRedoFrom and canRedoFrom > date() %}
+                <p class="rg-quiet">{{ t('couple.regard.fait.refaire_le', 'Vous pourrez le refaire à partir du {date}.', 'text', {date: canRedoFrom|date('d/m/Y')}) }}</p>
+            {% elseif canRedoFrom %}
+                <a class="ks-btn ks-btn--secondary" href="{{ path('app_couple_regard_page') }}">{{ t('couple.regard.fait.refaire', 'Refaire mon regard') }}</a>
+            {% endif %}
+        {% else %}
+            <h2 class="cs-h2"><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.debut.titre', 'Décrire {nom}', 'text', {nom: name}) }}</h2>
+            {% if theirsDone %}
+                <p class="cs-card cs-card--warm" id="regard-reciprocite" role="status" style="margin: .5rem 0 1rem;">{{ t('couple.regard.debut.reciprocite', '{nom} a déjà rempli son regard sur vous. Remplissez le vôtre pour découvrir les deux.', 'text', {nom: name}) }}</p>
+            {% endif %}
+            <ol class="rg-steps">
+                <li>{{ t('couple.regard.debut.etape1', '29 phrases courtes sur {nom} : vrai ou pas vrai, au quotidien ?', 'text', {nom: name}) }}</li>
+                <li>{{ t('couple.regard.debut.etape2', '8 groupes de mots : celui qui lui ressemble le plus, et le moins.') }}</li>
+                <li>{{ t('couple.regard.debut.etape3', 'Environ {minutes} minutes. Vous pouvez vous arrêter et reprendre.', 'text', {minutes: minutes}) }}</li>
+            </ol>
+            <p class="rg-quiet">{{ t('couple.regard.debut.regle', 'Vous voyez le regard de l\'autre sur vous seulement quand vous avez rempli le vôtre. Personne d\'autre n\'y a accès, et vous pouvez effacer vos réponses à tout moment.') }}</p>
+            <a class="ks-btn ks-btn--primary" href="{{ path('app_couple_regard_page') }}">{{ t('couple.regard.debut.bouton', 'Décrire {nom}', 'text', {nom: name}) }}</a>
+        {% endif %}
+    </section>
+
+    {% if mine %}
+        <section class="cs-card cs-card--quiet" id="regard-retirer">
+            <form method="post" action="{{ path('app_couple_regard_withdraw') }}" onsubmit="return confirm('{{ t('couple.regard.retirer.confirmer', 'Effacer toutes vos réponses sur {nom} ?', 'text', {nom: name})|e('js') }}');">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
+                <p class="rg-quiet" style="margin-top: 0;">{{ t('couple.regard.retirer.texte', 'Vous pouvez retirer ce que vous avez répondu sur {nom}.', 'text', {nom: name}) }}</p>
+                <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm">{{ t('couple.regard.retirer.bouton', 'Effacer mes réponses') }}</button>
+            </form>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

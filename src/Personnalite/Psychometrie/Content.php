@@ -58,6 +58,7 @@ final class Content
         'self.hygiene' => ['Équilibre et Hygiène de Vie', 'Hygiène de Vie : les 6 axes', []],
         'synth.vocations' => ['Mon profil KIINI SAWA', 'Les 12 zones de vocation (DISC × famille de dons)', []],
         'synth.axes' => ['Mon profil KIINI SAWA', 'Les 3 axes de convergence', []],
+        'couple.regard' => ['Regard du conjoint', 'Les 29 phrases sur l\'autre et l\'échelle de réponse', []],
         // Les citations bibliques (LSG), les noms servant à rattacher une fiche à un profil et les étiquettes restent dans le code
         'figures.library' => ['Personnages bibliques', 'Les 32 fiches : profil et indices, récit, fragilité, grâce, Christ au centre', ['/\.quote\./', '/\.quotes\./', '/\.aliases\./', '/\.tags\./']],
     ];
@@ -100,6 +101,7 @@ final class Content
             'synth.vocations' => SynthesisContent::VOCATIONS,
             'synth.axes' => SynthesisContent::AXES,
             'figures.library' => BiblicalFigures::raw(),
+            'couple.regard' => ObserverItemBank::TEXTS,
         };
     }
 

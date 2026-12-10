@@ -1,6 +1,6 @@
 # RFC-003 : Le regard de mon conjoint (et le rapport croisé refait)
 
-* **Statut** : proposition, à valider par le fondateur (10/12/2026). Rien n'est codé.
+* **Statut** : validée le 10/12/2026 avec les choix par défaut du § 9 (phrases choisies par l'IA, à relire ; option R3 plus tard ; 90 jours ; seuils 15 / 20). **Lot R1 fait** (pas encore déployé) ; R2, R3, R4 à faire.
 * **Cible** : espace couple (PRO, Duo), web d'abord, puis l'application mobile.
 * **Modules touchés** : `Couple` (nouvelles entités, rapport), `Personnalite\Psychometrie` (réutilisé, pas modifié).
 

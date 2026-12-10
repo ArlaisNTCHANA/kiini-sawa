@@ -27,6 +27,18 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 10/12/2026 — Couple : « Le regard de mon conjoint » (RFC-003, lot R1) — pas encore déployé
+
+- Chacun décrit l'autre : `/couple/regard`, 29 phrases (une par facette, items IPIP réécrits à la troisième personne,
+  `ObserverItemBank`) puis 8 blocs DISC ; 6 pages, réponses gardées au fil de l'eau, pas de saut en avant.
+- Scores calculés comme l'autoportrait (`Scorer::ipip`, `DiscBank::score`) : dimensions 0-100, type, style DISC.
+  Affichés : dimensions (« plutôt marqué / entre les deux / plutôt discret »), type, style ; jamais les facettes.
+- Réciprocité, retrait (`/couple/regard/retirer`), refaire après 90 jours, notification au conjoint, carte sur
+  l'accueil du couple. PRO avec grâce (`CoupleService::canUse`) et couple actif obligatoires.
+- Migration `Version20261210075314` (table `couple_partner_view`). Tests : `tests/Couple/PartnerViewTest.php`.
+- **À faire relire par le fondateur** : les 29 phrases (`ObserverItemBank::TEXTS`, modifiables dans Admin › Textes des
+  tests). Suite : R2 (rapport croisé refait, « À aborder » dans le Salon), R3, R4 (mobile).
+
 ## 10/12/2026 — Mes livres : une base de livres en panne ne bloque plus l'ajout — déployé
 
 Suite de l'incident de 07:15 UTC (Open Library muette depuis le serveur, ajout groupé arrêté par « MySQL server has

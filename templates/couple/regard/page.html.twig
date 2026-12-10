@@ -1,0 +1,69 @@
+{% extends 'couple/_layout.html.twig' %}
+
+{% block title %}{{ t('couple.regard.titre', 'Le regard de mon conjoint') }}{% endblock %}
+
+{% block body %}
+{% include 'couple/_styles.html.twig' %}
+<style>
+    .rg-q { padding: 1rem 0; border-top: 1px solid var(--border); margin: 0; }
+    .rg-q:first-of-type { border-top: 0; }
+    .rg-q legend { font-family: var(--font-serif); font-size: 1.06rem; color: var(--fg); margin-bottom: .6rem; padding: 0; }
+    .rg-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
+    .rg-scale label, .rg-word { display: flex; flex-direction: column; align-items: center; gap: .3rem; text-align: center; font-size: .8rem; color: var(--fg-light); cursor: pointer; padding: .45rem .25rem; border: 1px solid var(--border); border-radius: var(--r-md); }
+    .rg-scale input:checked + span, .rg-word input:checked + span { color: var(--fg); font-weight: 600; }
+    .rg-scale label:has(input:checked), .rg-word:has(input:checked) { border-color: var(--couple); background: color-mix(in srgb, var(--couple) 8%, transparent); }
+    .rg-disc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .rg-disc__col { margin: 0; padding: 0; border: 0; }
+    .rg-disc__col legend { font-size: .85rem; color: var(--fg-muted); margin-bottom: .35rem; }
+    .rg-disc__col .rg-word { flex-direction: row; justify-content: flex-start; margin-bottom: .3rem; font-size: .9rem; }
+    .rg-progress { font-size: .85rem; color: var(--fg-muted); margin: 0 0 .4rem; }
+    @media (max-width: 520px) { .rg-scale { grid-template-columns: 1fr; } .rg-scale label { flex-direction: row; } }
+</style>
+{% set name = partner.displayName %}
+<div class="cs-wrap cs-wrap--narrow">
+    {% include 'couple/regard/_head.html.twig' with {
+        back_url: path('app_couple_regard'), back_label: t('couple.regard.retour_regard', 'Le regard de mon conjoint'),
+        title: t('couple.regard.questionnaire.titre', 'Comment voyez-vous {nom} ?', 'text', {nom: name}),
+    } %}
+    <p class="rg-progress">{{ t('couple.regard.questionnaire.etape', 'Étape {page} sur {pages}', 'text', {page: page, pages: pages}) }}</p>
+    <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((page - 1) / pages * 100)|round }}%"></span></div>
+
+    {% if error %}<p class="ks-alert ks-alert--warning" role="alert" id="regard-erreur">{{ error }}</p>{% endif %}
+
+    <form method="post" class="cs-card" id="regard-form">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('couple') }}">
+        {% if items|length %}
+            <p class="cs-sub" style="margin-top: 0;">{{ t('couple.regard.questionnaire.consigne', 'Pensez à {nom} au quotidien, tel que vous le voyez, sans chercher la bonne réponse.', 'text', {nom: name}) }}</p>
+            {% for it in items %}
+                <fieldset class="rg-q">
+                    <legend>{{ it.text }}</legend>
+                    <div class="rg-scale">
+                        {% for v, label in scale %}
+                            <label><input type="radio" name="r[{{ it.facet }}]" value="{{ v }}" required {{ it.value is not null and it.value == v ? 'checked' }}><span>{{ label }}</span></label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            {% endfor %}
+        {% else %}
+            <p class="cs-sub" style="margin-top: 0;">{{ t('couple.regard.questionnaire.consigne_disc', 'Dans chaque groupe, choisissez le mot qui ressemble le plus à {nom}, puis celui qui lui ressemble le moins.', 'text', {nom: name}) }}</p>
+            {% for b in blocks %}
+                <div class="rg-q">
+                    <div class="rg-disc">
+                        <fieldset class="rg-disc__col">
+                            <legend>{{ t('couple.regard.questionnaire.le_plus', 'Le plus') }}</legend>
+                            {% for w in b.words %}<label class="rg-word"><input type="radio" name="disc[{{ b.block }}][most]" value="{{ w.letter }}" required {{ b.most == w.letter ? 'checked' }}><span>{{ w.word }}</span></label>{% endfor %}
+                        </fieldset>
+                        <fieldset class="rg-disc__col">
+                            <legend>{{ t('couple.regard.questionnaire.le_moins', 'Le moins') }}</legend>
+                            {% for w in b.words %}<label class="rg-word"><input type="radio" name="disc[{{ b.block }}][least]" value="{{ w.letter }}" required {{ b.least == w.letter ? 'checked' }}><span>{{ w.word }}</span></label>{% endfor %}
+                        </fieldset>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+        <p style="margin: 1.2rem 0 0;">
+            <button type="submit" class="ks-btn ks-btn--primary">{{ page < pages ? t('couple.regard.questionnaire.suivant', 'Continuer') : t('couple.regard.questionnaire.terminer', 'Terminer') }}</button>
+        </p>
+    </form>
+</div>
+{% endblock %}

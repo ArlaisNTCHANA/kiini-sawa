@@ -1,0 +1,8 @@
+<header class="cs-room-head">
+    <a href="{{ back_url }}" class="cs-room-head__back">
+        <i data-lucide="arrow-left" class="ks-ico" aria-hidden="true"></i> {{ back_label }}
+    </a>
+    <div><span class="cs-room-head__kicker"><i data-lucide="eye" class="ks-ico" aria-hidden="true"></i> {{ t('couple.regard.kicker', 'Sanctuaire du Couple') }}</span></div>
+    <h1 class="ks-header__title cs-room-head__title">{{ title }}</h1>
+    {% if lead is defined and lead %}<p class="cs-room-head__lead">{{ lead }}</p>{% endif %}
+</header>
