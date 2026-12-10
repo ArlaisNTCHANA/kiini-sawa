@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Application mobile : propositions entre conjoints — pas encore déployé
+## 10/12/2026 — Application mobile : propositions entre conjoints — déployé (API ; appli dans la prochaine version d'essai)
 
 Suite du chantier ci-dessous : l'application mobile suit les mêmes règles.
 - API (`MobileCoupleController`) : `POST /couple/defis/commencer` et `/couple/meditations/commencer` **proposent**
