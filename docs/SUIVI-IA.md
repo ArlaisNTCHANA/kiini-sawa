@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Organisation, lot E1 : « Mes lectures » pour l'accompagnateur — pas encore déployé
+## 10/12/2026 — Organisation, lot E1 : « Mes lectures » pour l'accompagnateur — déployé
 
 - **Interrupteur côté membre, éteint au départ** : `Membership.shareReadings` (migration `Version20261210054946`),
   case « Je montre mes lectures à mon accompagnateur » dans « Ma place » (`organisation/me.html.twig`), affichée
