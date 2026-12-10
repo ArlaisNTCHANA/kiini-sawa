@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — SasPay : poser la clé d'API seule d'abord — pas encore déployé
+## 10/12/2026 — SasPay : poser la clé d'API seule d'abord — déployé (deploy59)
 
 Le fondateur a sa clé d'API mais pas encore le secret de signature (créé avec le webhook). `bin/ops/configurer-saspay.sh`
 accepte maintenant une réponse vide à chaque question (la valeur déjà enregistrée est gardée) : on pose la clé, elle est
