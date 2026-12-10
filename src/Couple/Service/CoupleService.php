@@ -346,6 +346,10 @@ final class CoupleService
             $people[] = ['user' => $u, 'shares' => $couple->sharesTests($u), 'profile' => $profile, 'enneagram' => $enn ? (json_decode($enn->getResult(), true)['type'] ?? null) : null];
         }
 
+        $analyzer = new CoupleDynamicsAnalyzer();
+        $nameA = $a->getDisplayName();
+        $nameB = $b->getDisplayName();
+
         $domains = [];
         if ($people[0]['profile'] && $people[1]['profile']) {
             foreach (IpipItemBank::DOMAINS as $d => $label) {
@@ -354,8 +358,7 @@ final class CoupleService
                 if (null === $sa || null === $sb) {
                     continue;
                 }
-                $gap = abs($sa - $sb);
-                $domains[$d] = ['label' => $label, 'a' => $sa, 'b' => $sb, 'gap' => $gap, 'tip' => $gap >= 25 ? self::DOMAIN_TIPS[$d] : null];
+                $domains[$d] = $analyzer->analyzeDomain($d, $label, (int) $sa, (int) $sb, $nameA, $nameB, $people[0]['profile'], $people[1]['profile']);
             }
         }
 
@@ -364,7 +367,12 @@ final class CoupleService
         $sa = $this->styleOf($people[0]);
         $sb = $this->styleOf($people[1]);
         if ($sa && $sb) {
-            $styles = ['a' => $this->styleCard($sa, $sb), 'b' => $this->styleCard($sb, $sa), 'same' => $sa['code'] === $sb['code']];
+            $styles = [
+                'a' => $this->styleCard($sa, $sb),
+                'b' => $this->styleCard($sb, $sa),
+                'same' => $sa['code'] === $sb['code'],
+                'tensionGuide' => $analyzer->tensionGuide($sa['code'], $sb['code'], $nameA, $nameB),
+            ];
         }
         $types = null;
         $ta = $people[0]['profile']['type'] ?? null;
@@ -374,15 +382,23 @@ final class CoupleService
             foreach (str_split($ta['code']) as $i => $l) {
                 $shared += $l === $tb['code'][$i] ? 1 : 0;
             }
-            $types = ['a' => $ta['code'], 'b' => $tb['code'], 'aName' => Content::get('type.types')[$ta['code']][0], 'bName' => Content::get('type.types')[$tb['code']][0], 'shared' => $shared,
-                'axes' => array_map(fn ($k) => ['axis' => $k, 'a' => $ta['axes'][$k]['letter'], 'b' => $tb['axes'][$k]['letter'], 'tip' => $ta['axes'][$k]['letter'] !== $tb['axes'][$k]['letter'] ? self::AXIS_TIPS[$k] : null], array_keys($ta['axes']))];
+            $types = [
+                'a' => $ta['code'],
+                'b' => $tb['code'],
+                'aName' => Content::get('type.types')[$ta['code']][0],
+                'bName' => Content::get('type.types')[$tb['code']][0],
+                'shared' => $shared,
+                'axes' => $analyzer->analyzeAxes($ta['axes'], $tb['axes'], $nameA, $nameB),
+            ];
         }
         $enneagram = null;
         if ($people[0]['enneagram'] && $people[1]['enneagram']) {
             $enneagram = ['a' => Content::get('enn.types')[$people[0]['enneagram']] + ['n' => $people[0]['enneagram']], 'b' => Content::get('enn.types')[$people[1]['enneagram']] + ['n' => $people[1]['enneagram']]];
         }
 
-        return ['people' => $people, 'domains' => $domains, 'styles' => $styles, 'types' => $types, 'enneagram' => $enneagram];
+        $summary = $analyzer->synthesize($domains, $styles, $types, $nameA, $nameB);
+
+        return ['people' => $people, 'domains' => $domains, 'styles' => $styles, 'types' => $types, 'enneagram' => $enneagram, 'summary' => $summary];
     }
 
     /** @return array{code: string, disc: bool}|null */

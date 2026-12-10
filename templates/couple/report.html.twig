@@ -49,27 +49,179 @@
         display: inline-block;
     }
     .rp-dim {
-        padding: 1rem 0;
-        border-top: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border));
+        padding: 1.25rem 0;
+        border-top: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));
     }
     .rp-dim:first-of-type { border-top: none; padding-top: 0; }
+    .rp-dim__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .65rem;
+        flex-wrap: wrap;
+        margin-bottom: .45rem;
+    }
     .rp-dim__label {
         font-family: var(--font-serif);
-        font-size: 1.08rem;
+        font-size: 1.12rem;
         font-weight: 500;
         color: var(--fg);
-        margin-bottom: .5rem;
+    }
+    .rp-badge {
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        padding: .18rem .6rem;
+        border-radius: var(--r-full);
+        background: var(--bg-alt);
+        color: var(--fg-light);
+    }
+    .rp-badge--comp { background: var(--couple-soft); color: var(--couple); }
+    .rp-badge--high { background: var(--gold-soft); color: var(--accent); }
+    .rp-badge--ok { background: var(--primary-soft); color: var(--primary); }
+    .rp-poles {
+        display: flex;
+        justify-content: space-between;
+        font-size: .74rem;
+        color: var(--fg-muted);
+        margin-bottom: .25rem;
+    }
+    .rp-bar-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: .6rem;
+    }
+    .rp-score {
+        font-size: .76rem;
+        font-weight: 700;
+        min-width: 2.3rem;
+        text-align: right;
     }
     .rp-track {
         background: var(--bg-alt);
         border-radius: var(--r-full);
         height: 8px;
         overflow: hidden;
-        margin: .3rem 0;
+        margin: .22rem 0;
     }
     .rp-fill {
         height: 100%;
         border-radius: var(--r-full);
+    }
+    .rp-headline {
+        font-size: .95rem;
+        font-weight: 500;
+        line-height: 1.55;
+        color: var(--fg);
+        margin: .7rem 0 .55rem;
+    }
+    .rp-grid3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: .65rem;
+        margin-top: .55rem;
+    }
+    .rp-box {
+        padding: .75rem .9rem;
+        border-radius: var(--r-md);
+        background: color-mix(in srgb, var(--bg) 55%, var(--card-bg));
+        border: 1px solid color-mix(in srgb, var(--couple) 10%, var(--border));
+        font-size: .85rem;
+        line-height: 1.5;
+        color: var(--fg-light);
+    }
+    .rp-box strong {
+        display: block;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+        color: var(--couple);
+        margin-bottom: .25rem;
+    }
+    .rp-hidden-note {
+        margin-top: .7rem;
+        padding: .65rem .9rem;
+        border-left: 3px solid var(--gold);
+        border-radius: 0 var(--r-md) var(--r-md) 0;
+        background: color-mix(in srgb, var(--gold-soft) 55%, var(--card-bg));
+        font-size: .86rem;
+        line-height: 1.5;
+        color: var(--fg);
+    }
+    .rp-pattern {
+        padding: 1.1rem 1.2rem;
+        border-radius: var(--r-lg);
+        border: 1px solid color-mix(in srgb, var(--couple) 18%, var(--border));
+        background: color-mix(in srgb, var(--bg) 45%, var(--card-bg));
+        margin-top: .9rem;
+    }
+    .rp-pattern__title {
+        font-family: var(--font-serif);
+        font-size: 1.08rem;
+        font-weight: 500;
+        color: var(--fg);
+        margin: .35rem 0 .45rem;
+    }
+    .rp-pattern__key {
+        margin-top: .6rem;
+        padding-top: .55rem;
+        border-top: 1px dashed color-mix(in srgb, var(--couple) 18%, var(--border));
+        font-size: .88rem;
+        line-height: 1.55;
+        color: var(--fg);
+    }
+    .rp-topic-form {
+        margin-top: .65rem;
+    }
+    .rp-sum-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: .85rem;
+        margin-top: .75rem;
+    }
+    .rp-sum-col {
+        padding: .9rem 1rem;
+        border-radius: var(--r-md);
+        background: color-mix(in srgb, var(--card-bg) 82%, transparent);
+        border: 1px solid color-mix(in srgb, var(--couple) 12%, var(--border));
+    }
+    .rp-sum-col h3 {
+        font-family: var(--font-sans);
+        font-size: .74rem;
+        font-weight: 700;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        color: var(--couple);
+        margin: 0 0 .45rem;
+    }
+    .rp-sum-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: .86rem;
+        line-height: 1.5;
+        color: var(--fg-light);
+    }
+    .rp-sum-col li { padding: .2rem 0; }
+    .rp-axis-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        flex-wrap: wrap;
+        margin-bottom: .3rem;
+    }
+    .rp-axis-poles {
+        font-size: .84rem;
+        color: var(--fg);
+        margin-bottom: .3rem;
+    }
+    @media print {
+        #ks-top-nav, .cn-mobile, #ks-bottom-nav, .cs-room-head__back, .rp-print-btn, .rp-topic-form { display: none !important; }
+        body .ks-main { margin-left: 0 !important; }
+        .cs-card { break-inside: avoid; box-shadow: none !important; }
     }
     .rp-tip {
         display: flex;
@@ -112,11 +264,6 @@
         color: var(--fg-light);
     }
     .rp-axes li:first-child { border-top: none; }
-    @media print {
-        #ks-top-nav, .cn-mobile, #ks-bottom-nav, .cs-room-head__back, .rp-print-btn { display: none !important; }
-        body .ks-main { margin-left: 0 !important; }
-        .cs-card { break-inside: avoid; box-shadow: none !important; }
-    }
 </style>
 {% import _self as macros %}
 {% set a = report.people[0] %}
@@ -146,21 +293,121 @@
 
     {% include 'couple/_mirror.html.twig' %}
 
+    {% set coupleToken = csrf_token('couple') %}
     <div class="cs-rule" id="differences" style="margin: 2rem 0 1rem;"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="git-compare" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.differences', 'Nos différences') }}</h2></div>
+
+    {% if report.summary %}
+        <section class="cs-card cs-card--warm" id="synthese-duo">
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.synthese.titre', 'Votre dynamique en un coup d\'œil') }}</h2></div>
+            <p class="cs-sub" style="margin-bottom: .5rem;">{{ t('couple.rapport.synthese.intro', 'Au-delà des scores isolés, voici ce qui fait la richesse de votre duo, là où vous vous rejoignez naturellement, et les nuances fines à apprivoiser ensemble.') }}</p>
+            <div class="rp-sum-grid">
+                <div class="rp-sum-col">
+                    <h3>{{ t('couple.rapport.synthese.complementarites', 'Vos complémentarités') }}</h3>
+                    {% if report.summary.complementarities is not empty %}
+                        <ul>
+                            {% for d in report.summary.complementarities %}
+                                <li><strong>{{ d.label }}</strong> ({{ d.a }} % / {{ d.b }} %)</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="cs-mini" style="margin: 0;">{{ t('couple.rapport.synthese.peu_ecarts', 'Peu de grands écarts globaux : vos nuances se jouent surtout dans les facettes fines ci-dessous.') }}</p>
+                    {% endif %}
+                </div>
+                <div class="rp-sum-col">
+                    <h3>{{ t('couple.rapport.synthese.entente', 'Vos terrains d\'entente') }}</h3>
+                    {% if report.summary.commonGround is not empty %}
+                        <ul>
+                            {% for d in report.summary.commonGround %}
+                                <li><strong>{{ d.label }}</strong> ({{ d.a }} % / {{ d.b }} %)</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="cs-mini" style="margin: 0;">{{ t('couple.rapport.synthese.tres_complementaires', 'Un duo riche en contrastes : votre force naît de l\'écoute mutuelle.') }}</p>
+                    {% endif %}
+                </div>
+                <div class="rp-sum-col">
+                    <h3>{{ t('couple.rapport.synthese.nuances', 'Nuances & vigilances') }}</h3>
+                    {% if report.summary.hiddenFacets is not empty %}
+                        <ul>
+                            {% for hf in report.summary.hiddenFacets %}
+                                <li>Sous <strong>{{ hf.domain }}</strong> : écart marqué sur <strong>« {{ hf.facet }} »</strong> ({{ hf.highName }} {{ hf.highScore }} % / {{ hf.lowName }} {{ hf.lowScore }} %).</li>
+                            {% endfor %}
+                        </ul>
+                    {% elseif report.summary.amplifications is not empty %}
+                        <ul>
+                            {% for am in report.summary.amplifications %}
+                                <li><strong>{{ am.label }}</strong> : {{ am.badge|lower }} partagé.</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="cs-mini" style="margin: 0;">{{ t('couple.rapport.synthese.equilibre', 'Un profil globalement équilibré, sans zone d\'amplification extrême.') }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if report.summary.patterns is not empty %}
+                <div style="margin-top: 1.25rem;">
+                    <p class="cs-kicker" style="margin-bottom: .35rem;">{{ t('couple.rapport.synthese.dynamiques', 'Les dynamiques clés de votre couple') }}</p>
+                    {% for pat in report.summary.patterns %}
+                        <div class="rp-pattern">
+                            <span class="rp-badge rp-badge--comp">{{ pat.badge }}</span>
+                            <h3 class="rp-pattern__title">{{ pat.title }}</h3>
+                            <p style="font-size: .92rem; line-height: 1.6; color: var(--fg-light); margin: 0;">{{ pat.body }}</p>
+                            <p class="rp-pattern__key">{{ pat.key }}</p>
+                            {% if pat.topic %}
+                                <form method="post" action="{{ path('app_couple_topic_add') }}" class="rp-topic-form">
+                                    <input type="hidden" name="_csrf_token" value="{{ coupleToken }}">
+                                    <input type="hidden" name="source" value="rapport">
+                                    <input type="hidden" name="text" value="{{ pat.topic }}">
+                                    <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="plus" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.mettre_salon', 'Mettre au prochain Salon') }}</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
 
     {% if report.domains|length %}
         <section class="cs-card">
-            <h2 class="cs-h2"><i data-lucide="sliders-horizontal" class="ks-ico" aria-hidden="true"></i> Nos cinq grandes dimensions</h2>
+            <h2 class="cs-h2"><i data-lucide="sliders-horizontal" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.cinq_dimensions', 'Nos cinq grandes dimensions') }}</h2>
             <div class="rp-legend">
                 <span class="rp-legend__item" style="color: var(--primary);"><span class="rp-swatch" style="background: var(--primary);"></span> {{ a.user.displayName }}</span>
                 <span class="rp-legend__item" style="color: var(--couple);"><span class="rp-swatch" style="background: var(--couple);"></span> {{ b.user.displayName }}</span>
             </div>
             {% for d in report.domains %}
                 <div class="rp-dim">
-                    <div class="rp-dim__label">{{ d.label }}</div>
-                    {{ macros.bar(d.a, 'var(--primary)') }}
-                    {{ macros.bar(d.b, 'var(--couple)') }}
-                    {% if d.tip %}<p class="rp-tip"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> <span>{{ d.tip }}</span></p>{% endif %}
+                    <div class="rp-dim__head">
+                        <div class="rp-dim__label">{{ d.label }}</div>
+                        <span class="rp-badge {{ d.mode == 'complementarity' ? 'rp-badge--comp' : (d.mode in ['both_high', 'both_low'] ? 'rp-badge--high' : 'rp-badge--ok') }}">{{ d.badge }}</span>
+                    </div>
+                    {% if d.poles is defined %}
+                        <div class="rp-poles"><span>{{ d.poles[0] }}</span><span>{{ d.poles[1] }}</span></div>
+                    {% endif %}
+                    <div class="rp-bar-row">{{ macros.bar(d.a, 'var(--primary)') }}<span class="rp-score" style="color: var(--primary);">{{ d.a }} %</span></div>
+                    <div class="rp-bar-row">{{ macros.bar(d.b, 'var(--couple)') }}<span class="rp-score" style="color: var(--couple);">{{ d.b }} %</span></div>
+                    {% if d.headline is defined %}
+                        <p class="rp-headline">{{ d.headline }}</p>
+                        <div class="rp-grid3">
+                            <div class="rp-box"><strong>{{ t('couple.rapport.force', 'Votre force') }}</strong>{{ d.strength }}</div>
+                            <div class="rp-box"><strong>{{ t('couple.rapport.malentendu', 'Malentendu possible') }}</strong>{{ d.friction }}</div>
+                            <div class="rp-box"><strong>{{ t('couple.rapport.geste', 'Geste concret') }}</strong>{{ d.ritual }}</div>
+                        </div>
+                    {% elseif d.tip %}
+                        <p class="rp-tip"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> <span>{{ d.tip }}</span></p>
+                    {% endif %}
+                    {% if d.hiddenNote is defined and d.hiddenNote %}
+                        <p class="rp-hidden-note">{{ d.hiddenNote }}</p>
+                    {% endif %}
+                    {% if d.topic is defined and d.topic %}
+                        <form method="post" action="{{ path('app_couple_topic_add') }}" class="rp-topic-form">
+                            <input type="hidden" name="_csrf_token" value="{{ coupleToken }}">
+                            <input type="hidden" name="source" value="rapport">
+                            <input type="hidden" name="text" value="{{ d.topic }}">
+                            <button type="submit" class="ks-btn ks-btn--ghost ks-btn--sm"><i data-lucide="plus" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.mettre_salon', 'Mettre au prochain Salon') }}</button>
+                        </form>
+                    {% endif %}
                 </div>
             {% endfor %}
         </section>
@@ -168,7 +415,7 @@
 
     {% if report.types %}
         <section class="cs-card">
-            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="compass" class="ks-ico" aria-hidden="true"></i> Nos types de fonctionnement</h2></div>
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="compass" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.types', 'Nos types de fonctionnement') }}</h2></div>
             <div class="rp-pair">
                 <div class="rp-person">
                     <p class="cs-kicker" style="color: var(--primary);">{{ a.user.displayName }}</p>
@@ -181,14 +428,30 @@
             </div>
             <p class="cs-sub" style="margin: .9rem 0 0;">Vous partagez <strong>{{ report.types.shared }} préférence{{ report.types.shared > 1 ? 's' }} sur 4</strong>.</p>
             <ul class="rp-axes">
-                {% for ax in report.types.axes %}{% if ax.tip %}<li><strong>{{ ax.a }} / {{ ax.b }}</strong> — {{ ax.tip }}</li>{% endif %}{% endfor %}
+                {% for ax in report.types.axes %}
+                    <li>
+                        <div class="rp-axis-head">
+                            <strong>{{ ax.label ?? (ax.a ~ ' / ' ~ ax.b) }}</strong>
+                            <span class="rp-badge {{ ax.same ? 'rp-badge--ok' : 'rp-badge--comp' }}">{{ ax.same ? t('couple.rapport.meme_preference', 'Même préférence') : t('couple.rapport.complementaires', 'Complémentaires') }}</span>
+                        </div>
+                        <p class="rp-axis-poles">
+                            <span style="color: var(--primary); font-weight: 600;">{{ a.user.displayName }}</span> : {{ ax.aPole ?? ax.a }} ·
+                            <span style="color: var(--couple); font-weight: 600;">{{ b.user.displayName }}</span> : {{ ax.bPole ?? ax.b }}
+                        </p>
+                        {% if ax.reading is defined and ax.reading %}
+                            <p style="margin: 0;">{{ ax.reading }}</p>
+                        {% elseif ax.tip %}
+                            <p style="margin: 0;">{{ ax.tip }}</p>
+                        {% endif %}
+                    </li>
+                {% endfor %}
             </ul>
         </section>
     {% endif %}
 
     {% if report.styles %}
         <section class="cs-card">
-            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> Comment nous parler</h2></div>
+            <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="message-circle-heart" class="ks-ico" aria-hidden="true"></i> {{ t('couple.rapport.parler', 'Comment nous parler') }}</h2></div>
             <div class="rp-pair">
                 <div class="rp-person">
                     <p class="rp-person__head" style="color: var(--primary);">Pour parler à {{ a.user.displayName }} ({{ report.styles.a.name }})</p>
@@ -201,7 +464,14 @@
                     <p class="cs-mini" style="margin-top: .5rem;">Sous tension : {{ report.styles.b.watch|lower }}</p>
                 </div>
             </div>
-            {% if report.styles.same %}<div class="cs-callout" style="margin-bottom: 0;"><p class="rp-tip" style="margin-top: 0;"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> <span>Vous avez le même style : vous vous comprenez vite, mais vos angles morts s'additionnent. Invitez un regard extérieur sur les décisions importantes.</span></p></div>{% endif %}
+            {% if report.styles.tensionGuide is defined and report.styles.tensionGuide %}
+                <div class="cs-callout" style="margin-top: 1rem; margin-bottom: 0;">
+                    <p class="cs-kicker" style="margin-bottom: .3rem;">{{ t('couple.rapport.tension_titre', 'Quand une tension monte entre vous deux') }}</p>
+                    <p class="rp-tip" style="margin-top: 0;"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> <span>{{ report.styles.tensionGuide }}</span></p>
+                </div>
+            {% elseif report.styles.same %}
+                <div class="cs-callout" style="margin-bottom: 0;"><p class="rp-tip" style="margin-top: 0;"><i data-lucide="lightbulb" class="ks-ico" aria-hidden="true"></i> <span>Vous avez le même style : vous vous comprenez vite, mais vos angles morts s'additionnent. Invitez un regard extérieur sur les décisions importantes.</span></p></div>
+            {% endif %}
         </section>
     {% endif %}
 

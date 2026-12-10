@@ -38,6 +38,16 @@ Les onglets d'Antigravity (entrée suivante) sont gardés, après avis du fondat
 - L'onglet ouvert d'office n'a pas `x-cloak` (visible sans attendre Alpine). Tests : `CoupleTopicTest` (+2) ; le test de
   la revue dépend du jour (avant ou après le 20), le cas « après le 20 » a été vérifié à la main en local.
 
+## 10/12/2026 — Couple : « Nos différences » approfondi (psychologie conjugale, facettes cachées, dynamiques croisées) — en local, pas encore déployé
+
+- Nouveau service `src/Couple/Service/CoupleDynamicsAnalyzer.php` branché dans `CoupleService::crossReport()` (100 % rétrocompatible avec l'API mobile) :
+  - **5 configurations cliniques par dimension Big Five** (`complementarity`, `nuance`, `both_high`, `both_low`, `balanced`), nommées par les prénoms des conjoints, avec **Force du duo**, **Malentendu possible**, **Geste concret** et question prête pour **« Mettre au prochain Salon »** (`source=rapport`).
+  - **Variance cachée sur les 29 facettes** : révèle les écarts précis dans les facettes (`>= 22 pts`) même lorsque les moyennes globales d'une dimension semblent proches.
+  - **Synthèse « Votre dynamique en un coup d'œil » + dynamiques croisées** (cycle poursuite/retrait EFT, équilibre cadre/spontanéité, franchise/harmonie, doubles pôles élevés ou discrets).
+  - **4 axes de fonctionnement** affichés avec leurs vrais libellés français (préférences partagées et complémentaires) + guide **« Quand une tension monte entre vous deux »** adapté à la combinaison exacte des deux styles DISC.
+- Rendu enrichi dans `templates/couple/report.html.twig` (libellés via `t()`, impression PDF préservée, sans migration SQL).
+- Tests : `tests/Couple/CoupleDynamicsAnalyzerTest.php` + toute la suite Couple, Mobile Couple et gardes (`69 tests, 1049 assertions` OK).
+
 ## 10/12/2026 — Couple : Le Salon réorganisé en 3 onglets — en local, pas encore déployé
 
 - `templates/couple/salon.html.twig` : remplacement de l'empilement de 7 blocs par 3 onglets accessibles (`role="tablist"` /
