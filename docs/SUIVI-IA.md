@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Abonnement : « Ce que vous avez déjà bâti » avant et après la fin de l'essai — pas encore déployé
+## 10/12/2026 — Abonnement : « Ce que vous avez déjà bâti » avant et après la fin de l'essai — déployé
 
 Deuxième idée d'Antigravity retenue (après « Repartir en paix ») : rappeler ce que le membre a déjà construit, pour
 qu'il choisisse de continuer un élan plutôt que de payer une promesse.
