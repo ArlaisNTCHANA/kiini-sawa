@@ -194,6 +194,9 @@
                     {% endif %}
                 </div>
             {% endif %}
+            {% if meditation.partnerNoteWaiting|default(false) %}
+                <p class="cs-mini al-share-waiting" id="partage-en-attente"><i data-lucide="lock" class="ks-ico" aria-hidden="true"></i> {{ t('couple.autel.partage_attend', '{prenom} a écrit un partage : vous le lirez après avoir vécu cette étape.', 'text', {prenom: partnerName}) }}</p>
+            {% endif %}
             <div class="cs-who">
                 <span class="{{ meditation.stepDoneByMe ? 'is-done' }}"><i data-lucide="{{ meditation.stepDoneByMe ? 'check' : 'circle' }}" class="ks-ico" aria-hidden="true"></i> Vous</span>
                 <span class="{{ meditation.stepDoneByPartner ? 'is-done' }}"><i data-lucide="{{ meditation.stepDoneByPartner ? 'check' : 'circle' }}" class="ks-ico" aria-hidden="true"></i> {{ partnerName }}</span>

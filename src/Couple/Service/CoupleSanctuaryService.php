@@ -541,8 +541,18 @@ final class CoupleSanctuaryService
         $couple = $meditation->getCouple();
         $nameA = $couple->getPartnerA()->getDisplayName();
         $nameB = $couple->getPartnerB()?->getDisplayName() ?? 'Conjoint';
+        // Réponse du conjoint à l'étape en cours : lue seulement après avoir vécu l'étape soi-même, pour répondre sans
+        // être influencé (comme « Le regard » et les jeux à deux) (10/12/2026)
+        $hidePartner = null !== $user && !$meditation->isStepValidatedBy($user);
+        $partnerSlot = null === $user ? null : ($user === $couple->getPartnerA() ? 'b' : 'a');
         $notesHistory = [];
         foreach ($meditation->getAllStepNotes() as $n => $pair) {
+            if ($hidePartner && $n === $stepNum) {
+                $pair[$partnerSlot] = null;
+                if (null === $pair['a'] && null === $pair['b']) {
+                    continue;
+                }
+            }
             $notesHistory[] = [
                 'step' => $n,
                 'title' => $meta['steps'][$n]['title'] ?? ('Étape '.$n),
@@ -565,7 +575,8 @@ final class CoupleSanctuaryService
             'step' => $stepData,
             'lastStep' => $stepNum > 1 ? ($meta['steps'][$stepNum - 1] ?? null) : null,
             'myNote' => null !== $user ? $meditation->getStepNoteFor($user, $stepNum) : null,
-            'partnerNote' => null !== $user ? $meditation->getPartnerStepNoteFor($user, $stepNum) : null,
+            'partnerNote' => null !== $user && !$hidePartner ? $meditation->getPartnerStepNoteFor($user, $stepNum) : null,
+            'partnerNoteWaiting' => $hidePartner && null !== $meditation->getPartnerStepNoteFor($user, $stepNum),
             'lastMyNote' => ($stepNum > 1 && null !== $user) ? $meditation->getStepNoteFor($user, $stepNum - 1) : null,
             'lastPartnerNote' => ($stepNum > 1 && null !== $user) ? $meditation->getPartnerStepNoteFor($user, $stepNum - 1) : null,
             'notesHistory' => $notesHistory,

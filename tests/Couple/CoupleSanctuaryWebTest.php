@@ -335,14 +335,19 @@ class CoupleSanctuaryWebTest extends WebTestCase
         $this->client->request('GET', '/couple/autel');
         $this->assertSelectorTextContains('#meditation', 'Cette parole m\'invite à écouter sans couper la parole.');
 
-        // B voit le partage de A, écrit le sien et valide l'étape 1 -> les deux partages restent lisibles dans le parcours
+        // B ne lit pas encore le partage de A (il répond sans être influencé) : seulement qu'il existe (10/12/2026)
         $this->client->loginUser($b);
-        $this->client->request('GET', '/couple/autel');
-        $this->assertSelectorTextContains('#meditation', 'Cette parole m\'invite à écouter sans couper la parole.');
+        $crawler = $this->client->request('GET', '/couple/autel');
+        $this->assertStringNotContainsString('écouter sans couper la parole', $crawler->filter('main')->text());
+        $this->assertSelectorTextContains('#partage-en-attente', 'vous le lirez après avoir vécu cette étape');
+
+        // B écrit le sien et valide l'étape 1 -> les deux partages deviennent lisibles dans le parcours
         $this->post('/couple/autel', '/couple/autel/etape', ['note' => 'Merci, j\'ai envie de prendre cinq minutes calmes ce soir.']);
         $this->client->request('GET', '/couple/autel');
         $this->assertSelectorTextContains('#meditation', 'Relire l\'étape vécue aujourd\'hui');
         $this->assertSelectorTextContains('#meditation', 'Merci, j\'ai envie de prendre cinq minutes calmes ce soir.');
         $this->assertSelectorTextContains('#meditation', 'Nos partages de ce parcours (1)');
+        $this->assertSelectorTextContains('main', 'Cette parole m\'invite à écouter sans couper la parole.');
+        $this->assertSelectorNotExists('#partage-en-attente');
     }
 }
