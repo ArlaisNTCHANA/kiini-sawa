@@ -27,7 +27,12 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Mes livres : corrections de la refonte de l'ajout (Antigravity) — pas encore déployé
+## 10/12/2026 — Mes livres : corrections de la refonte de l'ajout (Antigravity) — déployé
+
+- **Incident vu au déploiement (07:15 UTC)** : Open Library ne répondait pas depuis le serveur (délai dépassé à
+  12 s ; la BnF répondait en 0,15 s). Un ajout de plusieurs livres (`app_livres_bulk`) a attendu Open Library pour
+  chaque numéro, puis s'est arrêté sur « MySQL server has gone away » (requête trop longue). Pas causé par ces
+  corrections ; à traiter : ne plus réessayer une source qui vient d'échouer, et borner la durée d'un ajout groupé.
 
 Relecture de 293a879 et d078dec (3 onglets, BnF, aperçu en direct du scan, « Vérifier ces livres »), déjà en ligne :
 - **Plus de livre perdu en silence** (`isbn_scanner_controller.js`, `kept()` / `prepareSubmit()`) : l'envoi garde tout
