@@ -27,7 +27,11 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 10/12/2026 — Couple : « Le regard de mon conjoint » (RFC-003, lot R1) — pas encore déployé
+## 10/12/2026 — Couple : « Le regard de mon conjoint » (RFC-003, lot R1) — déployé
+
+- Vu au déploiement : à 07:39 UTC (avant ce déploiement), 13 erreurs « SQLSTATE[HY000] [2002] Operation not permitted »
+  en moins d'une minute (connexion, aperçu d'ISBN) : la base de l'hébergeur a refusé les connexions un court moment.
+  Rien côté code ; à surveiller si cela revient.
 
 - Chacun décrit l'autre : `/couple/regard`, 29 phrases (une par facette, items IPIP réécrits à la troisième personne,
   `ObserverItemBank`) puis 8 blocs DISC ; 6 pages, réponses gardées au fil de l'eau, pas de saut en avant.
