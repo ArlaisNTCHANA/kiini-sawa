@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 11/12/2026 — Nos jeux à deux : relecture du travail d'Antigravity (98e91d1, fce7228) — pas encore déployé
+## 11/12/2026 — Nos jeux à deux : relecture du travail d'Antigravity (98e91d1, fce7228) — déployé (deploy63)
 
 Refonte gardée (3 catégories, comparaison / un rôle par partie). Deux corrections :
 - **Parties passées** : Antigravity avait changé les questions en gardant les mêmes numéros de carte (q1…q6), or les
@@ -48,7 +48,7 @@ Tests : `CoupleGameTest::testPastGamesKeepTheirOriginalQuestions`, `testPerspect
 Écrans vérifiés dans le navigateur (copies rendues par l'environnement de test) : réponse, retournement, liste sur
 téléphone sans débordement.
 
-## 11/12/2026 — Couple (« Nos jeux à deux ») : refonte en 3 catégories, 2 mécaniques claires et révélation progressive — en local, pas encore déployé
+## 11/12/2026 — Couple (« Nos jeux à deux ») : refonte en 3 catégories, 2 mécaniques claires et révélation progressive — déployé (deploy63)
 
 - Refonte demandée par le fondateur pour supprimer toute confusion de rôle et de pronoms (*moi / toi / sa*) lors de la lecture à voix haute en couple :
   1. **Souvenirs & espérances communes** (`category: memories`, mode `compare`) : chacun répond en secret aux 6 cartes (sans étape devinette), puis comparaison côte à côte carte par carte (révélation en 1 clic, verdicts *Même souvenir !* / *Complémentaires !* / *Belle surprise*). Deux paquets : `notre-histoire` (passé) et `nos-esperances` (nouveau paquet orienté avenir).
@@ -59,7 +59,7 @@ téléphone sans débordement.
 - `templates/couple/games/index.html.twig` & `play.html.twig` : regroupement par catégorie avec règle explicite, tutoiement chaleureux, révélation progressive 1 bloc par carte, libellés éditables via `t()`.
 - Tests : `CoupleGameTest` + gardes `DesignRules`, `InlineScriptTurbo`, `Lexicon` (`13 tests, 358 assertions` OK).
 
-## 10/12/2026 — Couple (« Nos jeux à deux ») : restitution par bloc guidée, tutoiement et questions sans ambiguïté — en local, pas encore déployé
+## 10/12/2026 — Couple (« Nos jeux à deux ») : restitution par bloc guidée, tutoiement et questions sans ambiguïté — déployé (deploy63)
 
 - `content/couple/jeux.yaml` : remplacement des formulations ambiguës *« chez moi / de ma part / tu me racontes / que je prie »* par `{prenom}` sur les 6 questions réciproques (`du-rire-au-coeur.q5`, `notre-histoire.q1`, `coeur-a-coeur.q1/q3/q4`, `foi-et-reves.q6`), pour éviter toute inversion entre Étape 1 et Étape 2.
 - `templates/couple/games/play.html.twig` :
