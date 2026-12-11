@@ -162,6 +162,8 @@
 {% set guesserUser = game.guesserUser %}
 {% set subjectName = subjectUser ? subjectUser.displayName : myName %}
 {% set guesserName = guesserUser ? guesserUser.displayName : partnerName %}
+{# Dans la question « self », {prenom} est le conjoint de celui qui répond : en mode 1 rôle, c'est celui qui devine (11/12/2026) #}
+{% set selfName = mode == 'spotlight' ? guesserName : partnerName %}
 
 <div class="cs-wrap cs-wrap--narrow">
     <header class="cs-room-head">
@@ -283,7 +285,7 @@
                     <span>{{ t('couple.jeux.spot.role', '{devineur} lit la question à {sujet}', 'text', {devineur: guesserName, sujet: subjectName}) }}</span>
                 </div>
 
-                <h2 class="gm-reveal-q">{{ q.self }}</h2>
+                <h2 class="gm-reveal-q">{{ q.self|replace({'{prenom}': selfName}) }}</h2>
 
                 <div class="gm-box" style="margin-bottom: 1.15rem;">
                     {# Clic 1 : révéler la devinette #}
@@ -367,7 +369,7 @@
                     <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
                 </div>
                 <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((currentIndex + 1) / n * 100)|round }}%;"></span></div>
-                <h2 class="gm-reveal-q">{{ q.self }}</h2>
+                <h2 class="gm-reveal-q">{{ q.self|replace({'{prenom}': selfName}) }}</h2>
 
                 <div class="gm-box" style="margin-bottom: 1.15rem;">
                     <p class="gm-answer gm-answer--ref"><strong>{{ t('couple.jeux.comp.ta_reponse', 'Ta réponse :') }}</strong> {{ myAns[q.id] ?? '—' }}</p>
@@ -419,7 +421,7 @@
                     <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
                 </div>
                 <div class="cs-bar" aria-hidden="true"><span style="width: {{ ((currentIndex + 1) / n * 100)|round }}%;"></span></div>
-                <h2 class="gm-reveal-q">{{ q.self }}</h2>
+                <h2 class="gm-reveal-q">{{ q.self|replace({'{prenom}': selfName}) }}</h2>
                 <form method="post" action="{{ path('app_couple_game_reveal', {id: game.id}) }}">
                     <input type="hidden" name="_csrf_token" value="{{ token }}">
                     <input type="hidden" name="qid" value="{{ q.id }}">
@@ -501,7 +503,7 @@
                         <span class="cs-mini">{{ t('couple.jeux.carte', 'Carte {i}', 'text', {i: loop.index}) }}</span>
                         <span class="cs-pill cs-pill--gold">{{ q.tone }}</span>
                     </div>
-                    <p style="font-family: var(--font-serif); font-size: 1.06rem; margin: 0 0 .65rem; color: var(--fg);">{{ q.self }}</p>
+                    <p style="font-family: var(--font-serif); font-size: 1.06rem; margin: 0 0 .65rem; color: var(--fg);">{{ q.self|replace({'{prenom}': selfName}) }}</p>
                     {% if mode == 'spotlight' %}
                         {% set judgeUser = subjectUser ?? me %}
                         {% set verdict = game.reactionOf(judgeUser, q.id) %}
@@ -530,7 +532,7 @@
                         {% set hasSurprise = 'surprise' in [mine, his] %}
                     {% endif %}
                     {% if hasSurprise %}
-                        {% set topic = t('couple.jeux.sujet', '{question} (jeu « {paquet} »)', 'text', {question: q.self, paquet: deck.title}) %}
+                        {% set topic = t('couple.jeux.sujet', '{question} (jeu « {paquet} »)', 'text', {question: q.self|replace({'{prenom}': selfName}), paquet: deck.title}) %}
                         {% if topic|lower in openTopics %}
                             <p style="margin: .6rem 0 0;"><span class="cs-pill cs-pill--green">{{ t('couple.miroir.parler.deja', 'Dans « À aborder »') }}</span></p>
                         {% else %}

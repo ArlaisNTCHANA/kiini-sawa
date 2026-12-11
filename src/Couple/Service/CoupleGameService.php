@@ -92,7 +92,7 @@ final class CoupleGameService
     public function start(Couple $couple, User $by, string $deckCode, ?string $subjectSide = null): CoupleGame
     {
         $deck = $this->deck($deckCode);
-        if (null === $deck) {
+        if (null === $deck || !empty($deck['retired'])) { // paquet retiré : gardé seulement pour les parties passées
             throw new \InvalidArgumentException('Paquet de cartes introuvable.');
         }
         $mode = CoupleGameCatalog::modeOf($deck);

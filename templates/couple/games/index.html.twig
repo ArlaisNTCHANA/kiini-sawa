@@ -124,7 +124,7 @@
 
     <div id="paquets">
         {% for catKey, cat in categories %}
-            {% set catDecks = decks|filter(d => d.category|default('knowledge') == catKey) %}
+            {% set catDecks = decks|filter(d => not d.retired|default(false) and d.category|default('knowledge') == catKey) %}
             {% if catDecks is not empty %}
                 <section class="cs-card gm-cat" id="cat-{{ catKey }}">
                     <div class="cs-rule gm-cat__head">

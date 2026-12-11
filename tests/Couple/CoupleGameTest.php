@@ -174,7 +174,7 @@ final class CoupleGameTest extends WebTestCase
         $token = $this->csrf('/couple/salon/jeux');
         $ids = [];
         for ($i = 0; $i < 2; ++$i) {
-            $this->client->request('POST', '/couple/salon/jeux/commencer', ['deck' => 'notre-histoire', '_csrf_token' => $token]);
+            $this->client->request('POST', '/couple/salon/jeux/commencer', ['deck' => 'notre-histoire-debuts', '_csrf_token' => $token]);
             preg_match('/(\d+)$/', (string) $this->client->getResponse()->headers->get('Location'), $m);
             $ids[] = (int) $m[1];
         }
@@ -204,11 +204,49 @@ final class CoupleGameTest extends WebTestCase
     public function testCardsAreEditableSiteTexts(): void
     {
         $catalog = static::getContainer()->get(\App\Contenu\Service\SiteTextCatalog::class);
-        $entry = $catalog->find('couple.jeux.foi-et-reves.q1.moi');
+        $entry = $catalog->find('couple.jeux.foi-et-reves-2.q1.moi');
         $this->assertNotNull($entry);
         $this->assertStringContainsString('verset', $entry['default']);
         $this->assertSame('content/couple/jeux.yaml', $entry['source']);
         $this->assertNotNull($catalog->find('couple.jeux.nos-esperances.titre'));
         $this->assertNotNull($catalog->find('couple.jeux.ce-que-tu-penses-de-moi.titre'));
+        $this->assertNull($catalog->find('couple.jeux.notre-histoire.titre'), 'Paquet retiré : absent de l\'administration.');
+    }
+
+    /**
+     * Les anciens paquets (avant le 11/12/2026) ne se lancent plus, mais une partie déjà jouée garde ses questions
+     * d'origine : ses réponses sont rangées par numéro de carte.
+     */
+    public function testPastGamesKeepTheirOriginalQuestions(): void
+    {
+        [$couple, $a] = $this->activeCouple();
+        $game = new CoupleGame($couple, 'notre-histoire');
+        $game->setAnswersFor($a, ['q1' => 'Ton rire']);
+        $game->setStatus(CoupleGame::STATUS_REVEALING);
+        $this->em()->persist($game);
+        $this->em()->flush();
+
+        $this->client->loginUser($a);
+        $this->client->request('GET', '/couple/salon/jeux/'.$game->getId());
+        $this->assertResponseIsSuccessful();
+        $page = (string) $this->client->getResponse()->getContent();
+        $this->assertStringContainsString('le tout premier détail qui t&#039;a marqué chez moi', $page);
+        $this->assertStringNotContainsString('vraiment sérieuse', $page);
+
+        $this->client->request('GET', '/couple/salon/jeux');
+        $this->assertStringNotContainsString('value="notre-histoire"', (string) $this->client->getResponse()->getContent());
+        $token = $this->csrf('/couple/salon/jeux');
+        $this->client->request('POST', '/couple/salon/jeux/commencer', ['deck' => 'notre-histoire', '_csrf_token' => $token]);
+        $this->assertResponseRedirects('/couple/salon/jeux');
+    }
+
+    /** « Ce que tu penses de moi » nomme le conjoint : jamais « chez moi / de ma part » sur l'écran de celui qui répond. */
+    public function testPerspectiveCardsNameTheSpouse(): void
+    {
+        $deck = static::getContainer()->get(CoupleGameService::class)->deck('ce-que-tu-penses-de-moi');
+        foreach ($deck['questions'] as $q) {
+            $this->assertStringContainsString('{prenom}', $q['self'], $q['id']);
+            $this->assertDoesNotMatchRegularExpression('/\b(moi|ma part|je)\b/u', $q['self'], $q['id']);
+        }
     }
 }

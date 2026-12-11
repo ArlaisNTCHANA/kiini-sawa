@@ -88,6 +88,9 @@ final class CoupleGameCatalog implements EditableTextProvider
     {
         $texts = [];
         foreach ($this->all() as $code => $deck) {
+            if (!empty($deck['retired'])) {
+                continue; // anciens paquets : plus proposés, inutile de les montrer dans Admin › Textes du site
+            }
             foreach (self::DECK_FIELDS as $key => $field) {
                 $texts[self::code($code, $field)] = (string) ($deck[$key] ?? '');
             }

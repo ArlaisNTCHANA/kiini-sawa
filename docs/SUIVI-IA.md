@@ -27,6 +27,27 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 11/12/2026 — Nos jeux à deux : relecture du travail d'Antigravity (98e91d1, fce7228) — pas encore déployé
+
+Refonte gardée (3 catégories, comparaison / un rôle par partie). Deux corrections :
+- **Parties passées** : Antigravity avait changé les questions en gardant les mêmes numéros de carte (q1…q6), or les
+  réponses d'une partie sont rangées par numéro : une ancienne soirée aurait montré ses réponses sous d'autres
+  questions (Cœur à cœur 6/6 cartes, Du rire au cœur 5/6, Petites habitudes 5/6, Notre histoire 4/6, Foi & rêves 1/6).
+  Les paquets modifiés ont un nouveau code (notre-histoire-debuts, habitudes-et-gouts, rire-et-confidences,
+  foi-et-reves-2, coeur-a-coeur-ecoute) ; les anciens restent en bas de `content/couple/jeux.yaml` avec
+  `retired: true` : plus proposés (liste, `CoupleGameService::start`), absents d'Admin › Textes du site, mais ils
+  affichent les parties déjà jouées avec leurs questions d'origine (règles d'avant : chacun répond et devine).
+  **Règle : ne jamais changer la question d'une carte existante ; créer un nouveau paquet.**
+- **« moi / ma part »** : les questions « self » de « Ce que tu penses de moi » et « Cœur à cœur & écoute » nomment
+  le conjoint par {prenom} (retour en arrière de fce7228 sur 98e91d1). `play.html.twig` remplit {prenom} partout où
+  la question s'affiche (`selfName` : celui qui devine en mode un rôle) ; avant, le texte brut s'affichait au moment
+  de retourner les cartes.
+- Tutoiement des écrans du jeu (choix d'Antigravity, alors que l'application vouvoie) : gardé en attendant la
+  décision du fondateur.
+Tests : `CoupleGameTest::testPastGamesKeepTheirOriginalQuestions`, `testPerspectiveCardsNameTheSpouse`. Suite verte.
+Écrans vérifiés dans le navigateur (copies rendues par l'environnement de test) : réponse, retournement, liste sur
+téléphone sans débordement.
+
 ## 11/12/2026 — Couple (« Nos jeux à deux ») : refonte en 3 catégories, 2 mécaniques claires et révélation progressive — en local, pas encore déployé
 
 - Refonte demandée par le fondateur pour supprimer toute confusion de rôle et de pronoms (*moi / toi / sa*) lors de la lecture à voix haute en couple :

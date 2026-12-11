@@ -3,12 +3,13 @@
 # Catégories (11/12/2026) :
 # - memories    : Souvenirs communs (chacun répond de son côté, puis on compare nos 2 mémoires, sans devinette).
 # - knowledge   : Connaissance de l'autre (1 rôle par partie : « Connais-tu {prenom} ? », puis on inverse).
-# - perspective : Ce que l'autre pense de moi (1 sens par partie : formulation directe « chez moi / de ma part »).
+# - perspective : Ce que l'autre pense de moi (1 sens par partie). La question « self » nomme le conjoint par {prenom},
+#   jamais « moi / ma part » : on ne saurait pas qui parle (11/12/2026).
 # Écriture neutre (sans accord au masculin ou au féminin) ; {prenom} est remplacé par le prénom du conjoint.
 # Ces textes sont les textes d'origine : le fondateur peut les modifier dans Admin › Textes du site (codes couple.jeux.*).
 
 decks:
-  - code: notre-histoire
+  - code: notre-histoire-debuts
     category: memories
     title: Notre histoire & nos débuts
     subtitle: Comparer vos mémoires des moments qui ont façonné votre couple.
@@ -74,7 +75,7 @@ decks:
         self: Quelle valeur essentielle souhaites-tu que notre couple laisse en héritage autour de nous ?
         guess: Quelle valeur essentielle {prenom} souhaite laisser en héritage autour de vous ?
 
-  - code: petites-habitudes
+  - code: habitudes-et-gouts
     category: knowledge
     title: Petites habitudes & goûts
     subtitle: Vérifier si tu connais vraiment les petits secrets du quotidien de ton conjoint.
@@ -107,7 +108,7 @@ decks:
         self: Quelle soirée idéale à deux te ferait le plus plaisir ce week-end ?
         guess: Quelle soirée idéale à deux ferait le plus plaisir à {prenom} ce week-end ?
 
-  - code: du-rire-au-coeur
+  - code: rire-et-confidences
     category: knowledge
     title: Du rire au cœur
     subtitle: Six cartes qui commencent en riant et finissent par une vraie confidence.
@@ -140,7 +141,7 @@ decks:
         self: Quelle grâce aimerais-tu voir Dieu accomplir dans notre foyer cette année ?
         guess: Quelle est la grâce que {prenom} aimerait voir Dieu accomplir dans votre foyer cette année ?
 
-  - code: foi-et-reves
+  - code: foi-et-reves-2
     category: knowledge
     title: Foi & rêves
     subtitle: Partager ce qui nourrit la foi et les grands projets de chacun.
@@ -183,30 +184,30 @@ decks:
     questions:
       - id: q1
         tone: Débuts
-        self: Quel est le tout premier détail qui t'a marqué chez moi lors de nos débuts ?
+        self: Quel est le tout premier détail qui t'a marqué chez {prenom} lors de vos débuts ?
         guess: Quel est le tout premier détail qui a marqué {prenom} chez toi lors de vos débuts ?
       - id: q2
         tone: Réconfort
-        self: Quel geste tout simple de ma part te rassure le plus dans une période tendue ?
+        self: Quel geste tout simple de {prenom} te rassure le plus dans une période tendue ?
         guess: Quel geste tout simple de ta part rassure le plus {prenom} dans une période tendue ?
       - id: q3
         tone: Tendresse
-        self: Au quotidien, quelle attention de ma part te touche le plus ?
+        self: Au quotidien, quelle attention de {prenom} te touche le plus ?
         guess: Au quotidien, quelle attention de ta part touche le plus {prenom} ?
       - id: q4
         tone: Encouragement
-        self: Quel compliment de ma part te touche le plus profondément ?
+        self: Quel compliment de {prenom} te touche le plus profondément ?
         guess: Quel compliment de ta part touche le plus profondément {prenom} ?
       - id: q5
         tone: Admiration
-        self: Quelle qualité chez moi t'inspire le plus aujourd'hui ?
+        self: Quelle qualité chez {prenom} t'inspire le plus aujourd'hui ?
         guess: Quelle qualité chez toi inspire le plus {prenom} aujourd'hui ?
       - id: q6
         tone: Soutien
-        self: Dans quel domaine aimerais-tu que je te soutienne encore davantage cette saison ?
+        self: Dans quel domaine aimerais-tu que {prenom} te soutienne encore davantage cette saison ?
         guess: Dans quel domaine {prenom} aimerait encore plus de soutien de ta part cette saison ?
 
-  - code: coeur-a-coeur
+  - code: coeur-a-coeur-ecoute
     category: perspective
     title: Cœur à cœur & écoute
     subtitle: Comprendre comment apaiser, écouter et aimer ton conjoint au quotidien.
@@ -216,25 +217,194 @@ decks:
     questions:
       - id: q1
         tone: Paix
-        self: "Quand une tension monte entre nous, que préfères-tu : en parler tout de suite ou prendre d'abord un temps de calme ?"
+        self: "Quand une tension monte entre {prenom} et toi, que préfères-tu : en parler tout de suite ou prendre d'abord un temps de calme ?"
         guess: "Quand une tension monte entre vous, qu'est-ce que {prenom} préfère : en parler tout de suite ou prendre d'abord un temps de calme ?"
       - id: q2
         tone: Écoute
-        self: "Quand tu me racontes un souci, qu'attends-tu d'abord : une écoute silencieuse, un câlin ou des solutions ?"
+        self: "Quand tu racontes un souci à {prenom}, qu'attends-tu d'abord : une écoute silencieuse, un câlin ou des solutions ?"
         guess: "Quand {prenom} te raconte un souci, qu'est-ce qui l'aide d'abord : une écoute silencieuse, un câlin ou des solutions ?"
       - id: q3
         tone: Pardon
-        self: Après un désaccord entre nous, quel petit geste de ma part t'aide le plus à retrouver la paix ?
+        self: Après un désaccord avec {prenom}, quel petit geste de sa part t'aide le plus à retrouver la paix ?
         guess: Après un désaccord entre vous, quel petit geste de ta part aide le plus {prenom} à retrouver la paix ?
       - id: q4
         tone: Fierté
-        self: De quelle façon aimes-tu que je célèbre tes réussites ou tes victoires ?
+        self: De quelle façon aimes-tu que {prenom} célèbre tes réussites ou tes victoires ?
         guess: De quelle façon {prenom} aime que tu célèbres ses réussites ou ses victoires ?
       - id: q5
         tone: Présence
-        self: Dans une semaine très chargée, qu'est-ce qui te montre le mieux que je pense à toi ?
+        self: Dans une semaine très chargée, qu'est-ce qui te montre le mieux que {prenom} pense à toi ?
         guess: Dans une semaine très chargée, qu'est-ce qui montre le mieux à {prenom} que tu penses à ce qui compte ?
       - id: q6
         tone: Prière
-        self: Comment puis-je prier pour toi cette semaine de la manière qui te ferait le plus de bien ?
+        self: Comment aimerais-tu que {prenom} prie pour toi cette semaine, de la manière qui te ferait le plus de bien ?
         guess: Comment peux-tu prier pour {prenom} cette semaine de la manière qui lui ferait le plus de bien ?
+
+  # ─── Anciens paquets (avant le 11/12/2026), retirés ───────────────────────────────────────────────────────────
+  # On ne peut plus les lancer, mais ils restent ici pour afficher les parties déjà jouées : leurs réponses sont rangées
+  # par numéro de carte (q1, q2…). Ne jamais changer la question d'une carte existante : créer un nouveau paquet
+  # (nouveau code) et passer l'ancien en « retired: true ».
+  - code: du-rire-au-coeur
+    retired: true
+    title: Du rire au cœur
+    subtitle: Six cartes qui commencent en riant et finissent par une vraie confidence.
+    icon: sparkles
+    duration: 10 min
+    new: true
+    questions:
+      - id: q1
+        tone: Drôle
+        self: Quel est ton plat réconfort absolu après une longue journée ?
+        guess: Quel est le plat réconfort absolu de {prenom} après une longue journée ?
+      - id: q2
+        tone: Drôle
+        self: Quelle petite manie à toi te fait sourire quand tu y penses ?
+        guess: Quelle petite manie de sa part fait sourire {prenom} quand elle lui revient en tête ?
+      - id: q3
+        tone: Légèreté
+        self: Si nous avions un billet d'avion offert pour demain matin, quelle destination choisirais-tu en premier ?
+        guess: Si vous aviez un billet d'avion offert pour demain matin, quelle destination serait le premier choix de {prenom} ?
+      - id: q4
+        tone: Souvenir
+        self: Quel moment passé ensemble te fait encore sourire dès que tu y repenses ?
+        guess: Quel moment passé ensemble fait encore sourire {prenom} rien que d'y repenser ?
+      - id: q5
+        tone: Cœur à cœur
+        self: Quel geste tout simple de ma part te rassure le plus dans une période tendue ?
+        guess: Quel geste tout simple de ta part rassure le plus {prenom} dans une période tendue ?
+      - id: q6
+        tone: Profond
+        self: Quelle grâce aimerais-tu voir Dieu accomplir dans notre foyer cette année ?
+        guess: Quelle est la grâce que {prenom} aimerait voir Dieu accomplir dans votre foyer cette année ?
+
+  - code: petites-habitudes
+    retired: true
+    title: Petites habitudes & fous rires
+    subtitle: Pour vérifier si vous connaissez vraiment les petits secrets du quotidien.
+    icon: smile
+    duration: 10 min
+    new: false
+    questions:
+      - id: q1
+        tone: Drôle
+        self: Le matin, de quoi as-tu absolument besoin avant qu'on puisse te parler sérieusement ?
+        guess: Le matin, quelle est la chose dont {prenom} a absolument besoin avant une discussion sérieuse ?
+      - id: q2
+        tone: Drôle
+        self: Quel est ton pire défaut quand tu prépares une valise ou un départ ?
+        guess: Quel est le petit défaut de {prenom} au moment de préparer une valise ou un départ ?
+      - id: q3
+        tone: Légèreté
+        self: Quel petit plaisir simple (boisson, musique, balade, sieste…) te remet de bonne humeur en cinq minutes ?
+        guess: Quel petit plaisir simple remet {prenom} de bonne humeur en cinq minutes ?
+      - id: q4
+        tone: Drôle
+        self: Si tu devais manger un seul dessert pendant un an, lequel choisirais-tu ?
+        guess: Quel est le dessert que {prenom} choisirait s'il fallait en manger un seul pendant un an ?
+      - id: q5
+        tone: Quotidien
+        self: Quelle tâche de la maison détestes-tu le plus faire ?
+        guess: Quelle est la tâche de la maison que {prenom} déteste le plus faire ?
+      - id: q6
+        tone: Complicité
+        self: Quelle soirée idéale à deux te ferait le plus plaisir ce week-end ?
+        guess: Quelle soirée idéale à deux ferait le plus plaisir à {prenom} ce week-end ?
+
+  - code: notre-histoire
+    retired: true
+    title: Notre histoire
+    subtitle: Replonger dans vos débuts, vos fiertés et les détails qui ont tout changé.
+    icon: book-heart
+    duration: 12 min
+    new: false
+    questions:
+      - id: q1
+        tone: Souvenir
+        self: Quel est le tout premier détail qui t'a marqué chez moi lors de nos débuts ?
+        guess: Quel est le tout premier détail qui a marqué {prenom} chez toi lors de vos débuts ?
+      - id: q2
+        tone: Souvenir
+        self: À quel moment précis t'es-tu dit que notre histoire était vraiment sérieuse ?
+        guess: Quel est le moment précis où {prenom} a su que votre histoire était vraiment sérieuse ?
+      - id: q3
+        tone: Drôle
+        self: Quel est notre plus beau fou rire ou notre plus belle galère devenue un bon souvenir ?
+        guess: Pour {prenom}, quel est votre plus beau fou rire, ou votre plus belle galère devenue un bon souvenir ?
+      - id: q4
+        tone: Gratitude
+        self: Quelle épreuve traversée ensemble nous a le plus rapprochés selon toi ?
+        guess: Selon {prenom}, quelle épreuve traversée ensemble vous a le plus rapprochés ?
+      - id: q5
+        tone: Fierté
+        self: Dans ce que nous avons déjà bâti ensemble, qu'est-ce qui te rend le plus fier ou la plus fière ?
+        guess: Dans ce que vous avez bâti ensemble, quelle est la chose dont {prenom} tire le plus de fierté ?
+      - id: q6
+        tone: Tendresse
+        self: Si tu devais résumer notre couple en un seul mot aujourd'hui, lequel choisirais-tu ?
+        guess: Quel est le mot que {prenom} choisirait aujourd'hui pour résumer votre couple ?
+
+  - code: coeur-a-coeur
+    retired: true
+    title: Cœur à cœur
+    subtitle: Comprendre les besoins profonds, les langages d'amour et ce qui apaise.
+    icon: heart
+    duration: 15 min
+    new: false
+    questions:
+      - id: q1
+        tone: Tendresse
+        self: Au quotidien, quelle attention de ma part te touche le plus ?
+        guess: Au quotidien, quelle attention de ta part touche le plus {prenom} ?
+      - id: q2
+        tone: Paix
+        self: "Quand une tension monte, que préfères-tu : en parler tout de suite ou prendre d'abord un temps de calme ?"
+        guess: "Quand une tension monte, qu'est-ce que {prenom} préfère : en parler tout de suite ou prendre d'abord un temps de calme ?"
+      - id: q3
+        tone: Écoute
+        self: "Quand tu me racontes un souci, qu'attends-tu d'abord : une écoute silencieuse, un câlin ou des solutions ?"
+        guess: "Quand {prenom} te raconte un souci, qu'est-ce qui l'aide d'abord : une écoute silencieuse, un câlin ou des solutions ?"
+      - id: q4
+        tone: Encouragement
+        self: Quel compliment de ma part te touche le plus profondément ?
+        guess: Quel compliment de ta part touche le plus profondément {prenom} ?
+      - id: q5
+        tone: Repos
+        self: À quoi ressemble pour toi une vraie journée de repos qui te recharge complètement ?
+        guess: À quoi ressemble, pour {prenom}, une vraie journée de repos qui recharge complètement ?
+      - id: q6
+        tone: Confiance
+        self: Dans quel domaine aimerais-tu que nous nous soutenions encore davantage cette saison ?
+        guess: Quel est le domaine où {prenom} aimerait plus de soutien de ta part cette saison ?
+
+  - code: foi-et-reves
+    retired: true
+    title: Foi & rêves
+    subtitle: Partager ce qui nourrit votre foi et ce que vous rêvez de bâtir ensemble.
+    icon: flame
+    duration: 15 min
+    new: false
+    questions:
+      - id: q1
+        tone: Foi
+        self: Quel verset ou quelle promesse biblique te relève le plus vite quand tu doutes ?
+        guess: Quel verset ou quelle promesse biblique relève le plus vite {prenom} quand le doute arrive ?
+      - id: q2
+        tone: Foi
+        self: Quel moment spirituel vécu à deux t'a le plus marqué jusqu'ici ?
+        guess: Quel moment spirituel vécu à deux a le plus marqué {prenom} jusqu'ici ?
+      - id: q3
+        tone: Rêve
+        self: Quel rêve un peu fou aimerais-tu que nous réalisions ensemble dans les dix prochaines années ?
+        guess: Quel est le rêve un peu fou que {prenom} aimerait réaliser avec toi dans les dix prochaines années ?
+      - id: q4
+        tone: Maison
+        self: Quelle atmosphère veux-tu que les invités ressentent en entrant chez nous ?
+        guess: Quelle est l'atmosphère que {prenom} souhaite faire ressentir aux invités qui entrent chez vous ?
+      - id: q5
+        tone: Transmission
+        self: Quelle valeur essentielle souhaites-tu laisser en héritage autour de nous ?
+        guess: Quelle est la valeur essentielle que {prenom} souhaite laisser en héritage autour de vous ?
+      - id: q6
+        tone: Prière
+        self: Pour quel projet personnel aimerais-tu que je prie fidèlement pour toi ce mois-ci ?
+        guess: Quel est le projet personnel pour lequel {prenom} aimerait que tu pries fidèlement ce mois-ci ?
