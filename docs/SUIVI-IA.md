@@ -27,6 +27,17 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 11/12/2026 — Couple (« Nos jeux à deux ») : refonte en 3 catégories, 2 mécaniques claires et révélation progressive — en local, pas encore déployé
+
+- Refonte demandée par le fondateur pour supprimer toute confusion de rôle et de pronoms (*moi / toi / sa*) lors de la lecture à voix haute en couple :
+  1. **Souvenirs & espérances communes** (`category: memories`, mode `compare`) : chacun répond en secret aux 6 cartes (sans étape devinette), puis comparaison côte à côte carte par carte (révélation en 1 clic, verdicts *Même souvenir !* / *Complémentaires !* / *Belle surprise*). Deux paquets : `notre-histoire` (passé) et `nos-esperances` (nouveau paquet orienté avenir).
+  2. **Connaissance de l'autre** (`category: knowledge`, mode `spotlight`) : 1 rôle par partie (*« Les réponses de {Prénom} »*, ~5 min) — le sujet répond aux 6 cartes, l'autre devine, puis révélation progressive en 2 clics (bandeau de rôle *« {Devin} lit la question à {Sujet} »*, clic 1 = devinette, clic 2 = vraie réponse, réaction du sujet) + bouton *« Inverser les rôles »* en fin de partie. Trois paquets : `petites-habitudes`, `du-rire-au-coeur`, `foi-et-reves`.
+  3. **Ce que tu penses de moi** (`category: perspective`, mode `spotlight`) : 1 sens par partie avec les formulations directes naturelles (*« chez moi »*, *« de ma part »*) qui se lisent naturellement à voix haute quand le devin pose la question au sujet. Deux paquets : `ce-que-tu-penses-de-moi` (nouveau) et `coeur-a-coeur`.
+- `src/Couple/Entity/CoupleGame.php` + `migrations/Version20261211080207.php` : colonne nullable `subject_side` (`'a' | 'b' | null`) pour conserver la rétrocompatibilité complète des parties déjà en cours ou terminées en production.
+- `src/Couple/Service/CoupleGameCatalog.php`, `CoupleGameService.php`, `CoupleGameController.php` : gestion des 3 catégories, des modes `compare` / `spotlight` / `legacy` et de l'inversion des rôles.
+- `templates/couple/games/index.html.twig` & `play.html.twig` : regroupement par catégorie avec règle explicite, tutoiement chaleureux, révélation progressive 1 bloc par carte, libellés éditables via `t()`.
+- Tests : `CoupleGameTest` + gardes `DesignRules`, `InlineScriptTurbo`, `Lexicon` (`13 tests, 358 assertions` OK).
+
 ## 10/12/2026 — Couple (« Nos jeux à deux ») : restitution par bloc guidée, tutoiement et questions sans ambiguïté — en local, pas encore déployé
 
 - `content/couple/jeux.yaml` : remplacement des formulations ambiguës *« chez moi / de ma part / tu me racontes / que je prie »* par `{prenom}` sur les 6 questions réciproques (`du-rire-au-coeur.q5`, `notre-histoire.q1`, `coeur-a-coeur.q1/q3/q4`, `foi-et-reves.q6`), pour éviter toute inversion entre Étape 1 et Étape 2.

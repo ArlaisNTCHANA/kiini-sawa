@@ -18,6 +18,35 @@ final class CoupleGameCatalog implements EditableTextProvider
     public const DECK_FIELDS = ['title' => 'titre', 'subtitle' => 'sous_titre'];
     public const CARD_FIELDS = ['tone' => 'theme', 'self' => 'moi', 'guess' => 'devine'];
 
+    /** Les 3 catégories de jeux de couple (11/12/2026). */
+    public const CATEGORIES = [
+        'memories' => [
+            'title' => 'Souvenirs & espérances communes',
+            'subtitle' => 'Le passé qui vous a construits et l\'avenir que vous rêvez ensemble : chacun écrit sa réponse, puis vous comparez côte à côte, sans devinette.',
+            'icon' => 'book-heart',
+            'mode' => 'compare',
+        ],
+        'knowledge' => [
+            'title' => 'Connaissance de l\'autre',
+            'subtitle' => 'Un seul rôle par partie (5 min) : l\'un répond sur lui-même, l\'autre devine, puis vous inversez les rôles.',
+            'icon' => 'smile',
+            'mode' => 'spotlight',
+        ],
+        'perspective' => [
+            'title' => 'Ce que tu penses de moi',
+            'subtitle' => 'Un seul sens par partie : devine ce que ton conjoint remarque et apprécie chez toi, puis découvre sa confidence.',
+            'icon' => 'heart',
+            'mode' => 'spotlight',
+        ],
+    ];
+
+    public static function modeOf(array $deck): string
+    {
+        $cat = (string) ($deck['category'] ?? 'knowledge');
+
+        return self::CATEGORIES[$cat]['mode'] ?? 'spotlight';
+    }
+
     /** @var array<string, array<string, mixed>>|null */
     private ?array $decks = null;
 

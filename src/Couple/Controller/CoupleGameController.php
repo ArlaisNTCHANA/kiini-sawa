@@ -41,7 +41,9 @@ class CoupleGameController extends AbstractController
 
         return $this->render('couple/games/index.html.twig', [
             'couple' => $couple,
+            'me' => $this->user(),
             'partner' => $couple->partnerOf($this->user()),
+            'categories' => \App\Couple\Service\CoupleGameCatalog::CATEGORIES,
             'decks' => $this->games->decks(),
             'activeGames' => $this->games->activeGames($couple),
             'finishedGames' => $finished,
@@ -55,10 +57,11 @@ class CoupleGameController extends AbstractController
         $couple = $this->postedCouple($request);
         try {
             $deckCode = $request->request->getString('deck');
-            if (null !== $this->games->activeGameFor($couple, $deckCode)) {
+            $subject = $request->request->getString('subject') ?: null;
+            if (null !== $this->games->activeGameFor($couple, $deckCode, $subject)) {
                 $this->addFlash('info', 'Une partie de ce paquet est déjà en cours : la voici.');
             }
-            $game = $this->games->start($couple, $this->user(), $deckCode);
+            $game = $this->games->start($couple, $this->user(), $deckCode, $subject);
         } catch (\InvalidArgumentException $e) {
             $this->addFlash('error', $e->getMessage());
 
@@ -80,28 +83,52 @@ class CoupleGameController extends AbstractController
         $me = $this->user();
         $partner = $couple->partnerOf($me);
         $qids = CoupleGameService::questionIds($deck);
-        $phase = match (true) {
-            CoupleGame::STATUS_FINISHED === $game->getStatus() => 'finished',
-            CoupleGame::STATUS_REVEALING === $game->getStatus() && $game->hasReactedToAll($me, $qids) => 'finished',
-            CoupleGame::STATUS_REVEALING === $game->getStatus() => 'reveal',
-            !$game->hasAnswered($me) => 'self',
-            !$game->hasGuessed($me) => 'guess',
-            default => 'waiting',
-        };
+        $mode = 'compare' === \App\Couple\Service\CoupleGameCatalog::modeOf($deck)
+            ? 'compare'
+            : ($game->isSpotlight() ? 'spotlight' : 'legacy');
 
-        // La carte affichée vient de l'adresse (?carte=2) : chacun avance à son rythme. Par défaut, la première sans ma réaction.
+        if ('compare' === $mode) {
+            $phase = match (true) {
+                CoupleGame::STATUS_FINISHED === $game->getStatus() => 'finished',
+                CoupleGame::STATUS_REVEALING === $game->getStatus() && $game->hasReactedToAll($me, $qids) => 'finished',
+                CoupleGame::STATUS_REVEALING === $game->getStatus() => 'reveal',
+                !$game->hasAnswered($me) => 'self',
+                default => 'waiting',
+            };
+        } elseif ('spotlight' === $mode) {
+            $isSubj = $game->isSubject($me);
+            $phase = match (true) {
+                CoupleGame::STATUS_FINISHED === $game->getStatus() => 'finished',
+                CoupleGame::STATUS_REVEALING === $game->getStatus() => 'reveal',
+                $isSubj && !$game->hasAnswered($me) => 'self',
+                !$isSubj && !$game->hasGuessed($me) => 'guess',
+                default => 'waiting',
+            };
+        } else {
+            $phase = match (true) {
+                CoupleGame::STATUS_FINISHED === $game->getStatus() => 'finished',
+                CoupleGame::STATUS_REVEALING === $game->getStatus() && $game->hasReactedToAll($me, $qids) => 'finished',
+                CoupleGame::STATUS_REVEALING === $game->getStatus() => 'reveal',
+                !$game->hasAnswered($me) => 'self',
+                !$game->hasGuessed($me) => 'guess',
+                default => 'waiting',
+            };
+        }
+
+        // La carte affichée vient de l'adresse (?carte=2) : par défaut, la première sans réaction du juge.
+        $judge = 'spotlight' === $mode ? ($game->subjectUser() ?? $me) : $me;
         $idx = $request->query->getInt('carte', 0) - 1;
         if ($idx < 0 || $idx >= \count($qids)) {
             $idx = 0;
             foreach ($qids as $i => $qid) {
-                if (null === $game->reactionOf($me, $qid)) {
+                if (null === $game->reactionOf($judge, $qid)) {
                     $idx = $i;
                     break;
                 }
             }
         }
         if ($request->query->has('revoir') && 'finished' === $phase && CoupleGame::STATUS_REVEALING === $game->getStatus()) {
-            $phase = 'reveal'; // changer une réaction tant que la partie n'est pas terminée
+            $phase = 'reveal';
         }
 
         return $this->render('couple/games/play.html.twig', [
@@ -110,10 +137,11 @@ class CoupleGameController extends AbstractController
             'partner' => $partner,
             'game' => $game,
             'deck' => $deck,
+            'mode' => $mode,
             'phase' => $phase,
             'currentIndex' => $idx,
             'currentQuestion' => $deck['questions'][$idx] ?? null,
-            'verdicts' => CoupleGame::VERDICTS,
+            'verdicts' => 'compare' === $mode ? CoupleGame::VERDICTS_COMPARE : CoupleGame::VERDICTS,
             'partnerDone' => null !== $partner && $game->hasReactedToAll($partner, $qids),
             'openTopics' => array_map(static fn ($t) => mb_strtolower($t->getText()), $this->topics->list($couple)['open']),
         ]);

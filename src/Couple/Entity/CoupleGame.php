@@ -28,6 +28,12 @@ class CoupleGame
         'surprise' => 'Belle surprise',
     ];
 
+    public const VERDICTS_COMPARE = [
+        'hit' => 'Même souvenir !',
+        'close' => 'Complémentaires !',
+        'surprise' => 'Belle surprise',
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -42,6 +48,13 @@ class CoupleGame
 
     #[ORM\Column(length: 20)]
     private string $status = self::STATUS_ANSWERING;
+
+    /**
+     * Mode « 1 rôle par partie » (11/12/2026) : 'a' ou 'b' désigne le conjoint qui répond aux cartes
+     * (et dont l'autre devine les réponses). null = comparaison directe (Souvenirs communs) ou ancienne partie.
+     */
+    #[ORM\Column(length: 1, nullable: true)]
+    private ?string $subjectSide = null;
 
     /** @var array<string, string>|null Vraies réponses du partenaire A */
     #[ORM\Column(type: Types::JSON, nullable: true)]
@@ -72,10 +85,11 @@ class CoupleGame
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $finishedAt = null;
 
-    public function __construct(Couple $couple, string $deckCode)
+    public function __construct(Couple $couple, string $deckCode, ?string $subjectSide = null)
     {
         $this->couple = $couple;
         $this->deckCode = $deckCode;
+        $this->subjectSide = \in_array($subjectSide, ['a', 'b'], true) ? $subjectSide : null;
         $this->startedAt = new \DateTimeImmutable();
     }
 
@@ -84,6 +98,24 @@ class CoupleGame
     public function getDeckCode(): string { return $this->deckCode; }
     public function getStatus(): string { return $this->status; }
     public function setStatus(string $status): static { $this->status = $status; return $this; }
+    public function getSubjectSide(): ?string { return $this->subjectSide; }
+    public function isSpotlight(): bool { return null !== $this->subjectSide; }
+    public function isSubject(User $user): bool
+    {
+        return null !== $this->subjectSide && (($this->isA($user) && 'a' === $this->subjectSide) || (!$this->isA($user) && 'b' === $this->subjectSide));
+    }
+    public function subjectUser(): ?User
+    {
+        return 'a' === $this->subjectSide ? $this->couple->getPartnerA() : ('b' === $this->subjectSide ? $this->couple->getPartnerB() : null);
+    }
+    public function guesserUser(): ?User
+    {
+        return 'a' === $this->subjectSide ? $this->couple->getPartnerB() : ('b' === $this->subjectSide ? $this->couple->getPartnerA() : null);
+    }
+    public function oppositeSubjectSide(): ?string
+    {
+        return 'a' === $this->subjectSide ? 'b' : ('b' === $this->subjectSide ? 'a' : null);
+    }
     public function getCurrentIndex(): int { return $this->currentIndex; }
     public function setCurrentIndex(int $index): static { $this->currentIndex = max(0, $index); return $this; }
     public function getStartedAt(): \DateTimeImmutable { return $this->startedAt; }
@@ -141,8 +173,18 @@ class CoupleGame
         return null !== $this->guessesOf($user);
     }
 
-    public function isReadyToReveal(): bool
+    public function isReadyToReveal(string $mode = 'legacy'): bool
     {
+        if ('compare' === $mode) {
+            return null !== $this->answersA && null !== $this->answersB;
+        }
+        if ('a' === $this->subjectSide) {
+            return null !== $this->answersA && null !== $this->guessesB;
+        }
+        if ('b' === $this->subjectSide) {
+            return null !== $this->answersB && null !== $this->guessesA;
+        }
+
         return null !== $this->answersA && null !== $this->answersB && null !== $this->guessesA && null !== $this->guessesB;
     }
 

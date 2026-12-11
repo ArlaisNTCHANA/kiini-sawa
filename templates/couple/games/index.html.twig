@@ -5,6 +5,12 @@
 {% block body %}
 {% include 'couple/_styles.html.twig' %}
 <style>
+    .gm-cat {
+        margin-bottom: 1.5rem;
+    }
+    .gm-cat__head {
+        margin-bottom: .35rem;
+    }
     .gm-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
@@ -63,7 +69,8 @@
     }
 </style>
 {% set token = csrf_token('couple') %}
-{% set partnerName = partner ? partner.displayName : t('couple.jeux.votre_conjoint', 'votre conjoint') %}
+{% set partnerName = partner ? partner.displayName : t('couple.jeux.votre_conjoint', 'ton conjoint') %}
+{% set myName = me ? me.displayName : 'Moi' %}
 
 <div class="cs-wrap cs-wrap--narrow">
     <header class="cs-room-head">
@@ -72,7 +79,7 @@
         </a>
         <div><span class="cs-room-head__kicker"><i data-lucide="sparkles" class="ks-ico" aria-hidden="true"></i> {{ t('couple.jeux.kicker', 'Sanctuaire du Couple · Le Salon') }}</span></div>
         <h1 class="ks-header__title cs-room-head__title">{{ t('couple.jeux.titre', 'Nos jeux à deux') }}</h1>
-        <p class="cs-room-head__lead">{{ t('couple.jeux.intro', 'Des paquets de cartes pour rire, vous surprendre et mieux vous connaître. Chacun répond en secret, devine les réponses de l\'autre, puis vous retournez les cartes une par une.') }}</p>
+        <p class="cs-room-head__lead">{{ t('couple.jeux.intro_v2', 'Trois façons simples de rire, de vous redécouvrir et de partager de vrais moments : vos souvenirs & espérances, la connaissance de l\'autre, et ce que chacun voit chez l\'autre.') }}</p>
     </header>
 
     {% if activeGames is not empty %}
@@ -81,18 +88,29 @@
             {% for g in activeGames %}
                 {% set d = decks[g.deckCode] ?? null %}
                 {% set qids = d ? d.questions|map(q => q.id) : [] %}
-                {% set reacted = qids|filter(id => g.reactionOf(app.user, id) is not null)|length %}
-                {% set myTurn = not g.hasAnswered(app.user) or not g.hasGuessed(app.user) %}
+                {% set isSpot = g.isSpotlight %}
+                {% set isComp = d and d.category|default('') == 'memories' %}
+                {% set subjUser = g.subjectUser %}
+                {% set judge = isSpot ? (subjUser ?? me) : me %}
+                {% set reacted = qids|filter(id => g.reactionOf(judge, id) is not null)|length %}
+                {% set myTurn = isSpot
+                    ? ((g.isSubject(me) and not g.hasAnswered(me)) or (not g.isSubject(me) and not g.hasGuessed(me)))
+                    : (isComp ? not g.hasAnswered(me) : (not g.hasAnswered(me) or not g.hasGuessed(me))) %}
                 <div class="cs-item">
                     <div class="cs-item__body">
-                        <strong style="font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500;">{{ d ? d.title : g.deckCode }}</strong>
+                        <strong style="font-family: var(--font-serif); font-size: 1.08rem; font-weight: 500;">
+                            {{ d ? d.title : g.deckCode }}
+                            {% if isSpot and subjUser %}
+                                <span class="cs-mini">· {{ t('couple.jeux.reponses_de', 'Les réponses de {nom}', 'text', {nom: subjUser.displayName}) }}</span>
+                            {% endif %}
+                        </strong>
                         <p class="cs-mini" style="margin-top: .2rem;">
-                            {% if g.status == 'REVEALING' and reacted < qids|length %}
+                            {% if g.status == 'REVEALING' and (not isSpot or g.isSubject(me)) and reacted < qids|length %}
                                 <span class="cs-pill">{{ t('couple.jeux.etat.retourner', 'Cartes à retourner · {i} sur {n}', 'text', {i: reacted, n: qids|length}) }}</span>
                             {% elseif g.status == 'REVEALING' %}
-                                <span class="cs-pill cs-pill--gold">{{ t('couple.jeux.etat.reactions', 'En attente des réactions de {nom}', 'text', {nom: partnerName}) }}</span>
+                                <span class="cs-pill cs-pill--gold">{{ t('couple.jeux.etat.revelation_ouverte', 'Révélation en cours avec {nom}', 'text', {nom: partnerName}) }}</span>
                             {% elseif myTurn %}
-                                <span class="cs-pill">{{ t('couple.jeux.etat.a_vous', 'À vous de jouer') }}</span>
+                                <span class="cs-pill">{{ t('couple.jeux.etat.a_toi', 'À toi de jouer') }}</span>
                             {% else %}
                                 <span class="cs-pill cs-pill--gold">{{ t('couple.jeux.attente.pastille', 'En attente de {nom}', 'text', {nom: partnerName}) }}</span>
                             {% endif %}
@@ -104,35 +122,51 @@
         </section>
     {% endif %}
 
-    <section class="cs-card" id="paquets">
-        <div class="cs-rule"><h2 class="cs-h2" style="margin: 0;"><i data-lucide="layers" class="ks-ico" aria-hidden="true"></i> {{ t('couple.jeux.choisir', 'Choisir un paquet de cartes') }}</h2></div>
-        <div class="gm-grid">
-            {% for code, d in decks %}
-                {% set running = activeGames|filter(g => g.deckCode == code)|first %}
-                <article class="gm-deck">
-                    <div class="gm-deck__top">
-                        <span class="gm-deck__icon"><i data-lucide="{{ d.icon|default('sparkles') }}" class="ks-ico" aria-hidden="true"></i></span>
-                        <div style="display: flex; gap: .35rem; flex-wrap: wrap;">
-                            {% if d.new|default(false) %}<span class="cs-pill cs-pill--gold">{{ t('couple.jeux.nouveau', 'Nouveau') }}</span>{% endif %}
-                            {% if code in playedCodes %}<span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> {{ t('couple.jeux.joue', 'Joué') }}</span>{% endif %}
-                        </div>
+    <div id="paquets">
+        {% for catKey, cat in categories %}
+            {% set catDecks = decks|filter(d => d.category|default('knowledge') == catKey) %}
+            {% if catDecks is not empty %}
+                <section class="cs-card gm-cat" id="cat-{{ catKey }}">
+                    <div class="cs-rule gm-cat__head">
+                        <h2 class="cs-h2" style="margin: 0;"><i data-lucide="{{ cat.icon }}" class="ks-ico" aria-hidden="true"></i> {{ t('couple.jeux.cat.' ~ catKey ~ '.titre', cat.title) }}</h2>
                     </div>
-                    <h3 class="gm-deck__title">{{ d.title }}</h3>
-                    <p class="gm-deck__sub">{{ d.subtitle }}</p>
-                    <p class="gm-deck__meta">{{ t('couple.jeux.meta', '{n} cartes · environ {duree}', 'text', {n: d.questions|length, duree: d.duration|default('10 min')}) }}</p>
-                    {% if running %}
-                        <a href="{{ path('app_couple_game_play', {id: running.id}) }}" class="ks-btn ks-btn--secondary ks-btn--sm">{{ t('couple.jeux.reprendre', 'Reprendre la partie') }}</a>
-                    {% else %}
-                        <form method="post" action="{{ path('app_couple_game_start') }}">
-                            <input type="hidden" name="deck" value="{{ code }}">
-                            <input type="hidden" name="_csrf_token" value="{{ token }}">
-                            <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">{{ code in playedCodes ? t('couple.jeux.rejouer', 'Rejouer ce paquet') : t('couple.jeux.lancer', 'Lancer ce paquet') }}</button>
-                        </form>
-                    {% endif %}
-                </article>
-            {% endfor %}
-        </div>
-    </section>
+                    <p class="cs-sub" style="margin-bottom: .35rem;">{{ t('couple.jeux.cat.' ~ catKey ~ '.sous_titre', cat.subtitle) }}</p>
+                    <div class="gm-grid">
+                        {% for code, d in catDecks %}
+                            {% set running = activeGames|filter(g => g.deckCode == code)|first %}
+                            <article class="gm-deck">
+                                <div class="gm-deck__top">
+                                    <span class="gm-deck__icon"><i data-lucide="{{ d.icon|default('sparkles') }}" class="ks-ico" aria-hidden="true"></i></span>
+                                    <div style="display: flex; gap: .35rem; flex-wrap: wrap;">
+                                        {% if d.new|default(false) %}<span class="cs-pill cs-pill--gold">{{ t('couple.jeux.nouveau', 'Nouveau') }}</span>{% endif %}
+                                        {% if code in playedCodes %}<span class="cs-pill cs-pill--green"><i data-lucide="check" class="ks-ico" aria-hidden="true"></i> {{ t('couple.jeux.joue', 'Joué') }}</span>{% endif %}
+                                    </div>
+                                </div>
+                                <h3 class="gm-deck__title">{{ d.title }}</h3>
+                                <p class="gm-deck__sub">{{ d.subtitle }}</p>
+                                <p class="gm-deck__meta">{{ t('couple.jeux.meta', '{n} cartes · environ {duree}', 'text', {n: d.questions|length, duree: d.duration|default('6 min')}) }}</p>
+                                {% if running %}
+                                    <a href="{{ path('app_couple_game_play', {id: running.id}) }}" class="ks-btn ks-btn--secondary ks-btn--sm">{{ t('couple.jeux.reprendre', 'Reprendre la partie') }}</a>
+                                {% else %}
+                                    <form method="post" action="{{ path('app_couple_game_start') }}">
+                                        <input type="hidden" name="deck" value="{{ code }}">
+                                        <input type="hidden" name="_csrf_token" value="{{ token }}">
+                                        <button type="submit" class="ks-btn ks-btn--secondary ks-btn--sm">
+                                            {% if cat.mode == 'compare' %}
+                                                {{ code in playedCodes ? t('couple.jeux.rejouer', 'Rejouer ce paquet') : t('couple.jeux.lancer', 'Lancer ce paquet') }}
+                                            {% else %}
+                                                {{ code in playedCodes ? t('couple.jeux.rejouer', 'Rejouer ce paquet') : t('couple.jeux.lancer_moi', 'Commencer (tes réponses d\'abord)') }}
+                                            {% endif %}
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+        {% endfor %}
+    </div>
 
     {% if finishedGames is not empty %}
         <section class="cs-card cs-card--warm" id="soirees">
@@ -140,9 +174,13 @@
             {% for g in finishedGames %}
                 {% set d = decks[g.deckCode] ?? null %}
                 {% set s = g.summary %}
+                {% set subjUser = g.subjectUser %}
                 <div class="cs-item">
                     <div class="cs-item__body">
-                        <strong style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500;">{{ d ? d.title : g.deckCode }}</strong>
+                        <strong style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500;">
+                            {{ d ? d.title : g.deckCode }}
+                            {% if g.isSpotlight and subjUser %}<span class="cs-mini">· {{ subjUser.displayName }}</span>{% endif %}
+                        </strong>
                         <p class="cs-mini" style="margin-top: .2rem;">
                             {% if g.finishedAt %}{{ g.finishedAt|format_date(pattern: 'd MMMM y', locale: 'fr') }} · {% endif %}
                             {{ t('couple.jeux.resume', '{hit} dans le mille · {close} presque · {surprise} belle(s) surprise(s)', 'text', {hit: s.hit, close: s.close, surprise: s.surprise}) }}

@@ -77,11 +77,11 @@ final class CoupleGameService
         );
     }
 
-    /** Une seule partie en cours par paquet : relancer un paquet déjà en cours rouvre cette partie, sans notification. */
-    public function activeGameFor(Couple $couple, string $deckCode): ?CoupleGame
+    /** Une seule partie en cours par paquet (et par rôle en mode 1 rôle). */
+    public function activeGameFor(Couple $couple, string $deckCode, ?string $subjectSide = null): ?CoupleGame
     {
         foreach ($this->activeGames($couple) as $game) {
-            if ($game->getDeckCode() === $deckCode) {
+            if ($game->getDeckCode() === $deckCode && (null === $subjectSide || $game->getSubjectSide() === $subjectSide)) {
                 return $game;
             }
         }
@@ -89,16 +89,21 @@ final class CoupleGameService
         return null;
     }
 
-    public function start(Couple $couple, User $by, string $deckCode): CoupleGame
+    public function start(Couple $couple, User $by, string $deckCode, ?string $subjectSide = null): CoupleGame
     {
         $deck = $this->deck($deckCode);
         if (null === $deck) {
             throw new \InvalidArgumentException('Paquet de cartes introuvable.');
         }
-        if ($existing = $this->activeGameFor($couple, $deckCode)) {
+        $mode = CoupleGameCatalog::modeOf($deck);
+        $resolvedSide = 'compare' === $mode
+            ? null
+            : (\in_array($subjectSide, ['a', 'b'], true) ? $subjectSide : ($couple->getPartnerA()->getId() === $by->getId() ? 'a' : 'b'));
+
+        if ($existing = $this->activeGameFor($couple, $deckCode, $resolvedSide)) {
             return $existing;
         }
-        $game = new CoupleGame($couple, $deckCode);
+        $game = new CoupleGame($couple, $deckCode, $resolvedSide);
         $this->em->persist($game);
         $this->em->flush();
 
@@ -123,8 +128,11 @@ final class CoupleGameService
         if (CoupleGame::STATUS_ANSWERING !== $game->getStatus()) {
             return;
         }
+        if ($game->isSpotlight() && !$game->isSubject($by)) {
+            throw new \InvalidArgumentException('Dans cette partie, c\'est à votre conjoint de répondre aux cartes.');
+        }
         $game->setAnswersFor($by, $this->sanitize($deck, $raw));
-        $this->checkReady($game, $by, $deck['title']);
+        $this->checkReady($game, $by, $deck);
         $this->em->flush();
     }
 
@@ -135,13 +143,18 @@ final class CoupleGameService
         if (CoupleGame::STATUS_ANSWERING !== $game->getStatus()) {
             return;
         }
+        if ('compare' === CoupleGameCatalog::modeOf($deck) || ($game->isSpotlight() && $game->isSubject($by))) {
+            return;
+        }
         $game->setGuessesFor($by, $this->sanitize($deck, $raw));
-        $this->checkReady($game, $by, $deck['title']);
+        $this->checkReady($game, $by, $deck);
         $this->em->flush();
     }
 
     /**
-     * Ma réaction à la devinette faite sur moi pour une carte. La partie se termine quand les deux ont réagi partout.
+     * Réaction pour une carte.
+     * - En mode 1 rôle (spotlight) : seul le sujet réagit ; dès qu'il a réagi partout, la partie est terminée.
+     * - En mode comparaison (memories) ou legacy : les deux réagissent ; la partie se termine quand les deux ont fini.
      */
     public function react(CoupleGame $game, User $by, string $qid, string $verdict): void
     {
@@ -150,9 +163,15 @@ final class CoupleGameService
         if (CoupleGame::STATUS_REVEALING !== $game->getStatus() || !\in_array($qid, $qids, true) || !isset(CoupleGame::VERDICTS[$verdict])) {
             throw new \InvalidArgumentException('Choisissez votre réaction pour cette carte.');
         }
+        if ($game->isSpotlight() && !$game->isSubject($by)) {
+            throw new \InvalidArgumentException('C\'est au conjoint qui a répondu de réagir sur cette carte.');
+        }
         $game->setVerdict($qid, $game->sideJudgedBy($by), $verdict);
         $partner = $game->getCouple()->partnerOf($by);
-        if ($game->hasReactedToAll($by, $qids) && null !== $partner && $game->hasReactedToAll($partner, $qids)) {
+        $done = $game->isSpotlight()
+            ? $game->hasReactedToAll($by, $qids)
+            : ($game->hasReactedToAll($by, $qids) && null !== $partner && $game->hasReactedToAll($partner, $qids));
+        if ($done) {
             $game->finish();
             $game->getCouple()->recordActivity();
         }
@@ -185,9 +204,11 @@ final class CoupleGameService
         return $clean;
     }
 
-    private function checkReady(CoupleGame $game, User $by, string $title): void
+    /** @param array<string, mixed> $deck */
+    private function checkReady(CoupleGame $game, User $by, array $deck): void
     {
-        if (CoupleGame::STATUS_ANSWERING !== $game->getStatus() || !$game->isReadyToReveal()) {
+        $mode = CoupleGameCatalog::modeOf($deck);
+        if (CoupleGame::STATUS_ANSWERING !== $game->getStatus() || !$game->isReadyToReveal($mode)) {
             return;
         }
         $game->setStatus(CoupleGame::STATUS_REVEALING);
@@ -196,7 +217,7 @@ final class CoupleGameService
                 $partner,
                 NotificationType::COUPLE_SANCTUARY,
                 'Les cartes sont prêtes à être retournées',
-                $by->getDisplayName().' a terminé le paquet « '.$title.' ». Ouvrez votre Salon pour découvrir vos réponses.',
+                $by->getDisplayName().' a terminé le paquet « '.$deck['title'].' ». Ouvrez votre Salon pour découvrir vos réponses.',
                 '/couple/salon/jeux/'.$game->getId(),
                 'couple-game-reveal-'.$game->getId()
             );
