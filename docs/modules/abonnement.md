@@ -39,7 +39,13 @@ centaine, euros au centime. Par défaut : 6 500 FCFA (9,91 €) par mois, 52 500
 
 ## Paiement en ligne par Mobile Money : SasPay (10/12/2026)
 
-Construit, **fermé tant que les clés ne sont pas posées sur le serveur**. Francs CFA seulement (SasPay ne fait pas l'euro).
+Construit ; **s'ouvre dès que la clé d'API et le secret de signature sont posés sur le serveur** (`SasPayClient::isConfigured()`).
+Francs CFA seulement (SasPay ne fait pas l'euro). **État constaté (audit du 11/12/2026)** : d'après `docs/SUIVI-IA.md`
+(deploy60), une clé réelle est posée depuis le 10/12/2026, donc le paiement est ouvert à tous ; le secret de signature
+saisi n'a pas été validé par un avis réel, et aucun paiement de bout en bout n'est consigné. Le serveur n'a pas pu être
+consulté depuis l'audit : vérifier avec `bash bin/ops/configurer-saspay.sh` (réponses vides = garder les valeurs).
+**Vérifié sur le serveur le 11/12/2026** (`app:saspay:verifier --connexion`) : « SasPay (mode réel) : la clé est acceptée.
+Paiement en ligne ouvert à tous. » Le secret de signature reste à confirmer par un premier paiement réel.
 Documentation de SasPay : https://docs.saspay.me (lue le 10/12/2026).
 
 Parcours :
@@ -72,8 +78,17 @@ Mise en route (le fondateur, sur le serveur) :
 Admin › Paiements affiche l'état de SasPay (`#saspay-etat`). Les statuts `ONLINE` et `ABANDONED` sont exclus de
 l'historique du client, de la liste des paiements traités et des exports comptables.
 
-Reste à faire : paiement en ligne dans l'application mobile ; mention de SasPay dans les CGV et la politique de
-confidentialité (textes du fondateur, dans Admin › Textes du site) ; places d'organisation en ligne.
+Fait le 10/12/2026 : mention de SasPay dans les CGV v3 et la confidentialité v9 (deploy61).
+Reste à faire : premier paiement réel de bout en bout et contrôle du webhook (signature) ; paiement en ligne dans
+l'application mobile ; places d'organisation en ligne ; raison sociale et pays de SasPay dans la confidentialité (non trouvés).
+
+**Audit du 11/12/2026 (code relu, rien modifié)** : rien de bloquant trouvé. Points vérifiés : signature HMAC avec
+tolérance de 5 minutes et `hash_equals` ; l'avis ne valide rien, seule la réponse de SasPay compte ; montant et devise
+contrôlés ; verrou de ligne contre la double prolongation ; adresse de paiement limitée à `https://*.saspay.me` ;
+retour client réservé au propriétaire du paiement ; clé d'essai réservée aux administrateurs en production ; secrets
+absents du dépôt. Points d'attention : l'avis répond « ok » même s'il est mal signé (choix voulu, noté dans les journaux
+au niveau `notice`) ; tant que le secret de signature n'est pas confirmé, seuls le retour du client et la tâche
+quotidienne `app:saspay:verifier` activent PRO (un client dont le retour échoue peut attendre jusqu'à un jour).
 
 ## Autres fournisseurs possibles
 

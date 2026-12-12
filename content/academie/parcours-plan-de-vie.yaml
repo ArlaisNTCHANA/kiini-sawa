@@ -80,7 +80,7 @@ modules:
         practice:
           target: VIE
           action: write_purpose
-          prompt: "Écrivez le But de Dieu pour ma vie avec la formule de la méthode KIINI : « À ce jour, je discerne que Dieu m'a fait pour… afin que… »."
+          prompt: "Écrivez le But de Dieu pour votre vie avec la formule de la méthode KIINI : « À ce jour, je discerne que Dieu m'a fait pour… afin que… »."
 
       - title: Vos convictions
         duration: 10

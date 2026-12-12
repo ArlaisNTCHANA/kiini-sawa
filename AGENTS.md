@@ -14,8 +14,9 @@ vers le Faire (6 plans, rituels, revues).
   de personnalité, espace couple, organisations (églises, associations), la méthode (chapitres du livre).
 - **Monétisation** : offre gratuite + PRO (mensuel, annuel, Duo couple, places d'organisation), en **EUR et FCFA**.
   Paiements **manuels** (virement, Mobile Money) validés par l'administrateur ; paiement **en ligne par Mobile Money
-  avec SasPay** (FCFA) construit le 10/12/2026, ouvert seulement quand ses clés sont posées sur le serveur
-  (`docs/modules/abonnement.md`).
+  avec SasPay** (FCFA) construit le 10/12/2026 ; il s'ouvre dès que les deux secrets sont posés sur le serveur. Selon le
+  journal, une clé **réelle** y est posée depuis le 10/12/2026, et le serveur l'a confirmé le 11/12/2026
+  (`app:saspay:verifier --connexion` : mode réel, ouvert à tous ; `docs/modules/abonnement.md`).
 
 ## 2. Règles à respecter absolument
 
@@ -145,14 +146,18 @@ signature et marqueurs de travail (« [HISTOIRE PERSONNELLE] »…). Les 3 premi
 
 ## 8. Ce qui reste ouvert
 
-État au 04/12/2026 (passation) : tout ce qui est fait est en production et décrit dans `docs/SUIVI-IA.md`.
+État au 11/12/2026 (audit, `docs/SUIVI-IA.md`) : tout ce qui est fait est en production (dernier déploiement noté : deploy63)
+et décrit dans `docs/SUIVI-IA.md`. Suite de tests : 942 tests verts.
 
 - **Structure juridique** : il n'y en a pas pour l'instant. Le site se présente comme « un projet indépendant, en cours
   de création » (mentions légales), sans raison sociale ni numéro inventés ; les reçus sont des « reçus de paiement »
   au nom de KIINI SAWA. Ne rien inventer. Le jour venu : mentions légales, reçus, puis paiement en ligne.
 - **Paiements** : manuels. Mobile Money (Orange Money, en francs CFA, preuve obligatoire) actif ; paiement en
-  euros en pause (décision du fondateur). Paiement en ligne SasPay (Mobile Money, FCFA) : construit le 10/12/2026, fermé
-  tant que le compte marchand SasPay et ses clés (`bin/ops/configurer-saspay.sh`) ne sont pas en place.
+  euros en pause (décision du fondateur). Paiement en ligne SasPay (Mobile Money, FCFA) : construit le 10/12/2026 (deploy58 à 61,
+  CGV v3 et confidentialité v9 publiées). **Ne plus le croire fermé** : le journal indique que le fondateur a posé une clé
+  réelle (`sk_live_…`) avec un texte comme secret de signature, donc ouvert à tous, **sans essai de bout en bout** ni webhook
+  vérifié ; la décision de le refermer le temps d'un essai (`bash bin/ops/configurer-saspay.sh --retirer`) n'est pas
+  consignée. Confirmé sur le serveur le 11/12/2026 ; reste un premier paiement réel d'un montant faible.
 - **Livre imprimé** : mise en page et espaces insécables, à faire.
 - **Modifier le livre en ligne** : non prévu ; une option « notes de correction depuis les chapitres » a été proposée
   au fondateur, sans décision.

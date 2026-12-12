@@ -23,9 +23,42 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
   correction doit être plus claire que l'original ; textes visibles par `t()` / `doc()`.
 - Sauvegarder le manuscrit avant toute passe (il n'est pas sous git).
 
-**Où en est le projet (passation du 04/12/2026)** : tout ce qui suit est en production sur kiinisawa.com, sauf mention
+**Où en est le projet (passation du 04/12/2026, complétée par l'audit du 11/12/2026)** : tout ce qui suit est en production sur kiinisawa.com, sauf mention
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
+
+## 12/12/2026 — Deux corrections de texte (validées par le fondateur) — pas encore déployé
+
+- Accueil public : « Votre vie tient en une phrase » → « Votre but tient en une phrase » (`vitrine.s2.01`).
+- « Mon Plan de Vie », 1re séance, « Écrire dans mon plan » : « Écrivez le But de Dieu pour ma vie » → « pour votre vie »
+  (`content/academie/parcours-plan-de-vie.yaml`).
+- **Après déploiement** : le parcours publié est en base, le YAML ne le met pas à jour. Lancer
+  `app:academie:remplacer-phrase mon-plan-de-vie "Écrivez le But de Dieu pour ma vie" "Écrivez le But de Dieu pour votre vie" --enregistrer`.
+
+## 11/12/2026 — Audit de l'état réel (code, configuration, paiement en ligne) et mise à jour des documents
+
+Audit demandé par le fondateur, **sans toucher au code** (aucun commit, aucun push). Constats, à `441b906` (`main`, propre,
+aligné sur `origin/main`) :
+- **Tests** : `php -d memory_limit=-1 bin/phpunit` -> **942 tests, 50 042 assertions, tout vert** (3 min 54). `lint:container`
+  et `lint:twig` (324 modèles) sans erreur ; `composer audit` : aucune faille connue ; migrations à jour (dernière :
+  `Version20261211080207`, 94 fichiers).
+- **Taille** : 114 contrôleurs, 133 entités, 324 modèles Twig, 186 fichiers de tests.
+- **Configuration** : `.env` et `.env.prod` sont suivis par git mais ne contiennent que des valeurs de développement
+  (`APP_ENV=dev`, `MAILER_DSN=null:`, base PostgreSQL locale, `APP_SECRET` vide) ; les secrets de production vivent dans
+  `.env.prod.local` (ignoré par git, non lu). Attention : la base locale par défaut est PostgreSQL, la production MySQL /
+  MariaDB. `app:launch:check` lancé en local signale 3 points (mode production, `DEFAULT_URI`, `MAILER_DSN`) : normal hors
+  production, à relancer sur le serveur.
+- **Paiement en ligne SasPay** : code complet et relu (voir `docs/modules/abonnement.md`, « Audit du 11/12/2026 ») ; aucun
+  défaut bloquant. **Correction des documents** : `AGENTS.md` et le module Abonnement disaient « fermé » ; le journal
+  (deploy60, 10/12) indique au contraire une clé **réelle** posée et un paiement **ouvert à tous**, sans essai de bout en
+  bout. La question « refermer le temps d'un essai ? » n'a pas de réponse consignée. L'état du serveur n'a pas été consulté
+  par cet audit ; **vérifié ensuite le 11/12/2026** (`app:saspay:verifier --connexion`) : mode réel, clé acceptée, ouvert
+  à tous. Reste un premier paiement réel faible.
+- **Documents mis à jour** : `AGENTS.md` (§1 et §8), `docs/modules/abonnement.md`, `docs/mise-en-ligne.md` (§8, application
+  mobile et paiement), ce journal. Restent à relire : `docs/subscription.md` (décrit encore Stripe, avertissement en tête
+  déjà présent) et `docs/modules/couple.md` pour la refonte de « Nos jeux à deux ».
+- **Ouvert** : décision du fondateur sur le tutoiement des jeux de couple ; structure juridique ; publication mobile ;
+  mise en page du livre imprimé.
 
 ## 11/12/2026 — Nos jeux à deux : relecture du travail d'Antigravity (98e91d1, fce7228) — déployé (deploy63)
 

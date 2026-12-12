@@ -214,8 +214,8 @@ Toujours faire une sauvegarde avant une mise à jour qui contient des migrations
 
 ## 8. Ce qui reste hors de cette version
 
-- **Application mobile** : elle synchronise avec l'ancienne version (Next.js). Elle ne fonctionnera avec la V1 qu'après la phase 7 (API de synchronisation). Au lancement, la V1 est une application web, utilisable sur téléphone dans le navigateur.
-- **Paiement en ligne** (carte, Mobile Money automatique) : après l'immatriculation, voir `docs/modules/abonnement.md`.
+- **Application mobile** : la V1 native (`../mobile-v1`, dépôt `kiini-mobile`) utilise l'API `/api/mobile/v1` de ce site (état au 11/12/2026) ; il reste la publication sur les magasins d'applications. L'ancienne application (`../mobile`, branche `v0-legacy`) est archivée.
+- **Paiement en ligne** : Mobile Money par SasPay (FCFA) construit le 10/12/2026 ; carte et euros ne sont pas proposés. Voir `docs/modules/abonnement.md` (section SasPay, état constaté lors de l'audit du 11/12/2026).
 - **Reprise des données de l'ancienne version** : décidée pour plus tard.
 
 ## 9. Historique des migrations

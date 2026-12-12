@@ -33,12 +33,14 @@ class AcademyReplacePhraseTest extends KernelTestCase
     {
         self::bootKernel();
         $data = Yaml::parseFile(__DIR__.'/../../content/academie/parcours-plan-de-vie.yaml');
+        // La consigne s'adresse au membre : « pour votre vie » (12/12/2026)
+        $this->assertStringStartsWith('Écrivez le But de Dieu pour votre vie', $data['modules'][0]['lessons'][0]['practice']['prompt']);
         $slug = 'remplacer-phrase-'.uniqid();
         $data['slug'] = $slug;
         // L'état publié en production : l'ancienne formulation
         $data['description'] = str_replace('le But de Dieu pour ma vie', 'votre But de Dieu', $data['description']);
         $data['modules'][0]['lessons'][0]['title'] = 'Votre But de Dieu';
-        $data['modules'][0]['lessons'][0]['practice']['prompt'] = str_replace('le But de Dieu pour ma vie', 'votre But de Dieu', $data['modules'][0]['lessons'][0]['practice']['prompt']);
+        $data['modules'][0]['lessons'][0]['practice']['prompt'] = str_replace('le But de Dieu pour votre vie', 'votre But de Dieu', $data['modules'][0]['lessons'][0]['practice']['prompt']);
         $course = ImportCourseCommand::build($data)->publish();
         $this->em()->persist($course);
         $this->em()->flush();

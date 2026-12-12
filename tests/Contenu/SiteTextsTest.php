@@ -58,6 +58,7 @@ class SiteTextsTest extends WebTestCase
     {
         $client = static::createClient();
         $client->request('GET', '/');
+        $this->assertSame('Votre but tient en une phrase', $this->original());
         $this->assertStringContainsString(htmlspecialchars($this->original(), \ENT_QUOTES), $client->getResponse()->getContent());
     }
 
