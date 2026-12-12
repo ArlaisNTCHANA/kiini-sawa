@@ -27,13 +27,16 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 12/12/2026 — Deux corrections de texte (validées par le fondateur) — pas encore déployé
+## 12/12/2026 — Deux corrections de texte (validées par le fondateur) — déployé (deploy64)
 
 - Accueil public : « Votre vie tient en une phrase » → « Votre but tient en une phrase » (`vitrine.s2.01`).
 - « Mon Plan de Vie », 1re séance, « Écrire dans mon plan » : « Écrivez le But de Dieu pour ma vie » → « pour votre vie »
   (`content/academie/parcours-plan-de-vie.yaml`).
 - **Après déploiement** : le parcours publié est en base, le YAML ne le met pas à jour. Lancer
   `app:academie:remplacer-phrase mon-plan-de-vie "Écrivez le But de Dieu pour ma vie" "Écrivez le But de Dieu pour votre vie" --enregistrer`.
+  **Fait le 12/12/2026** : 1 changement enregistré. Constat : la consigne publiée en base garde une ancienne formule
+  (« Je suis créé pour… afin d'apporter… chez… ») alors que le YAML dit « À ce jour, je discerne que Dieu m'a fait pour…
+  afin que… » ; non modifié, à décider par le fondateur.
 
 ## 11/12/2026 — Audit de l'état réel (code, configuration, paiement en ligne) et mise à jour des documents
 
