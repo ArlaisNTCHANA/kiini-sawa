@@ -269,8 +269,20 @@ final class PlanRubricsTest extends WebTestCase
         $this->assertSame('Chanter', $crawler->filter('#pratique input[name="items[]"]')->eq(0)->attr('value'));
         $this->assertSame('Enseigner', $crawler->filter('#pratique input[name="items[]"]')->eq(2)->attr('value'));
 
+        // Jeton périmé (page restée ouverte, session renouvelée) : rien n'est écrit, la page reçoit un nouveau jeton (12/12/2026)
         $client->request('POST', $url.'/brouillon', ['_csrf_token' => 'faux', 'items' => ['X']]);
-        $this->assertResponseStatusCodeSame(403);
+        $this->assertResponseStatusCodeSame(409);
+        $this->assertSame(\App\Tests\Support\FixedCsrfTokenManager::VALUE, json_decode((string) $client->getResponse()->getContent(), true)['jeton']);
+        $crawler = $client->request('GET', $url);
+        $this->assertSame('Chanter', $crawler->filter('#pratique input[name="items[]"]')->eq(0)->attr('value'), 'Le brouillon n\'a pas été écrasé.');
+
+        // « Terminer » avec un jeton périmé : rien n'entre dans le plan, mais le texte envoyé est gardé en brouillon
+        $client->request('POST', $url.'/terminer', ['_csrf_token' => 'faux', 'mode' => 'plan', 'items' => ['Chanter', 'Enseigner', 'Écrire']]);
+        $this->assertResponseRedirects($url.'#pratique');
+        $this->assertNull($this->reload($user)->getPlanDeVie()?->getPassions()->count() ?: null);
+        $crawler = $client->followRedirect();
+        $this->assertSelectorTextContains('main', 'votre texte est gardé');
+        $this->assertSame('Écrire', $crawler->filter('#pratique input[name="items[]"]')->eq(2)->attr('value'));
 
         $client->request('POST', $url.'/terminer', ['_csrf_token' => $token, 'mode' => 'plan', 'items' => ['Chanter', 'Enseigner']]);
         $enrollment = static::getContainer()->get(\App\Academie\Repository\CourseEnrollmentRepository::class)->findFor($this->reload($user), $this->em()->find(Course::class, $course->getId()));

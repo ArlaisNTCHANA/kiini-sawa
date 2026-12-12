@@ -36,6 +36,10 @@ when@prod:
             handler_id: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
             # Nettoyage des sessions expirées (environ 1 requête sur 100), souvent désactivé chez les hébergeurs.
             gc_probability: 1
+            # Durée d'une session sans activité : 1 jour (12/12/2026). L'hébergeur fixe 24 minutes : au-delà, « Se souvenir
+            # de moi » reconnecte le membre dans une nouvelle session, et une page restée ouverte (une leçon où l'on écrit
+            # longuement) voit ses enregistrements refusés (« Jeton de sécurité invalide »).
+            gc_maxlifetime: 86400
 
     services:
         Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler:

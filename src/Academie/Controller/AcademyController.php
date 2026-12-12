@@ -156,9 +156,16 @@ final class AcademyController extends AbstractController
     #[Route('/{slug}/{lessonSlug}/terminer', name: '_complete', requirements: ['slug' => '[a-z0-9-]+', 'lessonSlug' => '[a-z0-9-]+'], methods: ['POST'])]
     public function complete(Request $request, string $slug, string $lessonSlug): Response
     {
-        $this->checkCsrf($request);
         $user = $this->user();
         [$course, $lesson, $enrollment] = $this->open($slug, $lessonSlug);
+        if (!$this->csrfValid($request)) {
+            // Page restée ouverte longtemps (nouvelle session) : on ne valide rien, mais le texte est gardé en brouillon
+            // pour que le membre n'ait qu'à cliquer à nouveau (12/12/2026).
+            $this->keepDraft($request, $lesson, $enrollment);
+            $this->addFlash('info', 'Cette page était ouverte depuis longtemps : votre texte est gardé. Cliquez à nouveau pour terminer.');
+
+            return $this->redirect($this->generateUrl('app_academie_lesson', ['slug' => $slug, 'lessonSlug' => $lessonSlug]).'#pratique');
+        }
         $p = $request->request;
         $toPlan = 'plan' === $p->getString('mode');
         try {
@@ -227,8 +234,20 @@ final class AcademyController extends AbstractController
     #[Route('/{slug}/{lessonSlug}/brouillon', name: '_draft', requirements: ['slug' => '[a-z0-9-]+', 'lessonSlug' => '[a-z0-9-]+'], methods: ['POST'])]
     public function draft(Request $request, string $slug, string $lessonSlug): JsonResponse
     {
-        $this->checkCsrf($request);
         [, $lesson, $enrollment] = $this->open($slug, $lessonSlug);
+        if (!$this->csrfValid($request)) {
+            // Jeton périmé (session renouvelée) : la page reçoit un nouveau jeton et renvoie le brouillon (12/12/2026).
+            // Sans risque : une autre origine ne peut pas lire cette réponse, et l'origine est déjà contrôlée.
+            return new JsonResponse(['ok' => false, 'jeton' => $this->container->get('security.csrf.token_manager')->getToken(self::CSRF)->getValue()], 409, ['Cache-Control' => 'no-store']);
+        }
+        $this->keepDraft($request, $lesson, $enrollment);
+
+        return new JsonResponse(['ok' => true], 200, ['Cache-Control' => 'no-store']);
+    }
+
+    /** Enregistre les champs envoyés d'une séance comme brouillon (vide : le brouillon est effacé). */
+    private function keepDraft(Request $request, Lesson $lesson, CourseEnrollment $enrollment): void
+    {
         $p = $request->request;
         $text = fn (string $key, int $max) => mb_substr(trim($p->getString($key)), 0, $max);
         $lines = fn (mixed $raw) => array_slice(array_map(fn ($l) => mb_substr(trim(\is_string($l) ? $l : ''), 0, 255), \is_array($raw) ? array_values($raw) : []), 0, \App\Academie\Service\PlanRubrics::MAX_NEW);
@@ -247,15 +266,19 @@ final class AcademyController extends AbstractController
             $enrollment->saveDraft($lesson, $draft);
         }
         $this->em->flush();
-
-        return new JsonResponse(['ok' => true], 200, ['Cache-Control' => 'no-store']);
     }
 
     #[Route('/{slug}/{lessonSlug}/notes', name: '_note_add', requirements: ['slug' => '[a-z0-9-]+', 'lessonSlug' => '[a-z0-9-]+'], methods: ['POST'])]
     public function addNote(Request $request, string $slug, string $lessonSlug): Response
     {
-        $this->checkCsrf($request);
         [$course, $lesson] = $this->open($slug, $lessonSlug);
+        if (!$this->csrfValid($request)) {
+            // Page restée ouverte longtemps : la note n'est pas enregistrée, mais elle est remise dans le champ (12/12/2026).
+            $this->addFlash('academie_note', mb_substr($request->request->getString('content'), 0, 5000));
+            $this->addFlash('info', 'Cette page était ouverte depuis longtemps : votre note est remise dans le champ. Cliquez à nouveau sur « Ajouter la note ».');
+
+            return $this->redirect($this->generateUrl('app_academie_lesson', ['slug' => $slug, 'lessonSlug' => $lessonSlug]).'#notes');
+        }
         try {
             $this->journal->addLessonNote($this->user(), $lesson, $request->request->getString('content'), $request->request->getString('plan') ?: $course->getPrimaryPlan());
             $this->addFlash('success', 'Note ajoutée à votre Journal, carnet « Académie ».');
@@ -339,9 +362,14 @@ final class AcademyController extends AbstractController
         return [$course, $lesson, $this->catalog->enroll($user, $course)];
     }
 
+    private function csrfValid(Request $request): bool
+    {
+        return $this->isCsrfTokenValid(self::CSRF, $request->request->getString('_csrf_token'));
+    }
+
     private function checkCsrf(Request $request): void
     {
-        if (!$this->isCsrfTokenValid(self::CSRF, $request->request->getString('_csrf_token'))) {
+        if (!$this->csrfValid($request)) {
             throw new AccessDeniedHttpException('Jeton de sécurité invalide. Rechargez la page.');
         }
     }

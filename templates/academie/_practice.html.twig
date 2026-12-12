@@ -132,17 +132,27 @@
     var etat = document.getElementById('brouillon-etat');
     if (!form || !window.fetch) return;
     var timer = null;
-    var envoyer = function () {
+    var envoyer = function (nouvelEssai) {
         var data = new FormData(form);
         data.delete('mode');
         fetch(form.dataset.brouillon, { method: 'POST', body: data, credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } })
-            .then(function (r) { if (etat && r.ok) etat.textContent = {{ t('academie.brouillon.enregistre', 'Brouillon enregistré.')|json_safe }}; })
+            .then(function (r) {
+                if (etat && r.ok) etat.textContent = {{ t('academie.brouillon.enregistre', 'Brouillon enregistré.')|json_safe }};
+                // Page restée ouverte longtemps : nouveau jeton pour tous les formulaires de la page, puis on renvoie (12/12/2026)
+                if (409 === r.status && !nouvelEssai) {
+                    return r.json().then(function (j) {
+                        if (!j || !j.jeton) return;
+                        document.querySelectorAll('input[name="_csrf_token"]').forEach(function (i) { if (i.closest('#pratique, #notes')) i.value = j.jeton; });
+                        envoyer(true);
+                    });
+                }
+            })
             .catch(function () {});
     };
     form.addEventListener('input', function () {
         if (etat) etat.textContent = '';
         clearTimeout(timer);
-        timer = setTimeout(envoyer, 1500);
+        timer = setTimeout(function () { envoyer(false); }, 1500);
     });
 })();
 </script>

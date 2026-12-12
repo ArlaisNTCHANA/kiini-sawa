@@ -306,9 +306,18 @@ class AcademyMemberTest extends WebTestCase
         $this->em()->clear();
         $link = $this->em()->getRepository(LessonNote::class)->findOneBy(['lesson' => $course->getLessons()[0]->getId()]);
 
-        // Sans jeton : refusé
+        // Sans jeton : rien n'est validé, retour à la leçon (12/12/2026 : page restée ouverte longtemps)
         $client->request('POST', $this->lessonUrl($course).'/terminer', ['mode' => 'sans']);
-        $this->assertResponseStatusCodeSame(403);
+        $this->assertResponseRedirects($this->lessonUrl($course).'#pratique');
+        $this->em()->clear();
+        $this->assertSame([], array_filter($this->em()->getRepository(\App\Academie\Entity\CourseEnrollment::class)->findAll(), fn ($e) => $e->getCourse()->getId() === $course->getId() && $e->completionFor($e->getCourse()->getLessons()[0])));
+
+        // Note avec un jeton périmé : pas enregistrée, mais remise dans le champ
+        $client->request('POST', $this->lessonUrl($course).'/notes', ['_csrf_token' => 'faux', 'content' => 'Ma note longue']);
+        $this->assertResponseRedirects($this->lessonUrl($course).'#notes');
+        $crawler = $client->followRedirect();
+        $this->assertSame('Ma note longue', $crawler->filter('#note-content')->text());
+        $this->assertSame(1, $this->countRows(LessonNote::class, ['lesson' => $course->getLessons()[0]->getId()]));
 
         // Un autre membre ne peut pas supprimer la note
         $this->member($client);

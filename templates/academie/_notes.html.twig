@@ -2,17 +2,18 @@
     Mes notes de la leçon : elles vont dans le Journal (carnet « Académie »), classées sur un des 6 plans.
     Paramètres : course, lesson, notes, can_journal.
 #}
-<section class="academie-notes" id="notes" aria-labelledby="notes-title" x-data="{ open: {{ notes|length ? 'true' : 'false' }} }">
+<section class="academie-notes" id="notes" aria-labelledby="notes-title" x-data="{ open: {{ notes|length or app.session.flashBag.peek('academie_note') is not empty ? 'true' : 'false' }} }">
     <button type="button" class="academie-notes__toggle" @click="open = !open" :aria-expanded="open.toString()">
         <span id="notes-title"><i data-lucide="notebook-pen"></i> {{ t('academie.notes.titre', 'Mes notes') }}{% if notes|length %} ({{ notes|length }}){% endif %}</span>
         <i data-lucide="chevron-down" class="academie-notes__chevron"></i>
     </button>
     <div class="academie-notes__body" x-show="open" x-cloak>
         <p class="ks-small">{{ t('academie.notes.aide', 'Un déclic, une citation, une question personnelle : vos notes vont dans votre Journal, carnet « Académie ».') }}</p>
+        {% set note_reprise = app.flashes('academie_note')|first %}{# note rendue après une page restée ouverte longtemps #}
         <form method="post" action="{{ path('app_academie_note_add', {slug: course.slug, lessonSlug: lesson.slug}) }}" style="margin-top: .6rem;">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('academie') }}">
             <label class="sr-only" for="note-content">{{ t('academie.notes.champ', 'Votre note') }}</label>
-            <textarea class="ks-input" id="note-content" name="content" rows="3" maxlength="5000" required placeholder="{{ t('academie.notes.champ', 'Votre note') }}"></textarea>
+            <textarea class="ks-input" id="note-content" name="content" rows="3" maxlength="5000" required placeholder="{{ t('academie.notes.champ', 'Votre note') }}">{{ note_reprise ?: '' }}</textarea>
             <label class="ks-label" for="note-plan" style="margin-top: .5rem;">{{ t('academie.notes.plan', 'Plan concerné') }}</label>
             <select class="ks-input ks-input--sm" id="note-plan" name="plan">
                 {% for key, label in academie_plans() %}

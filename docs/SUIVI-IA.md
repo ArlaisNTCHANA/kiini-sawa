@@ -27,6 +27,22 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 12/12/2026 — Académie : plus de texte perdu quand une page reste ouverte longtemps — pas encore déployé
+
+Constat (journal du serveur, 12/12 vers 16 h 48) : un membre écrivait dans « Votre But de Dieu » ; 12 envois refusés en
+3 minutes (« Jeton de sécurité invalide ») : brouillons automatiques, « Terminer », une note. Cause : l'hébergeur efface
+une session après 24 minutes sans activité (`session.gc_maxlifetime` = 1440) ; « Se souvenir de moi » reconnecte dans une
+nouvelle session, et la page déjà ouverte garde l'ancien jeton.
+- `config/packages/framework.yaml` (prod) : `gc_maxlifetime: 86400` (1 jour sans activité).
+- `AcademyController` : jeton périmé → brouillon : réponse 409 avec un nouveau jeton, que la page pose sur ses formulaires
+  (`#pratique`, `#notes`) avant de renvoyer (`_practice.html.twig`) ; « Terminer » : rien n'est validé, le texte envoyé est
+  gardé en brouillon et le membre revient sur la leçon ; note : pas enregistrée, remise dans le champ (flash
+  `academie_note`). Sans risque : l'origine est déjà contrôlée (`SameOriginRequestSubscriber`) et une autre origine ne
+  peut pas lire la réponse. Les autres actions de l'Académie gardent le refus.
+- Tests : `PlanRubricsTest::testDraftIsKeptThenResumedThenClearedWhenTheSessionEnds`, `AcademyMemberTest::testSecurity`.
+- À voir ensuite : les autres pages où l'on écrit longtemps (Journal, Plan de Vie) profitent de la session d'un jour,
+  mais n'ont pas ce filet.
+
 ## 12/12/2026 — Deux corrections de texte (validées par le fondateur) — déployé (deploy64)
 
 - Accueil public : « Votre vie tient en une phrase » → « Votre but tient en une phrase » (`vitrine.s2.01`).
