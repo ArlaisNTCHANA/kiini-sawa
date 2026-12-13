@@ -93,7 +93,7 @@
                 <button type="button" class="ks-btn ks-btn--secondary" @click="go({{ last - 1 }})">{{ t('equilibre.precedent', 'Précédent') }}</button>
                 <button type="submit" class="ks-btn ks-btn--primary" :disabled="!ok({{ last }})">{{ t('equilibre.suivant', 'Suivant') }}</button>
             </div>
-            <p class="eq-note" x-show="!ok({{ last }})">{{ t('equilibre.repondre_tout', 'Répondez à toutes les questions pour soumettre votre test.') }}</p>
+            <p class="eq-note" x-show="!ok({{ last }})">{{ t('equilibre.repondre_tout', 'Répondez à toutes les questions pour continuer.') }}</p>
         </section>
     </form>
 </div>

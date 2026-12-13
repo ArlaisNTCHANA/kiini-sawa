@@ -170,11 +170,13 @@ class EquilibreV2Test extends WebTestCase
             'Environ un an · Non, je le subis', 'Je prierais avant de lire mes messages.', 'Lire un psaume chaque matin pendant une semaine · Mardi, le soir',
             'En parler à votre Partenaire de Redevabilité', 'Faire le point sur ce cercle dans 30 jours ; refaire le test complet dans 3 mois',
             'Cercle par cercle', 'Votre note et vos habitudes ne racontent pas la même histoire. Qu\'en pensez-vous ?',
-            'Vous avez évalué de 0 à 10 votre satisfaction', 'Place voulue : très grande', 'Bon usage de ce rapport', 'Ajouter à mes rituels'] as $text) {
+            'Vous avez évalué de 0 à 10 votre satisfaction', 'Place voulue : très grande', 'Bon usage de ce rapport', 'Ajouter à mes rituels',
+            'Votre réponse : jamais', 'plus le cercle est satisfaisant', 'Un cercle bas ne signifie pas un échec'] as $text) {
             $this->assertSelectorTextContains('main', $text);
         }
         $html = (string) $client->getResponse()->getContent();
-        foreach (['Vos trois priorités', 'vie sociale', 'Domaine par domaine', 'Certains domaines sont très bas'] as $text) {
+        foreach (['Vos trois priorités', 'vie sociale', 'Domaine par domaine', 'Certains domaines sont très bas', 'plus le domaine',
+            'Un domaine bas', 'seul responsable', 'Ce n\'est pas un test', 'car elles reflètent'] as $text) {
             $this->assertStringNotContainsString($text, $html);
         }
         $client->request('GET', '/mes-tests/equilibre/resultats/pdf?id='.$test->getId());

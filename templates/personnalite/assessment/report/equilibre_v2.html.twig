@@ -54,7 +54,7 @@
 <div class="dr-page">
     <div class="dr-kicker">Avant de commencer</div>
     <h2>Comment lire ce rapport</h2>
-    <p class="dr-lead">{{ t('equilibre.rapport.lire', 'Vous avez évalué de 0 à 10 votre satisfaction dans les sept cercles de votre vie, puis la place que vous voulez donner à chacun pour la saison que vous vivez. Ce n\'est pas un test : c\'est **votre propre regard** sur votre situation aujourd\'hui. Il ne s\'agit pas d\'avoir 10 partout, mais de repérer où mettre votre énergie en priorité.', 'inline') }}</p>
+    <p class="dr-lead">{{ t('equilibre.rapport.lire', 'Vous avez évalué de 0 à 10 votre satisfaction dans les sept cercles de votre vie, puis la place que vous voulez donner à chacun pour la saison que vous vivez. Ce n\'est pas un examen : c\'est **votre propre regard** sur votre situation aujourd\'hui. Il ne s\'agit pas d\'avoir 10 partout, mais de repérer où mettre votre énergie en priorité.', 'inline') }}</p>
     <p>{{ t('equilibre.rapport.lire_ecart', 'Votre cercle prioritaire est celui où l\'écart entre la place voulue et votre satisfaction est le plus grand.') }}</p>
     <table class="dr-grid"><tr>
         {% for lvl, info in {low: ['Moins de 5', 'À soigner en priorité', '#FEE2E2', '#991B1B'], mid: ['De 5 à 7,4', 'À consolider', '#FEF3C7', '#854D0E'], high: ['7,5 et plus', 'Point d\'appui', '#DCFCE7', '#166534']} %}
@@ -82,7 +82,7 @@
 <div class="dr-page">
     <div class="dr-kicker">Vue d'ensemble</div>
     <h2>Votre roue de la vie</h2>
-    <p class="dr-lead">Plus une part est remplie, plus le domaine est satisfaisant pour vous. Une roue très irrégulière « roule mal » : c'est souvent là que naissent la fatigue et le sentiment de déséquilibre.</p>
+    <p class="dr-lead">{{ t('equilibre.rapport.roue_lead', 'Plus une part est remplie, plus le cercle est satisfaisant pour vous. Une roue très irrégulière « roule mal » : c\'est souvent là que naissent la fatigue et le sentiment de déséquilibre.') }}</p>
     <p class="dr-small">{{ t('equilibre.rapport.pointille', 'Le pointillé montre la place que vous voulez donner à chaque cercle.') }}</p>
     <div style="text-align: center;"><img src="{{ wheel }}" alt="{{ t('equilibre.rapport.roue_alt', 'Roue des sept cercles : votre satisfaction, et la place voulue en pointillé') }}" style="width: {{ pdf ? '135mm' : '100%' }}; max-width: 540px; height: auto;"></div>
     <h3 style="margin-top: 6px;">Votre score global : {{ _self.f(s.avg) }} / 10</h3>
@@ -92,7 +92,7 @@
         <p style="margin: 0; color: #1E3A8A;">{{ profile.text }}</p>
     </div>
     {% if r.alert %}
-        <div class="dr-tile" style="margin-top: 8px; background: #FEF2F2; border-color: #FECACA;"><p class="dr-small" style="margin: 0; color: #991B1B;">Certains domaines sont très bas. Vous n'avez pas à tout porter seul : parlez-en à un proche, à votre pasteur, et, si votre santé ou votre moral sont touchés, à un médecin ou à un professionnel.</p></div>
+        <div class="dr-tile" style="margin-top: 8px; background: #FEF2F2; border-color: #FECACA;"><p class="dr-small" style="margin: 0; color: #991B1B;">Certains cercles sont très bas. Vous n'avez pas à tout porter seul : parlez-en à un proche, à votre pasteur, et, si votre santé ou votre moral sont touchés, à un médecin ou à un professionnel.</p></div>
     {% endif %}
 </div>
 
@@ -162,7 +162,8 @@
             <p style="margin: 8px 0;">{{ a.text }}</p>
             {% if a.observation %}
                 <div class="dr-tile" style="background: #FFFBEB; border-color: #FDE68A; margin-bottom: 8px;">
-                    <p class="dr-small" style="margin: 0 0 4px; color: #92400E;">{{ c.circles[a.key].fact }} {{ a.factLabel }}</p>
+                    <p class="dr-small" style="margin: 0; color: #92400E;">{{ c.circles[a.key].fact }}</p>
+                    <p class="dr-small" style="margin: 2px 0 6px; color: #92400E;"><strong>{{ t('equilibre.rapport.votre_reponse', 'Votre réponse : {reponse}', 'text', {reponse: a.factLabel|lower}) }}</strong></p>
                     <p style="margin: 0; color: #92400E;">{{ c.report.observation }}</p>
                 </div>
             {% endif %}
@@ -196,8 +197,8 @@
 
 {% include 'personnalite/assessment/report/_warnings.html.twig' with {
     about: 'Cette auto-évaluation repose uniquement sur votre propre appréciation des sept cercles de votre vie.',
-    variable: 'car elles reflètent votre ressenti du moment',
-    extra: ['Une photographie du moment.', 'Un domaine bas ne signifie pas un échec : il indique où porter votre attention. Les pistes proposées sont générales et ne tiennent pas compte de votre situation particulière.'],
+    variable: 'car ils reflètent votre ressenti du moment',
+    extra: ['Une photographie du moment.', 'Un cercle bas ne signifie pas un échec : il indique où porter votre attention. Les pistes proposées sont générales et ne tiennent pas compte de votre situation particulière.'],
     marks: 'La « roue de la vie » est un outil d\'auto-évaluation largement répandu ; les questions et les textes sont propres à KIINI SAWA.',
     bible: false,
 } %}

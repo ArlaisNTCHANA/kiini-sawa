@@ -14,7 +14,7 @@
         {% if extra|default(false) %}<p><strong>6. {{ extra[0] }}</strong> {{ extra[1] }}</p>{% endif %}
         {% if bible|default(false) %}<p><strong>{{ extra|default(false) ? 7 : 6 }}. Les références bibliques.</strong> Les rapprochements avec des personnages bibliques sont des illustrations pédagogiques. Ils ne prétendent pas décrire la personnalité réelle de ces personnages ni constituer un enseignement théologique.</p>{% endif %}
         {% set n = 6 + (extra|default(false) ? 1 : 0) + (bible|default(false) ? 1 : 0) %}
-        <p><strong>{{ n }}. Responsabilité.</strong> Vous restez seul responsable de l'usage que vous faites de ce rapport et des décisions que vous prenez. Dans les limites permises par la loi, KIINI SAWA ne saurait être tenu responsable des conséquences d'une décision fondée sur ce rapport ou de son utilisation par un tiers.</p>
+        <p><strong>{{ n }}. Responsabilité.</strong> Vous restez responsable de l'usage que vous faites de ce rapport et des décisions que vous prenez. Dans les limites permises par la loi, KIINI SAWA ne saurait être tenu responsable des conséquences d'une décision fondée sur ce rapport ou de son utilisation par un tiers.</p>
         <p><strong>{{ n + 1 }}. Vos données.</strong> Vos réponses et votre rapport sont privés : ils ne sont visibles que par vous, sauf si vous choisissez de partager votre résultat principal ou vos tests avec votre conjoint dans l'espace couple. Vous pouvez supprimer vos données à tout moment ; voir la politique de confidentialité.</p>
         <p><strong>{{ n + 2 }}. Marques.</strong> {{ marks }}</p>
     </div>

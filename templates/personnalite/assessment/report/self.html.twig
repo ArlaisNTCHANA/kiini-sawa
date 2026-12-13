@@ -150,7 +150,7 @@
 
 {% include 'personnalite/assessment/report/_warnings.html.twig' with {
     about: eq ? 'Cette auto-évaluation repose uniquement sur votre propre appréciation ' ~ (cercles ? 'des sept cercles' : 'de huit domaines') ~ ' de votre vie.' : 'Cette auto-évaluation repose uniquement sur votre propre appréciation de vos habitudes dans six axes vitaux.',
-    variable: 'car elles reflètent votre ressenti du moment',
+    variable: 'car ils reflètent votre ressenti du moment',
     extra: eq ? ['Une photographie du moment.', 'Un domaine bas ne signifie pas un échec : il indique où porter votre attention. Les pistes proposées sont générales et ne tiennent pas compte de votre situation particulière.'] : ['Pas un avis médical.', 'Les habitudes proposées sont des conseils généraux de bien-être. Elles ne remplacent ni un avis médical, ni un suivi nutritionnel, ni un traitement. En cas de symptôme, de douleur, de trouble du sommeil ou de l\'alimentation persistant, consultez un médecin.'],
     marks: 'La « roue de la vie » est un outil d\'auto-évaluation largement répandu ; les questions et les textes sont propres à KIINI SAWA.',
     bible: false,
