@@ -172,7 +172,7 @@ class EquilibreV2Test extends WebTestCase
             'En parler à votre Partenaire de Redevabilité', 'Faire le point sur ce cercle dans 30 jours ; refaire le test complet dans 3 mois',
             'Cercle par cercle', 'Votre note et vos habitudes ne racontent pas la même histoire. Qu\'en pensez-vous ?',
             'Vous avez évalué de 0 à 10 votre satisfaction', 'Place voulue : très grande', 'Bon usage de ce rapport', 'Ajouter à mes rituels',
-            'Votre réponse : jamais', 'plus le cercle est satisfaisant', 'Un cercle bas ne signifie pas un échec'] as $text) {
+            'Votre réponse : jamais', 'Votre corps, votre sommeil, vos émotions, votre repos.', 'plus le cercle est satisfaisant', 'Un cercle bas ne signifie pas un échec'] as $text) {
             $this->assertSelectorTextContains('main', $text);
         }
         $html = (string) $client->getResponse()->getContent();

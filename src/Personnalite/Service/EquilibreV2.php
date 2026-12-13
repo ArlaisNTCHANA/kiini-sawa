@@ -51,7 +51,7 @@ final class EquilibreV2
                 'question' => 'À quel point êtes-vous satisfait de la façon dont vous prenez soin de vous ?',
                 'help' => 'Votre corps, votre sommeil, vos émotions, votre repos.',
                 'fact' => 'Combien de nuits avez-vous dormi assez pour vous sentir reposé au réveil ?',
-                'choices' => ['Aucune', '1 à 4', '5 à 12', '13 à 20', 'Presque toutes'],
+                'choices' => ['Aucune', '1 à 4 nuits', '5 à 12 nuits', '13 à 20 nuits', 'Presque toutes'],
             ],
             'famille' => [
                 'question' => 'À quel point êtes-vous satisfait de vos relations avec votre famille ?',
@@ -68,7 +68,7 @@ final class EquilibreV2
             'societe' => [
                 'question' => 'À quel point êtes-vous satisfait de votre engagement dans la société ?',
                 'help' => 'Votre place et votre engagement dans le monde, près de chez vous ou au loin.',
-                'fact' => 'Combien de fois avez-vous donné de votre temps à une cause, ici ou ailleurs ?',
+                'fact' => 'Combien de fois avez-vous donné de votre temps à une cause ou une association, ici ou ailleurs ?',
                 'choices' => self::J,
             ],
             'travail' => [
@@ -80,7 +80,7 @@ final class EquilibreV2
             'ministere' => [
                 'question' => 'À quel point êtes-vous satisfait du service que vous rendez aux autres ?',
                 'help' => 'Dans votre Église ou ailleurs, en dehors de votre travail.',
-                'fact' => 'Combien de fois avez-vous rendu un service concret à quelqu\'un, en dehors de votre travail ?',
+                'fact' => 'Combien de fois avez-vous rendu un service concret à une personne, dans votre Église ou autour de vous, en dehors de votre travail ?',
                 'choices' => self::J,
             ],
         ],

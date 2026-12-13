@@ -86,6 +86,7 @@ final class SelfAssessmentReport
         foreach ($areas as $k => $a) {
             [$areas[$k]['text'], $areas[$k]['actions']] = $a[$a['level']];
             $placeIndex = (int) ($data['a'][$k] ?? 2);
+            $areas[$k]['what'] = $c['circles'][$k]['help'] ?? $a['what']; // même définition que dans le questionnaire
             $areas[$k] += ['want' => $r['want'][$k], 'wantLabel' => $places[$placeIndex] ?? '', 'gap' => $r['gap'][$k], 'observation' => $r['observations'][$k],
                 'factLabel' => $c['circles'][$k]['choices'][(int) ($data['b'][$k] ?? 0)] ?? ''];
         }
