@@ -109,8 +109,8 @@ final class EquilibreV2
             'next_review' => 'Faire le point sur ce cercle dans 30 jours ; refaire le test complet dans 3 mois',
             // Textes ajoutés pour les cas que la spécification nomme sans les rédiger : à valider
             'maintain' => 'Aucun cercle ne réclame un effort particulier : votre enjeu est d\'entretenir ce qui va bien.',
-            'chosen_dip' => 'Vous avez choisi de laisser le cercle {cercle} en retrait pour un temps : c\'est un creux choisi, pas un oubli.',
-            'chosen_dip_next' => 'Le cercle suivant au plus grand écart est {suivant} : c\'est lui que nous vous proposons de travailler.',
+            'chosen_dip' => 'Vous avez choisi de donner moins de place au cercle {cercle} pendant un temps : c\'est un choix, pas un oubli.',
+            'chosen_dip_next' => 'Nous vous proposons donc de travailler plutôt le cercle {suivant} : c\'est là que l\'écart entre la place voulue et votre satisfaction est le plus grand après celui-ci.',
         ],
     ];
 

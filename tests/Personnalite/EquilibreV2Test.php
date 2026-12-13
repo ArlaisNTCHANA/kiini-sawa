@@ -199,10 +199,10 @@ class EquilibreV2Test extends WebTestCase
         $this->post($client, '/mes-tests/equilibre/suite/'.$test->getId(), ['since' => '1', 'chosen' => '0']);
         $client->request('GET', '/mes-tests/equilibre/suite/'.$test->getId());
         $this->assertSelectorTextContains('main', 'Vous avez noté Famille à 4.');
-        $this->assertSelectorTextContains('main', 'c\'est un creux choisi, pas un oubli');
+        $this->assertSelectorTextContains('main', 'Vous avez choisi de donner moins de place au cercle Dieu pendant un temps : c\'est un choix, pas un oubli.');
         $this->post($client, '/mes-tests/equilibre/suite/'.$test->getId(), ['action' => 'autre', 'action_text' => 'Appeler ma sœur', 'day' => 'Samedi', 'moment' => 'Le matin']);
         $client->request('GET', '/mes-tests/equilibre/resultats/'.$test->getId());
-        $this->assertSelectorTextContains('main', 'Le cercle suivant au plus grand écart est Famille');
+        $this->assertSelectorTextContains('main', 'Nous vous proposons donc de travailler plutôt le cercle Famille : c\'est là que l\'écart');
         $this->assertSelectorTextContains('main', 'Appeler ma sœur · Samedi, le matin');
 
         // Égalité parfaite entre Dieu et Amis : la personne choisit

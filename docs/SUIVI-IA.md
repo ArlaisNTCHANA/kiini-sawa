@@ -57,6 +57,8 @@ Accord du fondateur : « Oui, intègre-le » (spécification en 6 messages). Tra
   rapport avec les définitions du questionnaire ; faits Société (« une cause ou une association ») et Ministère
   (« une personne, dans votre Église ou autour de vous ») ; « 1 à 4 nuits » ; alerte « sans aide » ; trois textes des
   cercles au neutre ; fautes « car ils reflètent », « n'a plus de sens », « Vous restez responsable » (tous les rapports).
+  « Creux choisi » remplacé (incompris) : « c'est un choix, pas un oubli » et « Nous vous proposons donc de travailler
+  plutôt le cercle … » (deploy67). Décision : on garde « cercle », pas « domaine ».
   **Refusé** : tournures neutres des questions (« satisfait » gardé : plus naturel), étiquette « À soigner ».
 - Déploiement : fusion directe de la branche dans `main`, migration jouée sur le serveur (2 requêtes), accueil 200,
   aucune erreur au journal après l'envoi.
