@@ -94,7 +94,8 @@ final class EquilibreV2
             'chosen' => 'Est-ce un choix pour cette saison ?',
             'chosen_choices' => ['Oui, c\'est voulu pour un temps', 'Non, je le subis'],
             'different' => 'Vous avez noté {cercle} à {n}. Qu\'est-ce qui serait différent dans votre semaine si vous étiez à {n1} ?',
-            'action' => 'Quelle seule action allez-vous faire dans les 7 prochains jours, et quand ?',
+            'action' => 'Qu\'allez-vous faire concrètement dans les 7 prochains jours, et quand ?',
+            'action_help' => 'Une seule chose suffit.',
         ],
         'profiles' => [
             'pleine_ronde' => ['title' => 'Une roue pleine et ronde', 'text' => 'Votre vie est remplie et bien répartie. Votre enjeu est de l\'entretenir. Regardez quand même le cercle où vous voulez aller plus loin.'],

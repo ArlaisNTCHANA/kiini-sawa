@@ -67,6 +67,7 @@
                 {% endif %}
                 <div class="eq-block">
                     <p class="eq-q" id="q-action">{{ c.followup.action }}</p>
+                    <p class="eq-help">{{ c.followup.action_help }}</p>
                     <div class="eq-choices" role="radiogroup" aria-labelledby="q-action">
                         {% for s in steps %}
                             <label><input type="radio" name="action" value="{{ loop.index0 }}" x-model="pick" required><span>{{ s }}</span></label>

@@ -158,6 +158,7 @@ class EquilibreV2Test extends WebTestCase
         $client->request('GET', '/mes-tests/equilibre/suite/'.$test->getId());
         $this->assertSelectorTextContains('main', 'Vous avez noté Dieu à 3. Qu\'est-ce qui serait différent dans votre semaine si vous étiez à 4 ?');
         $this->assertSelectorTextContains('main', 'Lire un psaume chaque matin pendant une semaine');
+        $this->assertSelectorTextContains('main', 'Qu\'allez-vous faire concrètement dans les 7 prochains jours, et quand ? Une seule chose suffit.');
         // Une réponse manquante (le jour) : rien n'est enregistré
         $this->post($client, '/mes-tests/equilibre/suite/'.$test->getId(), ['action' => '0', 'moment' => 'Le soir']);
         $this->assertResponseRedirects('/mes-tests/equilibre/suite/'.$test->getId());
