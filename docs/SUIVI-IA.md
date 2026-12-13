@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 13/12/2026 — Équilibre de Vie, version 2 (branche `feature/equilibre-v2`) — pas encore déployé, pas encore fusionné
+## 13/12/2026 — Équilibre de Vie, version 2 — déployé (deploy66, 13/12)
 
 Accord du fondateur : « Oui, intègre-le » (spécification en 6 messages). Travail fait dans une copie à part
 (`../web-equilibre-v2`, branche `feature/equilibre-v2`) : `main` n'est pas touchée ; rien n'est poussé ni déployé.
@@ -52,8 +52,16 @@ Accord du fondateur : « Oui, intègre-le » (spécification en 6 messages). Tra
   voir mes résultats », « Répondre aux dernières questions sur ce cercle », « Choisir mon cercle prioritaire »,
   « Comment lire ce rapport » (nouvelle version), « Le pointillé montre… », « Votre cercle prioritaire est celui où… ».
 - Tests : `tests/Personnalite/EquilibreV2Test.php` (nouveau), `ScaleAnswersTest` adapté.
-- **Reste à faire** : valider les textes ci-dessus ; fusionner dans `main` ; déployer (la migration part avec) ;
-  mettre l'appli mobile à la version 2 (elle garde l'ancien questionnaire) ; les 8 anciennes fiches de profil
+- **Relecture validée par le fondateur** : « cercle » au lieu de « domaine » ; « Ce n'est pas un examen » ; question de
+  l'action « Qu'allez-vous faire concrètement dans les 7 prochains jours, et quand ? » + « Une seule chose suffit. » ;
+  rapport avec les définitions du questionnaire ; faits Société (« une cause ou une association ») et Ministère
+  (« une personne, dans votre Église ou autour de vous ») ; « 1 à 4 nuits » ; alerte « sans aide » ; trois textes des
+  cercles au neutre ; fautes « car ils reflètent », « n'a plus de sens », « Vous restez responsable » (tous les rapports).
+  **Refusé** : tournures neutres des questions (« satisfait » gardé : plus naturel), étiquette « À soigner ».
+- Déploiement : fusion directe de la branche dans `main`, migration jouée sur le serveur (2 requêtes), accueil 200,
+  aucune erreur au journal après l'envoi.
+- **Reste à faire** : valider les textes ajoutés hors spécification (ci-dessus) ; définition de Ministère dans le
+  rapport (texte d'aide court) ; mettre l'appli mobile à la version 2 (elle garde l'ancien questionnaire) ; les 8 anciennes fiches de profil
   `personality_profile` (EQUILIBRE) ne servent plus à rien.
 
 ## 12/12/2026 — Académie : plus de texte perdu quand une page reste ouverte longtemps — déployé (deploy65, 13/12)
