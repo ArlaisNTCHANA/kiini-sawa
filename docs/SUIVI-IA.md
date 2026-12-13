@@ -27,7 +27,7 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
-## 12/12/2026 — Académie : plus de texte perdu quand une page reste ouverte longtemps — pas encore déployé
+## 12/12/2026 — Académie : plus de texte perdu quand une page reste ouverte longtemps — déployé (deploy65, 13/12)
 
 Constat (journal du serveur, 12/12 vers 16 h 48) : un membre écrivait dans « Votre But de Dieu » ; 12 envois refusés en
 3 minutes (« Jeton de sécurité invalide ») : brouillons automatiques, « Terminer », une note. Cause : l'hébergeur efface
@@ -40,6 +40,8 @@ nouvelle session, et la page déjà ouverte garde l'ancien jeton.
   `academie_note`). Sans risque : l'origine est déjà contrôlée (`SameOriginRequestSubscriber`) et une autre origine ne
   peut pas lire la réponse. Les autres actions de l'Académie gardent le refus.
 - Tests : `PlanRubricsTest::testDraftIsKeptThenResumedThenClearedWhenTheSessionEnds`, `AcademyMemberTest::testSecurity`.
+- Le même cas s'est reproduit le 13/12 entre 4 h 04 et 4 h 15 (13 refus, même leçon), avant le déploiement. Après :
+  `gc_maxlifetime: 86400` vérifié sur le serveur.
 - À voir ensuite : les autres pages où l'on écrit longtemps (Journal, Plan de Vie) profitent de la session d'un jour,
   mais n'ont pas ce filet.
 
