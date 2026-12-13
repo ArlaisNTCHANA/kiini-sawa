@@ -44,31 +44,9 @@ class SeedPersonalityCommand extends Command
     // ─────────────────────────────────────────────────────────────────────────
     private function seedEquilibre(SymfonyStyle $io): void
     {
-        $io->section('Équilibre de Vie Questions...');
-        // Les sept cercles de la vie (livre KIINI, chapitre 10)
-        $domains = [
-            ['dieu', 'Sur une échelle de 1 à 10, comment évaluez-vous votre relation avec Dieu : la prière, la Parole, le culte avec votre Église ?'],
-            ['moi', 'Sur une échelle de 1 à 10, comment allez-vous, vous-même : votre corps, vos émotions, votre esprit, votre repos et vos loisirs ?'],
-            ['famille', 'Sur une échelle de 1 à 10, quel est votre niveau d\'épanouissement dans votre famille : ceux qui vivent sous votre toit, vos parents, vos frères et sœurs ?'],
-            ['amis', 'Sur une échelle de 1 à 10, quelle est la qualité de vos amitiés : les personnes que vous choisissez et qui vous choisissent ?'],
-            ['societe', 'Sur une échelle de 1 à 10, dans quelle mesure prenez-vous part à la vie de votre quartier et de votre pays ?'],
-            ['travail', 'Sur une échelle de 1 à 10, quel est votre niveau d\'accomplissement dans votre métier, vos études ou votre entreprise ?'],
-            ['ministere', 'Sur une échelle de 1 à 10, dans quelle mesure servez-vous les autres, dans votre Église ou ailleurs ?'],
-        ];
-
-        $scaleAnswers = [];
-        for ($n = 1; $n <= 10; $n++) {
-            $scaleAnswers[] = ['text' => (string)$n, 'value' => (string)$n];
-        }
-
-        foreach ($domains as $i => [$cat, $text]) {
-            $q = (new PersonalityQuestion())->setTestType('EQUILIBRE')->setCategory($cat)->setQuestion($text)->setSortOrder($i + 1);
-            $this->em->persist($q);
-            foreach ($scaleAnswers as $j => $a) {
-                $ans = (new PersonalityAnswer())->setQuestion($q)->setText($a['text'])->setValue($a['value'])->setSortOrder($j);
-                $this->em->persist($ans);
-            }
-        }
+        // Depuis la version 2 (13/12/2026), les questions d'Équilibre de Vie sont dans le code (EquilibreV2, modifiables
+        // dans Admin › Textes des tests) : plus de questions en base. Seules les anciennes fiches de profil restent semées.
+        $io->section('Équilibre de Vie : anciennes fiches de profil...');
 
         $profiles = [
             ['SANTE', 'Santé & Vitalité', 'Votre corps et votre niveau d\'énergie physique représentent votre pilier dominant d\'équilibre en ce moment.', 'Vigueur, conscience corporelle fine, hygiène de vie proactive', 'Risque d\'hypocondrie ou d\'obsession de la perfection physique', 'Le corps comme temple et premier véhicule de l\'énergie de vie.', 'Attentif aux besoins vitaux des autres, protecteur', 'Métiers du bien-être, de l\'accompagnement sportif ou de la nutrition', 'Gère son équilibre psychologique par le soin physique', 'Intégrer le lâcher-prise et accepter les limites naturelles de son enveloppe charnelle.'],

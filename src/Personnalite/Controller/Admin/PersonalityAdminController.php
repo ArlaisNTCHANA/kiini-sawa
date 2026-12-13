@@ -17,7 +17,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class PersonalityAdminController extends AbstractController
 {
     private const TESTS = [
-        'EQUILIBRE'     => ['name' => 'Équilibre de Vie', 'subtitle' => 'Roue de la vie', 'color' => '#3b82f6', 'bg' => '#eff6ff'],
+        // Équilibre de Vie : depuis la version 2 (13/12/2026), ses questions sont dans le code et se modifient dans
+        // Admin › Textes des tests (source « self.equilibre_v2 »).
         'HYGIENE'       => ['name' => 'Hygiène de Vie', 'subtitle' => '6 Axes Vitaux', 'color' => '#ec4899', 'bg' => '#fdf2f8'],
     ];
 

@@ -137,6 +137,10 @@ final class PlanDataProvider
                             } else {
                                 // Hygiène et Équilibre : les notes (sur 10) sont rangées sous « axes », à côté du détail
                                 $scale = 1;
+                                if ('EQUILIBRE' === $normType) {
+                                    // Équilibre de Vie version 2 : les notes sont rangées sous « s » (SelfAssessmentProfiles::equilibreScores)
+                                    $parsed = \App\Personnalite\Service\SelfAssessmentProfiles::equilibreScores($parsed);
+                                }
                                 if (isset($parsed['axes']) && \is_array($parsed['axes'])) {
                                     $parsed = $parsed['axes'];
                                     $scale = 10;

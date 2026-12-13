@@ -1,0 +1,48 @@
+{# Styles communs du questionnaire Équilibre de Vie (version 2) : écran d'entrée, parties 1 à 3. #}
+<style>
+[x-cloak] { display: none !important; }
+.eq { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 6rem; }
+.eq-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.eq-back { padding: .5rem .9rem; border-radius: var(--r-md); border: 1.5px solid var(--border); background: var(--card-bg); color: var(--fg-muted); font-size: .8rem; font-weight: 600; text-decoration: none; }
+.eq-progress { flex: 1; }
+.eq-progress__label { display: flex; justify-content: space-between; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-subtle); margin-bottom: .4rem; }
+.eq-progress__track { height: 6px; background: var(--border); border-radius: var(--r-full); overflow: hidden; }
+.eq-progress__fill { height: 100%; background: var(--primary); border-radius: var(--r-full); transition: width .3s; }
+.eq-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--card-shadow); padding: 1.75rem 1.5rem; }
+.eq-title { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.25; color: var(--fg); margin: 0 0 .75rem; }
+.eq-circle { font-family: var(--font-serif); font-size: 1.5rem; color: var(--primary); margin: 0 0 1rem; }
+.eq-q { font-weight: 700; color: var(--fg); margin: 0 0 .3rem; line-height: 1.45; }
+.eq-help { color: var(--fg-muted); font-size: .9rem; margin: 0 0 1rem; }
+.eq-block + .eq-block { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.eq-scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: .3rem; }
+.eq-scale label { position: relative; }
+.eq-scale input, .eq-choices input, .eq-place input { position: absolute; opacity: 0; pointer-events: none; }
+.eq-scale span { display: flex; align-items: center; justify-content: center; height: 2.6rem; border-radius: var(--r-md); border: 1.5px solid var(--border); font-weight: 700; color: var(--fg); cursor: pointer; }
+.eq-scale input:checked + span, .eq-choices input:checked + span, .eq-place input:checked + span { background: var(--primary); border-color: var(--primary); color: var(--card-bg); }
+.eq-scale input:focus-visible + span, .eq-choices input:focus-visible + span, .eq-place input:focus-visible + span { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
+.eq-marks { display: flex; justify-content: space-between; gap: .5rem; margin-top: .4rem; font-size: .75rem; color: var(--fg-muted); }
+.eq-marks span:nth-child(2) { text-align: center; }
+.eq-marks span:last-child { text-align: right; }
+.eq-choices { display: grid; gap: .45rem; }
+.eq-choices label { position: relative; }
+.eq-choices span { display: block; padding: .7rem .9rem; border-radius: var(--r-md); border: 1.5px solid var(--border); cursor: pointer; color: var(--fg); }
+.eq-place { display: grid; gap: 1.1rem; }
+.eq-place__row strong { display: block; margin-bottom: .4rem; color: var(--fg); }
+.eq-place__opts { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; }
+.eq-place__opts label { position: relative; }
+.eq-place__opts span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 2.6rem; padding: .3rem; border-radius: var(--r-md); border: 1.5px solid var(--border); font-size: .78rem; cursor: pointer; color: var(--fg); }
+.eq-nav { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.75rem; }
+.eq-nav .ks-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.eq-note { margin-top: 1rem; font-size: .85rem; color: var(--fg-muted); text-align: center; }
+.eq-field { margin-top: .75rem; display: grid; gap: .35rem; }
+.eq-field textarea, .eq-field input[type=text], .eq-field select { width: 100%; padding: .65rem .8rem; border-radius: var(--r-md); border: 1.5px solid var(--border); background: var(--card-bg); color: var(--fg); font: inherit; }
+.eq-when { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.eq-fact { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--fg-muted); font-size: .9rem; margin: 0 0 1.25rem; }
+.eq-fact strong { color: var(--fg); }
+@media (max-width: 520px) {
+    .eq-scale { gap: .15rem; }
+    .eq-scale span { height: 2.3rem; font-size: .85rem; }
+    .eq-place__opts { grid-template-columns: 1fr; }
+    .eq-when { grid-template-columns: 1fr; }
+}
+</style>

@@ -97,6 +97,27 @@ bibliques (sauf Big Five), plan d'action, conclusion et page « Bon usage de ce 
 - Auto-évaluations « Équilibre de Vie » et « Hygiène de Vie » : `Service/SelfAssessmentReport` + `SelfAssessmentProfiles`,
   gabarit `report/self.html.twig` (roue de la vie, priorités, domaine par domaine, plan) ; PDF sur
   `/mes-tests/{type}/resultats/pdf`.
+- **Équilibre de Vie, version 2** (13/12/2026, branche `feature/equilibre-v2`) : `Service/EquilibreV2` (textes de
+  référence, seuils, calcul), `Controller/EquilibreController` (`/mes-tests/equilibre/passer`, priorité 10 sur
+  `/{type}/passer` ; partie 3 sur `/mes-tests/equilibre/suite/{id}`), gabarits `equilibre/take.html.twig`,
+  `equilibre/follow_up.html.twig` et `assessment/report/equilibre_v2.html.twig`.
+  - Questionnaire : écran d'entrée ; partie 1, un écran par cercle (satisfaction 0 à 10, puis un fait à 5 choix, non
+    noté) ; partie 2, la place voulue pour chaque cercle (5 choix, valant 2, 4, 6, 8, 10) ; partie 3, après l'envoi :
+    départager une égalité, puis « depuis combien de temps » et « est-ce un choix », puis « qu'est-ce qui serait
+    différent » (facultatif) et une action avec un jour et un moment.
+  - Résultat (`profile_test.result`) : `{"version": 2, "s": {…}, "b": {…}, "a": {…}, "choice"?, "followUp"?}` ; le calcul
+    est refait à chaque lecture (`EquilibreV2::analyse`), les seuils sont des constantes : `SIZE_HIGH` 6,5,
+    `SHAPE_REGULAR` 3, `MIN_GAP` 1. Cercle prioritaire : plus grand écart positif (place voulue − satisfaction), puis
+    satisfaction la plus basse, puis choix de la personne ; aucun écart au-dessus de 1 : message « entretenir ». Creux
+    choisi (voulu pour un temps, depuis moins d'un mois ou quelques mois) : le cercle suivant au plus grand écart.
+  - Anciens résultats : sans « version », lus comme avant par `report/self.html.twig` (sept cercles notés de 1 à 10, ou
+    les 8 domaines d'avant le 08/12/2026). `SelfAssessmentProfiles::equilibreScores()` donne les notes de toute version
+    (historique, Plan de Vie) ; « Mon évolution » ne compare que des passations du même questionnaire
+    (`equilibreSetOf`).
+  - Appli mobile : inchangée ; elle envoie toujours les 7 notes de 1 à 10 (`PersonalityScoreService::calcEquilibre`) et
+    lit un résultat version 2 sans erreur (même réponse qu'avant).
+  - Textes : Admin › Textes des tests, source `self.equilibre_v2`. Les questions ne sont plus en base
+    (`Version20261213120000` retire les 7 anciennes ; « Questions et profils » ne propose plus ce test).
 
 ## Textes modifiables depuis l'administration
 

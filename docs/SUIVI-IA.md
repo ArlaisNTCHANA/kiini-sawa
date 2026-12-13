@@ -27,6 +27,35 @@ reste ouvert et les pièges rencontrés. Le plus récent en haut. Le détail tec
 contraire. Application mobile : `../mobile-v1` (dépôt `kiini-mobile`), alignée sur l'API ; publication sur les magasins
 à faire. Ce qui reste ouvert : `AGENTS.md` § 8.
 
+## 13/12/2026 — Équilibre de Vie, version 2 (branche `feature/equilibre-v2`) — pas encore déployé, pas encore fusionné
+
+Accord du fondateur : « Oui, intègre-le » (spécification en 6 messages). Travail fait dans une copie à part
+(`../web-equilibre-v2`, branche `feature/equilibre-v2`) : `main` n'est pas touchée ; rien n'est poussé ni déployé.
+
+- **Questionnaire** : écran d'entrée, 7 écrans (satisfaction de 0 à 10 et un fait non noté par cercle), un écran de
+  place voulue, puis la partie 3 sur le cercle prioritaire (second écran après l'envoi). Textes de la spécification mot
+  pour mot dans `EquilibreV2::CONTENT`, modifiables dans Admin › Textes des tests (`self.equilibre_v2`).
+- **Calcul** (`EquilibreV2::analyse`) : taille (moyenne), forme (écart max − min), quatre profils de roue ; un seul
+  cercle prioritaire (plus grand écart positif, puis satisfaction la plus basse, puis choix de la personne) ; creux choisi ;
+  alerte seulement si Moi ≤ 3 ou trois cercles ≤ 3 ; observation quand la note et le fait ne concordent pas. Phrase
+  enregistrée corrigée : elle coupait à 7, elle coupe à 7,5 comme les niveaux (aussi pour l'appli mobile).
+- **Rapport** (`report/equilibre_v2.html.twig`, écran et PDF PRO) : profil, roue avec la place voulue en pointillé,
+  bloc « Votre cercle prioritaire » (ligne satisfaction / place voulue / écart, durée et choix, réponse libre, action avec
+  jour et moment, bouton « Ajouter à mes rituels », deux suites), « Cercle par cercle ». Les 3 priorités, les 2 appuis,
+  l'exemple « votre vie sociale » et « Domaine par domaine » disparaissent du nouveau rapport.
+- **Compatibilité** : résultat versionné (`"version": 2`) ; les anciens résultats gardent leur rapport ; l'API mobile
+  ne change pas (7 questions notées de 1 à 10, réponse du rapport identique).
+- **Migration** `Version20261213120000` (écrite, **non jouée**, même en local) : retire les 7 anciennes questions du
+  site de `personality_question` ; `down()` les remet. Pas de changement de structure.
+- **Textes ajoutés hors spécification, à valider** : message « entretenir », creux choisi (2 phrases), égalité,
+  « Commencer », « Une autre action », « Quel jour ? », « À quel moment ? », jours et moments, « Passer ces questions et
+  voir mes résultats », « Répondre aux dernières questions sur ce cercle », « Choisir mon cercle prioritaire »,
+  « Comment lire ce rapport » (nouvelle version), « Le pointillé montre… », « Votre cercle prioritaire est celui où… ».
+- Tests : `tests/Personnalite/EquilibreV2Test.php` (nouveau), `ScaleAnswersTest` adapté.
+- **Reste à faire** : valider les textes ci-dessus ; fusionner dans `main` ; déployer (la migration part avec) ;
+  mettre l'appli mobile à la version 2 (elle garde l'ancien questionnaire) ; les 8 anciennes fiches de profil
+  `personality_profile` (EQUILIBRE) ne servent plus à rien.
+
 ## 12/12/2026 — Académie : plus de texte perdu quand une page reste ouverte longtemps — déployé (deploy65, 13/12)
 
 Constat (journal du serveur, 12/12 vers 16 h 48) : un membre écrivait dans « Votre But de Dieu » ; 12 envois refusés en

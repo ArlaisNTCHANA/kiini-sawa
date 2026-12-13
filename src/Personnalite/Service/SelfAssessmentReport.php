@@ -15,6 +15,8 @@ final class SelfAssessmentReport
         'EQUILIBRE' => 'personnalite/assessment/report/self.html.twig',
         'HYGIENE' => 'personnalite/assessment/report/self.html.twig',
     ];
+    /** Équilibre de Vie, version 2 (profil de roue et un seul cercle prioritaire). */
+    public const TEMPLATE_V2 = 'personnalite/assessment/report/equilibre_v2.html.twig';
 
     public function build(ProfileTest $test): ?array
     {
@@ -24,6 +26,9 @@ final class SelfAssessmentReport
             return null;
         }
         $base = ['template' => self::TEMPLATES[$type], 'type' => $type, 'test' => $test, 'assessment' => ['takenAt' => $test->getDate()], 'quality' => []];
+        if ('EQUILIBRE' === $type && EquilibreV2::isV2($data)) {
+            return ['template' => self::TEMPLATE_V2] + $base + $this->equilibreV2($data);
+        }
 
         return $base + ('EQUILIBRE' === $type ? $this->equilibre($data) : $this->hygiene($data));
     }
@@ -65,6 +70,39 @@ final class SelfAssessmentReport
 
         return ['areas' => $areas, 'summary' => $this->summary($areas),
             'wheel' => ReportCharts::uri(ReportCharts::wheel(array_map(fn ($a) => ['label' => $a['label'], 'value' => $a['value'], 'color' => $a['color']], array_values($areas))))];
+    }
+
+    /**
+     * Version 2 : satisfaction (0 à 10) et place voulue par cercle, profil de la roue, un seul cercle prioritaire.
+     * « summary.priorities » ne contient que ce cercle et « summary.supports » les deux cercles les mieux notés :
+     * Mon profil KIINI SAWA (ProfileSynthesis) les lit pour toutes les versions.
+     */
+    private function equilibreV2(array $data): array
+    {
+        $r = EquilibreV2::analyse($data);
+        $c = EquilibreV2::content();
+        $places = $c['place']['choices'];
+        $areas = $this->areas($r['s'], Content::get('self.equilibre'));
+        foreach ($areas as $k => $a) {
+            [$areas[$k]['text'], $areas[$k]['actions']] = $a[$a['level']];
+            $placeIndex = (int) ($data['a'][$k] ?? 2);
+            $areas[$k] += ['want' => $r['want'][$k], 'wantLabel' => $places[$placeIndex] ?? '', 'gap' => $r['gap'][$k], 'observation' => $r['observations'][$k],
+                'factLabel' => $c['circles'][$k]['choices'][(int) ($data['b'][$k] ?? 0)] ?? ''];
+        }
+        $sorted = $areas;
+        uasort($sorted, fn ($x, $y) => $y['value'] <=> $x['value']);
+        $avg = $r['size'];
+
+        return ['areas' => $areas, 'analysis' => $r, 'content' => $c,
+            'profile' => $c['profiles'][$r['profile']],
+            'summary' => [
+                'avg' => $avg,
+                'priorities' => $r['focus'] ? [$r['focus'] => $areas[$r['focus']]] : [],
+                'supports' => \array_slice($sorted, 0, 2, true),
+                'gauge' => ReportCharts::uri(ReportCharts::levelGauge($avg * 10, $avg < 5 ? '#DC2626' : ($avg < 7.5 ? '#D97706' : '#16A34A'))),
+                'globalLevel' => SelfAssessmentProfiles::level($avg),
+            ],
+            'wheel' => ReportCharts::uri(ReportCharts::wheel(array_map(fn ($a) => ['label' => $a['label'], 'value' => $a['value'], 'color' => $a['color'], 'target' => $a['want']], array_values($areas))))];
     }
 
     private function hygiene(array $data): array

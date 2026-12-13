@@ -190,7 +190,7 @@ final class ReportCharts
 
     // ── Roue de la vie ─────────────────────────────────────────────
 
-    /** @param list<array{label: string, value: float, color: string}> $segments valeurs sur 10 */
+    /** @param list<array{label: string, value: float, color: string, target?: float}> $segments valeurs sur 10 ; « target » trace la place voulue en pointillé */
     public static function wheel(array $segments): string
     {
         $cx = 300;
@@ -215,6 +215,20 @@ final class ReportCharts
         }
         foreach ([2.5, 5, 7.5, 10] as $lvl) {
             $svg .= sprintf("<circle cx='%d' cy='%d' r='%.1f' fill='none' stroke='#CBD5E1' stroke-width='%s' stroke-dasharray='%s'/>", $cx, $cy, $r * $lvl / 10, 5 == $lvl ? '1.5' : '0.8', 10 == $lvl ? 'none' : '3,4');
+        }
+        // Place voulue (Équilibre de Vie, version 2) : un arc en pointillé par part, au-dessus de la satisfaction
+        foreach ($segments as $i => $seg) {
+            if (!isset($seg['target'])) {
+                continue;
+            }
+            $from = -90 + $i * $step;
+            $to = $from + $step;
+            $tr = max(6, $r * min(10, (float) $seg['target']) / 10);
+            $pts = [];
+            for ($a = $from; $a <= $to + 0.01; $a += ($to - $from) / 16) {
+                $pts[] = sprintf('%.1f,%.1f', $cx + $tr * cos(deg2rad($a)), $cy + $tr * sin(deg2rad($a)));
+            }
+            $svg .= "<polyline points='".implode(' ', $pts)."' fill='none' stroke='#0F172A' stroke-width='2.5' stroke-dasharray='6,4' stroke-linecap='round'/>";
         }
         foreach ($segments as $i => $seg) {
             $mid = deg2rad(-90 + ($i + 0.5) * $step);

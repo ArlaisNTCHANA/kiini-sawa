@@ -1,0 +1,204 @@
+{# Rapport « Équilibre de Vie », version 2 (écran et PDF) : profil de la roue (taille et forme), un seul cercle prioritaire,
+   cercle par cercle. Variables : areas, analysis, content, profile, summary, wheel, test, assessment, pdf, name, addedActions.
+   Les résultats plus anciens gardent self.html.twig. #}
+{% macro f(v) %}{{ (v|round(1))|number_format(1, ',', ' ') }}{% endmacro %}
+{% set r = analysis %}
+{% set c = content %}
+{% set s = summary %}
+{% set pc = '#3B82F6' %}
+{% set serif = pdf ? "'Playfair Display', serif" : 'var(--font-serif)' %}
+{% set focus = r.focus ? areas[r.focus] : null %}
+{% set f = r.followUp %}
+{% set ligne = 'Satisfaction {s} / 10 · Place voulue {a} / 10 · Écart {e}' %}
+{% include 'personnalite/assessment/report/_styles.html.twig' with {pcLight: '#DBEAFE', pcDark: '#1E3A8A'} %}
+
+<div class="dr">
+{% include 'personnalite/assessment/report/_cover.html.twig' with {
+    title: 'Équilibre de Vie',
+    subtitle: 'Les sept cercles de votre vie',
+    badges: [], headline: 'Score global : ' ~ _self.f(s.avg) ~ ' / 10',
+    tagline: profile.title,
+    keywords: focus ? [focus.label] : [],
+} %}
+
+{# ═══ L'essentiel ═══ #}
+<div class="dr-page">
+    <div class="dr-kicker">L'essentiel en une page</div>
+    <h2>{{ profile.title }}</h2>
+    <p class="dr-lead">{{ profile.text }}</p>
+    <table class="dr-grid"><tr>
+        <td style="width: 52%;"><img class="dr-img" src="{{ wheel }}" alt="{{ t('equilibre.rapport.roue_alt', 'Roue des sept cercles : votre satisfaction, et la place voulue en pointillé') }}"></td>
+        <td>
+            <div class="dr-tile" style="background: #EFF6FF; border-color: #BFDBFE;">
+                <div class="dr-label" style="color: #1E3A8A;">{{ report_icon('target', '#1E3A8A') }}{{ t('equilibre.cercle_prioritaire', 'Votre cercle prioritaire') }}</div>
+                {% if focus %}
+                    <p style="margin: 0 0 4px; font-family: {{ serif }}; font-size: {{ pdf ? '13pt' : '1.2rem' }}; font-weight: bold; color: {{ focus.dark }};">{{ focus.label }}</p>
+                    <p class="dr-small" style="margin: 0;">{{ t('equilibre.ligne_cercle', ligne, 'text', {s: focus.value, a: focus.want, e: focus.gap}) }}</p>
+                {% elseif r.needsChoice %}
+                    <p style="margin: 0;">{{ t('equilibre.egalite_titre', 'Plusieurs cercles arrivent à égalité') }} : {{ r.tie|map(k => areas[k].label)|join(', ') }}.</p>
+                {% else %}
+                    <p style="margin: 0;">{{ c.report.maintain }}</p>
+                {% endif %}
+            </div>
+            <div class="dr-tile" style="margin-top: 8px;">
+                <div class="dr-label">{{ report_icon('book', '#64748B') }}Dans ce rapport</div>
+                {% for item in ['Comment lire ce rapport', 'Votre roue de la vie', t('equilibre.cercle_prioritaire', 'Votre cercle prioritaire'), t('equilibre.rapport.cercle_par_cercle', 'Cercle par cercle'), 'En résumé', 'Bon usage de ce rapport'] %}
+                    <p class="dr-small" style="margin: 0 0 3px; color: #334155;"><strong style="color: {{ pc }};">{{ '%02d'|format(loop.index) }}</strong>&nbsp;&nbsp;{{ item }}</p>
+                {% endfor %}
+            </div>
+        </td>
+    </tr></table>
+</div>
+
+{# ═══ Lire ce rapport ═══ #}
+<div class="dr-page">
+    <div class="dr-kicker">Avant de commencer</div>
+    <h2>Comment lire ce rapport</h2>
+    <p class="dr-lead">{{ t('equilibre.rapport.lire', 'Vous avez évalué de 0 à 10 votre satisfaction dans les sept cercles de votre vie, puis la place que vous voulez donner à chacun pour la saison que vous vivez. Ce n\'est pas un test : c\'est **votre propre regard** sur votre situation aujourd\'hui. Il ne s\'agit pas d\'avoir 10 partout, mais de repérer où mettre votre énergie en priorité.', 'inline') }}</p>
+    <p>{{ t('equilibre.rapport.lire_ecart', 'Votre cercle prioritaire est celui où l\'écart entre la place voulue et votre satisfaction est le plus grand.') }}</p>
+    <table class="dr-grid"><tr>
+        {% for lvl, info in {low: ['Moins de 5', 'À soigner en priorité', '#FEE2E2', '#991B1B'], mid: ['De 5 à 7,4', 'À consolider', '#FEF3C7', '#854D0E'], high: ['7,5 et plus', 'Point d\'appui', '#DCFCE7', '#166534']} %}
+            <td><div class="dr-tile" style="background: {{ info[2] }}; border-color: {{ info[2] }}; text-align: center;">
+                <div style="font-weight: bold; color: {{ info[3] }}; font-size: {{ pdf ? '13pt' : '1.2rem' }};">{{ info[1] }}</div>
+                <div class="dr-small" style="color: {{ info[3] }};">{{ info[0] }}</div>
+            </div></td>
+        {% endfor %}
+    </tr></table>
+    <table class="dr-grid" style="margin-top: 4px;"><tr>
+        {% for a in areas %}{% if loop.index0 is divisible by(4) and not loop.first %}</tr><tr>{% endif %}
+            <td><div class="dr-tile" style="background: {{ a.light }}; border-color: {{ a.light }}; min-height: 92px;">
+                <div style="font-weight: bold; color: {{ a.dark }};">{{ a.label }}</div>
+                <p class="dr-small" style="margin: 4px 0 0; color: {{ a.dark }};">{{ a.what }}</p>
+            </div></td>
+        {% endfor %}
+    </tr></table>
+    <div class="dr-tile" style="margin-top: 8px; background: #FFFBEB; border-color: #FDE68A;">
+        <h3 style="color: #92400E;">À garder en tête</h3>
+        <p class="dr-small" style="color: #92400E; margin: 0;">Une auto-évaluation est une photographie du moment : elle varie avec votre humeur et vos circonstances. Refaites-la tous les trois mois pour mesurer le chemin parcouru. Les conditions d'utilisation figurent à la fin du rapport.</p>
+    </div>
+</div>
+
+{# ═══ La roue ═══ #}
+<div class="dr-page">
+    <div class="dr-kicker">Vue d'ensemble</div>
+    <h2>Votre roue de la vie</h2>
+    <p class="dr-lead">Plus une part est remplie, plus le domaine est satisfaisant pour vous. Une roue très irrégulière « roule mal » : c'est souvent là que naissent la fatigue et le sentiment de déséquilibre.</p>
+    <p class="dr-small">{{ t('equilibre.rapport.pointille', 'Le pointillé montre la place que vous voulez donner à chaque cercle.') }}</p>
+    <div style="text-align: center;"><img src="{{ wheel }}" alt="{{ t('equilibre.rapport.roue_alt', 'Roue des sept cercles : votre satisfaction, et la place voulue en pointillé') }}" style="width: {{ pdf ? '135mm' : '100%' }}; max-width: 540px; height: auto;"></div>
+    <h3 style="margin-top: 6px;">Votre score global : {{ _self.f(s.avg) }} / 10</h3>
+    <img src="{{ s.gauge }}" alt="Jauge du score global" style="width: 100%; max-width: 560px; height: auto;">
+    <div class="dr-tile" style="margin-top: 10px; background: #EFF6FF; border-color: #BFDBFE;">
+        <h3 style="color: #1E3A8A;">{{ profile.title }}</h3>
+        <p style="margin: 0; color: #1E3A8A;">{{ profile.text }}</p>
+    </div>
+    {% if r.alert %}
+        <div class="dr-tile" style="margin-top: 8px; background: #FEF2F2; border-color: #FECACA;"><p class="dr-small" style="margin: 0; color: #991B1B;">Certains domaines sont très bas. Vous n'avez pas à tout porter seul : parlez-en à un proche, à votre pasteur, et, si votre santé ou votre moral sont touchés, à un médecin ou à un professionnel.</p></div>
+    {% endif %}
+</div>
+
+{# ═══ Le cercle prioritaire ═══ #}
+<div class="dr-page">
+    <div class="dr-kicker">{{ t('equilibre.rapport.kicker_priorite', 'Où mettre votre énergie') }}</div>
+    <h2>{{ t('equilibre.cercle_prioritaire', 'Votre cercle prioritaire') }}</h2>
+    {% if r.needsChoice %}
+        <p>{{ t('equilibre.egalite_titre', 'Plusieurs cercles arrivent à égalité') }} : {{ r.tie|map(k => areas[k].label)|join(', ') }}.</p>
+    {% elseif not r.priority %}
+        <p>{{ c.report.maintain }}</p>
+    {% endif %}
+
+    {% if r.priority and f.since is defined and f.circle|default(null) == r.priority %}
+        {% set prio = areas[r.priority] %}
+        {% if r.chosenDip %}
+            <div class="dr-tile" style="margin-bottom: 10px;">
+                <p style="margin: 0 0 4px;"><strong style="color: {{ prio.dark }};">{{ prio.label }}</strong> · {{ t('equilibre.ligne_cercle', ligne, 'text', {s: prio.value, a: prio.want, e: prio.gap}) }}</p>
+                <p class="dr-small" style="margin: 0 0 6px;">{{ c.followup.since_choices[f.since] }} · {{ c.followup.chosen_choices[f.chosen] }}</p>
+                <p style="margin: 0;">{{ c.report.chosen_dip|replace({'{cercle}': prio.label}) }}</p>
+                {% if focus %}<p style="margin: 4px 0 0;">{{ c.report.chosen_dip_next|replace({'{suivant}': focus.label}) }}</p>{% else %}<p style="margin: 4px 0 0;">{{ c.report.maintain }}</p>{% endif %}
+            </div>
+        {% endif %}
+    {% endif %}
+
+    {% if focus %}
+        <div style="border-radius: 18px; border: 2px solid {{ focus.light }}; padding: {{ pdf ? '5mm' : '18px' }};">
+            <div style="font-family: {{ serif }}; font-size: {{ pdf ? '15pt' : '1.45rem' }}; font-weight: bold; color: {{ focus.dark }};">{{ focus.label }}</div>
+            <p style="margin: 4px 0 8px;"><strong>{{ t('equilibre.ligne_cercle', ligne, 'text', {s: focus.value, a: focus.want, e: focus.gap}) }}</strong></p>
+            {% if not r.chosenDip and f.since is defined and f.circle|default(null) == r.focus %}
+                <p class="dr-small" style="margin: 0 0 8px;">{{ c.followup.since_choices[f.since] }} · {{ c.followup.chosen_choices[f.chosen] }}</p>
+            {% endif %}
+            {% if f.action is defined and f.target|default(null) == r.focus %}
+                {% if f.different|default(null) %}
+                    <div class="dr-label" style="margin-top: 8px;">{{ t('equilibre.rapport.different', 'Qu\'est-ce qui serait différent ?') }}</div>
+                    <p style="font-family: {{ serif }};">« {{ f.different }} »</p>
+                {% endif %}
+                <div class="dr-tile" style="background: {{ focus.light }}; border-color: {{ focus.light }}; margin-top: 8px;">
+                    <div class="dr-label" style="color: {{ focus.dark }};">{{ report_icon('target', focus.dark) }}{{ t('equilibre.rapport.votre_action', 'Votre action pour les 7 prochains jours') }}</div>
+                    <p style="margin: 0; color: {{ focus.dark }};"><strong>{{ f.action }}</strong> · {{ f.day }}, {{ f.moment|lower }}</p>
+                    {% if not pdf %}{% include 'personnalite/assessment/report/_add_action.html.twig' with {text: f.action, source: 'Équilibre de Vie'} %}{% endif %}
+                </div>
+            {% elseif not pdf %}
+                <p style="margin-top: 8px;"><a href="{{ path('app_equilibre_follow_up', {id: test.id}) }}" class="ks-btn ks-btn--primary ks-btn--sm">{{ t('equilibre.rapport.terminer', 'Répondre aux dernières questions sur ce cercle') }}</a></p>
+            {% endif %}
+            <table class="dr-grid" style="margin-top: 8px;"><tr>
+                <td><div class="dr-tile"><div class="dr-label">1</div><p style="margin: 0;">{{ c.report.next_partner }}</p></div></td>
+                <td><div class="dr-tile"><div class="dr-label">2</div><p style="margin: 0;">{{ c.report.next_review }}</p></div></td>
+            </tr></table>
+        </div>
+    {% elseif r.needsChoice and not pdf %}
+        <p><a href="{{ path('app_equilibre_follow_up', {id: test.id}) }}" class="ks-btn ks-btn--primary ks-btn--sm">{{ t('equilibre.rapport.choisir', 'Choisir mon cercle prioritaire') }}</a></p>
+    {% endif %}
+</div>
+
+{# ═══ Cercle par cercle (deux par page) ═══ #}
+{% for pair in areas|batch(2) %}
+<div class="dr-page">
+    {% if loop.first %}<div class="dr-kicker">{{ t('equilibre.rapport.cercle_par_cercle', 'Cercle par cercle') }}</div><h2>Vos sept cercles</h2>{% endif %}
+    {% for a in pair %}
+        <div style="border-radius: 18px; border: 1px solid {{ a.light }}; padding: {{ pdf ? '5mm' : '18px' }}; margin-bottom: 12px; page-break-inside: avoid;">
+            <table style="width: 100%; border-collapse: collapse;"><tr>
+                <td><div style="font-family: {{ serif }}; font-size: {{ pdf ? '14pt' : '1.3rem' }}; font-weight: bold; color: {{ a.dark }};">{{ a.label }}</div><div class="dr-small">{{ a.what }}</div></td>
+                <td style="width: {{ pdf ? '38mm' : '140px' }}; text-align: right;"><span style="font-size: {{ pdf ? '20pt' : '1.9rem' }}; font-weight: bold; color: {{ a.color }};">{{ a.value }}</span><span class="dr-small"> / 10</span><br><span class="dr-chip" style="background: {{ a.light }}; color: {{ a.dark }}; font-size: {{ pdf ? '7.5pt' : '.72rem' }};">{{ a.levelLabel }}</span></td>
+            </tr></table>
+            <p class="dr-small" style="margin: 4px 0 0;">{{ t('equilibre.rapport.place_voulue', 'Place voulue : {place}', 'text', {place: a.wantLabel|lower}) }}</p>
+            <p style="margin: 8px 0;">{{ a.text }}</p>
+            {% if a.observation %}
+                <div class="dr-tile" style="background: #FFFBEB; border-color: #FDE68A; margin-bottom: 8px;">
+                    <p class="dr-small" style="margin: 0 0 4px; color: #92400E;">{{ c.circles[a.key].fact }} {{ a.factLabel }}</p>
+                    <p style="margin: 0; color: #92400E;">{{ c.report.observation }}</p>
+                </div>
+            {% endif %}
+            <table class="dr-grid"><tr>
+                <td><div class="dr-tile" style="background: {{ a.light }}; border-color: {{ a.light }};"><div class="dr-label" style="color: {{ a.dark }};">Deux pas concrets</div><ul style="color: {{ a.dark }};">{% for x in a.actions %}<li>{{ x }}</li>{% endfor %}</ul></div></td>
+                <td style="width: 40%;"><div class="dr-tile">
+                    <div class="dr-label">Une question</div><p style="margin: 0 0 6px; font-family: {{ serif }};">{{ a.question }}</p>
+                    <div class="dr-label">À lire</div><p class="dr-small" style="margin: 0;">{{ a.read }}</p>
+                    <div class="dr-label" style="margin-top: 6px;">Dans KIINI SAWA</div><p class="dr-small" style="margin: 0;">{{ a.plan }}</p>
+                </div></td>
+            </tr></table>
+        </div>
+    {% endfor %}
+</div>
+{% endfor %}
+
+{# ═══ Conclusion ═══ #}
+<div class="dr-page">
+    <div style="border-radius: 22px; background: #DBEAFE; padding: {{ pdf ? '10mm' : '28px' }};">
+        <div class="dr-kicker" style="color: #1E3A8A;">En résumé</div>
+        <h2 style="color: #1E3A8A;">Score global : {{ _self.f(s.avg) }} / 10</h2>
+        <table class="dr-grid"><tr>
+            <td><div class="dr-tile" style="background: #fff; border-color: #fff;"><div class="dr-label">{{ t('equilibre.rapport.votre_roue', 'Votre roue') }}</div><p style="margin: 0;">{{ profile.title }}</p></div></td>
+            <td><div class="dr-tile" style="background: #fff; border-color: #fff;"><div class="dr-label">{{ t('equilibre.cercle_prioritaire', 'Votre cercle prioritaire') }}</div><p style="margin: 0;">{{ focus ? focus.label : (r.needsChoice ? r.tie|map(k => areas[k].label)|join(', ') : c.report.maintain) }}</p></div></td>
+        </tr></table>
+    </div>
+    <div class="dr-quote" style="margin-top: 16px;">« Il y a un temps pour tout, un temps pour toute chose sous les cieux. »<div style="font-style: normal; font-weight: bold; margin-top: 6px; font-size: {{ pdf ? '9pt' : '.9rem' }};">Ecclésiaste 3.1</div></div>
+    <p style="margin-top: 14px;">L'équilibre n'est pas une perfection immobile, mais un ajustement permanent. Dieu vous invite à prendre soin de chaque dimension de votre vie, sans culpabilité, un pas après l'autre.</p>
+    <p class="dr-small" style="text-align: right; margin-top: 18px;">KIINI SAWA · Bâtir sa vie avec Dieu</p>
+</div>
+
+{% include 'personnalite/assessment/report/_warnings.html.twig' with {
+    about: 'Cette auto-évaluation repose uniquement sur votre propre appréciation des sept cercles de votre vie.',
+    variable: 'car elles reflètent votre ressenti du moment',
+    extra: ['Une photographie du moment.', 'Un domaine bas ne signifie pas un échec : il indique où porter votre attention. Les pistes proposées sont générales et ne tiennent pas compte de votre situation particulière.'],
+    marks: 'La « roue de la vie » est un outil d\'auto-évaluation largement répandu ; les questions et les textes sont propres à KIINI SAWA.',
+    bible: false,
+} %}
+</div>

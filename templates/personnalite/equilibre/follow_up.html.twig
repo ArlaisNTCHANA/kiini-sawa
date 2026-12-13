@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+{# Équilibre de Vie, version 2, partie 3 (après l'envoi) : départager une égalité, puis les questions 1 et 2 sur le cercle
+   prioritaire, puis les questions 3 et 4 (sur le cercle suivant après un creux choisi). Textes : EquilibreV2::CONTENT. #}
+
+{% block title %}{{ t('equilibre.titre_onglet', 'Équilibre de Vie : le test') }}{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+{% include 'personnalite/equilibre/_styles.html.twig' %}
+{% endblock %}
+
+{% block body %}
+{% set a = analysis %}
+{% set name = circle ? circles[circle].label : '' %}
+<div class="eq" x-data="{ pick: '' }">
+    <div class="eq-top">
+        <a href="{{ path('app_personality_index') }}" class="eq-back">{{ t('equilibre.retour', 'Retour') }}</a>
+    </div>
+
+    <form method="post" action="{{ path('app_equilibre_follow_up', {id: test.id}) }}" class="eq-card">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('equilibre_suite') }}">
+
+        {% if step == 'choix' %}
+            <h1 class="eq-title">{{ t('equilibre.egalite_titre', 'Plusieurs cercles arrivent à égalité') }}</h1>
+            <p class="eq-q" id="q-choice">{{ t('equilibre.egalite_question', 'Lequel voulez-vous travailler en premier ?') }}</p>
+            <div class="eq-choices" role="radiogroup" aria-labelledby="q-choice" style="margin-top: 1rem;">
+                {% for k in a.tie %}
+                    <label><input type="radio" name="choice" value="{{ k }}" required><span><strong>{{ circles[k].label }}</strong> · {{ t('equilibre.ligne_cercle', 'Satisfaction {s} / 10 · Place voulue {a} / 10 · Écart {e}', 'text', {s: a.s[k], a: a.want[k], e: a.gap[k]}) }}</span></label>
+                {% endfor %}
+            </div>
+            <div class="eq-nav" style="justify-content: flex-end;"><button type="submit" class="ks-btn ks-btn--primary">{{ t('equilibre.suivant', 'Suivant') }}</button></div>
+
+        {% else %}
+            <div class="ks-header__eyebrow">{{ t('equilibre.cercle_prioritaire', 'Votre cercle prioritaire') }}</div>
+            <h1 class="eq-circle">{{ name }}</h1>
+            <p class="eq-fact"><span>{{ t('equilibre.ligne_cercle', 'Satisfaction {s} / 10 · Place voulue {a} / 10 · Écart {e}', 'text', {s: a.s[circle], a: a.want[circle], e: a.gap[circle]}) }}</span></p>
+
+            {% if step == 'contexte' %}
+                <div class="eq-block">
+                    <p class="eq-q" id="q-since">{{ c.followup.since|replace({'{cercle}': name}) }}</p>
+                    <div class="eq-choices" role="radiogroup" aria-labelledby="q-since">
+                        {% for choice in c.followup.since_choices %}
+                            <label><input type="radio" name="since" value="{{ loop.index0 }}" required><span>{{ choice }}</span></label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="eq-block">
+                    <p class="eq-q" id="q-chosen">{{ c.followup.chosen }}</p>
+                    <div class="eq-choices" role="radiogroup" aria-labelledby="q-chosen">
+                        {% for choice in c.followup.chosen_choices %}
+                            <label><input type="radio" name="chosen" value="{{ loop.index0 }}" required><span>{{ choice }}</span></label>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% else %}
+                {% if a.chosenDip %}
+                    <div class="ks-alert ks-alert--info" style="margin-bottom: 1rem;">
+                        <p style="margin: 0 0 .35rem;">{{ c.report.chosen_dip|replace({'{cercle}': circles[a.priority].label}) }}</p>
+                        <p style="margin: 0;">{{ c.report.chosen_dip_next|replace({'{suivant}': name}) }}</p>
+                    </div>
+                {% endif %}
+                {% if score < 10 %}
+                    <div class="eq-block">
+                        <label class="eq-q" for="different">{{ c.followup.different|replace({'{cercle}': name, '{n}': score, '{n1}': score + 1}) }}</label>
+                        <div class="eq-field"><textarea id="different" name="different" rows="3" maxlength="1000"></textarea></div>
+                    </div>
+                {% endif %}
+                <div class="eq-block">
+                    <p class="eq-q" id="q-action">{{ c.followup.action }}</p>
+                    <div class="eq-choices" role="radiogroup" aria-labelledby="q-action">
+                        {% for s in steps %}
+                            <label><input type="radio" name="action" value="{{ loop.index0 }}" x-model="pick" required><span>{{ s }}</span></label>
+                        {% endfor %}
+                        <label><input type="radio" name="action" value="autre" x-model="pick" required><span>{{ t('equilibre.autre_action', 'Une autre action') }}</span></label>
+                    </div>
+                    <div class="eq-field" x-show="pick === 'autre'" x-cloak>
+                        <label for="action_text" class="ks-small">{{ t('equilibre.votre_action', 'Votre action') }}</label>
+                        <input type="text" id="action_text" name="action_text" maxlength="300" :required="pick === 'autre'">
+                    </div>
+                    <div class="eq-when" style="margin-top: 1rem;">
+                        <div class="eq-field">
+                            <label for="day" class="ks-small">{{ t('equilibre.jour', 'Quel jour ?') }}</label>
+                            <select id="day" name="day" required><option value=""></option>{% for d in days %}<option value="{{ d }}">{{ d }}</option>{% endfor %}</select>
+                        </div>
+                        <div class="eq-field">
+                            <label for="moment" class="ks-small">{{ t('equilibre.moment', 'À quel moment ?') }}</label>
+                            <select id="moment" name="moment" required><option value=""></option>{% for m in moments %}<option value="{{ m }}">{{ m }}</option>{% endfor %}</select>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="eq-nav" style="justify-content: flex-end;">
+                <button type="submit" class="ks-btn ks-btn--primary">{{ step == 'action' ? t('equilibre.voir_resultats', 'Voir mes résultats') : t('equilibre.suivant', 'Suivant') }}</button>
+            </div>
+        {% endif %}
+    </form>
+    <p class="eq-note"><a href="{{ path('app_personality_result', {type: 'equilibre', id: test.id}) }}" style="color: var(--fg-muted);">{{ t('equilibre.passer', 'Passer ces questions et voir mes résultats') }}</a></p>
+</div>
+{% endblock %}

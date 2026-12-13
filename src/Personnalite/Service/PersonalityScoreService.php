@@ -116,6 +116,8 @@ class PersonalityScoreService
 
     // ─────────────────────────────────────────────────────────────────────────
     // EQUILIBRE DE VIE — les sept cercles (Roue de la vie)
+    // Questionnaire d'origine (7 notes de 1 à 10), encore envoyé par l'appli mobile. Le site envoie la version 2
+    // (EquilibreV2, EquilibreController) et ne passe plus par ici.
     // ─────────────────────────────────────────────────────────────────────────
     private function calcEquilibre(array $answers): array
     {
@@ -136,11 +138,8 @@ class PersonalityScoreService
 
         return [
             'result'   => json_encode($scores),
-            'insights' => sprintf('Score global d\'équilibre : %.1f/10. %s',
-                $avg,
-                $avg < 5 ? 'Des déséquilibres importants à corriger.' :
-                ($avg < 7 ? 'Équilibre fragile à renforcer.' : 'Bonne harmonie globale.')
-            ),
+            // Mêmes seuils que les niveaux du rapport (5 et 7,5) : la phrase coupait à 7 jusqu'au 13/12/2026
+            'insights' => EquilibreV2::insights($avg),
         ];
     }
 

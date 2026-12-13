@@ -146,6 +146,18 @@ final class SelfAssessmentProfiles
     ];
 
     /** Le jeu de domaines d'un résultat : les sept cercles, ou les 8 domaines pour un ancien résultat. */
+    /** Notes des cercles d'un résultat Équilibre de Vie, quelle que soit sa version (la version 2 les range sous « s »). */
+    public static function equilibreScores(array $data): array
+    {
+        return EquilibreV2::isV2($data) ? array_map('intval', (array) ($data['s'] ?? [])) : $data;
+    }
+
+    /** Questionnaire d'un résultat : « v2 », sept cercles notés de 1 à 10, ou les 8 domaines d'avant le 08/12/2026. */
+    public static function equilibreSetOf(array $data): string
+    {
+        return EquilibreV2::isV2($data) ? 'v2' : self::equilibreKeysOf($data);
+    }
+
     public static function equilibreKeysOf(array $scores): string
     {
         return isset($scores['dieu']) || !isset($scores['sante']) ? 'self.equilibre' : 'self.equilibre_huit';

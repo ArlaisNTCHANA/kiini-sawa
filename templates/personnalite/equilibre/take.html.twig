@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+{# Équilibre de Vie, version 2 : écran d'entrée, partie 1 (un écran par cercle : satisfaction puis un fait), partie 2
+   (place voulue pour chaque cercle). La partie 3 suit l'envoi (follow_up.html.twig). Textes : EquilibreV2::CONTENT. #}
+
+{% block title %}{{ t('equilibre.titre_onglet', 'Équilibre de Vie : le test') }}{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+{% include 'personnalite/equilibre/_styles.html.twig' %}
+{% endblock %}
+
+{% block body %}
+{% set keys = circles|keys %}
+{% set last = keys|length + 1 %}
+<div class="eq" x-data="{
+        step: 0, last: {{ last }}, tick: 0,
+        ok(n) {
+            this.tick;
+            const s = this.$root.querySelector('[data-step=\'' + n + '\']');
+            if (!s) return true;
+            const names = [...new Set([...s.querySelectorAll('input[type=radio]')].map(i => i.name))];
+            return names.every(nm => s.querySelector('input[name=\'' + nm + '\']:checked'));
+        },
+        go(n) { this.step = n; window.scrollTo({ top: 0 }); }
+    }" @change="tick++">
+
+    <div class="eq-top">
+        <a href="{{ path('app_personality_index') }}" class="eq-back">{{ t('equilibre.retour', 'Retour') }}</a>
+        <div class="eq-progress" x-show="step > 0" x-cloak>
+            <div class="eq-progress__label"><span>{{ t('equilibre.nom', 'Équilibre de Vie') }}</span><span x-text="step + ' / ' + last"></span></div>
+            <div class="eq-progress__track"><div class="eq-progress__fill" :style="'width:' + Math.round(step / last * 100) + '%'"></div></div>
+        </div>
+    </div>
+
+    <form method="post" action="{{ path('app_equilibre_submit') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('personality_test_equilibre') }}">
+
+        {# ── Écran d'entrée ── #}
+        <section class="eq-card" data-step="0" x-show="step === 0">
+            <h1 class="eq-title">{{ c.intro.title }}</h1>
+            <p style="color: var(--fg-muted); margin: 0;">{{ c.intro.text }}</p>
+            <div class="eq-nav" style="justify-content: flex-end;">
+                <button type="button" class="ks-btn ks-btn--primary" @click="go(1)">{{ t('equilibre.commencer', 'Commencer') }}</button>
+            </div>
+        </section>
+
+        {# ── Partie 1 : un écran par cercle ── #}
+        {% for key in keys %}
+            {% set q = c.circles[key] %}
+            <section class="eq-card" data-step="{{ loop.index }}" x-show="step === {{ loop.index }}" x-cloak>
+                <h2 class="eq-circle">{{ circles[key].label }}</h2>
+                <div class="eq-block">
+                    <p class="eq-q" id="q-s-{{ key }}">{{ q.question }}</p>
+                    <p class="eq-help">{{ q.help }}</p>
+                    <div class="eq-scale" role="radiogroup" aria-labelledby="q-s-{{ key }}">
+                        {% for n in 0..10 %}
+                            <label><input type="radio" name="s[{{ key }}]" value="{{ n }}" required><span>{{ n }}</span></label>
+                        {% endfor %}
+                    </div>
+                    <div class="eq-marks"><span>0 · {{ c.scale.min }}</span><span>5 · {{ c.scale.mid }}</span><span>10 · {{ c.scale.max }}</span></div>
+                </div>
+                <div class="eq-block">
+                    <p class="eq-q" id="q-b-{{ key }}">{{ q.fact }}</p>
+                    <div class="eq-choices" role="radiogroup" aria-labelledby="q-b-{{ key }}">
+                        {% for choice in q.choices %}
+                            <label><input type="radio" name="b[{{ key }}]" value="{{ loop.index0 }}" required><span>{{ choice }}</span></label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="eq-nav">
+                    <button type="button" class="ks-btn ks-btn--secondary" @click="go({{ loop.index - 1 }})">{{ t('equilibre.precedent', 'Précédent') }}</button>
+                    <button type="button" class="ks-btn ks-btn--primary" :disabled="!ok({{ loop.index }})" @click="go({{ loop.index + 1 }})">{{ t('equilibre.suivant', 'Suivant') }}</button>
+                </div>
+            </section>
+        {% endfor %}
+
+        {# ── Partie 2 : la place voulue pour chaque cercle ── #}
+        <section class="eq-card" data-step="{{ last }}" x-show="step === {{ last }}" x-cloak>
+            <p class="eq-q" style="margin-bottom: 1.25rem;">{{ c.place.question }}</p>
+            <div class="eq-place">
+                {% for key in keys %}
+                    <div class="eq-place__row">
+                        <strong id="q-a-{{ key }}">{{ circles[key].label }}</strong>
+                        <div class="eq-place__opts" role="radiogroup" aria-labelledby="q-a-{{ key }}">
+                            {% for choice in c.place.choices %}
+                                <label><input type="radio" name="a[{{ key }}]" value="{{ loop.index0 }}" required><span>{{ choice }}</span></label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="eq-nav">
+                <button type="button" class="ks-btn ks-btn--secondary" @click="go({{ last - 1 }})">{{ t('equilibre.precedent', 'Précédent') }}</button>
+                <button type="submit" class="ks-btn ks-btn--primary" :disabled="!ok({{ last }})">{{ t('equilibre.suivant', 'Suivant') }}</button>
+            </div>
+            <p class="eq-note" x-show="!ok({{ last }})">{{ t('equilibre.repondre_tout', 'Répondez à toutes les questions pour soumettre votre test.') }}</p>
+        </section>
+    </form>
+</div>
+{% endblock %}

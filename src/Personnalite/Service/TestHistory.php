@@ -54,10 +54,11 @@ final class TestHistory
             $tests = $this->em->getRepository(ProfileTest::class)->findBy(['user' => $user, 'type' => $def['profileTest']], ['date' => 'ASC', 'id' => 'ASC']);
             foreach ($tests as $t) {
                 $data = json_decode((string) $t->getResult(), true) ?: [];
-                $values = 'equilibre' === $series ? $data : ($data['axes'] ?? []);
+                $values = 'equilibre' === $series ? SelfAssessmentProfiles::equilibreScores($data) : ($data['axes'] ?? []);
                 $avg = $values ? array_sum($values) / \count($values) : 0;
                 $out[] = ['id' => $t->getId(), 'date' => $t->getDate(), 'label' => 'Score global : '.number_format($avg, 1, ',', ' ').' / 10',
-                    'url' => '/mes-tests/'.strtolower($def['profileTest']).'/resultats/'.$t->getId(), 'scores' => $values];
+                    'url' => '/mes-tests/'.strtolower($def['profileTest']).'/resultats/'.$t->getId(), 'scores' => $values,
+                    'set' => 'equilibre' === $series ? SelfAssessmentProfiles::equilibreSetOf($data) : null];
             }
 
             return $out;
@@ -109,9 +110,10 @@ final class TestHistory
         $entries = $this->entries($user, $series);
         $out = ['series' => $series, 'name' => self::SERIES[$series]['name'], 'entries' => $entries, 'enough' => \count($entries) >= 2];
         if ('equilibre' === $series && $entries) {
-            // On ne compare que des passations du même questionnaire (sept cercles, ou les 8 domaines d'avant le 08/12/2026).
-            $set = SelfAssessmentProfiles::equilibreKeysOf(end($entries)['scores']);
-            $entries = array_values(array_filter($entries, fn ($e) => SelfAssessmentProfiles::equilibreKeysOf($e['scores']) === $set));
+            // On ne compare que des passations du même questionnaire : version 2 (satisfaction de 0 à 10, depuis le
+            // 13/12/2026), sept cercles notés de 1 à 10, ou les 8 domaines d'avant le 08/12/2026.
+            $set = end($entries)['set'];
+            $entries = array_values(array_filter($entries, fn ($e) => $e['set'] === $set));
             $out['enough'] = \count($entries) >= 2;
         }
         if (!$out['enough']) {
